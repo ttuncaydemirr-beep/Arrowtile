@@ -7,6 +7,8 @@ allprojects { p ->
     p.plugins.withId('com.android.application') {
         p.android.lint.checkDependencies = false
         p.android.lint.abortOnError = false
+        // 3) bilinen bulgular listesi (denetim 2026-11 madde 4): tools/ci/lint-baseline.xml; dosya yoksa lint onu üretir
+        p.android.lint.baseline = new File(p.rootDir, '../../../tools/ci/lint-baseline.xml')
     }
     // 2) uygulama dışındaki (eklenti) modüllerin lint görevleri hiç çalışmaz
     if (p.path != ':app') {

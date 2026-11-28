@@ -94,7 +94,10 @@ jobs:
       - run: flutter build apk --release --config-only
       - name: Lint (release)
         working-directory: flutter/arrowtile/android
-        run: ./gradlew --no-daemon --continue --init-script ../../../tools/ci/lint-init.gradle :app:processReleaseMainManifest :app:lintRelease || echo "::warning title=Lint tamamlanamadı::lintRelease hata ile bitti; ayrıntı günlükte."
+        run: |
+          ./gradlew --no-daemon --continue -Dlint.baselines.continue=true --init-script ../../../tools/ci/lint-init.gradle :app:processReleaseMainManifest :app:lintRelease || echo "::warning title=Lint tamamlanamadı::lintRelease hata ile bitti; ayrıntı günlükte."
+          # geçici (baseline üretimi): üretilen bilinen bulgular dosyasını günlüğe yaz
+          echo "=== BASELINE BAŞLANGIÇ ==="; cat ../../../tools/ci/lint-baseline.xml 2>/dev/null || echo "(baseline yok)"; echo "=== BASELINE SON ==="
       - name: Lint özeti
         if: always()
         run: |
