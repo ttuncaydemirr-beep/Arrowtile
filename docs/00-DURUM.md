@@ -29,7 +29,7 @@ Sahip yalnızca telefondan çalışıyor (iPhone + bir Android). Tüm konuşma *
 - **Yorumlar:** yanıtla, kısa/samimi, kullanıcının dilinde, imza "– Demir Games Studio"; puan isteme, ödül vaat etme.
 - **Ekip:** ajanlar Sonnet; en fazla 3 Opus. Her işten önce sahibe iş + büyüklük söyle, onay al.
 - **Görseller:** varsayılan renk/font yok; renkler yalnızca `design/colors.json`'dan (CI kontrol ediyor).
-- **Reklam güvenliği:** sahip/aile/test kullanıcıları reklamlara tıklamaz (uyarıldılar). Sahibin Android'i AdMob'da test cihazı ("Tuncay Android").
+- **Reklam güvenliği:** sahip/aile/test kullanıcıları reklamlara tıklamaz (uyarıldılar). Sahibin Android telefonu AdMob'da test cihazı olarak kayıtlı.
 
 ## 3. Yayın akışı (nasıl yüklenir)
 
@@ -42,18 +42,9 @@ Sahip yalnızca telefondan çalışıyor (iPhone + bir Android). Tüm konuşma *
 
 ## 4. Hesaplar ve anahtarlar
 
-**Google Cloud `arrowtile-239be` → `play-upload@…` anahtarları (hepsi kullanımda, SİLME):**
+**Play API servis hesabı anahtarları:** Google Cloud'da tek servis hesabı, birden çok uygulamada kullanılan JSON anahtarları (kullanımda, SİLME). Anahtarların yalnızca GitHub Secrets'ta (`PLAY_SERVICE_ACCOUNT_JSON`) durur; hangi anahtarın hangi uygulamada kullanıldığı (anahtar kimlikleri, proje adları) bu herkese açık depoda tutulmaz — sahipte / Sohbet'in özel notlarında. Bir anahtar birden çok uygulamada ortak (denetim 2026-11 madde 7: 1.3.0 öncesi ayrıştırılacak). Telefondaki JSON anahtar dosyaları 25 Kasım'da silindi.
 
-| Key ID başı | Oluşturma | Kullanan |
-|---|---|---|
-| 3ab27e06 | 11–12 Kas | Arrowtile + Miyo |
-| 2533e2e8 | 15 Kas | Bereket Çiftliği |
-| f0bb7da9 | 16–17 Kas | Play Paneli |
-| b32082eb | 22 Kas | Mozaik Mantık |
-
-Zarfla (`zarfla-37da9`) ve Tidy Nook (`demir-games-play`) ayrı projeler; LiD Koçu otomatik yükleme kullanmıyor. Telefondaki tüm JSON anahtar dosyaları 25 Kasım'da silindi.
-
-**Yükleme (upload) anahtarı:** Play'deki kayıtlı yükleme sertifikası SHA-1 `2C:A3:00:D9:23:EC:91:42:B7:B4:C6:EB:07:33:37:77:5C:79:16:10`. Bu keystore **yalnızca GitHub secret'ında** var, yedeği yok. Sahibin elindeki `arrowtile-yukleme-anahtari.zip` (SHA-1 `69:A3:D7:…:BF:8F`) **eski ve kullanılmıyor**. → Plan: 1.2.4'ten sonra kontrollü yükleme anahtarı sıfırlama (aşağıda).
+**Yükleme (upload) anahtarı:** Play'de kayıtlı yükleme sertifikası, GitHub secret'ındaki (`ANDROID_KEYSTORE_BASE64`) keystore ile eşleşiyor; bu keystore'un **yedeği yok**. Sahibin elindeki eski yükleme anahtarı zip'i Play'deki sertifikayla **eşleşmiyor** ve kullanılmıyor (parmak izleri sahipte). → Plan: kontrollü yükleme anahtarı sıfırlama (aşağıda; madde 2 + 7 birlikte).
 
 **GitHub güvenlik ayarları (yapıldı):** `production` ortamı (yalnız main, onaylayıcı sahip, admin bypass kapalı); ruleset "main koruması"; Dependabot alerts + security updates + grouped; private vulnerability reporting; push protection; Pages kapalı.
 
@@ -126,3 +117,4 @@ Zarfla (`zarfla-37da9`) ve Tidy Nook (`demir-games-play`) ayrı projeler; LiD Ko
 - **29 Kasım 2026:** Denetim 6. madde kararı değişti: depo **gizli yapılmayacak**. GitHub Free'de gizli depoda ortamlar/ortam gizli bilgileri yok sayılır, onaylayıcı zorunluluğu ve kural setleri çalışmaz (GitHub belgeleri) → release.yml ve ana dal koruması bozulurdu. Yerine: Code belgelerdeki altyapı ayrıntılarını temizleyecek (geçmiş yeniden yazılmadan) ve Deneme APK için seçenek önerecek. Not: ortak "Geliştirme ve Güvenlik Kuralları" belgesindeki "uygulama depoları gizli" maddesi Free planla çelişiyor → ekip yönetimi sohbetinde düzeltilmeli.
 - **28 Kasım 2026:** Denetim Aşama 2 başladı (1.2.4 %100): 1, 3, 8, 11, 12 dalda. Kararlar: 2+7 birlikte 1.3.0 öncesi; 6 gizli yapılmıyor, belge temizliği; API 37 / Android 17 hazırlığı Mayıs 2027.
 - **29 Kasım 2026:** Sohbet kontrolü — denetim 2. aşama dalı (claude/upbeat-turing-najevq, 7fbf3c8, CI başarılı): yalnız .github (ci/release/play-promote/play-listing/dependabot) ve tools/ (16 KB + sembol denetimi) değişti; oyun kodu, android/, pubspec değişmedi. Yeni eylem sabit sürümle, yazma yetkisi yalnız Deneme APK işinde. Uygun bulundu; birleştirme sahip onayında. Deneme APK için Sohbet önerisi: A (yalnız Actions artifact).
+- **29 Kasım 2026:** Denetim 6. madde (dal `claude/upbeat-turing-najevq`, onay bekliyor): güncel belgelerden altyapı ayrıntıları çıkarıldı (Google Cloud proje adları, servis hesabı adı/adresi, anahtar kimliği parçaları, sertifika parmak izleri, test cihazı adı) — Git geçmişi yeniden yazılmadı; çıkarılan eşleme bilgisi sahipte/Sohbet'in özel notlarında tutulmalı. Deneme APK A seçeneği: herkese açık "Deneme APK" sürümü artık güncellenmiyor, APK yalnızca Actions artifact'ı.

@@ -8,14 +8,14 @@ Not: Google Cloud ve Play Console arayüzü sık değişir; aşağıdaki menü/d
 ## 1. Google Cloud projesi ve API (bir kez)
 
 1. [console.cloud.google.com](https://console.cloud.google.com) adresine **Play Console'u kullandığınız Google hesabıyla** girin.
-2. Üstteki proje seçiciden bir proje seçin veya oluşturun. Firebase projesini (`arrowtile-239be`) yeniden kullanabilirsiniz; ayrı bir proje de olur.
+2. Üstteki proje seçiciden bir proje seçin veya oluşturun. Uygulamanın Firebase projesini yeniden kullanabilirsiniz; ayrı bir proje de olur.
 3. **APIs & Services → Library** (API'ler ve hizmetler → Kitaplık) içinde **Google Play Android Developer API**'yi arayın → **Enable** (Etkinleştir).
 
 ## 2. Servis hesabı ve JSON anahtarı (bir kez)
 
 1. **IAM & Admin → Service accounts** (Hizmet hesapları) → **Create service account**.
-2. Ad: `play-upload` → **Create and continue**. **Rol vermeyin** (Google Cloud tarafında rol gerekmez; yetkiyi 3. adımda Play Console verir) → **Done**.
-3. Listede `play-upload@<proje>.iam.gserviceaccount.com` adresini kopyalayın (3. adımda lazım).
+2. Ad: kısa bir ad (ör. `<hesap-adı>`) → **Create and continue**. **Rol vermeyin** (Google Cloud tarafında rol gerekmez; yetkiyi 3. adımda Play Console verir) → **Done**.
+3. Listede `<hesap-adı>@<proje>.iam.gserviceaccount.com` adresini kopyalayın (3. adımda lazım).
 4. Servis hesabına tıklayın → **Keys** sekmesi → **Add key → Create new key → JSON → Create**. Bir `.json` dosyası inecek.
    - Kuruluş ilkesi anahtar oluşturmayı engelliyorsa (`iam.disableServiceAccountKeyCreation`) hata görürsünüz; proje kuruluşsuz (kişisel) bir projeyse bu olmaz.
 
@@ -23,7 +23,7 @@ Not: Google Cloud ve Play Console arayüzü sık değişir; aşağıdaki menü/d
 
 1. [play.google.com/console](https://play.google.com/console) → sol altta **Users and permissions** (Kullanıcılar ve izinler) → **Invite new users** (Yeni kullanıcı davet et).
    - Eski arayüzde "Setup → API access" altında servis hesabı listelenip izin verilirdi; güncel arayüzde servis hesabı, normal bir kullanıcı gibi e-postasıyla davet edilir.
-2. E-posta: 2. adımdaki `play-upload@...iam.gserviceaccount.com`.
+2. E-posta: 2. adımdaki `<hesap-adı>@<proje>.iam.gserviceaccount.com`.
 3. **App permissions** (Uygulama izinleri) → **Add app** → **Arrowtile** seçin → şu izinleri verin:
    - **View app information (read-only)** (Uygulama bilgilerini görüntüleme)
    - **Release apps to testing tracks** (Uygulamaları test kanallarına yayınlama)
@@ -82,7 +82,7 @@ Her yüklemeden önce `flutter/arrowtile/release-notes/{tr,en,de,ar}.txt` dosyal
 ## Güvenlik
 - JSON anahtarı bir **parola gibidir**: sahibi, Play Console'da verdiğiniz izin kadar işlem yapabilir. Yalnızca **GitHub secret** içinde tutun; depoya, sohbete, e-postaya koymayın.
 - Yetkiyi dar tutun: yalnızca test kanalı izni (üretim izni vermeyin).
-- Sızdığından şüphelenirseniz: Google Cloud → Service accounts → `play-upload` → Keys → anahtarı **Delete**; gerekirse Play Console → Users and permissions'tan kullanıcıyı kaldırın. Yeni anahtar üretip secret'ı güncelleyin. Anahtar iptal edildiği anda eski JSON işe yaramaz.
+- Sızdığından şüphelenirseniz: Google Cloud → Service accounts → servis hesabı → Keys → anahtarı **Delete**; gerekirse Play Console → Users and permissions'tan kullanıcıyı kaldırın. Yeni anahtar üretip secret'ı güncelleyin. Anahtar iptal edildiği anda eski JSON işe yaramaz.
 - Workflow secret değerini günlüğe yazmaz; Play adımları yalnızca elle (`workflow_dispatch`) çalışır.
 
 ## Teknik not
