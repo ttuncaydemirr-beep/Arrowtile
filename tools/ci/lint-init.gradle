@@ -2,13 +2,16 @@
 // Lint yalnızca uygulama modülünü (:app) tarar; Flutter eklentilerinin kaynakları (firebase_core, in_app_purchase_android,
 // webview_flutter_android …) taranmaz: Lint bu eklentilerin kaynaklarında kendi hatasıyla çöküyor
 // (NoSuchMethodError JavaDocParser). android/ ayarları değiştirilmez; yayın derlemesi bu betiği kullanmaz.
-allprojects {
-    plugins.withId('com.android.application') {
-        android {
-            lint {
-                checkDependencies false
-                abortOnError false
-            }
+allprojects { p ->
+    // 1) uygulama modülünde bağımlılık taraması kapalı
+    p.plugins.withId('com.android.application') {
+        p.android.lint.checkDependencies = false
+        p.android.lint.abortOnError = false
+    }
+    // 2) uygulama dışındaki (eklenti) modüllerin lint görevleri hiç çalışmaz
+    if (p.path != ':app') {
+        p.tasks.configureEach { t ->
+            if (t.name.startsWith('lint')) t.enabled = false
         }
     }
 }
