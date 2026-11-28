@@ -67,6 +67,50 @@ jobs:
           name: arrowtile-deneme-apk
           path: flutter/arrowtile/Arrowtile-deneme.apk
           retention-days: 3
+  # Denetim 2026-11 madde 4: Android Lint — yalnızca bilgi amaçlı, CI'ı DURDURMAZ (continue-on-error). Yalnızca :app modülü taranır
+  # (checkDependencies varsayılanı kapalı: Flutter eklentilerinin, ör. satın alma eklentisinin, kaynakları taranmaz).
+  # Yayın derlemesindeki lintVital yine kapalı (build.gradle.kts). Rapor (html/xml/sarif) bu koşunun artifact'ı olarak saklanır.
+  android-lint:
+    name: Android Lint (bilgi amaçlı, CI'ı durdurmaz)
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    defaults:
+      run:
+        working-directory: flutter/arrowtile
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: 17
+      - uses: subosito/flutter-action@1a449444c387b1966244ae4d4f8c696479add0b2 # v2.23.0
+        with:
+          channel: stable
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          cache: true
+      - run: flutter pub get --enforce-lockfile
+      - run: flutter gen-l10n
+      # Gradle sarmalayıcısını ve local.properties'i üretir (derleme yapmaz)
+      - run: flutter build apk --release --config-only
+      - name: Lint (release)
+        working-directory: flutter/arrowtile/android
+        run: ./gradlew --no-daemon --continue :app:processReleaseMainManifest :app:lintRelease || echo "::warning title=Lint tamamlanamadı::lintRelease hata ile bitti; ayrıntı günlükte."
+      - name: Lint özeti
+        if: always()
+        run: |
+          R=$(ls android/app/build/reports/lint-results-release.xml 2>/dev/null || find android/app/build -name 'lint-results*.xml' | head -1)
+          M=$(find android/app/build/intermediates -path '*release*' -name AndroidManifest.xml -path '*merged_manifest*' | head -1)
+          python3 ../../tools/lint-summary.py "${R:-yok.xml}" "${M:-yok.xml}"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        continue-on-error: true
+        with:
+          name: android-lint-report
+          path: |
+            flutter/arrowtile/android/app/build/reports/lint-results-release.*
+          retention-days: 14
+          if-no-files-found: warn
+
   # Debug derleme + UMP "EEA" hata ayıklama coğrafyası (--dart-define=UMP_DEBUG_EEA=true): Avrupa'daki test kullanıcısının
   # yolunu (onay formu) emülatörde canlandırmak içindir. Bu APK asla dağıtılmaz; yalnızca smoke-eea işi kullanır.
   debug-eea-apk:
