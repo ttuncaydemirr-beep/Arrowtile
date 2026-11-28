@@ -11,6 +11,7 @@ dosyalarını eşleştirir. Play Console sembolleri AAB'nin içinden kendisi al�
 GitHub Actions'ta özet $GITHUB_STEP_SUMMARY dosyasına da yazılır.
 """
 import os
+import struct
 import sys
 import zipfile
 
@@ -19,9 +20,54 @@ META = 'BUNDLE-METADATA/com.android.tools.build.debugsymbols/'
 REQUIRED = ('libflutter.so', 'libapp.so')
 
 
+def elf_sections(data):
+    """ELF bölüm adları (ör. .symtab, .debug_info). Okunamazsa boş küme."""
+    try:
+        if data[:4] != b'\x7fELF':
+            return set()
+        is64 = data[4] == 2
+        end = '<' if data[5] == 1 else '>'
+        if is64:
+            shoff, = struct.unpack_from(end + 'Q', data, 0x28)
+            shentsize, shnum, shstrndx = struct.unpack_from(end + 'HHH', data, 0x3A)
+        else:
+            shoff, = struct.unpack_from(end + 'I', data, 0x20)
+            shentsize, shnum, shstrndx = struct.unpack_from(end + 'HHH', data, 0x2E)
+        def sh(i):
+            o = shoff + i * shentsize
+            if is64:
+                name, _t, _f, _a, off, size = struct.unpack_from(end + 'IIQQQQ', data, o)
+            else:
+                name, _t, _f, _a, off, size = struct.unpack_from(end + 'IIIIII', data, o)
+            return name, off, size
+        _n, stroff, strsize = sh(shstrndx)
+        strtab = data[stroff:stroff + strsize]
+        out = set()
+        for i in range(shnum):
+            n, _o, size = sh(i)
+            nm = strtab[n:strtab.index(b'\0', n)].decode('ascii', 'replace')
+            if size:
+                out.add(nm)
+        return out
+    except Exception:
+        return set()
+
+
+def kb(n):
+    return f'{n / 1024:.0f} KB' if n >= 1024 else f'{n} B'
+
+
 def main(path):
     with zipfile.ZipFile(path) as z:
         names = z.namelist()
+        info = {i.filename: i for i in z.infolist()}
+        # 1.2.4 tanı: sembol dosyası boyutu ve içeriği (.symtab/.debug_*); kütüphanede sembol tablosu var mı
+        detail = {}
+        for n in names:
+            if (n.startswith(LIB) and n.endswith('.so')) or (n.startswith(META) and (n.endswith('.sym') or n.endswith('.dbg'))):
+                data = z.read(n)
+                secs = elf_sections(data)
+                detail[n] = (info[n].file_size, '.symtab' in secs, any(x.startswith('.debug_') for x in secs))
     libs = {}
     for n in names:
         if n.startswith(LIB) and n.endswith('.so'):
@@ -32,16 +78,25 @@ def main(path):
         if n.startswith(META) and (n.endswith('.so.sym') or n.endswith('.so.dbg')):
             abi, f = n[len(META):].split('/', 1)
             syms.setdefault(abi, set()).add(f.rsplit('.', 1)[0])
-    lines = ['### AAB native debug sembolleri', '', '| ABI | kütüphane | sembol |', '|---|---|---|']
+    lines = ['### AAB native debug sembolleri', '',
+             '| ABI | kütüphane | sembol | .so boyutu | .so içinde .symtab | sembol dosyası | dosyada .symtab | dosyada .debug |',
+             '|---|---|---|---|---|---|---|---|']
     errors, warns = [], []
     for abi in sorted(libs):
         for so in sorted(libs[abi]):
             ok = so in syms.get(abi, set())
-            lines.append(f'| {abi} | {so} | {"var" if ok else "YOK"} |')
+            lsz, lsym, _ = detail.get(f'{LIB}{abi}/{so}', (0, False, False))
+            sf = next((f'{META}{abi}/{so}{e}' for e in ('.sym', '.dbg') if f'{META}{abi}/{so}{e}' in detail), None)
+            ssz, ssym, sdbg = detail.get(sf, (0, False, False)) if sf else (0, False, False)
+            yn = lambda b: 'evet' if b else 'hayır'
+            lines.append(f'| {abi} | {so} | {"var" if ok else "YOK"} | {kb(lsz)} | {yn(lsym)} | '
+                         f'{(sf.rsplit("/", 1)[1] + " " + kb(ssz)) if sf else "-"} | {yn(ssym)} | {yn(sdbg)} |')
             if not ok:
                 (errors if so in REQUIRED else warns).append(f'{abi}/{so}')
     if not libs:
-        lines.append('| - | (yerel kütüphane yok) | - |')
+        lines.append('| - | (yerel kütüphane yok) | - | - | - | - | - | - |')
+    meta = sorted(n for n in names if n.startswith('BUNDLE-METADATA/'))
+    lines += ['', 'BUNDLE-METADATA içeriği:'] + [f'- {n} ({kb(info[n].file_size)})' for n in meta]
     report = '\n'.join(lines)
     print(report)
     summary = os.environ.get('GITHUB_STEP_SUMMARY')
