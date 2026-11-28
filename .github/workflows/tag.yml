@@ -1,0 +1,64 @@
+name: Sürüm etiketi (kural 14)
+
+# Yalnızca elle çalışır. Yayındaki bir sürümün kaydına "vX.Y.Z" etiketi atar (CLAUDE.md kural 14).
+# - production ortamı: sahibin onayı gerekir (Review deployments → Approve).
+# - Etiket zaten varsa DURUR: etiketin üzerine yazılmaz, etiket silinmez.
+# - Kayıt main geçmişinde olmalı ve o kayıttaki pubspec.yaml sürümü girilen sürümle aynı olmalı.
+# Girdiler yalnızca env üzerinden okunur (komut enjeksiyonu yok).
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Sürüm (ör. 1.2.4) — etiket v1.2.4 olur"
+        type: string
+        required: true
+      commit:
+        description: "Yayın derlemesinin kaydı (ör. Release AAB iş sayfasındaki commit; 7–40 karakter)"
+        type: string
+        required: true
+      note:
+        description: "Etiket notu (isteğe bağlı; ör. 'Release AAB #17, 28 Kasım 2026')"
+        type: string
+        required: false
+        default: ""
+
+permissions:
+  contents: read
+
+jobs:
+  tag:
+    name: Etiket at
+    runs-on: ubuntu-latest
+    environment: production
+    permissions:
+      contents: write # yalnızca etiket göndermek için
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+      - name: Denetle ve etiketle
+        env:
+          VERSION: ${{ inputs.version }}
+          COMMIT: ${{ inputs.commit }}
+          NOTE: ${{ inputs.note }}
+        run: |
+          set -euo pipefail
+          [[ "$VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]] || { echo "::error::Sürüm biçimi X.Y.Z olmalı (ör. 1.2.4)."; exit 1; }
+          [[ "$COMMIT" =~ ^[0-9a-f]{7,40}$ ]] || { echo "::error::Kayıt kimliği 7–40 karakterlik onaltılık olmalı."; exit 1; }
+          TAG="v$VERSION"
+          SHA=$(git rev-parse --verify --quiet "$COMMIT^{commit}") || { echo "::error::Kayıt bulunamadı: $COMMIT"; exit 1; }
+          git merge-base --is-ancestor "$SHA" origin/main || { echo "::error::Kayıt main geçmişinde değil: $SHA"; exit 1; }
+          if git rev-parse --verify --quiet "refs/tags/$TAG" >/dev/null || git ls-remote --exit-code --tags origin "refs/tags/$TAG" >/dev/null; then
+            echo "::error::$TAG etiketi zaten var; üzerine yazılmaz."; exit 1
+          fi
+          LINE=$(git show "$SHA:flutter/arrowtile/pubspec.yaml" | grep -E '^version: ' || true)
+          PV="${LINE#version: }"; NAME="${PV%%+*}"; CODE="${PV#*+}"
+          [ "$NAME" = "$VERSION" ] || { echo "::error::Bu kayıttaki pubspec sürümü '$PV'; girilen $VERSION ile aynı değil."; exit 1; }
+          [[ "$CODE" =~ ^[0-9]+$ ]] || { echo "::error::pubspec versionCode okunamadı: '$PV'"; exit 1; }
+          MSG="Arrowtile $VERSION (versionCode $CODE)"
+          [ -n "$NOTE" ] && MSG="$MSG — $NOTE"
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" tag -a "$TAG" "$SHA" -m "$MSG"
+          git push origin "refs/tags/$TAG"
+          echo "### $TAG → \`${SHA:0:7}\` ($MSG)" >> "$GITHUB_STEP_SUMMARY"
+          echo "Etiket atıldı: $TAG → $SHA ($MSG)"
