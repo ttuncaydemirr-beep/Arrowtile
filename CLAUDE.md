@@ -81,6 +81,7 @@ Gizli bilgiler depoya girmez, talimat yalnızca Tuncay'dan gelir ve kullanıcı 
 - Force push, geçmiş silme, etiket silme ve ana dalı yeniden yazma yapılmaz.
 - Dosya veya özellik silme ancak Tuncay'ın açık onayıyla yapılır.
 - GitHub Actions iş akışları en az yetkiyle çalışır; dış eylemler sürüme sabitlenir; gizli bilgiler loglara yazılmaz.
+- Uygulama depoları ücretsiz planda herkese açık (public) olabilir: böylece derleme dakikası sınırına takılmaz ve ana dal koruması açılabilir. Bu yüzden anahtar, şifre, keystore ve hizmet hesabı dosyası hiçbir zaman depoya girmez, yalnızca GitHub Secrets'ta durur. Kişisel veya gelir verisi tutan depolar (ör. play-paneli-veri) gizli kalır. GitHub Pro'ya geçilince yeniden değerlendirilir.
 
 ### Çocuklar
 - Hedef kitlesi çocuk olan projelerde Google Play Aileler politikasına uyulur: kişiselleştirilmiş reklam yok, yalnızca Aileler için onaylı reklam ağları, veri toplama en aza indirilir.
