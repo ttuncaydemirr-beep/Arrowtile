@@ -35,8 +35,7 @@ jobs:
   flutter:
     name: Flutter analiz, test ve deneme APK
     runs-on: ubuntu-latest
-    permissions:
-      contents: write # yalnızca "Deneme APK sürümünü güncelle" adımı (main'e push) için
+    # Denetim 2026-11 madde 11: bu iş yalnızca okur (varsayılan contents: read); Deneme APK yayını ayrı işte (deneme-apk-release).
     defaults:
       run:
         working-directory: flutter/arrowtile
@@ -66,18 +65,35 @@ jobs:
           name: arrowtile-deneme-apk
           path: flutter/arrowtile/Arrowtile-deneme.apk
           retention-days: 3
-      # main'e her gönderimde "Deneme APK" sürümü güncellenir: telefondan Releases sayfasından doğrudan indirilir.
+  # Denetim 2026-11 madde 11: yazma yetkisi yalnızca burada ve yalnızca main'e gönderimde. main'e her gönderimde "Deneme APK" sürümü
+  # güncellenir: telefondan Releases sayfasından doğrudan indirilir. APK, flutter işinin artifact'ından alınır (yeniden derlenmez).
+  deneme-apk-release:
+    name: Deneme APK sürümünü güncelle
+    needs: flutter
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write # yalnızca deneme-apk sürümüne APK yüklemek için
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        continue-on-error: true # flutter işi artifact kotası dolunca APK'yı yükleyemeyebilir (docs/27 §D); o zaman aşağıda atlanır
+        with:
+          name: arrowtile-deneme-apk
       - name: Deneme APK sürümünü güncelle
-        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
         env:
           GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
         run: |
+          if [ ! -s Arrowtile-deneme.apk ]; then
+            echo "::warning title=Deneme APK güncellenmedi::APK artifact'ı yok (depolama kotası?); deneme-apk sürümü eski haliyle kaldı."
+            exit 0
+          fi
           NOTES="Telefonda denemek için otomatik derlenen APK (commit ${GITHUB_SHA::7}). Play Store'a yüklenmez; reklamlar test reklamıdır, satın alma çalışmaz."
           if gh release view deneme-apk >/dev/null 2>&1; then
             gh release upload deneme-apk Arrowtile-deneme.apk --clobber
             gh release edit deneme-apk --notes "$NOTES" --prerelease
           else
-            gh release create deneme-apk Arrowtile-deneme.apk --title "Deneme APK" --notes "$NOTES" --prerelease --target main
+            gh release create deneme-apk Arrowtile-deneme.apk --title "Deneme APK" --notes "$NOTES" --prerelease --target "$GITHUB_SHA"
           fi
 
   # Debug derleme + UMP "EEA" hata ayıklama coğrafyası (--dart-define=UMP_DEBUG_EEA=true): Avrupa'daki test kullanıcısının
