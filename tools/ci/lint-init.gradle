@@ -1,0 +1,14 @@
+// Denetim 2026-11 madde 4: yalnızca CI'daki Android Lint işi için Gradle başlangıç betiği (--init-script).
+// Lint yalnızca uygulama modülünü (:app) tarar; Flutter eklentilerinin kaynakları (firebase_core, in_app_purchase_android,
+// webview_flutter_android …) taranmaz: Lint bu eklentilerin kaynaklarında kendi hatasıyla çöküyor
+// (NoSuchMethodError JavaDocParser). android/ ayarları değiştirilmez; yayın derlemesi bu betiği kullanmaz.
+allprojects {
+    plugins.withId('com.android.application') {
+        android {
+            lint {
+                checkDependencies false
+                abortOnError false
+            }
+        }
+    }
+}

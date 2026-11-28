@@ -94,12 +94,13 @@ jobs:
       - run: flutter build apk --release --config-only
       - name: Lint (release)
         working-directory: flutter/arrowtile/android
-        run: ./gradlew --no-daemon --continue :app:processReleaseMainManifest :app:lintRelease || echo "::warning title=Lint tamamlanamadı::lintRelease hata ile bitti; ayrıntı günlükte."
+        run: ./gradlew --no-daemon --continue --init-script ../../../tools/ci/lint-init.gradle :app:processReleaseMainManifest :app:lintRelease || echo "::warning title=Lint tamamlanamadı::lintRelease hata ile bitti; ayrıntı günlükte."
       - name: Lint özeti
         if: always()
         run: |
           R=$(ls android/app/build/reports/lint-results-release.xml 2>/dev/null || find android/app/build -name 'lint-results*.xml' | head -1)
-          M=$(find android/app/build/intermediates -path '*release*' -name AndroidManifest.xml -path '*merged_manifest*' | head -1)
+          echo "Bulunan manifestler:"; find android/app/build/intermediates -name AndroidManifest.xml | grep -i release | head -10
+          M=$(find android/app/build/intermediates -name AndroidManifest.xml | grep -iE 'merged_manifests?/release' | head -1)
           python3 ../../tools/lint-summary.py "${R:-yok.xml}" "${M:-yok.xml}"
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: always()
