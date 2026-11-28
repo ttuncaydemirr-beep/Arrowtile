@@ -1,0 +1,130 @@
+{
+ "tr": [
+  {
+   "img": "03-asiri-zor-seviye.png",
+   "h": "Beynini zorlayan <em>ok bulmacası</em>",
+   "s": "Okları doğru sırayla kaydır, tahtayı temizle"
+  },
+  {
+   "img": "02-kolay-seviye.png",
+   "h": "Kolay başla, <em>ustalaş</em>",
+   "s": "Kolaydan aşırı zora, adım adım ilerle"
+  },
+  {
+   "img": "06-gunluk-tahta.png",
+   "h": "Her gün <em>yeni bulmaca</em>",
+   "s": "Günlük tahtayı çöz, serini bozma"
+  },
+  {
+   "img": "04-harita.png",
+   "h": "Yıldızları topla, <em>zirveye çık</em>",
+   "s": "Bölüm bölüm ilerle, bonus jeton kazan"
+  },
+  {
+   "img": "05-gunluk-bulmaca.png",
+   "h": "Kupaları <em>biriktir</em>",
+   "s": "Her gün oyna, takvimini doldur"
+  },
+  {
+   "img": "01-menu.png",
+   "h": "Süre sınırı yok, <em>acele yok</em>",
+   "s": "Kendi hızında, istediğin zaman oyna"
+  }
+ ],
+ "en": [
+  {
+   "img": "03-asiri-zor-seviye.png",
+   "h": "A <em>brain-teasing</em> arrow puzzle",
+   "s": "Slide arrows off in the right order"
+  },
+  {
+   "img": "02-kolay-seviye.png",
+   "h": "Start easy, <em>master it</em>",
+   "s": "From easy to extra hard, step by step"
+  },
+  {
+   "img": "06-gunluk-tahta.png",
+   "h": "A <em>new puzzle</em> every day",
+   "s": "Solve the Daily puzzle, keep your streak"
+  },
+  {
+   "img": "04-harita.png",
+   "h": "Collect stars, <em>reach the top</em>",
+   "s": "Clear chapters, earn bonus coins"
+  },
+  {
+   "img": "05-gunluk-bulmaca.png",
+   "h": "<em>Collect</em> trophies",
+   "s": "Play daily, fill up your calendar"
+  },
+  {
+   "img": "01-menu.png",
+   "h": "No time limit, <em>no rush</em>",
+   "s": "Play at your pace, anytime you like"
+  }
+ ],
+ "de": [
+  {
+   "img": "03-asiri-zor-seviye.png",
+   "h": "Das <em>Pfeil-Rätsel</em> für Denker",
+   "s": "Schieb die Pfeile in der richtigen Reihenfolge weg"
+  },
+  {
+   "img": "02-kolay-seviye.png",
+   "h": "Leicht starten, <em>Profi werden</em>",
+   "s": "Von leicht bis extrem schwer, Schritt für Schritt"
+  },
+  {
+   "img": "06-gunluk-tahta.png",
+   "h": "Jeden Tag ein <em>neues Rätsel</em>",
+   "s": "Löse das Tagesrätsel, halte deine Serie"
+  },
+  {
+   "img": "04-harita.png",
+   "h": "Sterne sammeln, <em>zum Gipfel</em>",
+   "s": "Kapitel meistern, Bonus-Münzen holen"
+  },
+  {
+   "img": "05-gunluk-bulmaca.png",
+   "h": "Pokale <em>sammeln</em>",
+   "s": "Spiel täglich, fülle deinen Kalender"
+  },
+  {
+   "img": "01-menu.png",
+   "h": "Kein Zeitlimit, <em>kein Stress</em>",
+   "s": "In deinem Tempo, wann du willst"
+  }
+ ],
+ "ar": [
+  {
+   "img": "03-asiri-zor-seviye.png",
+   "h": "لغز الأسهم <em>الذي يتحدى عقلك</em>",
+   "s": "أزح الأسهم بالترتيب الصحيح وأخلِ اللوحة"
+  },
+  {
+   "img": "02-kolay-seviye.png",
+   "h": "ابدأ سهلاً، <em>واحترف</em>",
+   "s": "من السهل إلى الصعب جداً، خطوة بخطوة"
+  },
+  {
+   "img": "06-gunluk-tahta.png",
+   "h": "كل يوم <em>لغز جديد</em>",
+   "s": "حل لغز اليوم وحافظ على سلسلتك"
+  },
+  {
+   "img": "04-harita.png",
+   "h": "اجمع النجوم، <em>واصعد إلى القمة</em>",
+   "s": "تقدّم فصلاً فصلاً واربح عملات إضافية"
+  },
+  {
+   "img": "05-gunluk-bulmaca.png",
+   "h": "<em>اجمع</em> الكؤوس",
+   "s": "العب كل يوم وأكمل تقويمك"
+  },
+  {
+   "img": "01-menu.png",
+   "h": "بلا حد زمني، <em>بلا استعجال</em>",
+   "s": "بإيقاعك الخاص وفي أي وقت تشاء"
+  }
+ ]
+}
