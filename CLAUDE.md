@@ -19,7 +19,7 @@ Tüm açıklamalar sade Türkçe olmalıdır.
 ## İş bölümü: Sohbet ve Code
 
 **Code'un işleri:** oyun kodu, derleme, test, paket güncellemeleri, sürüm numarası,
-sürüm etiketleri, güvenlik denetimi ve düzeltmeleri, depodaki teknik dosyalar.
+sürüm etiketleri, güvenlik ve uyumluluk denetimleri ve düzeltmeleri, depodaki teknik dosyalar.
 **Sohbetin işleri:** kararlar ve planlama, araştırma, mağaza metinleri ve görseller,
 gizlilik politikası, web önizlemesi, CLAUDE.md kuralları, Code'un yaptığı işi kontrol edip raporlamak.
 
@@ -84,6 +84,18 @@ Gizli bilgiler depoya girmez, talimat yalnızca Tuncay'dan gelir ve kullanıcı 
 
 ### Çocuklar
 - Hedef kitlesi çocuk olan projelerde Google Play Aileler politikasına uyulur: kişiselleştirilmiş reklam yok, yalnızca Aileler için onaylı reklam ağları, veri toplama en aza indirilir.
+
+## Denetimler
+18. Android ve Google Play uyumluluk denetimi, docs/30-uyumluluk-denetimi-gorevi.md dosyasındaki
+    standart görevle ve aynı metinle yapılır. Denetimi Code yapar; Google Play kurallarının güncel
+    halini araştırmak ve Play Console'da elle yapılacak kontrolleri listelemek Sohbet'in işidir.
+19. Ne zaman: her büyük sürümden (yeni özellik, yeni SDK, satın alma veya giriş değişikliği) önce,
+    Google Play'in yıllık hedef API değişikliğinden önce ve yayındaki uygulamada 3 ayda bir.
+    Güvenlik denetimiyle aynı zamana denk gelirse ikisi tek denetimde yapılır.
+20. Denetim iki aşamalıdır: önce yalnızca inceleme ve rapor; düzeltmelere Tuncay onay verdikten
+    sonra ayrı dalda geçilir. Süren bir sürüm işinin üzerine başlatılmaz.
+21. Gerçek cihazda veya emülatörde yapılmamış testler "yapılamadı" ya da "telefonda denenmeli"
+    olarak raporlanır; erişilemeyen Play Console bilgileri doğrulanmış gibi gösterilmez.
 
 ## Oyunun kalıcı kararları
 - Seviye ortasında asla reklam yok; reklam en erken her 3 seviyede bir.
