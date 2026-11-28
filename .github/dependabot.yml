@@ -19,3 +19,14 @@ updates:
       default-days: 7
     commit-message:
       prefix: "deps"
+  # Denetim 2026-11 madde 8: Android derleme eklentileri (AGP, Kotlin, google-services, Crashlytics; settings.gradle.kts)
+  # ve Gradle sarmalayıcısı. Flutter'ın kendi eklenti yükleyicisi ve Flutter eklentilerinin Android kütüphaneleri pub
+  # tarafından yönetilir. Büyük sürüm atlamaları ayrı iş olarak test edilir (CLAUDE.md "Paketler").
+  - package-ecosystem: gradle
+    directory: /flutter/arrowtile/android
+    schedule:
+      interval: weekly
+    cooldown:
+      default-days: 7
+    commit-message:
+      prefix: "deps(android)"
