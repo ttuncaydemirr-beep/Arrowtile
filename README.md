@@ -57,7 +57,7 @@ node tools/contrast.js
 
 ### Deneme APK (telefonda denemek için)
 
-Her başarılı `main` derlemesinden sonra **Releases → Deneme APK** altında `Arrowtile-deneme.apk` güncellenir; telefondan doğrudan indirilip kurulabilir. Debug anahtarıyla imzalıdır, reklamlar test reklamıdır, satın alma çalışmaz ve **Play Store'a yüklenemez**.
+Her CI koşusunda `Arrowtile-deneme.apk` üretilir ve yalnızca o koşunun **artifact'ı** olarak (`arrowtile-deneme-apk`, 3 gün) saklanır: Actions → CI koşusu → Artifacts (GitHub'a giriş gerekir). Herkese açık Releases sayfasına konmaz (denetim 2026-11). Debug anahtarıyla imzalıdır, reklamlar test reklamıdır, satın alma çalışmaz ve **Play Store'a yüklenemez**. Telefonda gerçek deneme (gerçek imza, satın alma) için Play **dahili test** kanalını kullanın.
 
 ### Play Store paketi (imzalı AAB)
 
