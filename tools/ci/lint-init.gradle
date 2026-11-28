@@ -6,8 +6,10 @@ allprojects { p ->
     // 1) uygulama modülünde bağımlılık taraması kapalı
     p.plugins.withId('com.android.application') {
         p.android.lint.checkDependencies = false
-        p.android.lint.abortOnError = false
-        // 3) bilinen bulgular listesi (denetim 2026-11 madde 4): tools/ci/lint-baseline.xml; dosya yoksa lint onu üretir
+        // 3) bilinen bulgular listesi (tools/ci/lint-baseline.xml, 7 uyarı, 29 Kasım 2026). Listede OLMAYAN yeni bir
+        //    hata (Error/Fatal) lintRelease'i ve CI'ı durdurur; yeni uyarılar yalnızca raporda görünür.
+        //    Listeyi yenilemek: dosyayı silip CI'ı -Dlint.baselines.continue=true ile bir kez çalıştırmak (sahip onayıyla).
+        p.android.lint.abortOnError = true
         p.android.lint.baseline = new File(p.rootDir, '../../../tools/ci/lint-baseline.xml')
     }
     // 2) uygulama dışındaki (eklenti) modüllerin lint görevleri hiç çalışmaz

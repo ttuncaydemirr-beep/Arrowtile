@@ -67,13 +67,12 @@ jobs:
           name: arrowtile-deneme-apk
           path: flutter/arrowtile/Arrowtile-deneme.apk
           retention-days: 3
-  # Denetim 2026-11 madde 4: Android Lint — yalnızca bilgi amaçlı, CI'ı DURDURMAZ (continue-on-error). Yalnızca :app modülü taranır
-  # (checkDependencies varsayılanı kapalı: Flutter eklentilerinin, ör. satın alma eklentisinin, kaynakları taranmaz).
-  # Yayın derlemesindeki lintVital yine kapalı (build.gradle.kts). Rapor (html/xml/sarif) bu koşunun artifact'ı olarak saklanır.
+  # Denetim 2026-11 madde 4: Android Lint. Yalnızca :app modülü taranır (tools/ci/lint-init.gradle; Flutter eklentilerinin, ör. satın
+  # alma eklentisinin, kaynakları taranmaz). Bilinen 7 uyarı tools/ci/lint-baseline.xml'de; yalnızca YENİ hata CI'ı durdurur,
+  # yeni uyarılar raporda görünür. Yayın derlemesindeki lintVital yine kapalı (build.gradle.kts). Rapor bu koşunun artifact'ı.
   android-lint:
-    name: Android Lint (bilgi amaçlı, CI'ı durdurmaz)
+    name: Android Lint (yalnızca yeni hata durdurur)
     runs-on: ubuntu-latest
-    continue-on-error: true
     defaults:
       run:
         working-directory: flutter/arrowtile
@@ -94,10 +93,8 @@ jobs:
       - run: flutter build apk --release --config-only
       - name: Lint (release)
         working-directory: flutter/arrowtile/android
-        run: |
-          ./gradlew --no-daemon --continue -Dlint.baselines.continue=true --init-script ../../../tools/ci/lint-init.gradle :app:processReleaseMainManifest :app:lintRelease || echo "::warning title=Lint tamamlanamadı::lintRelease hata ile bitti; ayrıntı günlükte."
-          # geçici (baseline üretimi): üretilen bilinen bulgular dosyasını günlüğe yaz
-          echo "=== BASELINE BAŞLANGIÇ ==="; cat ../../../tools/ci/lint-baseline.xml 2>/dev/null || echo "(baseline yok)"; echo "=== BASELINE SON ==="
+        # bilinen bulgular: tools/ci/lint-baseline.xml — yalnızca listede olmayan YENİ hata bu adımı (ve CI'ı) durdurur
+        run: ./gradlew --no-daemon --init-script ../../../tools/ci/lint-init.gradle :app:processReleaseMainManifest :app:lintRelease
       - name: Lint özeti
         if: always()
         run: |
