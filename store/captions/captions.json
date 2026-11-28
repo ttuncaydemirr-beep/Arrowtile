@@ -27,7 +27,7 @@
   },
   {
    "img": "01-menu.png",
-   "h": "Süre sınırı yok, <em>acele yok</em>",
+   "h": "<span style='white-space:nowrap'>Süre sınırı yok,</span> <em>acele yok</em>",
    "s": "Kendi hızında, istediğin zaman oyna"
   }
  ],
@@ -59,7 +59,7 @@
   },
   {
    "img": "01-menu.png",
-   "h": "No time limit, <em>no rush</em>",
+   "h": "<span style='white-space:nowrap'>No time limit,</span> <em>no rush</em>",
    "s": "Play at your pace, anytime you like"
   }
  ],

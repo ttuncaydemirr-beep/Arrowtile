@@ -1,6 +1,6 @@
 """Mağaza ekran görüntüleri (yazılı, 1080x1920). Ham ekranlar: store/screenshots-raw/<dil>/ (tools/android/make-store-assets.py).
 Başlıklar: captions.json. Çalıştırma: python3 store/captions/build.py <tr|en|de|ar>  (Playwright + Chrome; CHROME ortam değişkeni)
-Çıktı: store/screenshots/<dil>/01..06-*.png -> tools/play_listing.py bunları yükler. Renkler: simge mavisi + design/colors.json (star dark #F2B632)."""
+Çıktı: store/screenshots/<dil>/01..06-*.png -> tools/play_listing.py bunları yükler. Renkler: simge mavisi + design/colors.json (vurgu kutusu accent #1E7A78; sahip kararı 29.11.2026, sarı yerine)."""
 import sys, os, json, pathlib, asyncio, tempfile
 from playwright.async_api import async_playwright
 REPO = pathlib.Path(__file__).resolve().parents[2]
@@ -18,8 +18,8 @@ body{{width:1080px;height:1920px;overflow:hidden;font-family:Readex;
  background:radial-gradient(120% 70% at 50% 0%,#3A72C8 0%,#2A60B5 45%,#1F4C96 100%);position:relative}}
 .deco{{position:absolute;inset:0;opacity:.10}}
 .cap{{position:absolute;top:120px;left:70px;right:70px;text-align:center;color:#fff}}
-h1{{text-wrap:balance;font-weight:700;font-size:86px;line-height:1.08;letter-spacing:-1px}}
-h1 em{{white-space:nowrap;font-style:normal;color:#F2B632}}
+h1{{text-wrap:balance;font-weight:700;font-size:86px;line-height:1.3;letter-spacing:-1px}}
+h1 em{{white-space:nowrap;font-style:normal;color:#fff;background:#1E7A78;padding:2px 20px 8px;border-radius:20px;box-shadow:0 6px 0 #145856}}
 p{{text-wrap:balance;margin-top:26px;font-weight:400;font-size:42px;line-height:1.25;color:#DCE6F7}}
 .shot{{position:absolute;top:500px;left:50%;transform:translateX(-50%);width:840px;border-radius:52px;
  overflow:hidden;box-shadow:0 30px 80px rgba(8,22,50,.55);border:10px solid #0F1F3D}}
