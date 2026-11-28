@@ -3,8 +3,8 @@
 
 Kullanım: python3 tools/lint-summary.py <lint-results-*.xml> [<birleşmiş AndroidManifest.xml>]
 
-- Önem derecesine göre sayılar (Fatal / Error / Warning / Information), en sık 25 kural, Fatal ve Error bulgularının tamamı
-  (dosya:satır). Lint'in kendi "kritik" saydığı bulgular Fatal ve Error'dur.
+- Önem derecesine göre sayılar (Fatal / Error / Warning / Information), en sık 25 kural ve bulguların ayrıntısı (dosya:satır;
+  100'den çok bulgu varsa yalnızca Fatal ve Error). Lint'in kendi "kritik" saydığı bulgular Fatal ve Error'dur.
 - İkinci dosya verilirse birleşmiş manifestteki (uygulama + tüm kütüphaneler) izin listesi yazılır: hangi iznin
   nereden geldiğini incelemek için. Bu araç hiçbir şeyi değiştirmez ve CI'ı durdurmaz (çıkış hep 0).
 """
@@ -37,8 +37,11 @@ def main(report, manifest=None):
                 '| kural | önem | kategori | adet |', '|---|---|---|---|']
         out += [f'| {i} | {s} | {c} | {n} |' for (i, s, c), n in ids.most_common(25)]
         crit = [i for i in issues if i.get('severity') in ('Fatal', 'Error')]
-        out += ['', f'#### Fatal / Error bulguları ({len(crit)})', '']
-        for i in crit:
+        # 100 bulguya kadar hepsi ayrıntılı; daha çoksa yalnızca Fatal / Error
+        shown = issues if len(issues) <= 100 else crit
+        title = 'Tüm bulgular' if shown is issues else 'Fatal / Error bulguları'
+        out += ['', f'#### {title} ({len(shown)}; Fatal/Error: {len(crit)})', '']
+        for i in shown:
             loc = i.find('location')
             where = f"{rel(loc.get('file', '?'))}:{loc.get('line', '?')}" if loc is not None else '?'
             msg = (i.get('message') or '').replace('\n', ' ')[:220]
