@@ -293,6 +293,10 @@ jobs:
       - name: AAB native debug sembolleri
         run: python3 ../../tools/check-aab-symbols.py build/app/outputs/bundle/release/app-release.aab --extract "$RUNNER_TEMP/native-debug-symbols"
 
+      # Denetim 2026-11 madde 1: 64 bit kütüphaneler 16 KB sayfa hizalı değilse Play'e yüklenmeden durur
+      - name: AAB 16 KB sayfa uyumu
+        run: python3 ../../tools/check-aab-16kb.py build/app/outputs/bundle/release/app-release.aab
+
       - name: Anahtar dosyalarını sil
         if: always()
         working-directory: ${{ github.workspace }}

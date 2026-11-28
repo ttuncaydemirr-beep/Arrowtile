@@ -322,6 +322,9 @@ jobs:
           find "$RUNNER_TEMP/native-debug-symbols" -type f | sort
           test -s "$RUNNER_TEMP/native-debug-symbols/arm64-v8a/libflutter.so.sym"
           test -s "$RUNNER_TEMP/native-debug-symbols/arm64-v8a/libapp.so.sym"
+      # Denetim 2026-11 madde 1: 64 bit kütüphaneler 16 KB sayfa hizalı mı (Play, 1 Şubat 2027'den itibaren zorunlu)
+      - name: AAB 16 KB sayfa uyumu
+        run: python3 ../../tools/check-aab-16kb.py build/app/outputs/bundle/release/app-release.aab
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         continue-on-error: true # 1.2.1: artifact depolama kotası dolunca yalnızca yükleme düşmesin (docs/27 §D)
         with:
