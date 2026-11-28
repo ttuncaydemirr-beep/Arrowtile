@@ -288,9 +288,10 @@ jobs:
           if echo "$OUT" | grep -qi "Android Debug"; then echo "::error::AAB debug anahtarıyla imzalanmış."; exit 1; fi
           echo "$OUT" | grep -q "Owner:" || { echo "::error::AAB imzası okunamadı."; exit 1; }
 
-      # 1.2.4: Play "native debug symbols" — semboller AAB'nin BUNDLE-METADATA klasöründe Play'e gider; özet iş sayfasına yazılır
+      # 1.2.4: sembol özeti iş sayfasına yazılır. 1.2.5: Play, AAB içindeki sembollere rağmen "hata ayıklama sembolleri
+      # yüklemediniz" dedi (16); semboller ayrıca çıkarılıp yükleme adımında `debugSymbols` ile Play'e yüklenir (nativeCode).
       - name: AAB native debug sembolleri
-        run: python3 ../../tools/check-aab-symbols.py build/app/outputs/bundle/release/app-release.aab
+        run: python3 ../../tools/check-aab-symbols.py build/app/outputs/bundle/release/app-release.aab --extract "$RUNNER_TEMP/native-debug-symbols"
 
       - name: Anahtar dosyalarını sil
         if: always()
@@ -325,6 +326,7 @@ jobs:
           status: ${{ inputs.status }}
           whatsNewDirectory: ${{ steps.notes_dir.outputs.dir }}
           mappingFile: ${{ steps.mapping.outputs.file }}
+          debugSymbols: ${{ runner.temp }}/native-debug-symbols
 
       # Yalnızca alpha: AAB doğrudan kapalı teste yüklenir.
       - name: Play - kapalı test (alpha)
@@ -339,6 +341,7 @@ jobs:
           changesNotSentForReview: ${{ inputs.hold_for_review }}
           whatsNewDirectory: ${{ steps.notes_dir.outputs.dir }}
           mappingFile: ${{ steps.mapping.outputs.file }}
+          debugSymbols: ${{ runner.temp }}/native-debug-symbols
 
       # internal+alpha: AAB iç teste yüklendi; aynı versionCode yeniden yüklenemez ("Version code has already been used"),
       # bu yüzden kapalı test parçasına API ile yükseltilir (yeniden yükleme yok).

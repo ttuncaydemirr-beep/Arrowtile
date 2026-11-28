@@ -1,7 +1,12 @@
 #!/usr/bin/env python3
 """1.2.4: AAB içindeki yerel (native) kütüphanelerin hata ayıklama sembollerini denetler (Play "native debug symbols" uyarısı).
 
-Kullanım: python3 tools/check-aab-symbols.py <app-release.aab>
+Kullanım: python3 tools/check-aab-symbols.py <app-release.aab> [--extract KLASÖR]
+
+--extract: sembol dosyalarını KLASÖR/<abi>/<kütüphane>.so.sym olarak çıkarır (Play "native-debug-symbols.zip" düzeni).
+  1.2.5: Play, AAB içindeki sembolleri kullanmasına rağmen sürüm oluştururken "hata ayıklama sembolleri yüklemediniz"
+  uyarısı veriyor (1.2.4 / 16). release.yml bu klasörü yükleme aracının `debugSymbols` girdisiyle ayrıca yükler
+  (Play API: edits.deobfuscationfiles, tür nativeCode).
 
 Her ABI için base/lib/<abi>/*.so dosyalarını ve BUNDLE-METADATA/com.android.tools.build.debugsymbols/<abi>/*.so.sym|.dbg
 dosyalarını eşleştirir. Play Console sembolleri AAB'nin içinden kendisi alır; ayrı yükleme gerekmez.
@@ -55,6 +60,23 @@ def elf_sections(data):
 
 def kb(n):
     return f'{n / 1024:.0f} KB' if n >= 1024 else f'{n} B'
+
+
+def extract(path, out):
+    """BUNDLE-METADATA sembollerini out/<abi>/<lib>.so.sym olarak yazar; yazılan dosya sayısını döndürür."""
+    n = 0
+    with zipfile.ZipFile(path) as z:
+        for name in z.namelist():
+            if name.startswith(META) and (name.endswith('.so.sym') or name.endswith('.so.dbg')):
+                rel = name[len(META):]
+                if '/' not in rel or '..' in rel.split('/'):
+                    continue
+                dest = os.path.join(out, *rel.split('/'))
+                os.makedirs(os.path.dirname(dest), exist_ok=True)
+                with open(dest, 'wb') as f:
+                    f.write(z.read(name))
+                n += 1
+    return n
 
 
 def main(path):
@@ -111,7 +133,19 @@ def main(path):
 
 
 if __name__ == '__main__':
-    if len(sys.argv) != 2:
+    args = sys.argv[1:]
+    out = None
+    if len(args) == 3 and args[1] == '--extract':
+        out = args[2]
+        args = args[:1]
+    if len(args) != 1:
         print(__doc__)
         sys.exit(2)
-    sys.exit(main(sys.argv[1]))
+    rc = main(args[0])
+    if out is not None:
+        count = extract(args[0], out)
+        print(f'{count} sembol dosyası çıkarıldı: {out}')
+        if rc == 0 and count == 0:
+            print('::error title=Sembol çıkarılamadı::AAB içinde çıkarılacak sembol dosyası yok.')
+            rc = 1
+    sys.exit(rc)
