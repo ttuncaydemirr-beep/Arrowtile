@@ -31,11 +31,13 @@ jobs:
       - name: Bağımlılıkları kur (sabit sürüm + hash)
         if: ${{ !inputs.dry_run }}
         run: |
-          pip install --quiet --require-hashes --only-binary=:all: -r tools/requirements-play.txt
+          # denetim 12: ayrı sanal ortam — çalıştırıcıdaki hazır paketlerle (pyopenssl ↔ cryptography) sürüm çakışması uyarısı olmaz
+          python3 -m venv "$RUNNER_TEMP/play-venv"
+          "$RUNNER_TEMP/play-venv/bin/pip" install --quiet --require-hashes --only-binary=:all: -r tools/requirements-play.txt
       - name: Play'e yükle
         if: ${{ !inputs.dry_run }}
         env:
           PLAY_SA_JSON: ${{ secrets.PLAY_SERVICE_ACCOUNT_JSON }}
           DRY_RUN: "false"
           HOLD: ${{ inputs.hold_for_review }}
-        run: python3 tools/play_listing.py
+        run: '"$RUNNER_TEMP/play-venv/bin/python" tools/play_listing.py' 

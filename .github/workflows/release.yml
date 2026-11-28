@@ -326,7 +326,7 @@ jobs:
           serviceAccountJsonPlainText: ${{ secrets.PLAY_SERVICE_ACCOUNT_JSON }}
           packageName: com.arrowtile.puzzle
           releaseFiles: flutter/arrowtile/build/app/outputs/bundle/release/app-release.aab
-          track: internal
+          tracks: internal # denetim 12: 'track' eskidi (r0adkll v1.1.5 uyarısı)
           status: ${{ inputs.status }}
           whatsNewDirectory: ${{ steps.notes_dir.outputs.dir }}
           mappingFile: ${{ steps.mapping.outputs.file }}
@@ -340,7 +340,7 @@ jobs:
           serviceAccountJsonPlainText: ${{ secrets.PLAY_SERVICE_ACCOUNT_JSON }}
           packageName: com.arrowtile.puzzle
           releaseFiles: flutter/arrowtile/build/app/outputs/bundle/release/app-release.aab
-          track: alpha
+          tracks: alpha # denetim 12: 'track' eskidi (r0adkll v1.1.5 uyarısı)
           status: ${{ inputs.status }}
           changesNotSentForReview: ${{ inputs.hold_for_review }}
           whatsNewDirectory: ${{ steps.notes_dir.outputs.dir }}
@@ -358,5 +358,7 @@ jobs:
           HOLD: ${{ inputs.hold_for_review }}
           NOTES_DIR: ${{ steps.notes_dir.outputs.dir }}
         run: |
-          pip install --quiet --require-hashes --only-binary=:all: -r tools/requirements-play.txt
-          python3 tools/play_promote.py
+          # denetim 12: ayrı sanal ortam — çalıştırıcıdaki hazır paketlerle (pyopenssl ↔ cryptography) sürüm çakışması uyarısı olmaz
+          python3 -m venv "$RUNNER_TEMP/play-venv"
+          "$RUNNER_TEMP/play-venv/bin/pip" install --quiet --require-hashes --only-binary=:all: -r tools/requirements-play.txt
+          "$RUNNER_TEMP/play-venv/bin/python" tools/play_promote.py
