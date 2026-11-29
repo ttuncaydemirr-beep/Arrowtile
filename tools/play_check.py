@@ -8,8 +8,8 @@ Denenenler (beklenen):
   - iç test ve kapalı test (alpha) kanalını güncelleme + doğrulama → İZİN VAR  (release.yml, play_promote.py)
   - mağaza girişini güncelleme, görsel listesini okuma      → İZİN VAR  (play_listing.py)
   - üretim kanalını güncelleme + doğrulama                  → İZİN YOK  (bilinçli: üretime sahip Play Console'dan çıkarır)
-  Her kanal ayrı taslakta denenir ve taslak :validate ile doğrulanır. Play üretim taslağını reddetmezse satır "ölçülemez
-  (commit gerekir)" bilgi satırı olur (CI kırılmaz): üretim izni commit'te denetlenir, sahip Play Console'dan doğruladı.
+  Her kanal ayrı taslakta denenir ve taslak :validate ile doğrulanır: Play üretim iznini PUT'ta değil doğrulamada denetliyor
+  (29 Kasım 2026 ölçümü: PUT geçti, validate reddetti). Yani üretim satırı gerçek bir ölçümdür.
 Sembol yüklemesi (deobfuscationfiles) bu denemeye girmez: geçerli bir sembol dosyası ister; "test kanallarına yayınla"
 izni kapsamındadır ve ilk gerçek yayında doğrulanır (başarısız olursa yükleme commit edilmez, Play'de bir şey değişmez).
 
@@ -68,32 +68,6 @@ def main():
             vcs = [vc for rel in by_name.get(t, {}).get("releases", []) for vc in rel.get("versionCodes", [])]
             print(f"kanal {t}: versionCode {', '.join(vcs) or '-'}")
 
-        # Aynı içerikle güncelleme + doğrulama (validate): izin var mı? Play kanal iznini PUT'ta değil, doğrulama/commit
-        # sırasında denetleyebiliyor (ilk denemede üretim PUT'u geçti). Bu yüzden her kanal AYRI bir taslakta güncellenir ve
-        # taslak :validate ile doğrulanır; commit YOK, taslak hemen silinir.
-        for t, want in (("internal", True), ("alpha", True), ("production", False)):
-            body = by_name.get(t)
-            if not body or not body.get("releases"):
-                rows.append(f"| {t} kanalını güncelle | denenmedi (kanal boş) | {'İZİN VAR' if want else 'İZİN YOK'} | – |")
-                continue
-            r2 = requests.post(base, headers=h)
-            if not r2.ok:
-                note(f"{t} kanalı (ayrı taslak açılamadı)", r2, want)
-                continue
-            e2 = r2.json()["id"]
-            try:
-                resp = requests.put(f"{base}/{e2}/tracks/{t}", headers=h, json=body)
-                if resp.ok:
-                    resp = requests.post(f"{base}/{e2}:validate", headers=h)
-                if t == "production" and resp.ok:
-                    # Play üretim iznini taslakta (PUT + validate) denetlemiyor; yalnızca commit'te denetler. Commit bu denemede
-                    # yapılmaz (yayını değiştirirdi). İzin Play Console'da elle doğrulandı (29 Kasım 2026): bilgi satırı, CI kırılmaz.
-                    rows.append("| production kanalını güncelle + doğrula | ölçülemez (commit gerekir) | İZİN YOK — Play Console'dan doğrulandı | ℹ️ |")
-                else:
-                    note(f"{t} kanalını güncelle + doğrula", resp, want)
-            finally:
-                requests.delete(f"{base}/{e2}", headers=h)
-
         lst = requests.get(f"{base}/{eid}/listings/{LISTING_LANG}", headers=h)
         if lst.ok:
             note(f"mağaza girişi ({LISTING_LANG}) güncelle", requests.put(f"{base}/{eid}/listings/{LISTING_LANG}", headers=h, json=lst.json()), True)
@@ -104,6 +78,28 @@ def main():
     finally:
         d = requests.delete(f"{base}/{eid}", headers=h)
         print("taslak silindi (commit yapılmadı; Play'de değişiklik yok)" if d.ok else f"::warning::Taslak silinemedi (HTTP {d.status_code}); commit edilmediği için yine etkisizdir.")
+
+    # Aynı içerikle güncelleme + doğrulama (validate): izin var mı? Play kanal iznini PUT'ta değil, doğrulama/commit
+    # sırasında denetleyebiliyor (ilk denemede üretim PUT'u geçti). Bu yüzden her kanal AYRI bir taslakta güncellenir ve
+    # taslak :validate ile doğrulanır; commit YOK, taslak hemen silinir. Yeni taslak açmak öncekini geçersiz kılabildiği için
+    # (2. denemede ana taslak HTTP 400 verdi) bu adım ana taslak işi bitip silindikten SONRA, tek tek yapılır.
+    for t, want in (("internal", True), ("alpha", True), ("production", False)):
+        body = by_name.get(t)
+        if not body or not body.get("releases"):
+            rows.append(f"| {t} kanalını güncelle | denenmedi (kanal boş) | {'İZİN VAR' if want else 'İZİN YOK'} | – |")
+            continue
+        r2 = requests.post(base, headers=h)
+        if not r2.ok:
+            note(f"{t} kanalı (ayrı taslak açılamadı)", r2, want)
+            continue
+        e2 = r2.json()["id"]
+        try:
+            resp = requests.put(f"{base}/{e2}/tracks/{t}", headers=h, json=body)
+            if resp.ok:
+                resp = requests.post(f"{base}/{e2}:validate", headers=h)
+            note(f"{t} kanalını güncelle + doğrula", resp, want)
+        finally:
+            requests.delete(f"{base}/{e2}", headers=h)
 
     report = "\n".join(["### Play servis hesabı izin denemesi", "",
                         "| deneme | sonuç | beklenen | |", "|---|---|---|---|"] + rows)
