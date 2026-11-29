@@ -31,6 +31,11 @@
         <button class="btn secondary fit" id="btn-map" type="button"><span class="ic" data-icon="map"></span><span data-i18n="menu.map"></span></button>
         <button class="btn secondary fit" id="btn-shop" type="button"><span class="ic" data-icon="shop"></span><span data-i18n="menu.shop"></span></button>
       </div>
+      <!-- Faz B önizleme (Sohbet, 30 Kasım 2026): Sıralama (Play Games) + Davet et (WhatsApp, ödülsüz) -->
+      <div class="grid2">
+        <button class="btn secondary fit" id="btn-lb" type="button"><span class="ic" data-icon="podium"></span><span data-i18n="lb.menu"></span></button>
+        <button class="btn secondary fit" id="btn-invite" type="button"><span class="ic" data-icon="share"></span><span data-i18n="inv.menu"></span></button>
+      </div>
       <button class="btn secondary dp-btn fit" id="btn-dp" type="button">
         <span class="ic" data-icon="calendar"></span>
         <span class="daily-txt"><span data-i18n="dp.menu"></span><small id="dp-sub"></small></span>
@@ -109,6 +114,15 @@
     <div class="scroll pad" id="settings-body"></div>
   </section>
 
+  <!-- Faz B önizleme: Sıralama (Google Play Games lider tabloları; önizlemede örnek veri) -->
+  <section id="scr-lb" class="screen" aria-labelledby="lb-title">
+    <header class="bar">
+      <button class="icon-btn back" type="button" data-nav="menu" data-i18n-aria="common.back"><span class="ic flip-rtl" data-icon="back"></span></button>
+      <h2 id="lb-title" class="bar-title" data-i18n="lb.title"></h2>
+      <span class="bar-fill"></span>
+    </header>
+    <div class="scroll pad" id="lb-body"></div>
+  </section>
   <!-- Gizlilik politikası -->
   <section id="scr-privacy" class="screen" aria-labelledby="pv-title">
     <header class="bar">
