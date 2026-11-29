@@ -31,6 +31,15 @@ jobs:
       - run: node tools/flutter/check-arb.js
       - run: node tools/gen-tokens.js --check
       - run: node tools/contrast.js
+      # GEÇİCİ (iş 2): Gradle dağıtımlarının resmî SHA-256 değeri (services.gradle.org .sha256) + indirilen dosyanın gerçek değeri
+      - name: Gradle SHA-256 (geçici tanı)
+        run: |
+          for v in 9.5.0 9.9.2; do
+            OFF=$(curl -sSfL "https://services.gradle.org/distributions/gradle-$v-all.zip.sha256")
+            curl -sSfL -o g.zip "https://services.gradle.org/distributions/gradle-$v-all.zip"
+            ACT=$(sha256sum g.zip | cut -d' ' -f1); rm -f g.zip
+            echo "GRADLE_SHA $v resmi=$OFF indirilen=$ACT $([ "$OFF" = "$ACT" ] && echo ESLESIYOR || echo FARKLI)"
+          done
 
   flutter:
     name: Flutter analiz, test ve deneme APK
