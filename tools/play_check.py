@@ -5,9 +5,10 @@ Bir taslak (edit) açar, iş akışlarımızın kullandığı çağrıları bu t
 commit ETMEDEN siler. Taslak silinince içindeki her şey atılır; yayındaki sürümler, kanallar ve mağaza sayfası etkilenmez.
 
 Denenenler (beklenen):
-  - iç test ve kapalı test (alpha) kanalını güncelleme      → İZİN VAR  (release.yml, play_promote.py)
+  - iç test ve kapalı test (alpha) kanalını güncelleme + doğrulama → İZİN VAR  (release.yml, play_promote.py)
   - mağaza girişini güncelleme, görsel listesini okuma      → İZİN VAR  (play_listing.py)
-  - üretim kanalını güncelleme                              → İZİN YOK  (bilinçli: üretime sahip Play Console'dan çıkarır)
+  - üretim kanalını güncelleme + doğrulama                  → İZİN YOK  (bilinçli: üretime sahip Play Console'dan çıkarır)
+  Her kanal ayrı taslakta denenir ve taslak :validate ile doğrulanır (Play izni PUT'ta değil doğrulamada denetleyebilir).
 Sembol yüklemesi (deobfuscationfiles) bu denemeye girmez: geçerli bir sembol dosyası ister; "test kanallarına yayınla"
 izni kapsamındadır ve ilk gerçek yayında doğrulanır (başarısız olursa yükleme commit edilmez, Play'de bir şey değişmez).
 
@@ -62,13 +63,26 @@ def main():
             vcs = [vc for rel in by_name.get(t, {}).get("releases", []) for vc in rel.get("versionCodes", [])]
             print(f"kanal {t}: versionCode {', '.join(vcs) or '-'}")
 
-        # Aynı içerikle güncelleme: izin var mı? (taslak silinecek, hiçbir şey değişmez)
+        # Aynı içerikle güncelleme + doğrulama (validate): izin var mı? Play kanal iznini PUT'ta değil, doğrulama/commit
+        # sırasında denetleyebiliyor (ilk denemede üretim PUT'u geçti). Bu yüzden her kanal AYRI bir taslakta güncellenir ve
+        # taslak :validate ile doğrulanır; commit YOK, taslak hemen silinir.
         for t, want in (("internal", True), ("alpha", True), ("production", False)):
             body = by_name.get(t)
             if not body or not body.get("releases"):
                 rows.append(f"| {t} kanalını güncelle | denenmedi (kanal boş) | {'İZİN VAR' if want else 'İZİN YOK'} | – |")
                 continue
-            note(f"{t} kanalını güncelle", requests.put(f"{base}/{eid}/tracks/{t}", headers=h, json=body), want)
+            r2 = requests.post(base, headers=h)
+            if not r2.ok:
+                note(f"{t} kanalı (ayrı taslak açılamadı)", r2, want)
+                continue
+            e2 = r2.json()["id"]
+            try:
+                resp = requests.put(f"{base}/{e2}/tracks/{t}", headers=h, json=body)
+                if resp.ok:
+                    resp = requests.post(f"{base}/{e2}:validate", headers=h)
+                note(f"{t} kanalını güncelle + doğrula", resp, want)
+            finally:
+                requests.delete(f"{base}/{e2}", headers=h)
 
         lst = requests.get(f"{base}/{eid}/listings/{LISTING_LANG}", headers=h)
         if lst.ok:
