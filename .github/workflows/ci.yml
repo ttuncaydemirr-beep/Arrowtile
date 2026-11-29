@@ -446,24 +446,43 @@ jobs:
           M=build/app/outputs/mapping/release/mapping.txt
           test -s "$M"
           echo "eşleme: $(wc -l < "$M") satır"
-          for c in l1.t k1.t; do
-            echo "===== '$c' sınıfı:"
-            awk -v c="$c" 'BEGIN{p=0} /^[^ ]/{p=0} $0 ~ (" -> " c ":$") {p=1; n=0} p{print; n++; if(n>60) p=0}' "$M"
+          for c in l1 k1; do
+            echo "===== '$c' sınıfı (Play'deki $c.t = bu sınıfın t üyesi olabilir):"
+            awk -v c="$c" 'BEGIN{p=0} /^[^ ]/{p=0} $0 ~ (" -> " c ":$") {p=1; n=0} p{print; n++; if(n>80) p=0}' "$M"
+            echo "----- '$c' içindeki ' -> t' üyeleri:"
+            awk -v c="$c" 'BEGIN{p=0} /^[^ ]/{p=($0 ~ (" -> " c ":$"))} p && / -> t$/' "$M"
           done
-          echo "===== androidx.activity.EdgeToEdge* ve SHORT_EDGES kullanan sınıf eşlemeleri:"
+          echo "===== EdgeToEdgeApi28 / Api29 (SHORT_EDGES'i ayarlayan sınıflar) üyeleri:"
+          awk 'BEGIN{p=0} /^[^ ]/{p=($0 ~ /^androidx\.activity\.EdgeToEdgeApi(28|29|30|35|23|26) -> /)} p' "$M"
+          echo "===== androidx.activity.EdgeToEdge* ve ilgili sınıf eşlemeleri:"
           grep -nE '^androidx\.activity\.(EdgeToEdge|ComponentActivity|ComponentDialog)[^ ]* -> ' "$M" || true
           grep -nE '^(androidx\.core\.view\.WindowCompat|io\.flutter\.embedding\.android\.FlutterActivity)[^ ]* -> ' "$M" || true
+          echo "===== layoutInDisplayCutoutMode geçen satırlar:"
+          grep -n 'layoutInDisplayCutoutMode\|DisplayCutoutMode' "$M" | head -20 || true
 
   # (b) API 35 emülatör + uzun kesik (tall cutout): tr/en/de/ar × menü/harita/oyun ekran görüntüleri (artifact, 7 gün).
+  # Kendi release APK'sını (R8, debug imza) derler; flutter test'e bağlı değildir.
   edge-to-edge-api35:
     name: GEÇİCİ — API 35 uçtan uca ekran görüntüleri
-    needs: flutter
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
         with:
-          name: arrowtile-deneme-apk
+          distribution: temurin
+          java-version: 17
+      - uses: subosito/flutter-action@1a449444c387b1966244ae4d4f8c696479add0b2 # v2.23.0
+        with:
+          channel: stable
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          cache: true
+      - name: Release APK derle
+        working-directory: flutter/arrowtile
+        run: |
+          flutter pub get --enforce-lockfile
+          flutter gen-l10n
+          flutter build apk --release
+          cp build/app/outputs/flutter-apk/app-release.apk ../../Arrowtile-deneme.apk
       - name: KVM izni
         run: |
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
