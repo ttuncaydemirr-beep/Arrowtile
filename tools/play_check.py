@@ -8,7 +8,8 @@ Denenenler (beklenen):
   - iç test ve kapalı test (alpha) kanalını güncelleme + doğrulama → İZİN VAR  (release.yml, play_promote.py)
   - mağaza girişini güncelleme, görsel listesini okuma      → İZİN VAR  (play_listing.py)
   - üretim kanalını güncelleme + doğrulama                  → İZİN YOK  (bilinçli: üretime sahip Play Console'dan çıkarır)
-  Her kanal ayrı taslakta denenir ve taslak :validate ile doğrulanır (Play izni PUT'ta değil doğrulamada denetleyebilir).
+  Her kanal ayrı taslakta denenir ve taslak :validate ile doğrulanır. Play üretim taslağını reddetmezse satır "ölçülemez
+  (commit gerekir)" bilgi satırı olur (CI kırılmaz): üretim izni commit'te denetlenir, sahip Play Console'dan doğruladı.
 Sembol yüklemesi (deobfuscationfiles) bu denemeye girmez: geçerli bir sembol dosyası ister; "test kanallarına yayınla"
 izni kapsamındadır ve ilk gerçek yayında doğrulanır (başarısız olursa yükleme commit edilmez, Play'de bir şey değişmez).
 
@@ -23,6 +24,7 @@ import requests
 
 PKG = "com.arrowtile.puzzle"
 LISTING_LANG = "en-US"
+EXPECTED_ACCOUNT = "arrowtile-play"  # 4. iş B bölümü: Arrowtile'a ayrılmış servis hesabı
 
 
 def main():
@@ -30,6 +32,9 @@ def main():
         info = json.loads(os.environ["PLAY_SA_JSON"])
         cred = sa.Credentials.from_service_account_info(info, scopes=["https://www.googleapis.com/auth/androidpublisher"])
         cred.refresh(gr.Request())
+        # Hangi hesap? Adres günlüğe yazılmaz (proje adı içerir); yalnızca beklenen hesap mı, EVET/HAYIR.
+        is_new = str(info.get("client_email", "")).split("@", 1)[0] == EXPECTED_ACCOUNT
+        print(f"hesap adı {EXPECTED_ACCOUNT} mi: {'EVET' if is_new else 'HAYIR'}")
     except Exception as e:  # anahtar içeriği yazılmaz, yalnızca hata türü
         print(f"::error title=Servis hesabı anahtarı kullanılamadı::{type(e).__name__} — PLAY_SERVICE_ACCOUNT_JSON içeriğini kontrol edin.")
         return 1
@@ -80,7 +85,12 @@ def main():
                 resp = requests.put(f"{base}/{e2}/tracks/{t}", headers=h, json=body)
                 if resp.ok:
                     resp = requests.post(f"{base}/{e2}:validate", headers=h)
-                note(f"{t} kanalını güncelle + doğrula", resp, want)
+                if t == "production" and resp.ok:
+                    # Play üretim iznini taslakta (PUT + validate) denetlemiyor; yalnızca commit'te denetler. Commit bu denemede
+                    # yapılmaz (yayını değiştirirdi). İzin Play Console'da elle doğrulandı (29 Kasım 2026): bilgi satırı, CI kırılmaz.
+                    rows.append("| production kanalını güncelle + doğrula | ölçülemez (commit gerekir) | İZİN YOK — Play Console'dan doğrulandı | ℹ️ |")
+                else:
+                    note(f"{t} kanalını güncelle + doğrula", resp, want)
             finally:
                 requests.delete(f"{base}/{e2}", headers=h)
 
