@@ -268,7 +268,7 @@ Bu adres oyunun Ayarlar > Destek bölümünde ve gizlilik politikasında zaten v
   - Özellik grafiği: `feature-graphic-<dil>.png` (1024×500). Her dilin girişine kendi dilindeki grafiği yükleyin.
   - Telefon ekran görüntüleri: `screenshots/<dil>/01…06.png` (1080×1920, 9:16), her dilde 6 adet.
     Sıra: ana menü, kolay seviye, aşırı zor seviye, harita, günlük bulmaca takvimi, günlük tahta.
-- **Mağaza görselleri (22.11.2026, 1.2.3 ile uyumlu yenilendi):** `tools/android/make-store-assets.py` ile üretilir (`feature` / `shots`).
+- **Mağaza görselleri (22.11.2026, 1.2.3 ile uyumlu yenilendi):** `tools/android/make-store-assets.py` ile üretilir (`feature` / `shots`). `shots` ham ekran görüntülerini `store/screenshots-raw/<dil>/` klasörüne yazar; Play'e yüklenen yazılı görseller (`store/screenshots/<dil>/`) bunlardan `store/captions/build.py` ile üretilir.
   - Özellik grafiği (1024×500, tr/en/de/ar, Arapça RTL): **güncel** başlatıcı simgesi (`game/assets/icon.svg` = `store/play-icon-512.png`, kobalt mavi), güncel palet
     (`design/colors.json`), oyunun kendi ok çizicisiyle (`window.drawArrow`) çizilmiş gerçek bir tahta (bölüm 1, seviye 20) ve oyun yazı tipi Readex Pro
     (`flutter/arrowtile/assets/fonts`). Cihaz çerçevesi, "#1"/"en iyi" iddiası, fiyat yok; metin kenarlardan ~%10 içeride. Eski grafikte kullanılan

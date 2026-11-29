@@ -5,7 +5,8 @@ Kullanım: python3 tools/android/make-store-assets.py [feature|shots]   (varsay�
    Güncel başlatıcı simgesi (game/assets/icon.svg = store/play-icon-512.png), güncel palet (design/colors.json),
    oyunun kendi ok çizicisi (window.drawArrow) ve oyun yazı tipi Readex Pro (flutter/arrowtile/assets/fonts).
    NOT: store/icon-candidates/ (simge adayı) KULLANILMAZ.
- - store/screenshots/<dil>/0N-*.png: 1080x1920 telefon ekran görüntüleri (oyun 360x640 css px, deviceScaleFactor 3)
+ - store/screenshots-raw/<dil>/0N-*.png: 1080x1920 ham telefon ekran görüntüleri (oyun 360x640 css px, deviceScaleFactor 3).
+   Play'e yüklenen yazılı görseller store/screenshots/<dil>/ altındadır; onları store/captions/build.py bu ham görüntülerden üretir.
 Ekran görüntüleri GERÇEK web önizlemeden alınır: game/index.html ?debug OLMADAN açılır (hata ayıklama kancası yok).
 İlerleme yalnızca localStorage'a önceden yazılan örnek kayıtla hazırlanır; reklam yer tutucusu "adFree" kaydıyla gizlenir
 (oyun kodu değişmez). Tahtalar yarım çözülmüş görünür: hangi okların alınacağı ?debug=1 AYRI bir bağlamda planlanır,
@@ -208,7 +209,7 @@ def plan_taps(browser, lang, kind, seed):
 def make_shots(p):
     b = p.chromium.launch()
     for lang in LANGS:
-        out = os.path.join(STORE, 'screenshots', lang)
+        out = os.path.join(STORE, 'screenshots-raw', lang)  # ham; yazılı mağaza görseli: store/captions/build.py
         os.makedirs(out, exist_ok=True)
         plans = {'easy': plan_taps(b, lang, 5, 11), 'xhard': plan_taps(b, lang, 60, 7), 'daily': plan_taps(b, lang, 'daily', 3)}
         ctx = b.new_context(viewport={'width': 360, 'height': 640}, device_scale_factor=3, is_mobile=True, has_touch=True,
