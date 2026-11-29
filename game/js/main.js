@@ -64,7 +64,10 @@
     fit: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>',
     zoomin: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L20.5 20.5M10.5 7.8v5.4M7.8 10.5h5.4"/></svg>',
     rotate: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2.5" width="10" height="19" rx="2.2"/><path d="M11 18.5h2"/><path d="M2.5 9a8 8 0 0 1 3-4.5M5.5 4.5v2.6H2.9"/></svg>',
-    check: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>'
+    check: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',
+    // Faz B önizleme: sıralama (kürsü) ve paylaş (sohbet balonu + ok) — marka logosu kullanılmaz
+    podium: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M9 9.5h6V20H9zM3 13.5h6V20H3zM15 15.5h6V20h-6z"/><path d="M12 3.2l.9 1.8 2 .3-1.45 1.4.35 2-1.8-.95-1.8.95.35-2L9.1 5.3l2-.3z" fill="currentColor" stroke-width="1.2"/></svg>',
+    share: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 11.5a8.5 8.5 0 0 1-12.6 7.4L3.5 20.5l1.6-4.2A8.5 8.5 0 1 1 20.5 11.5z"/><path d="M9 12.5l3-3 3 3M12 9.5v6"/></svg>'
   };
   function icon(name, cls) { return '<span class="ic' + (cls ? ' ' + cls : '') + '">' + ICONS[name] + '</span>'; }
   function fillIcons(root) {
@@ -188,9 +191,176 @@
   $('btn-shop').addEventListener('click', function () { SFX.button(); show('shop'); });
   $('btn-settings').addEventListener('click', function () { SFX.button(); show('settings'); });
   $('btn-daily').addEventListener('click', function () { SFX.button(); openDaily(); });
+  $('btn-lb').addEventListener('click', function () { SFX.button(); show('lb'); });
+  $('btn-invite').addEventListener('click', function () { SFX.button(); openInvite(); });
   document.querySelectorAll('[data-nav]').forEach(function (b) {
     b.addEventListener('click', function () { SFX.button(); show(b.getAttribute('data-nav')); });
   });
+
+  // ---------------------------------------------------------------- Faz B önizleme: Sıralama + Davet
+  // Kararlar (docs/17, 09.11.2026): Google Play Games lider tabloları; puan = kademe tabanı (Kolay 100, Orta 150,
+  // Zor 200, Aşırı zor 300) × yıldız; varsayılan görünüm haftalık (pazar sıfırlanır) + tüm zamanlar; ikinci tablo
+  // "En yüksek seviye". Davet yalnızca WhatsApp, ödülsüz. Giriş isteğe bağlı; oyun internetsiz oynanır.
+  // Play Games tablosu oyuncunun gönderdiği EN YÜKSEK tek değeri tutar (toplamaz) → Flutter'da 3 tablo:
+  // "Haftalık puan" (bu haftanın toplamı gönderilir), "Toplam puan" (tüm zamanlar toplamı), "En yüksek seviye".
+  // Bu önizlemede ağ yok (CSP connect-src 'none'): diğer oyuncular ÖRNEK veridir; giriş/çevrimdışı durumları elle seçilir.
+  var LB = (function () {
+    var KEY = 'arrowtile.fazb.preview';
+    var BASE = { easy: 100, medium: 150, hard: 200, extreme: 300 };
+    var st = { signed: true, offline: false, name: 'OkUstası', week: '', weekPts: 0, tab: 'points', span: 'week' };
+    try { var raw = localStorage.getItem(KEY); if (raw) { var o = JSON.parse(raw); Object.keys(st).forEach(function (k) { if (o[k] != null) st[k] = o[k]; }); } } catch (e) {}
+    function save() { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {} }
+    // Hafta: pazar gecesi sıfırlanır → hafta pazartesi başlar (önizlemede yerel saat; Flutter'da Play Games'in haftasıyla eşlenmeli)
+    function weekId(d) { d = d || new Date(); var x = new Date(d.getFullYear(), d.getMonth(), d.getDate()); var wd = (x.getDay() + 6) % 7; x.setDate(x.getDate() - wd); return x.getFullYear() + '-' + (x.getMonth() + 1) + '-' + x.getDate(); }
+    function rollWeek() { var w = weekId(); if (st.week !== w) { st.week = w; st.weekPts = 0; save(); } }
+    function pts(id, stars) { return (BASE[Store.tierOfLevel(id)] || 100) * (stars || 0); }
+    function levelDelta(id, prevStars, stars, relaxed) { if (stars <= prevStars) return 0; var d = pts(id, stars) - pts(id, prevStars); return relaxed ? Math.floor(d / 2) : d; }
+    function total() { var n = 0; Object.keys(S.stars).forEach(function (k) { n += pts(+k, S.stars[k]); }); return n; } // önizleme: rahat mod yarılaması geçmişe uygulanmaz
+    function best() { var b = 0; Object.keys(S.stars).forEach(function (k) { if (S.stars[k] > 0 && +k > b) b = +k; }); return b; }
+    function addWeek(n) { rollWeek(); st.weekPts += n; save(); }
+    function set(o) { Object.keys(o).forEach(function (k) { st[k] = o[k]; }); save(); }
+    rollWeek();
+    return { st: st, BASE: BASE, levelDelta: levelDelta, total: total, best: best, addWeek: addWeek, set: set, weekPts: function () { rollWeek(); return st.weekPts; } };
+  })();
+  function fmt(n) { try { return Number(n).toLocaleString(S.lang === 'ar' ? 'ar' : S.lang); } catch (e) { return String(n); } }
+  // Örnek oyuncular (uydurma takma adlar; gerçek kişi yok). Değerler sabit tohumla üretilir.
+  var LB_NAMES = ['KırmızıTilki', 'ArrowMaster', 'Pfeilkönig', 'نجمة_الليل', 'MaviKarınca', 'PuzzleFox', 'Zickzack', 'صقر', 'GeceKuşu', 'SlideQueen',
+    'Knobelfee', 'OkçuAyşe', 'TileWizard', 'قمر', 'Labyrinth', 'SessizNehir', 'BoardBoss', 'Rätselhai', 'غزال', 'KaplumbağaHızlı', 'NeonOwl', 'Turbo', 'سهم_ذهبي', 'Sakura', 'Mürekkep'];
+  function lbRows(kind) {
+    var seed = { week: 7, all: 11, level: 3 }[kind], top = { week: 6150, all: 248500, level: 1840 }[kind], dec = { week: 0.9, all: 0.88, level: 0.9 }[kind];
+    var v = top, rows = [];
+    for (var i = 0; i < LB_NAMES.length; i++) {
+      seed = (seed * 9301 + 49297) % 233280;
+      rows.push({ name: LB_NAMES[i], val: Math.round(v) - (kind === 'level' ? 0 : Math.round(v) % 50) });
+      v = v * (dec + (seed / 233280) * 0.08);
+    }
+    return rows;
+  }
+  function lbMine(kind) { return kind === 'week' ? LB.weekPts() : kind === 'all' ? LB.total() : LB.best(); }
+  renderers.lb = function () {
+    var body = $('lb-body'); body.innerHTML = '';
+    // ÖNİZLEME denetimi: giriş / çevrimdışı durumunu elle seç (uygulamada yok)
+    var pv = el('div', 'pv-bar'); pv.appendChild(el('span', 'pv-label')).textContent = t('pv.label');
+    var pseg = el('div', 'seg pv-seg');
+    [['signed', t('pv.signed')], ['out', t('pv.signed_out')], ['off', t('pv.offline')]].forEach(function (o) {
+      var on = o[0] === 'off' ? LB.st.offline : (!LB.st.offline && (o[0] === 'signed') === LB.st.signed);
+      var b = el('button', 'seg-btn' + (on ? ' on' : '')); b.type = 'button'; b.id = 'pv-' + o[0]; b.textContent = o[1];
+      b.addEventListener('click', function () { SFX.button(); LB.set(o[0] === 'off' ? { offline: true } : { offline: false, signed: o[0] === 'signed' }); renderers.lb(); fitAll(body); });
+      pseg.appendChild(b);
+    });
+    pv.appendChild(pseg);
+    if (!Object.keys(S.stars).length) pv.appendChild(btn(t('pv.demo'), 'secondary tiny block', function () {
+      for (var i = 1; i <= 62; i++) S.stars[i] = i % 7 === 0 ? 2 : 3;
+      if (S.unlocked < 63) S.unlocked = 63; Store.save(); LB.set({ weekPts: 3450 }); renderers.lb(); fitAll(body);
+    }, 'pv-demo'));
+    body.appendChild(pv);
+
+    if (!LB.st.offline && !LB.st.signed) { // giriş daveti
+      var c = el('div', 'lb-card join'); c.innerHTML = icon('podium', 'lb-big');
+      c.appendChild(el('h3')).textContent = t('lb.join_title');
+      c.appendChild(el('p')).textContent = t('lb.join_text');
+      c.appendChild(btn(t('lb.join_btn'), 'primary block', function () { LB.set({ signed: true }); toast(t('lb.signed_in_toast')); renderers.lb(); fitAll(body); }, 'lb-join'));
+      c.appendChild(btn(t('lb.join_later'), 'secondary block', function () { show('menu'); }, 'lb-later'));
+      c.appendChild(el('small', 'lb-note')).textContent = t('lb.join_note');
+      body.appendChild(c);
+      lbFooter(body); return;
+    }
+    if (LB.st.offline) { // çevrimdışı: kendi puanı yerelde
+      var oc = el('div', 'lb-card offline');
+      oc.appendChild(el('h3')).textContent = t('lb.offline_title');
+      oc.appendChild(el('p')).textContent = t('lb.offline_text');
+      var mine = el('div', 'lb-mine-mini'); mine.innerHTML = '<span>' + esc(t('lb.week')) + '</span><b>' + esc(t('lb.pts', { n: fmt(LB.weekPts()) })) + '</b><span>' + esc(t('lb.all')) + '</span><b>' + esc(t('lb.pts', { n: fmt(LB.total()) })) + '</b>';
+      oc.appendChild(mine);
+      oc.appendChild(btn(t('lb.retry'), 'secondary block', function () { toast(t('lb.offline_title')); }, 'lb-retry'));
+      body.appendChild(oc);
+      lbFooter(body); return;
+    }
+    // Sekmeler: Puan | En yüksek seviye
+    var tabs = el('div', 'tabs'); tabs.setAttribute('role', 'tablist');
+    [['points', 'lb.tab_points'], ['level', 'lb.tab_level']].forEach(function (o) {
+      var b = el('button', 'tab' + (LB.st.tab === o[0] ? ' on' : '')); b.type = 'button'; b.setAttribute('role', 'tab'); b.id = 'lbt-' + o[0];
+      b.setAttribute('aria-selected', LB.st.tab === o[0] ? 'true' : 'false'); b.textContent = t(o[1]);
+      b.addEventListener('click', function () { SFX.button(); LB.set({ tab: o[0] }); renderers.lb(); fitAll(body); });
+      tabs.appendChild(b);
+    });
+    body.appendChild(tabs);
+    var kind = LB.st.tab === 'level' ? 'level' : LB.st.span;
+    if (LB.st.tab === 'points') {
+      var sp = el('div', 'seg seg2'); sp.setAttribute('role', 'radiogroup');
+      [['week', 'lb.week'], ['all', 'lb.all']].forEach(function (o) {
+        var on = LB.st.span === o[0];
+        var b = el('button', 'seg-btn' + (on ? ' on' : '')); b.type = 'button'; b.id = 'lbs-' + o[0]; b.setAttribute('role', 'radio'); b.setAttribute('aria-checked', on ? 'true' : 'false');
+        b.textContent = t(o[1]);
+        b.addEventListener('click', function () { SFX.button(); LB.set({ span: o[0] }); renderers.lb(); fitAll(body); });
+        sp.appendChild(b);
+      });
+      body.appendChild(sp);
+    }
+    body.appendChild(el('small', 'lb-note')).textContent = t(kind === 'week' ? 'lb.week_note' : kind === 'all' ? 'lb.all_note' : 'lb.level_note');
+    var rows = lbRows(kind), myVal = lbMine(kind), myRank = 0;
+    if (myVal > 0) { myRank = 1; rows.forEach(function (r) { if (r.val > myVal) myRank++; }); }
+    var lab = function (v) { return kind === 'level' ? t('lb.lvl', { n: fmt(v) }) : t('lb.pts', { n: fmt(v) }); };
+    // Senin sıran kartı
+    var me = el('div', 'lb-me'); me.id = 'lb-me';
+    me.innerHTML = '<span class="lb-me-lab">' + esc(t('lb.your_rank')) + '</span><span class="lb-me-rank">' + (myRank ? '#' + fmt(myRank) : '–') + '</span><span class="lb-me-val">' + esc(myVal > 0 ? lab(myVal) : t('lb.unranked')) + '</span>';
+    body.appendChild(me);
+    if (!myVal) body.appendChild(el('p', 'lb-hint')).textContent = t('lb.first_hint');
+    // Liste (ilk 20); kendi satırın listede yerinde vurgulanır, ilk 20 dışındaysa sona eklenir
+    var list = el('ol', 'lb-list'); list.id = 'lb-list';
+    var shown = 0, placed = false;
+    function row(rank, name, val, mine) {
+      var li = el('li', 'lb-row' + (mine ? ' mine' : '') + (rank <= 3 ? ' top top' + rank : ''));
+      li.innerHTML = '<span class="lb-rank">' + fmt(rank) + '</span><span class="lb-av" aria-hidden="true">' + esc(name.charAt(0).toUpperCase()) + '</span><span class="lb-name"></span><span class="lb-val">' + esc(lab(val)) + '</span>';
+      li.querySelector('.lb-name').textContent = name;
+      list.appendChild(li);
+    }
+    for (var i = 0, r = 1; shown < 20 && i <= rows.length; r++) {
+      if (!placed && myVal > 0 && r === myRank) { row(r, t('lb.you') + ' (' + LB.st.name + ')', myVal, true); placed = true; shown++; continue; }
+      if (i >= rows.length) break;
+      row(r, rows[i].name, rows[i].val, false); i++; shown++;
+    }
+    if (myVal > 0 && !placed) { list.appendChild(el('li', 'lb-gap')).textContent = '⋯'; row(myRank, t('lb.you') + ' (' + LB.st.name + ')', myVal, true); }
+    body.appendChild(list);
+    lbFooter(body);
+  };
+  function lbFooter(body) {
+    var f = el('div', 'lb-foot');
+    f.appendChild(btn(t('inv.btn'), 'secondary block', openInvite, 'lb-invite'));
+    var how = el('button', 'link-btn'); how.type = 'button'; how.id = 'lb-how'; how.textContent = t('lb.how');
+    how.addEventListener('click', function () { SFX.button(); openHow(); });
+    f.appendChild(how);
+    body.appendChild(f);
+  }
+  function openHow() {
+    openModal(function (sh) {
+      sh.appendChild(el('h2')).textContent = t('lb.how_title');
+      sh.appendChild(el('p')).textContent = t('lb.how_text');
+      var tb = el('div', 'how-grid');
+      ['easy', 'medium', 'hard', 'extreme'].forEach(function (k) {
+        tb.insertAdjacentHTML('beforeend', '<span class="how-tier d-' + k + '">' + esc(t('diff.' + k)) + '</span><b>' + esc(t('lb.per_star', { n: fmt(LB.BASE[k]) })) + '</b>');
+      });
+      sh.appendChild(tb);
+      var ul = el('ul', 'how-list');
+      ['lb.how_replay', 'lb.how_relaxed', 'lb.how_daily'].forEach(function (k) { ul.appendChild(el('li')).textContent = t(k); });
+      sh.appendChild(ul);
+      var a = el('div', 'actions'); a.appendChild(btn(t('common.ok'), 'primary', closeModal, 'how-ok')); sh.appendChild(a);
+    });
+  }
+  function openInvite() {
+    openModal(function (sh) {
+      sh.id = 'invite-sheet';
+      sh.appendChild(el('h2')).textContent = t('inv.title');
+      sh.appendChild(el('p')).textContent = t('inv.text');
+      var lvl = LB.best();
+      var msg = (lvl > 0 ? t('inv.message', { n: fmt(S.unlocked) }) : t('inv.message_new')) + '\n' + 'https://play.google.com/store/apps/details?id=com.arrowtile.puzzle';
+      var bub = el('div', 'inv-bubble'); bub.id = 'inv-msg'; bub.textContent = msg; sh.appendChild(bub);
+      var a = el('div', 'actions');
+      a.appendChild(btn(t('inv.whatsapp'), 'primary', function () { toast(t('inv.preview_toast')); }, 'inv-wa'));
+      a.appendChild(btn(t('inv.other'), 'secondary', function () { toast(t('inv.preview_toast_other')); }, 'inv-other'));
+      a.appendChild(btn(t('common.close'), 'secondary', closeModal, 'inv-close'));
+      sh.appendChild(a);
+    });
+  }
 
   // ---------------------------------------------------------------- Günlük ödül
   function openDaily() {
@@ -593,6 +763,17 @@
     });
     g2.appendChild(langs);
     body.appendChild(g2);
+
+    // Faz B önizleme: Google Play Games bağlantısı + arkadaş daveti
+    var gs = group('settings.social');
+    var srow = el('div', 'lb-acct');
+    var stx = el('span', 'lb-acct-txt'); stx.textContent = LB.st.signed ? t('lb.signed_as', { name: LB.st.name }) : t('lb.signed_out'); srow.appendChild(stx);
+    srow.appendChild(btn(LB.st.signed ? t('lb.sign_out') : t('lb.sign_in'), 'secondary tiny', function () {
+      LB.set({ signed: !LB.st.signed }); if (LB.st.signed) toast(t('lb.signed_in_toast')); renderers.settings(); fitAll(body);
+    }, 'btn-gpgs'));
+    gs.appendChild(srow);
+    gs.appendChild(btn(t('inv.btn'), 'secondary block', openInvite, 'btn-invite-set'));
+    body.appendChild(gs);
 
     var g3 = group('settings.support', 'support');
     g3.appendChild(el('p')).textContent = t('settings.support_text');
@@ -1272,7 +1453,9 @@
       setTimeout(function () { if (my === session) showDailyEnd(stars, dr); }, (reduced ? 50 : 250) * animScale);
       return;
     }
+    var lbPts = LB.levelDelta(id, S.stars[id] || 0, stars, !!G.opts.relaxed); // Faz B önizleme: kazanılan sıralama puanı
     var res = Store.completeLevel(id, stars, !!G.opts.relaxed);
+    res.lbPts = lbPts; if (lbPts > 0) LB.addWeek(lbPts);
     M.onLevelComplete(id); // reklam sayacı: yalnızca başarıyla tamamlanan seviyeler (13+) sayılır
     if (id <= 3 && S.tutorialDone.indexOf(id) < 0) { S.tutorialDone.push(id); Store.save(); }
     hideTutorial(); tut = null;
@@ -1323,6 +1506,7 @@
       sh.appendChild(line);
       if (G.opts.relaxed) sh.appendChild(el('p', 'relaxed-note')).textContent = t('end.relaxed_note');
       var rw = el('div'); rw.innerHTML = '<span class="reward">' + icon('coin') + '<span>' + esc(t('end.reward', { n: res.coins })) + '</span></span>';
+      if (res.lbPts > 0) rw.insertAdjacentHTML('beforeend', ' <span class="reward pts" id="end-pts">' + icon('podium') + '<span>' + esc(t('lb.end_pts', { n: fmt(res.lbPts) })) + '</span></span>');
       sh.appendChild(rw);
       var tags = el('div');
       if (cel.fast) { var ft = el('span', 'tag fast'); ft.id = 'cel-fast'; ft.textContent = pickMsg('cel.fast'); tags.appendChild(ft); }
