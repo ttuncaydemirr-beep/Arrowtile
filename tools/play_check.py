@@ -51,7 +51,8 @@ def main():
 
     def note(name, resp, want_ok):
         got_ok = resp.ok
-        state = "İZİN VAR" if got_ok else ("İZİN YOK" if resp.status_code in (401, 403) else f"HATA (HTTP {resp.status_code})")
+        # Yalnızca 401/403 izin sonucudur; başka her hata (ör. 400 geçersiz taslak) denemenin kendi hatasıdır.
+        state = "İZİN VAR" if got_ok else ("İZİN YOK" if resp.status_code in (401, 403) else f"TEST HATASI (HTTP {resp.status_code})")
         expect = "İZİN VAR" if want_ok else "İZİN YOK"
         good = (got_ok == want_ok) and (got_ok or resp.status_code in (401, 403))
         rows.append(f"| {name} | {state} | {expect} | {'✅' if good else '❌'} |")
@@ -109,7 +110,7 @@ def main():
         with open(summary, "a", encoding="utf-8") as f:
             f.write(report + "\n")
     for b in bad:
-        print(f"::error title=Beklenmeyen izin::{b} — beklenen sonuç alınmadı; Play Console izinlerini kontrol edin.")
+        print(f"::error title=Beklenmeyen sonuç::{b} — İZİN YOK ise Play Console izinlerini, TEST HATASI ise denemenin kendisini kontrol edin.")
     return 1 if bad else 0
 
 
