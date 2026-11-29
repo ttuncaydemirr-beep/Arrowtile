@@ -1,6 +1,5 @@
-Version 1.2.4
-- Käufe: Wenn du auf dem Bildschirm „Werbung entfernen“ abbrichst, kannst du es jetzt sofort erneut versuchen.
-- Das Recht „Werbung entfernen“ wird zuverlässiger geprüft und geht bei kurzen Verbindungsproblemen nicht mehr verloren.
-- In deine Google-Sicherung wird jetzt nur noch dein Spielfortschritt aufgenommen.
-- Der Datenschutztext erklärt Einwilligung und Werbung jetzt klarer.
+Version 1.2.5
+- Die technische Grundlage des Spiels wurde aktualisiert.
+- Verbesserte Absturzberichte, damit wir mögliche Fehler schneller finden und beheben.
+- Spielablauf, dein Fortschritt und deine Käufe bleiben unverändert.
 - Verbesserungen der Stabilität.

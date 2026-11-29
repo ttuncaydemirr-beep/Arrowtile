@@ -1,6 +1,5 @@
-Sürüm 1.2.4
-- Satın alma: "Reklamları kaldır" ekranında vazgeçersen artık beklemeden yeniden deneyebilirsin.
-- "Reklamları kaldır" hakkı daha güvenilir kontrol ediliyor; kısa bağlantı sorunlarında kaybolmaz.
-- Google yedeğine artık yalnızca oyun ilerlemen dahil ediliyor.
-- Gizlilik metninde onay ve reklam açıklaması netleştirildi.
+Sürüm 1.2.5
+- Oyunun teknik altyapısı güncellendi.
+- Çökme raporları iyileştirildi; olası hataları daha hızlı bulup düzelteceğiz.
+- Oynanış, ilerlemen ve satın almaların aynen korunuyor.
 - Kararlılık iyileştirmeleri.
