@@ -1,0 +1,25 @@
+name: Play - servis hesabı izin denemesi (değişiklik yapmaz)
+
+# 4. iş B bölümü: PLAY_SERVICE_ACCOUNT_JSON yenilendikten sonra izinleri dener (tools/play_check.py).
+# Play'de bir taslak açar, release.yml / play_promote.py / play_listing.py'nin kullandığı çağrıları aynı içerikle dener
+# ve taslağı commit ETMEDEN siler: yayındaki sürümler, kanallar ve mağaza sayfası DEĞİŞMEZ.
+# Beklenen: iç test + kapalı test + mağaza girişi İZİN VAR, üretim İZİN YOK.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    environment: production # secret yalnızca sahibin onayıyla kullanılır
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: İzinleri dene
+        env:
+          PLAY_SA_JSON: ${{ secrets.PLAY_SERVICE_ACCOUNT_JSON }}
+        run: |
+          python3 -m venv "$RUNNER_TEMP/play-venv"
+          "$RUNNER_TEMP/play-venv/bin/pip" install --quiet --require-hashes --only-binary=:all: -r tools/requirements-play.txt
+          "$RUNNER_TEMP/play-venv/bin/python" tools/play_check.py
