@@ -29,6 +29,9 @@ BG, FG = m.group(1), m.group(2)
 # Ölçüm (1.3.0): tahta + maskotu çevreleyen en küçük daire merkezi (260, 276), r ≈ 227 → K = 0.72 ile r ≈ 163: maskot ve tahta
 # güvenli daireye (köşelerin birkaç pikseli hariç) ve 72 dp daire maskesinin (r ≈ 171) içine sığar; konfeti dış halkada süs.
 K, CX, CY = 0.72, 260, 276
+# Temalı (tek renk) simge: Sohbet kontrolü (30 Kasım) — ok ucu dairenin üst kenarına değiyordu → %13 küçük (0,72 × 0,87 ≈ 0,63);
+# ok ucu ve tahta köşeleri 72 dp daire maskesinin içinde boşlukla kalır (ölçüm make-icons çıktısında yazdırılır).
+K_MONO = 0.63
 
 def fit(body, scale, cx=256, cy=256):
     return f'<g transform="translate(256 256) scale({scale}) translate({-cx} {-cy})">{body}</g>'
@@ -130,7 +133,7 @@ def main():
     jobs = [
         (svg(BG), 432, P('bg.png')),
         (svg(fit(FG, K, CX, CY)), 432, P('fg.png')),
-        (svg(fit(MONO, K, CX, CY)), 432, P('mono.png')),
+        (svg(fit(MONO, K_MONO, CX, CY)), 432, P('mono.png')),
         (SVG, 512, P('full.png')),
         (svg(BG + fit(FG, 0.86, CX, CY)), 512, P('legacy-round.png')),
     ]
@@ -143,7 +146,7 @@ def main():
             jobs += [
                 (svg(fit(FG, K, CX, CY)), a, os.path.join(out, 'ic_launcher_foreground.png')),
                 (svg(BG), a, os.path.join(out, 'ic_launcher_background.png')),
-                (svg(fit(MONO, K, CX, CY)), a, P(f'mono-{d}.png')),
+                (svg(fit(MONO, K_MONO, CX, CY)), a, P(f'mono-{d}.png')),
                 (SVG, l, P(f'legacy-{d}.png')),
                 (svg(BG + fit(FG, 0.86, CX, CY)), l, P(f'legacy-round-{d}.png')),
             ]
@@ -164,6 +167,14 @@ def main():
         full = Image.open(P('full.png')).convert('RGBA')
         full.save(os.path.join(STORE, 'play-icon-512.png'), optimize=True)  # Play: tam kare, köşeyi Play yuvarlar
         full.convert('RGB').save(LOGO, optimize=True)                       # menü logosu (köşeyi menü yuvarlar)
+
+    # ---- temalı simge boşluğu: 432 px tuvalde 72 dp daire r = 144 px
+    import math
+    a = Image.open(P('mono.png')).getchannel('A'); px = a.load(); far = 0.0
+    for y in range(a.size[1]):
+        for x in range(a.size[0]):
+            if px[x, y] > 32: far = max(far, math.hypot(x - 215.5, y - 215.5))
+    print(f'temalı simge: merkeze en uzak nokta {far:.0f} px, 72 dp daire 144 px → boşluk {144 - far:.0f} px ({(144 - far) / 4:.1f} dp)')
 
     # ---- önizleme sayfası
     bg, fg, mono = (Image.open(P(n)).convert('RGBA') for n in ('bg.png', 'fg.png', 'mono.png'))
