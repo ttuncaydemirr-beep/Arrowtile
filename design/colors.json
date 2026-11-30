@@ -357,5 +357,44 @@
       },
       "note": "koyu şevron"
     }
-  ]
+  ],
+  "icon": {
+    "$comment": "1.3.0 \"maskot ok\" uygulama simgesi (game/assets/icon.svg, store/icon-maskot/). tools/check-icon-colors.js denetler: simgede yalnızca bu renkler; sahibin kalıcı kuralı gereği sarı/altın ve lacivert YOK (yan yana da kullanılmaz). Temalı (tek renk) simge yalnız alfa kullanır.",
+    "colors": {
+      "#021F23": "oyun alanı iç gölge",
+      "#032B2E": "tahta gölgesi",
+      "#07363B": "oyun alanı üst",
+      "#0A5559": "zemin ışınsal koyu",
+      "#0D4A4F": "oyun alanı orta",
+      "#128079": "turkuaz ok koyu",
+      "#14676A": "oyun alanı alt",
+      "#1FA29A": "zemin ışınsal orta",
+      "#22252B": "göz bebeği (mürekkep)",
+      "#35C9B6": "turkuaz ok",
+      "#3FB0A8": "hücre noktası",
+      "#5A1410": "ağız",
+      "#5BE3D0": "zemin ışınsal açık",
+      "#6E2313": "maskot koyu kenar",
+      "#7E1E4C": "pembe ok koyu",
+      "#7E6A4F": "tahta kenar çizgisi",
+      "#9C8566": "tahta yan koyu",
+      "#9FF3E2": "turkuaz ok parlak / konfeti",
+      "#B8442A": "maskot gövde koyu",
+      "#BDA98A": "krem ok koyu",
+      "#C93C78": "pembe ok",
+      "#CDB999": "tahta yan açık",
+      "#D9C9AE": "tahta çentiği",
+      "#EBDFCB": "tahta üst koyu",
+      "#F0703A": "maskot mercan",
+      "#F08BB4": "pembe ok parlak",
+      "#F6EEDF": "krem ok",
+      "#FF5A6E": "yanak",
+      "#FF8E8E": "dil",
+      "#FFA574": "maskot parlak",
+      "#FFB58E": "konfeti şeftali",
+      "#FFFDF5": "konfeti krem / hareket çizgileri",
+      "#FFFEFA": "tahta üst açık",
+      "#FFFFFF": "beyaz parlama"
+    }
+  }
 }

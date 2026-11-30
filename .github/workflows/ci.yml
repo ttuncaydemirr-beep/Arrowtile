@@ -31,6 +31,7 @@ jobs:
       - run: node tools/flutter/check-arb.js
       - run: node tools/gen-tokens.js --check
       - run: node tools/contrast.js
+      - run: node tools/check-icon-colors.js
 
   flutter:
     name: Flutter analiz, test ve deneme APK
