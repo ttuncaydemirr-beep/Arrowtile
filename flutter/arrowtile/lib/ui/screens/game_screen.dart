@@ -1207,7 +1207,8 @@ class _GameScreenState extends State<GameScreen> with TickerProviderStateMixin, 
                     child: CustomPaint(painter: BoardPainter(model, _repaint), size: Size.infinite),
                   ),
                 ),
-                if (lv.diff != null)
+                // 1.3.0 (küçük görsel düzeltmeler): öğretici/ipucu kutusu açıkken zorluk rozeti gizli (kutunun üstünden 2 px taşıyordu)
+                if (lv.diff != null && bubble == null)
                   Positioned(top: 6, left: 0, right: 0, child: IgnorePointer(child: Center(child: TierBadge(lv.diff!)))),
                 if (tut != null && target >= 0) _hand(target),
                 if (bubble != null) _bubble(bubble, loc, pal),
