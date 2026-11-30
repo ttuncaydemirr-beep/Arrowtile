@@ -168,6 +168,12 @@ class SettingsScreen extends StatelessWidget {
                   app.toast(loc.settingsResetDone);
                 }, yesLabel: loc.settingsReset, danger: true);
               }),
+              const SizedBox(height: 14),
+              // 1.3.0 (çıkış düzenlemesi): Ayarlar'ın en altında, onaylı çıkış (ana menüde görünür çıkış düğmesi yok — sahip kararı)
+              AppButton(loc.settingsExit,
+                  key: const ValueKey<String>('settings-exit'),
+                  icon: Icons.logout,
+                  onTap: () => unawaited(confirmExit(context))),
               Padding(
                 padding: const EdgeInsets.fromLTRB(8, 14, 8, 4),
                 child: Text(loc.settingsPrivacy, textAlign: TextAlign.center, style: TextStyle(color: pal.inkSoftC, fontSize: 14)),

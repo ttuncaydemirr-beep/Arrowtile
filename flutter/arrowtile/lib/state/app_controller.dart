@@ -7,7 +7,7 @@ import 'dart:math' as math;
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter/widgets.dart' show GlobalKey, NavigatorState;
-import 'package:flutter/services.dart' show rootBundle;
+import 'package:flutter/services.dart' show SystemNavigator, rootBundle;
 
 import '../config/ads_config.dart';
 import '../core/ads_rules.dart';
@@ -205,6 +205,23 @@ class AppController extends ChangeNotifier {
   // ------------------------------------------------------------------ kayıt
   void persist() {
     store.save(save);
+  }
+
+  /// 1.3.0 (çıkış düzenlemesi): uygulamayı kapatan çağrı; testler sahte bir işlevle değiştirir.
+  @visibleForTesting
+  Future<void> Function() systemExit = () => SystemNavigator.pop();
+  bool _exiting = false;
+
+  /// Oyundan çık: önce kayıt diske yazılır (beklenir), sonra uygulama kapanır. Reklam gösterilmez, hiçbir reklam çağrısı yapılmaz.
+  Future<void> exitApp() async {
+    if (_exiting) return;
+    _exiting = true;
+    try {
+      await store.saveNow(save);
+      await systemExit();
+    } finally {
+      _exiting = false;
+    }
   }
 
   /// Kaydet + arayüzü yenile.

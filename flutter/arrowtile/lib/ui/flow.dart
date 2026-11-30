@@ -3,6 +3,7 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 
+import '../core/daily.dart' as daily;
 import '../core/models.dart';
 import '../core/save_data.dart' show kMaxLevel;
 import '../l10n/app_localizations.dart';
@@ -105,4 +106,38 @@ Future<void> startDaily(BuildContext context) async {
   nav.pop();
   if (lv == null) return;
   unawaited(nav.push(fadeRoute<void>(GameScreen(level: lv))));
+}
+
+/// 1.3.0 (çıkış düzenlemesi, sahip kararı 29 Kasım): "Oyundan çıkılsın mı?" onay penceresi + günlük bulmaca hatırlatması.
+/// Ana menüde geri hareketi ve Ayarlar'daki "Oyundan çık" satırı bunu açar. Onaylanırsa kayıt diske yazılana kadar beklenir, sonra
+/// uygulama kapanır. Çıkışta reklam YOK. Bu ekranın üstünde başka bir pencere varsa (ör. çıkış penceresi zaten açık) açılmaz.
+Future<void> confirmExit(BuildContext context) async {
+  if (!(ModalRoute.of(context)?.isCurrent ?? true)) return;
+  final AppController app = AppScope.of(context);
+  final AppLocalizations loc = locOf(context);
+  final bool doneToday = daily.streakInfo(app.save.dp, app.today()).doneToday;
+  await showSheet<void>(
+    context,
+    builder: (BuildContext ctx) {
+      return Column(
+        mainAxisSize: MainAxisSize.min,
+        children: <Widget>[
+          sheetTitle(ctx, loc.exitTitle),
+          sheetText(ctx, doneToday ? loc.exitDailyTomorrow : loc.exitDailyToday),
+          actionsRow(<Widget>[
+            AppButton(loc.commonCancel, key: const ValueKey<String>('exit-cancel'), onTap: () => Navigator.of(ctx).pop()),
+            AppButton(
+              loc.exitYes,
+              key: const ValueKey<String>('exit-yes'),
+              kind: BtnKind.danger,
+              onTap: () {
+                Navigator.of(ctx).pop();
+                unawaited(app.exitApp());
+              },
+            ),
+          ]),
+        ],
+      );
+    },
+  );
 }
