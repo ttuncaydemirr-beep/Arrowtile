@@ -33,7 +33,11 @@ class MenuScreen extends StatelessWidget {
     if (app.save.unlocked > app.prebuilt.length) app.prefetchNext(app.save.unlocked - 1);
 
     return PopScope(
-      canPop: true, // ana menüde geri tuşu uygulamadan çıkar
+      // 1.3.0 (çıkış düzenlemesi): ana menüde geri hareketi uygulamayı hemen kapatmaz, önce onay penceresi açar
+      canPop: false,
+      onPopInvokedWithResult: (bool didPop, Object? result) {
+        if (!didPop) unawaited(confirmExit(context));
+      },
       child: ScreenScaffold(
         child: Column(children: <Widget>[
           // 1.2.1 (docs/27 §A2): Ayarlar üst çubukta (dişli simgesi, erişilebilir etiket "Ayarlar" 4 dilde); alttaki düğme kalktı →

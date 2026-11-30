@@ -57,6 +57,16 @@ class SaveStore {
     } catch (_) {}
   }
 
+  /// 1.3.0 (çıkış düzenlemesi): [save] ile aynı yazım, ama diske yazılana kadar beklenir (uygulamayı kapatmadan önce).
+  Future<void> saveNow(SaveData s) async {
+    final SharedPreferences? p = _prefs;
+    if (p == null) return;
+    try {
+      await p.setString(key, jsonEncode(s.toJson()));
+      await p.setString(langKey, s.lang);
+    } catch (_) {}
+  }
+
   /// Kayıtlı kovayı döndürür; yoksa/bozuksa [rng] ile 0..99 üretir ve yazar. Kalıcılık yoksa her açılışta yeni kova (oyun etkilenmez).
   int bannerBucket([math.Random? rng]) {
     try {
