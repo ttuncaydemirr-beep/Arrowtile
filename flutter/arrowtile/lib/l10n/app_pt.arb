@@ -236,5 +236,10 @@
   "dpTrophyWon": "Você ganhou o troféu de hoje!",
   "dpLevel": "Diário · {v}",
   "calWeekdays": "Seg,Ter,Qua,Qui,Sex,Sáb,Dom",
-  "calMonths": "Janeiro,Fevereiro,Março,Abril,Maio,Junho,Julho,Agosto,Setembro,Outubro,Novembro,Dezembro"
+  "calMonths": "Janeiro,Fevereiro,Março,Abril,Maio,Junho,Julho,Agosto,Setembro,Outubro,Novembro,Dezembro",
+  "settingsExit": "Sair do jogo",
+  "exitTitle": "Sair do jogo?",
+  "exitDailyToday": "O desafio diário de hoje ainda está esperando por você.",
+  "exitDailyTomorrow": "Amanhã um novo desafio diário espera por você.",
+  "exitYes": "Sair"
 }

@@ -236,5 +236,10 @@
   "dpTrophyWon": "Kamu dapat trofi hari ini!",
   "dpLevel": "Harian · {v}",
   "calWeekdays": "Sen,Sel,Rab,Kam,Jum,Sab,Min",
-  "calMonths": "Januari,Februari,Maret,April,Mei,Juni,Juli,Agustus,September,Oktober,November,Desember"
+  "calMonths": "Januari,Februari,Maret,April,Mei,Juni,Juli,Agustus,September,Oktober,November,Desember",
+  "settingsExit": "Keluar dari game",
+  "exitTitle": "Keluar dari game?",
+  "exitDailyToday": "Teka-teki harian hari ini masih menunggumu.",
+  "exitDailyTomorrow": "Besok ada teka-teki harian baru untukmu.",
+  "exitYes": "Keluar"
 }

@@ -236,5 +236,10 @@
   "dpTrophyWon": "¡Has ganado el trofeo de hoy!",
   "dpLevel": "Diario · {v}",
   "calWeekdays": "Lun,Mar,Mié,Jue,Vie,Sáb,Dom",
-  "calMonths": "Enero,Febrero,Marzo,Abril,Mayo,Junio,Julio,Agosto,Septiembre,Octubre,Noviembre,Diciembre"
+  "calMonths": "Enero,Febrero,Marzo,Abril,Mayo,Junio,Julio,Agosto,Septiembre,Octubre,Noviembre,Diciembre",
+  "settingsExit": "Salir del juego",
+  "exitTitle": "¿Salir del juego?",
+  "exitDailyToday": "El puzle diario de hoy todavía te espera.",
+  "exitDailyTomorrow": "Mañana te espera un nuevo puzle diario.",
+  "exitYes": "Salir"
 }
