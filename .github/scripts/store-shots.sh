@@ -59,7 +59,7 @@ for L in ${SHOT_LANGS:-tr en de ar es pt ru id}; do
   adb logcat -c
   # 01 menü, 04 harita, 05 takvim, 06 günlük tahta — sıradaki seviye 63
   seed $L 63
-  wait_for "$RX_C63" 90 || { log "HATA[$L]: menü/örnek kayıt yok"; FAILS=$((FAILS+1)); continue; }
+  wait_for "$RX_C63" 90 || { log "[$L] menü gelmedi, bir kez daha başlatılıyor"; seed $L 63; wait_for "$RX_C63" 120; } || { log "HATA[$L]: menü/örnek kayıt yok"; $UI texts "$W/c.xml" | head -10; FAILS=$((FAILS+1)); continue; }
   shot $L 01-menu.png 4
   if tap "$RX_MAP" && wait_for "$RX_MAPT" 20; then shot $L 04-harita.png 3; else log "HATA[$L]: harita"; FAILS=$((FAILS+1)); fi
   adb shell input keyevent KEYCODE_BACK; wait_for "$RX_C63" 15
