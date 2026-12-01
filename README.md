@@ -7,7 +7,7 @@ Süre sınırı olmayan, internetsiz oynanan ok bulmacası. Oklara dokun, yolu a
 - 4 dil: Türkçe, English, Deutsch, العربية (sağdan sola)
 - Reklam: seviye sonunda geçiş reklamı (en erken 3 seviyede bir, ilk 12 seviye reklamsız) + yalnızca Ana menü ve Harita'da banner + tek seferlik "reklamları kaldır"
 
-Destek: nilkaren.tuncay.demir@gmail.com
+Destek: destek@demirgamesstudio.com
 
 ## Klasörler
 

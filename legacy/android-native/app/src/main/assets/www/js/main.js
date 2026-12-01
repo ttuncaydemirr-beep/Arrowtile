@@ -7,7 +7,7 @@
   'use strict';
 
   var VERSION = '1.0.0'; // Google Play versionName ile aynı (android/app/build.gradle.kts)
-  var SUPPORT_EMAIL = 'nilkaren.tuncay.demir@gmail.com';
+  var SUPPORT_EMAIL = 'destek@demirgamesstudio.com';
   var LEVELS = window.LEVELS || [];
   var I18N = window.I18N || {};
   var T = window.THEME, SFX = window.SFX, E = window.OkEngine, Store = window.Store;
