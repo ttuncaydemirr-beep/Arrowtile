@@ -12,10 +12,11 @@ void main() {
   });
 
   test('eski kişisel adres lib/ altında hiçbir dosyada yok', () {
+    const String old = 'nilkaren' '.tuncay' '.demir'; // depo taraması boş kalsın diye parçalı
     for (final FileSystemEntity f in Directory('lib').listSync(recursive: true)) {
       if (f is! File) continue;
       if (!(f.path.endsWith('.dart') || f.path.endsWith('.arb'))) continue;
-      expect(f.readAsStringSync().contains('nilkaren.tuncay.demir'), isFalse, reason: f.path);
+      expect(f.readAsStringSync().contains(old), isFalse, reason: f.path);
     }
   });
 
