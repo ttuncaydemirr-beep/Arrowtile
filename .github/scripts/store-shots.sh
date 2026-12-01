@@ -48,15 +48,15 @@ PY
   tap "$RX_MAP"; wait_for "$RX_MAPT" 20
   if find_node "$RX_L5" down && tap "$RX_L5" && wait_for "$RX_PAUSE" 30; then shot $L 02-kolay-seviye.png 6; else log "HATA[$L]: seviye 5"; FAILS=$((FAILS+1)); fi
   # 03 aşırı zor seviye 60
-  tap "$RX_PAUSE"; sleep 1; tap "$RX_TOMAP"; wait_for "$RX_MAPT" 20
+  tap "$RX_PAUSE"; wait_for "$RX_TOMAP" 10; sleep 0.5; tap "$RX_TOMAP" || { adb shell input keyevent KEYCODE_BACK; sleep 1; tap "$RX_TOMAP"; }; wait_for "$RX_MAPT" 20
   if find_node "$RX_L60" up && tap "$RX_L60" && wait_for "$RX_PAUSE" 30; then shot $L 03-asiri-zor-seviye.png 8; else log "HATA[$L]: seviye 60"; FAILS=$((FAILS+1)); fi
   # 04 harita (açılışta sıradaki seviye 63'e kayar)
-  tap "$RX_PAUSE"; sleep 1; tap "$RX_TOMAP"; sleep 1; adb shell input keyevent KEYCODE_BACK; wait_for "$RX_CONT" 15
+  tap "$RX_PAUSE"; wait_for "$RX_TOMAP" 10; sleep 0.5; tap "$RX_TOMAP" || { adb shell input keyevent KEYCODE_BACK; sleep 1; tap "$RX_TOMAP"; }; sleep 1; adb shell input keyevent KEYCODE_BACK; wait_for "$RX_CONT" 15
   tap "$RX_MAP"; wait_for "$RX_MAPT" 20 && shot $L 04-harita.png 3
   adb shell input keyevent KEYCODE_BACK; wait_for "$RX_CONT" 15
   # 05 günlük bulmaca takvimi, 06 günlük tahta
-  if tap "$RX_DP" && wait_for "$RX_DPPLAY" 15; then shot $L 05-gunluk-bulmaca.png 2; else log "HATA[$L]: takvim"; FAILS=$((FAILS+1)); fi
-  if tap "$RX_DPPLAY" && wait_for "$RX_PAUSE" 30; then shot $L 06-gunluk-tahta.png 6; else log "HATA[$L]: günlük tahta"; FAILS=$((FAILS+1)); fi
+  sleep 1; if tap "$RX_DP" && wait_for "$RX_DPPLAY" 15; then shot $L 05-gunluk-bulmaca.png 2; else log "HATA[$L]: takvim"; FAILS=$((FAILS+1)); fi
+  sleep 1; if tap "$RX_DPPLAY" && wait_for "$RX_PAUSE" 30; then shot $L 06-gunluk-tahta.png 6; else log "HATA[$L]: günlük tahta"; FAILS=$((FAILS+1)); fi
   adb logcat -d | grep -o "SHOTMODE-PRESOLVE: [^\"]*" | sed "s/^/SHOT: [$L] /" | head -8
 done
 adb shell am broadcast -a com.android.systemui.demo -e command exit >/dev/null
