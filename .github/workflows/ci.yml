@@ -62,6 +62,15 @@ jobs:
       # gerçek deneme için Play dahili test kanalı kullanılır.
       - run: flutter build apk --release
       - run: cp build/app/outputs/flutter-apk/app-release.apk Arrowtile-deneme.apk
+      # 1.3.0: mağaza ekran görüntüsü ayarı (SHOT_PRESOLVE, lib/config/shot_config.dart) yayın derlemesinde derleme sırasında atılmalı
+      - name: Yayın APK'sında ekran görüntüsü ayarı yok
+        run: |
+          unzip -p build/app/outputs/flutter-apk/app-release.apk lib/arm64-v8a/libapp.so > "$RUNNER_TEMP/libapp.so"
+          test -s "$RUNNER_TEMP/libapp.so"
+          # yöntem denetimi: yayında kesin bulunan bir metin bulunabilmeli
+          grep -a -q "arrowtile.save.v1" "$RUNNER_TEMP/libapp.so" || { echo "::error::Denetim metni bulunamadı (yöntem çalışmıyor)"; exit 1; }
+          if grep -a -q "SHOTMODE-PRESOLVE" "$RUNNER_TEMP/libapp.so"; then echo "::error::SHOT_PRESOLVE kodu yayın derlemesinde duruyor"; exit 1; fi
+          echo "GEÇTİ: SHOT_PRESOLVE kodu yayın derlemesinde yok"
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         continue-on-error: true # 1.2.1: artifact depolama kotası dolunca yalnızca yükleme düşmesin (docs/27 §D)
         with:

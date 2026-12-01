@@ -21,6 +21,7 @@ import 'package:flutter/scheduler.dart';
 import 'package:flutter/services.dart' show HardwareKeyboard;
 
 import '../../config/ads_config.dart';
+import '../../config/shot_config.dart';
 import '../../core/daily.dart' as dl;
 import '../../core/diag.dart';
 import '../../core/economy.dart' as eco;
@@ -168,7 +169,11 @@ class _GameScreenState extends State<GameScreen> with TickerProviderStateMixin, 
     // v1.3: ilk kıvrımlı ok (seviye 4) tek cümlelik baloncukla tanıtılır; bir kez
     if (tut == null && !lv.isDaily && !app.hasTip('curve_tip') && lv.arrows.any(isCurved)) curveTip = true;
     _beginAttempt();
-    if (AdsConfig.autoPlayOn && !lv.isDaily) _startAutoPlay();
+    if (AdsConfig.autoPlayOn && !lv.isDaily) {
+      _startAutoPlay();
+    } else if (kShotPresolve) {
+      _shotPresolve(); // yalnız debug + SHOT_PRESOLVE (shot_config.dart); yayında derleyici bu satırı atar
+    }
     // oyun ekranı açılınca ödüllü reklam önceden yüklenir (docs/15 §4); hazırsa/yükleniyorsa yenisi başlatılmaz
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (mounted) app.mon.preloadRewarded();
@@ -190,6 +195,31 @@ class _GameScreenState extends State<GameScreen> with TickerProviderStateMixin, 
       if (_lastSize == Size.zero || _locked || _modalOpen || g.isWon || g.isDead) return;
       final int i = g.hint();
       if (i >= 0) _tapArrow(i);
+    });
+  }
+
+  /// 1.3.0 mağaza ekran görüntüsü (yalnız debug, [kShotPresolve]): okların ~[kShotPresolvePct] yüzdesini ipucu sırasıyla alır, sonra durur.
+  void _shotPresolve() {
+    final int target = (lv.arrows.length * kShotPresolvePct / 100).round();
+    int done = 0;
+    debugPrint('SHOTMODE-PRESOLVE: level ${lv.id} target $target');
+    _autoTimer = Timer.periodic(const Duration(milliseconds: 90), (Timer t) {
+      if (!mounted) {
+        t.cancel();
+        return;
+      }
+      if (_lastSize == Size.zero || _locked || _modalOpen) return;
+      if (done >= target || g.isWon || g.isDead) {
+        t.cancel();
+        debugPrint('SHOTMODE-PRESOLVE: done $done/${lv.arrows.length}');
+        return;
+      }
+      final int i = g.hint();
+      if (i < 0) {
+        t.cancel();
+        return;
+      }
+      if (_tapArrow(i) != null) done++;
     });
   }
 
