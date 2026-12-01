@@ -99,7 +99,8 @@ class AppController extends ChangeNotifier {
 
   static String detectLang() {
     try {
-      final String l = PlatformDispatcher.instance.locale.languageCode.toLowerCase();
+      String l = PlatformDispatcher.instance.locale.languageCode.toLowerCase();
+      if (l == 'in') l = 'id'; // 1.3.0: eski Android, Endonezceyi eski ISO kodu "in" ile bildirir
       return kLangs.contains(l) ? l : 'en';
     } catch (_) {
       return 'en';

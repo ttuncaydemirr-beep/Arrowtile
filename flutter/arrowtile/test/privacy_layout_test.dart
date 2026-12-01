@@ -17,10 +17,15 @@ const Map<String, String> _consent = <String, String>{
   'en': 'ads start after you make your choice in the consent form',
   'de': 'Werbung startet, nachdem du im Einwilligungsformular deine Wahl getroffen hast',
   'ar': 'أما الإعلانات فتبدأ بعد أن تحدد اختيارك في نموذج الموافقة',
+  // 1.3.0 (Sohbet çevirileri)
+  'es': 'los anuncios empiezan después de que elijas en el formulario de consentimiento',
+  'pt': 'os anúncios começam depois que você faz sua escolha no formulário de consentimento',
+  'ru': 'реклама появляется после того, как ты сделаешь выбор в форме согласия',
+  'id': 'iklan baru muncul setelah kamu memilih di formulir persetujuan',
 };
 
 void main() {
-  test('ARB: yeni onay cümlesi 4 dilde var, eski "yalnızca onay verirsen başlar" (reklamlar dahil) ifadesi yok', () {
+  test('ARB: yeni onay cümlesi tüm dillerde var, eski "yalnızca onay verirsen başlar" (reklamlar dahil) ifadesi yok', () {
     for (final String lang in _consent.keys) {
       final String an = lookupAppLocalizations(Locale(lang)).privacyPAnalytics;
       expect(an, contains(_consent[lang]!), reason: lang);
@@ -29,7 +34,7 @@ void main() {
     expect(lookupAppLocalizations(const Locale('en')).privacyPAnalytics, isNot(contains('Analytics and ads wait')));
   });
 
-  for (final String lang in <String>['de', 'ar', 'tr', 'en']) {
+  for (final String lang in <String>['de', 'ar', 'tr', 'en', 'es', 'pt', 'ru', 'id']) { // 1.3.0: 8 dil
     for (final Size size in <Size>[const Size(320, 568), const Size(360, 640)]) {
       testWidgets('gizlilik ekranı $lang ${size.width.toInt()}x${size.height.toInt()} yazı 1.3×: taşma yok, onay cümlesi görünür',
           (WidgetTester t) async {

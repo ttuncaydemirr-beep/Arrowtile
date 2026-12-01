@@ -5,6 +5,7 @@
 //  - pencere 4 dilde dar ekranda büyük yazıyla taşmaz.
 import 'dart:convert';
 
+import 'package:arrowtile/core/save_data.dart' show kLangs;
 import 'package:arrowtile/l10n/app_localizations.dart';
 import 'package:arrowtile/services/save_store.dart';
 import 'package:arrowtile/state/app_controller.dart';
@@ -112,6 +113,8 @@ void main() {
     final AppLocalizations en = lookupAppLocalizations(const Locale('en'));
     final Finder row = find.byKey(const ValueKey<String>('settings-exit'));
     await t.scrollUntilVisible(row, 300, scrollable: find.byType(Scrollable).first);
+    await t.ensureVisible(row); // 1.3.0: dil seçici 4 satır → sayfa uzadı; satırı tam görünür yap
+    await t.pump(const Duration(milliseconds: 300));
     expect(find.text(en.settingsExit), findsOneWidget);
     // "İlerlemeyi sıfırla"dan sonra (en altta)
     expect(t.getTopLeft(row).dy, greaterThan(t.getTopLeft(find.text(en.settingsReset)).dy));
@@ -134,7 +137,7 @@ void main() {
     await _done(t);
   });
 
-  for (final String lang in <String>['tr', 'en', 'de', 'ar']) {
+  for (final String lang in kLangs /* 1.3.0: 8 dil */) {
     for (final Size sz in <Size>[const Size(320, 568), const Size(360, 640)]) {
       testWidgets('çıkış penceresi $lang ${sz.width.toInt()}x${sz.height.toInt()} yazı 1.3×: taşma yok', (WidgetTester t) async {
         final List<String> overflow = <String>[];

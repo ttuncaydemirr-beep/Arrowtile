@@ -2,6 +2,7 @@
 //  (a) öğretici kutusu açıkken zorluk rozeti (TierBadge) gizli — kutu rozetin 2 px altından başladığından üstünden taşıyordu;
 //      öğretici bitince / öğreticisiz seviyede rozet görünür.
 //  (b) harita başlığı her dilde TEK satır; sığmazsa orantılı küçülür, kesilmez.
+import 'package:arrowtile/core/save_data.dart' show kLangs;
 import 'package:arrowtile/ui/board_painter.dart';
 import 'package:arrowtile/l10n/app_localizations.dart';
 import 'package:arrowtile/state/app_controller.dart';
@@ -84,7 +85,7 @@ void main() {
     await _end(t);
   });
 
-  for (final String lang in <String>['tr', 'en', 'de', 'ar']) {
+  for (final String lang in kLangs /* 1.3.0: 8 dil */) {
     for (final Size sz in <Size>[const Size(320, 568), const Size(360, 640), const Size(412, 915)]) {
       testWidgets('(b) harita başlığı $lang ${sz.width.toInt()}x${sz.height.toInt()} yazı 1.3×: tek satır, kesilmez', (WidgetTester t) async {
         final AppController app = await _boot(t, lang, size: sz, scale: 1.3);

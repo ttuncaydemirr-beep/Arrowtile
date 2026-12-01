@@ -107,7 +107,7 @@ class SettingsScreen extends StatelessWidget {
                 Padding(
                   padding: const EdgeInsets.fromLTRB(0, 10, 0, 12),
                   child: Column(children: <Widget>[
-                    for (int r = 0; r < 2; r++) ...<Widget>[
+                    for (int r = 0; r < kLangs.length ~/ 2; r++) ...<Widget>[ // 1.3.0: 8 dil → 4 satır × 2
                       if (r > 0) const SizedBox(height: 8),
                       Row(children: <Widget>[
                         for (int c = 0; c < 2; c++) ...<Widget>[

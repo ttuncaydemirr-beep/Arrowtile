@@ -17,8 +17,24 @@
     "description": "lang.de"
   },
   "langAr": "العربية",
+  "langEs": "Español",
+  "langPt": "Português",
+  "langRu": "Русский",
+  "langId": "Bahasa Indonesia",
   "@langAr": {
     "description": "lang.ar"
+  },
+  "@langEs": {
+    "description": "lang.es"
+  },
+  "@langPt": {
+    "description": "lang.pt"
+  },
+  "@langRu": {
+    "description": "lang.ru"
+  },
+  "@langId": {
+    "description": "lang.id"
   },
   "commonOk": "Tamam",
   "@commonOk": {

@@ -240,5 +240,9 @@
  "exitTitle": "exit.title",
  "exitDailyToday": "exit.daily_today",
  "exitDailyTomorrow": "exit.daily_tomorrow",
- "exitYes": "exit.yes"
+ "exitYes": "exit.yes",
+ "langEs": "lang.es",
+ "langPt": "lang.pt",
+ "langRu": "lang.ru",
+ "langId": "lang.id"
 }

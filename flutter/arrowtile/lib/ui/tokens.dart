@@ -6,6 +6,9 @@ import 'package:flutter/material.dart';
 
 /// 1.2.0 (docs/24 §7.4): uygulama yazı tipi ailesi (pubspec.yaml fonts). Sistem yazı tipleri yalnızca yedek.
 const String kAppFont = 'ReadexPro';
+/// 1.3.0: Readex Pro'da Kiril harf yok → Rusça için yedek yazı tipi Onest (OFL 1.1; yalnız Kiril alt kümesi, 400/500/600/700).
+/// Latin/Arapça yine Readex Pro; Flutter yalnızca Readex'te olmayan harfler için yedeğe düşer.
+const List<String> kAppFontFallback = <String>['OnestCyrillic'];
 
 /// 0xRRGGBB + alfa (0..1) → Color.
 Color rgba(int rgb, [double alpha = 1]) {
