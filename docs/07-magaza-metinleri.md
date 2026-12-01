@@ -23,7 +23,7 @@ Oyun terimleri: 1.3.0 oyun içi çevirilerinde bu metinlerdeki adlar kullanılac
 
 - Geliştirici adı: **Demir Games Studio**. Kategori: Oyun › Bulmaca. Hedef kitle 13+.
 - "Reklam içerir": Evet. "Uygulama içi satın alma": Evet (`remove_ads`).
-- Gizlilik politikası: https://ttuncaydemirr-beep.github.io/privacy/arrowtile/ — Destek: nilkaren.tuncay.demir@gmail.com
+- Gizlilik politikası: https://ttuncaydemirr-beep.github.io/privacy/arrowtile/ — Destek: destek@demirgamesstudio.com
 - 1.3.0'da eklenecek Play dilleri: es-419 ve es-ES (aynı metin), pt-BR, ru-RU, id. Ekran görüntüleri bu dillerde 1.3.0 oyun çevirisinden sonra üretilir (Sohbet).
 
 ## Türkçe (tr-TR)
@@ -59,7 +59,7 @@ NEDEN ARROWTILE?
 ADİL OYUN
 Seviye aralarındaki reklamlar en erken üç seviyede bir ve en az üç dakika arayla gelir. İlk 12 seviye tamamen reklamsızdır; seviye ortasında asla reklam yoktur. İstersen reklamları tek seferlik bir satın alımla kalıcı olarak kaldırabilirsin. Ödüllü reklamlar her zaman isteğe bağlıdır.
 
-Soruların ve önerilerin için: nilkaren.tuncay.demir@gmail.com
+Soruların ve önerilerin için: destek@demirgamesstudio.com
 ```
 
 ## English (en-US)
@@ -95,7 +95,7 @@ WHAT’S INSIDE
 FAIR PLAY
 Ads between levels appear at most once every three levels and at least three minutes apart. The first 12 levels are completely ad-free, and there are never ads in the middle of a level. If you like, remove ads for good with a one-time purchase. Rewarded ads are always optional.
 
-Questions or ideas? nilkaren.tuncay.demir@gmail.com
+Questions or ideas? destek@demirgamesstudio.com
 ```
 
 ## Deutsch (de-DE)
@@ -131,7 +131,7 @@ DAS ERWARTET DICH
 FAIR GESPIELT
 Werbung zwischen den Levels erscheint höchstens alle drei Level und mit mindestens drei Minuten Abstand. Die ersten 12 Level sind komplett werbefrei, und mitten im Level gibt es nie Werbung. Wenn du möchtest, entfernst du die Werbung dauerhaft mit einem einmaligen Kauf. Belohnungswerbung ist immer freiwillig.
 
-Fragen oder Ideen? nilkaren.tuncay.demir@gmail.com
+Fragen oder Ideen? destek@demirgamesstudio.com
 ```
 
 ## العربية (ar)
@@ -167,7 +167,7 @@ Arrowtile لغز أسهم هادئ وذكي. المس سهمًا فينزلق ف
 لعب عادل
 تظهر الإعلانات بين المستويات مرة كل ثلاثة مستويات على الأكثر، وبفاصل ثلاث دقائق على الأقل. أول 12 مستوى خالية تمامًا من الإعلانات، ولا تظهر الإعلانات أبدًا في منتصف المستوى. يمكنك إزالة الإعلانات نهائيًا بشراء لمرة واحدة. الإعلانات بمكافأة اختيارية دائمًا.
 
-لديك سؤال أو اقتراح؟ nilkaren.tuncay.demir@gmail.com
+لديك سؤال أو اقتراح؟ destek@demirgamesstudio.com
 ```
 
 ## Español (es-419 + es-ES)
@@ -203,7 +203,7 @@ QUÉ INCLUYE
 JUEGO LIMPIO
 Los anuncios entre niveles aparecen como mínimo cada tres niveles y con al menos tres minutos de diferencia. Los primeros 12 niveles no tienen ningún anuncio; nunca hay anuncios en mitad de un nivel. Si quieres, puedes quitar los anuncios para siempre con una compra única. Los anuncios con recompensa siempre son opcionales.
 
-Para preguntas y sugerencias: nilkaren.tuncay.demir@gmail.com
+Para preguntas y sugerencias: destek@demirgamesstudio.com
 ```
 
 ## Português (pt-BR)
@@ -239,7 +239,7 @@ O QUE VEM NO JOGO
 JOGO LIMPO
 Os anúncios entre as fases aparecem no mínimo a cada três fases e com pelo menos três minutos de intervalo. As primeiras 12 fases não têm nenhum anúncio; nunca há anúncios no meio de uma fase. Se quiser, você pode remover os anúncios para sempre com uma compra única. Os anúncios premiados são sempre opcionais.
 
-Dúvidas e sugestões: nilkaren.tuncay.demir@gmail.com
+Dúvidas e sugestões: destek@demirgamesstudio.com
 ```
 
 ## Русский (ru-RU)
@@ -275,7 +275,7 @@ Arrowtile — спокойная и хитрая головоломка со с�
 ЧЕСТНАЯ ИГРА
 Реклама между уровнями появляется не чаще чем раз в три уровня и с интервалом не менее трёх минут. Первые 12 уровней полностью без рекламы; в середине уровня рекламы не бывает никогда. Если хочешь, можно навсегда отключить рекламу разовой покупкой. Реклама с вознаграждением всегда необязательна.
 
-Вопросы и предложения: nilkaren.tuncay.demir@gmail.com
+Вопросы и предложения: destek@demirgamesstudio.com
 ```
 
 ## Bahasa Indonesia (id)
@@ -311,5 +311,5 @@ ISI GAME
 BERMAIN ADIL
 Iklan di antara level muncul paling cepat setiap tiga level dan berjarak minimal tiga menit. 12 level pertama sepenuhnya bebas iklan; tidak pernah ada iklan di tengah level. Jika mau, kamu bisa menghapus iklan selamanya dengan sekali pembelian. Iklan berhadiah selalu opsional.
 
-Pertanyaan dan saran: nilkaren.tuncay.demir@gmail.com
+Pertanyaan dan saran: destek@demirgamesstudio.com
 ```
