@@ -16,22 +16,16 @@ find_node() { # $1 regex; harita sanal listesinde düğüm görünene dek kaydı
     for i in $(seq 1 45); do dump; if $UI has "$W/c.xml" "$1"; then sleep 0.5; return 0; fi
       if [ "$dir" = down ]; then adb shell input swipe 540 1500 540 700 250; else adb shell input swipe 540 700 540 1500 250; fi; sleep 0.4; done
   done; return 1; }
-adb shell wm size 1080x1920; adb shell wm density 480; sleep 3
-adb shell settings put global sysui_demo_allowed 1
-for c in "enter" "clock -e hhmm 1200" "battery -e level 100 -e plugged false" "network -e wifi show -e level 4 -e fully true -e mobile hide -e airplane hide" "notifications -e visible false" "status -e volume hide -e bluetooth hide -e location hide -e alarm hide"; do
-  set -- $c; cmd=$1; shift; adb shell am broadcast -a com.android.systemui.demo -e command $cmd "$@" >/dev/null; done
-for L in tr en de ar es pt ru id; do
-  RX_CONT=$(rx $L menuContinue); RX_MAP=$(rx $L menuMap); RX_PAUSE=$(rx $L gamePause); RX_TOMAP=$(rx $L gameToMap)
-  RX_L5=$(rx $L mapLevel 5 pre); RX_L60=$(rx $L mapLevel 60 pre); RX_MAPT=$(rx $L mapTitle); RX_DP=$(rx $L dpMenu); RX_DPPLAY=$(rx $L dpPlay)
-  adb shell am force-stop $PKG; adb shell pm clear $PKG >/dev/null; adb shell cmd locale set-app-locales $PKG --locales "$L"
-  python3 - "$L" > "$W/prefs.xml" <<'PY'
+seed() { # $1 dil, $2 sıradaki seviye (unlocked): örnek kaydı yazıp uygulamayı başlatır
+  adb shell am force-stop $PKG; adb shell pm clear $PKG >/dev/null; adb shell cmd locale set-app-locales $PKG --locales "$1"
+  python3 - "$1" "$2" > "$W/prefs.xml" <<'PY'
 import datetime,json,sys
 from xml.sax.saxutils import escape
-lang=sys.argv[1]; today=datetime.date.today(); yday=today-datetime.timedelta(days=1)
-pat=[3,2,3,3,2,1,3,3,2,3]; stars={str(i):pat[i%10] for i in range(1,63)}
+lang=sys.argv[1]; unl=int(sys.argv[2]); today=datetime.date.today(); yday=today-datetime.timedelta(days=1)
+pat=[3,2,3,3,2,1,3,3,2,3]; stars={str(i):pat[i%10] for i in range(1,unl)}
 done={(today-datetime.timedelta(days=b)).isoformat():(3 if b%4 else 2) for b in range(1,41) if b not in (15,27)}
-s={'lang':lang,'sound':True,'vibration':True,'coins':860,'freeHints':2,'stars':stars,'unlocked':63,'themesOwned':['emaye','lokum','cini'],'theme':'emaye',
- 'daily':{'lastDate':yday.isoformat(),'streakDay':3},'tutorialDone':[1,2,3],'chapterBonus':[1,2,3],'cbv':20,
+s={'lang':lang,'sound':True,'vibration':True,'coins':860,'freeHints':2,'stars':stars,'unlocked':unl,'themesOwned':['emaye','lokum','cini'],'theme':'emaye',
+ 'daily':{'lastDate':yday.isoformat(),'streakDay':3},'tutorialDone':[1,2,3],'chapterBonus':[c for c in (1,2,3) if c*20 < unl],'cbv':20,
  'ads':{'since':0,'lastAt':0,'adFree':True,'test':False},'appearance':'light','relaxed':False,'aim':False,'tips':['curve_tip','aim_suggest','zoom_tip'],
  'dp':{'done':done,'streak':12,'best':12,'last':yday.isoformat(),'trophies':28}}
 print("<?xml version='1.0' encoding='utf-8' standalone='yes' ?>\n<map>\n"
@@ -40,23 +34,31 @@ print("<?xml version='1.0' encoding='utf-8' standalone='yes' ?>\n<map>\n"
 PY
   adb push "$W/prefs.xml" /data/local/tmp/prefs.xml >/dev/null
   adb shell "run-as $PKG sh -c 'mkdir -p shared_prefs && cp /data/local/tmp/prefs.xml shared_prefs/FlutterSharedPreferences.xml'"
-  adb logcat -c
   adb shell monkey -p $PKG -c android.intent.category.LAUNCHER 1 >/dev/null 2>&1
-  wait_for "$RX_CONT" 90 || { log "HATA[$L]: menü/örnek kayıt yok"; FAILS=$((FAILS+1)); continue; }
+}
+adb shell wm size 1080x1920; adb shell wm density 480; sleep 3
+adb shell settings put global sysui_demo_allowed 1
+for c in "enter" "clock -e hhmm 1200" "battery -e level 100 -e plugged false" "network -e wifi show -e level 4 -e fully true -e mobile hide -e airplane hide" "notifications -e visible false" "status -e volume hide -e bluetooth hide -e location hide -e alarm hide"; do
+  set -- $c; cmd=$1; shift; adb shell am broadcast -a com.android.systemui.demo -e command $cmd "$@" >/dev/null; done
+for L in tr en de ar es pt ru id; do
+  RX_CONT=$(rx $L menuContinue); RX_MAP=$(rx $L menuMap); RX_PAUSE=$(rx $L gamePause); RX_TOMAP=$(rx $L gameToMap)
+  RX_L5=$(rx $L mapLevel 5 pre); RX_L60=$(rx $L mapLevel 60 pre); RX_MAPT=$(rx $L mapTitle); RX_DP=$(rx $L dpMenu); RX_DPPLAY=$(rx $L dpPlay)
+  RX_C63=$(rx $L menuContinue 63); RX_C5=$(rx $L menuContinue 5); RX_C60=$(rx $L menuContinue 60)
+  adb logcat -c
+  # 01 menü, 04 harita, 05 takvim, 06 günlük tahta — sıradaki seviye 63
+  seed $L 63
+  wait_for "$RX_C63" 90 || { log "HATA[$L]: menü/örnek kayıt yok"; FAILS=$((FAILS+1)); continue; }
   shot $L 01-menu.png 4
-  # 02 kolay seviye 5 (yarım çözülmüş)
-  tap "$RX_MAP"; wait_for "$RX_MAPT" 20
-  if find_node "$RX_L5" down && tap "$RX_L5" && wait_for "$RX_PAUSE" 30; then shot $L 02-kolay-seviye.png 6; else log "HATA[$L]: seviye 5"; FAILS=$((FAILS+1)); fi
-  # 03 aşırı zor seviye 60
-  tap "$RX_PAUSE"; wait_for "$RX_TOMAP" 10; sleep 0.5; tap "$RX_TOMAP" || { adb shell input keyevent KEYCODE_BACK; sleep 1; tap "$RX_TOMAP"; }; wait_for "$RX_MAPT" 20
-  if find_node "$RX_L60" up && tap "$RX_L60" && wait_for "$RX_PAUSE" 30; then shot $L 03-asiri-zor-seviye.png 8; else log "HATA[$L]: seviye 60"; FAILS=$((FAILS+1)); fi
-  # 04 harita (açılışta sıradaki seviye 63'e kayar)
-  tap "$RX_PAUSE"; wait_for "$RX_TOMAP" 10; sleep 0.5; tap "$RX_TOMAP" || { adb shell input keyevent KEYCODE_BACK; sleep 1; tap "$RX_TOMAP"; }; sleep 1; adb shell input keyevent KEYCODE_BACK; wait_for "$RX_CONT" 15
-  tap "$RX_MAP"; wait_for "$RX_MAPT" 20 && shot $L 04-harita.png 3
-  adb shell input keyevent KEYCODE_BACK; wait_for "$RX_CONT" 15
-  # 05 günlük bulmaca takvimi, 06 günlük tahta
+  if tap "$RX_MAP" && wait_for "$RX_MAPT" 20; then shot $L 04-harita.png 3; else log "HATA[$L]: harita"; FAILS=$((FAILS+1)); fi
+  adb shell input keyevent KEYCODE_BACK; wait_for "$RX_C63" 15
   sleep 1; if tap "$RX_DP" && wait_for "$RX_DPPLAY" 15; then shot $L 05-gunluk-bulmaca.png 2; else log "HATA[$L]: takvim"; FAILS=$((FAILS+1)); fi
   sleep 1; if tap "$RX_DPPLAY" && wait_for "$RX_PAUSE" 30; then shot $L 06-gunluk-tahta.png 6; else log "HATA[$L]: günlük tahta"; FAILS=$((FAILS+1)); fi
+  # 02 kolay seviye 5 — sıradaki seviye 5, "Devam" ile
+  seed $L 5
+  if wait_for "$RX_C5" 90 && tap "$RX_C5" && wait_for "$RX_PAUSE" 30; then shot $L 02-kolay-seviye.png 6; else log "HATA[$L]: seviye 5"; FAILS=$((FAILS+1)); fi
+  # 03 aşırı zor seviye 60 — sıradaki seviye 60, "Devam" ile
+  seed $L 60
+  if wait_for "$RX_C60" 90 && tap "$RX_C60" && wait_for "$RX_PAUSE" 30; then shot $L 03-asiri-zor-seviye.png 8; else log "HATA[$L]: seviye 60"; FAILS=$((FAILS+1)); fi
   adb logcat -d | grep -o "SHOTMODE-PRESOLVE: [^\"]*" | sed "s/^/SHOT: [$L] /" | head -8
 done
 adb shell am broadcast -a com.android.systemui.demo -e command exit >/dev/null
