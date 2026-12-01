@@ -50,7 +50,7 @@ jobs:
           disable-animations: true
           script: |
             adb install -r shot-debug.apk
-            bash .github/scripts/store-shots.sh flutter/arrowtile/lib/l10n
+            SHOT_LANGS=ar bash .github/scripts/store-shots.sh flutter/arrowtile/lib/l10n
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: always()
         with:

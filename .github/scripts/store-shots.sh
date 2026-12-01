@@ -9,6 +9,18 @@ rx() { python3 -c "import json,re,sys;v=json.load(open(sys.argv[1],encoding='utf
 dump() { adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1 || true; adb pull /sdcard/ui.xml "$W/c.xml" >/dev/null 2>&1 || echo '<hierarchy/>' > "$W/c.xml"; }
 wait_for() { local i; for i in $(seq 1 "$2"); do dump; $UI has "$W/c.xml" "$1" && return 0; sleep 1; done; return 1; }
 tap() { local xy; dump; xy=$($UI find "$W/c.xml" "$1") || return 1; adb shell input tap $xy; }
+tap_last() { # aynı metinden birden çok varsa (ör. ar: takvim düğmesi = menü kartı) en sondakine (üstteki pencere) dokun
+  local xy; dump; xy=$(python3 - "$W/c.xml" "$1" <<'PY'
+import re,sys,xml.etree.ElementTree as ET
+r=re.compile(sys.argv[2],re.M); last=None
+for n in ET.parse(sys.argv[1]).getroot().iter('node'):
+    v=(n.get('text') or '').strip() or (n.get('content-desc') or '').strip()
+    m=re.match(r"\[(\d+),(\d+)\]\[(\d+),(\d+)\]",n.get('bounds',''))
+    if v and r.search(v) and m:
+        x1,y1,x2,y2=map(int,m.groups()); last=f"{(x1+x2)//2} {(y1+y2)//2}"
+print(last or ''); sys.exit(0 if last else 1)
+PY
+) || return 1; adb shell input tap $xy; }
 shot() { sleep "${3:-2}"; mkdir -p "$OUT/$1"; adb exec-out screencap -p > "$OUT/$1/$2"; log "[$1] $2"; }
 find_node() { # $1 regex; harita sanal listesinde düğüm görünene dek kaydır: önce $2 yönünde, bulunmazsa ters yönde
   local i dir
@@ -40,7 +52,7 @@ adb shell wm size 1080x1920; adb shell wm density 480; sleep 3
 adb shell settings put global sysui_demo_allowed 1
 for c in "enter" "clock -e hhmm 1200" "battery -e level 100 -e plugged false" "network -e wifi show -e level 4 -e fully true -e mobile hide -e airplane hide" "notifications -e visible false" "status -e volume hide -e bluetooth hide -e location hide -e alarm hide"; do
   set -- $c; cmd=$1; shift; adb shell am broadcast -a com.android.systemui.demo -e command $cmd "$@" >/dev/null; done
-for L in tr en de ar es pt ru id; do
+for L in ${SHOT_LANGS:-tr en de ar es pt ru id}; do
   RX_CONT=$(rx $L menuContinue); RX_MAP=$(rx $L menuMap); RX_PAUSE=$(rx $L gamePause); RX_TOMAP=$(rx $L gameToMap)
   RX_L5=$(rx $L mapLevel 5 pre); RX_L60=$(rx $L mapLevel 60 pre); RX_MAPT=$(rx $L mapTitle); RX_DP=$(rx $L dpMenu); RX_DPPLAY=$(rx $L dpPlay)
   RX_C63=$(rx $L menuContinue 63); RX_C5=$(rx $L menuContinue 5); RX_C60=$(rx $L menuContinue 60)
@@ -52,7 +64,7 @@ for L in tr en de ar es pt ru id; do
   if tap "$RX_MAP" && wait_for "$RX_MAPT" 20; then shot $L 04-harita.png 3; else log "HATA[$L]: harita"; FAILS=$((FAILS+1)); fi
   adb shell input keyevent KEYCODE_BACK; wait_for "$RX_C63" 15
   sleep 1; if tap "$RX_DP" && wait_for "$RX_DPPLAY" 15; then shot $L 05-gunluk-bulmaca.png 2; else log "HATA[$L]: takvim"; FAILS=$((FAILS+1)); fi
-  sleep 1; if tap "$RX_DPPLAY" && wait_for "$RX_PAUSE" 30; then shot $L 06-gunluk-tahta.png 6; else log "HATA[$L]: günlük tahta"; FAILS=$((FAILS+1)); fi
+  sleep 1; if tap_last "$RX_DPPLAY" && wait_for "$RX_PAUSE" 30; then shot $L 06-gunluk-tahta.png 6; else log "HATA[$L]: günlük tahta"; FAILS=$((FAILS+1)); fi
   # 02 kolay seviye 5 — sıradaki seviye 5, "Devam" ile
   seed $L 5
   if wait_for "$RX_C5" 90 && tap "$RX_C5" && wait_for "$RX_PAUSE" 30; then shot $L 02-kolay-seviye.png 6; else log "HATA[$L]: seviye 5"; FAILS=$((FAILS+1)); fi
