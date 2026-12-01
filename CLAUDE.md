@@ -31,7 +31,11 @@ Ayrıntı: https://claude.ai/artifact/B8P7njW81mZjt3oxEkZtTK
   ayrı dalda çalışır, Tuncay onayı olmadan ana dala almaz. (Sohbet oturumunda Flutter yoksa Flutter işi Code'da yapılır.)
 - Ayrı Code oturumuna iş verilirken Tuncay'a yapıştırmaya hazır görev metni verilir: dal, yapılacak iş, bitince raporlanacaklar.
 - İki taraf da işe başlamadan önce docs/00-DURUM.md'ye bakar; orada diğer tarafa verilmiş bir iş varsa ona dokunmaz.
-  İş bitince DURUM.md'ye yazılır.
+  İşe başlarken DURUM.md'ye kimin hangi dalda yaptığı yazılır; iş bitince sonuç yazılır. Sohbetin dalları `sohbet/`,
+  Code'un dalları `claude/` ile başlar. Ayrı Code oturumu Genel Müdürün verdiği işi yapar, işi kendisi başkasına aktarmaz.
+- Bir iş başka bir işe bağlıysa (ör. karar → kod) önce kendi kısmı bitirilir, sonra diğer taraf için hazır mesaj verilir.
+- Sürüm numarası (versionCode), sürüm etiketleri ve Android/Play uyumluluk denetimleri her zaman Code oturumunda yapılır.
+- Acil durumda Tuncay açıkça "bunu sen yap" derse iş bölümü esner; yine de DURUM.md'ye not düşülür.
 
 **Kontrol:** Ana dala alma önerisinden önce işi yapan dışında bir göz kontrol eder (Bağımsız Denetçi; anahtar, izin,
 gizlilik veya depo kuralı ilgilendiriyorsa Sistem Güvenliği). İşi yapan kendi işini denetlemez.
