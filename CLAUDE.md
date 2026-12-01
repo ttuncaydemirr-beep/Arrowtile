@@ -16,21 +16,25 @@ Tüm açıklamalar sade Türkçe olmalıdır.
 7. Tuncay onay vermeden ana dala birleştirme.
    Yalnızca docs/00-DURUM.md güncellemeleri onay beklemeden ana dala gidebilir. Oyun kodu, CLAUDE.md ve diğer tüm dosyalar için onay şart.
 
-## İş bölümü: Sohbet ve Code
+## Ekip ve iş bölümü (Ekip Yapısı, CEO onayı 30 Kasım / 1 Aralık 2026)
 
-**Code'un işleri:** oyun kodu, derleme, test, paket güncellemeleri, sürüm numarası,
-sürüm etiketleri, güvenlik ve uyumluluk denetimleri ve düzeltmeleri, depodaki teknik dosyalar.
-**Sohbetin işleri:** kararlar ve planlama, araştırma, mağaza metinleri ve görseller,
-gizlilik politikası, web önizlemesi, CLAUDE.md kuralları, Code'un yaptığı işi kontrol edip raporlamak.
+Tuncay CEO'dur: para harcama, yayın, ana dala alma, hesap ayarları ve yeni iş onunla olur.
+Claude Genel Müdürdür: işi planlar, ekiplere (alt ajanlar; varsayılan Sonnet 5.5) dağıtır, sade Türkçe özet getirir.
+Ayrıntı: https://claude.ai/artifact/B8P7njW81mZjt3oxEkZtTK
 
-- Kendi alanına girmeyen bir iş istenirse yapma. "Bu iş [Code / Sohbet] tarafının işi"
-  de ve Tuncay'ın oraya aynen yapıştırabileceği hazır bir mesaj yaz.
-- Bir iş başka bir işe bağlıysa (ör. karar → kod) önce kendi kısmını bitir,
-  sonra diğer taraf için hazır mesajı ver.
-- İki taraf da işe başlamadan önce docs/00-DURUM.md'ye bakar; orada diğer tarafa
-  verilmiş bir iş varsa ona dokunmaz.
-- Acil durum: Tuncay açıkça "bunu sen yap" derse kural esner. Yine de
-  DURUM.md'ye not düşülür.
+**Çalışma yeri:** Her işe başlamadan önce Genel Müdür işin sohbette mi Code'da mı yapılacağına karar verir ve Tuncay'a söyler.
+- **Sohbette:** kararlar ve planlama, araştırma, mağaza metinleri ve görseller, gizlilik politikası, web önizlemesi,
+  CLAUDE.md kuralları, Play Console ve AdMob adımları, Code'un işini kontrol edip raporlamak.
+- **Code'da:** oyun kodu, derleme, test, paket güncellemeleri, sürüm numarası ve etiketleri, güvenlik ve uyumluluk
+  denetimleri ve düzeltmeleri, depodaki teknik dosyalar, uzun ve çok adımlı teknik işler.
+- Depo sohbet oturumuna bağlıysa ve iş için gereken araçlar oradaysa, Genel Müdür Code işini doğrudan kendisi yapabilir:
+  ayrı dalda çalışır, Tuncay onayı olmadan ana dala almaz. (Sohbet oturumunda Flutter yoksa Flutter işi Code'da yapılır.)
+- Ayrı Code oturumuna iş verilirken Tuncay'a yapıştırmaya hazır görev metni verilir: dal, yapılacak iş, bitince raporlanacaklar.
+- İki taraf da işe başlamadan önce docs/00-DURUM.md'ye bakar; orada diğer tarafa verilmiş bir iş varsa ona dokunmaz.
+  İş bitince DURUM.md'ye yazılır.
+
+**Kontrol:** Ana dala alma önerisinden önce işi yapan dışında bir göz kontrol eder (Bağımsız Denetçi; anahtar, izin,
+gizlilik veya depo kuralı ilgilendiriyorsa Sistem Güvenliği). İşi yapan kendi işini denetlemez.
 
 ## Raporlama
 8. Değişiklikleri sade Türkçeyle açıkla.
