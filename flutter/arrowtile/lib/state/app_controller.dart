@@ -99,12 +99,18 @@ class AppController extends ChangeNotifier {
 
   static String detectLang() {
     try {
-      String l = PlatformDispatcher.instance.locale.languageCode.toLowerCase();
-      if (l == 'in') l = 'id'; // 1.3.0: eski Android, Endonezceyi eski ISO kodu "in" ile bildirir
-      return kLangs.contains(l) ? l : 'en';
+      return langForDeviceCode(PlatformDispatcher.instance.locale.languageCode.toLowerCase());
     } catch (_) {
       return 'en';
     }
+  }
+
+  /// Cihaz dil kodu (küçük harf, ASCII) → oyun dili. 1.3.0: eski Android Endonezceyi eski ISO kodu "in" ile bildirir → "id".
+  /// Desteklenmeyen → "en".
+  static String langForDeviceCode(String code) {
+    String l = code;
+    if (l == 'in') l = 'id';
+    return kLangs.contains(l) ? l : 'en';
   }
 
   /// [remote]: Remote Config değerleri (main.dart; Firebase yoksa koddaki varsayılanlar). [bannerBucket]: kontrol grubu kovası

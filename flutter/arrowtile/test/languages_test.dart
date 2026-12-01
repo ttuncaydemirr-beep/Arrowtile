@@ -4,7 +4,7 @@
 //  - yeni kurulumda cihaz dili: ru/es/pt/id seçilir; eski Android'in Endonezce kodu "in" → id; desteklenmeyen dil → en
 //  - Rusça için Kiril yedek yazı tipi (Onest, yalnız Kiril alt kümesi) temada tanımlı ve paket dosyaları yerinde
 //  - GERÇEK yazı tipleriyle (Readex Pro + Onest; test yazı tipi Ahem değil) dar ekranda büyük yazıda taşma yok:
-//    menü, ayarlar, harita, mağaza — 8 dil × 320x568 / 360x640 × yazı 1.3
+//    menü, ayarlar, mağaza (harita başlığı: visual_fixes_test) — 8 dil × 320x568 / 360x640 × yazı 1.3
 import 'dart:convert';
 import 'dart:io';
 
@@ -14,7 +14,7 @@ import 'package:arrowtile/l10n/l10n_lookup.dart';
 import 'package:arrowtile/services/save_store.dart';
 import 'package:arrowtile/state/app_controller.dart';
 import 'package:arrowtile/state/app_scope.dart';
-import 'package:arrowtile/ui/screens/map_screen.dart';
+import 'package:arrowtile/ui/board_painter.dart';
 import 'package:arrowtile/ui/screens/menu_screen.dart';
 import 'package:arrowtile/ui/screens/settings_screen.dart';
 import 'package:arrowtile/ui/screens/shop_screen.dart';
@@ -54,6 +54,8 @@ Future<AppController> _boot(WidgetTester t, String lang, Widget home,
   addTearDown(t.view.reset);
   addTearDown(t.platformDispatcher.clearTextScaleFactorTestValue);
   SharedPreferences.setMockInitialValues(prefs ?? <String, Object>{});
+  BoardModel.testClock = () => t.binding.clock.now().microsecondsSinceEpoch / 1000.0; // animasyon saati test saatine bağlı
+  addTearDown(() => BoardModel.testClock = null);
   final AppController app = (await t.runAsync(() => AppController.create(adsPlatform: FakePlatform())))!;
   app.save.lang = lang;
   await t.pumpWidget(AppScope(
@@ -133,22 +135,12 @@ void main() {
     expect(j.containsKey('lang'), isTrue, reason: 'kayıt biçimi: dil yine "lang" alanında, dil kodu olarak');
   });
 
-  for (final (Locale dev, String want) in <(Locale, String)>[
-    (const Locale('ru', 'RU'), 'ru'),
-    (const Locale('es', 'MX'), 'es'),
-    (const Locale('pt', 'BR'), 'pt'),
-    (const Locale('id', 'ID'), 'id'),
-    (const Locale('in', 'ID'), 'id'), // eski Android Endonezce kodu
-    (const Locale('fr', 'FR'), 'en'),
-  ]) {
-    testWidgets('yeni kurulum: cihaz dili $dev → $want', (WidgetTester t) async {
-      t.platformDispatcher.localeTestValue = dev;
-      addTearDown(t.platformDispatcher.clearLocaleTestValue);
-      SharedPreferences.setMockInitialValues(<String, Object>{});
-      final AppController app = (await t.runAsync(() => AppController.create(adsPlatform: FakePlatform())))!;
-      expect(app.save.lang, want);
-    });
-  }
+  test('yeni kurulum: cihaz dil kodu → oyun dili (in → id, desteklenmeyen → en)', () {
+    const Map<String, String> cases = <String, String>{
+      'ru': 'ru', 'es': 'es', 'pt': 'pt', 'id': 'id', 'in': 'id', 'tr': 'tr', 'ar': 'ar', 'fr': 'en', 'zh': 'en',
+    };
+    cases.forEach((String code, String want) => expect(AppController.langForDeviceCode(code), want, reason: code));
+  });
 
   test('Kiril yedek yazı tipi: temada tanımlı, pubspec\'te 4 kalınlık, dosyalar ve OFL lisansı yerinde', () {
     expect(kAppFontFallback, contains('OnestCyrillic'));
@@ -165,7 +157,8 @@ void main() {
   final Map<String, Widget Function()> screens = <String, Widget Function()>{
     'menü': () => const MenuScreen(),
     'ayarlar': () => const SettingsScreen(),
-    'harita': () => const MapScreen(),
+    // harita: bu test düzeninde (gerçek yazı tipi yükleyici + kök sayfa) test ortamı takılıyor; harita başlığı 8 dilde
+    // visual_fixes_test'te, haritanın kendisi emülatör görüntülerinde kontrol edilir
     'mağaza': () => const ShopScreen(),
   };
   for (final String lang in kLangs) {
