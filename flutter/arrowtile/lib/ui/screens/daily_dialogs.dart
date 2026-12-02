@@ -184,7 +184,16 @@ class _CalendarBodyState extends State<_CalendarBody> {
     ];
 
     return Column(mainAxisSize: MainAxisSize.min, children: <Widget>[
-      sheetTitle(context, loc.dpTitle),
+      // 1.3.0: başlık tek satır (ru "Ежедневная головоломка" iki satıra iniyor, pencere uzayıp düğme ekran dışına taşıyordu)
+      Padding(
+        padding: const EdgeInsets.only(bottom: 8),
+        child: FitText(loc.dpTitle,
+            key: const ValueKey<String>('dp-title'),
+            style: TextStyle(color: pal.inkC, fontSize: 24, fontWeight: FontWeight.w700),
+            minFont: 18,
+            maxLines: 1,
+            shrink: true),
+      ),
       Padding(
         padding: const EdgeInsets.fromLTRB(0, 4, 0, 8),
         child: Row(children: <Widget>[

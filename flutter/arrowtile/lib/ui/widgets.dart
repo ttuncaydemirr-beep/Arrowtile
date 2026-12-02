@@ -14,14 +14,40 @@ AppLocalizations locOf(BuildContext c) => AppLocalizations.of(c);
 // ---------------------------------------------------------------- metin sığdırma (docs/02 §4 "buton kuralı")
 /// Önce satır kaydır (kelime arasından, en çok [maxLines]), sonra yazıyı 1 px adımlarla [minFont]'a dek küçült.
 /// Kelime asla ortadan bölünmez; "…" ile kırpma yoktur. En küçük boyutta hâlâ sığmıyorsa metin yine de tam gösterilir.
+/// 1.3.0: [shrink] true ise en küçük boyutta da sığmayan metin, satır/kelime bölünmeden bütün olarak orantılı küçültülür
+/// (dar ekran + büyük yazı + uzun dil: oyun üst çubuğu, araç çubuğu düğmeleri).
 class FitText extends StatelessWidget {
   final String text;
   final TextStyle style;
   final double minFont;
   final int maxLines;
   final TextAlign align;
+  final bool shrink;
   const FitText(this.text,
-      {super.key, required this.style, this.minFont = 14, this.maxLines = 2, this.align = TextAlign.center});
+      {super.key, required this.style, this.minFont = 14, this.maxLines = 2, this.align = TextAlign.center, this.shrink = false});
+
+  /// [maxLines] satıra ve en uzun kelimeye yetecek en dar genişlik (ölçeklemeden önce yerleşim genişliği).
+  static double _neededWidth(BuildContext ctx, String text, TextStyle st, double maxW, int maxLines, TextDirection dir) {
+    final TextScaler ts = MediaQuery.textScalerOf(ctx);
+    double measure(String t) {
+      final TextPainter p = TextPainter(text: TextSpan(text: t, style: st), textDirection: dir, textScaler: ts)..layout();
+      final double w = p.width;
+      p.dispose();
+      return w;
+    }
+
+    final double full = measure(text);
+    if (maxLines <= 1) return full;
+    double w = maxW;
+    for (final String word in text.split(RegExp(r'\s+'))) {
+      w = math.max(w, measure(word));
+    }
+    // satır sayısı hâlâ fazlaysa genişliği adım adım artır (en çok tek satır genişliği)
+    while (w < full && !_fits(ctx, text, st, w, maxLines, dir)) {
+      w += 4;
+    }
+    return math.min(math.max(w, maxW), full + 1);
+  }
 
   static bool _fits(BuildContext ctx, String text, TextStyle st, double maxW, int maxLines, TextDirection dir) {
     final TextScaler ts = MediaQuery.textScalerOf(ctx);
@@ -49,6 +75,23 @@ class FitText extends StatelessWidget {
       if (c.maxWidth.isFinite) {
         while (size > minFont && !_fits(ctx, text, style.copyWith(fontSize: size), c.maxWidth, maxLines, dir)) {
           size -= 1;
+        }
+        if (shrink && !_fits(ctx, text, style.copyWith(fontSize: size), c.maxWidth, maxLines, dir)) {
+          final TextStyle st = style.copyWith(fontSize: size);
+          final double w = _neededWidth(ctx, text, st, c.maxWidth, maxLines, dir);
+          final AlignmentGeometry al = switch (align) {
+            TextAlign.start => AlignmentDirectional.centerStart,
+            TextAlign.end => AlignmentDirectional.centerEnd,
+            _ => Alignment.center,
+          };
+          return FittedBox(
+            fit: BoxFit.scaleDown,
+            alignment: al,
+            child: SizedBox(
+              width: w,
+              child: Text(text, style: st, textAlign: align, maxLines: maxLines, softWrap: maxLines > 1),
+            ),
+          );
         }
       }
       return Text(text, style: style.copyWith(fontSize: size), textAlign: align, softWrap: true, overflow: TextOverflow.visible);
