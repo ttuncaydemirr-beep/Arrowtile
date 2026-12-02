@@ -15,6 +15,12 @@ Tüm açıklamalar sade Türkçe olmalıdır.
 6. Gereksiz dosya veya kod değişikliği yapma.
 7. Tuncay onay vermeden ana dala birleştirme.
    Yalnızca docs/00-DURUM.md güncellemeleri onay beklemeden ana dala gidebilir. Oyun kodu, CLAUDE.md ve diğer tüm dosyalar için onay şart.
+   - Ana dala alma işini dalı açan taraf yapar (sohbet `sohbet/`, Code `claude/` dallarını) ve yalnızca Tuncay
+     o dal için açıkça "birleştir" (veya "ana dala al") dediğinde yapar. Diğer taraf o dalı birleştirmez.
+     DURUM.md istisnası bunun dışındadır. Başka önekli dallar (ör. Dependabot) için Genel Müdür Tuncay'a sorar.
+   - "Onaylıyorum", "başla" gibi cevaplar yalnızca işe başlama onayıdır; ana dala alma onayı sayılmaz.
+     Bir mesajda birden fazla dal varsa onay hangi dallar için verildiyse yalnızca onlar birleştirilir; belirsizse sorulur.
+     Acil durumdaki "bunu sen yap" da ana dala alma için ayrıca "birleştir" onayı ister.
 
 ## Ekip ve iş bölümü (Ekip Yapısı, CEO onayı 30 Kasım / 1 Aralık 2026)
 
