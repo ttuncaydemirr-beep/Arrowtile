@@ -30,7 +30,7 @@
 - Kayıt: localStorage (try/catch ile). Oyun kodu internet istemez; reklam ve satın alma yalnızca Android köprüsü üzerinden.
 - Sesler Web Audio API ile kodla üretilecek (dosya gerekmez).
 - Daha sonra Android WebView içinde paketlenecek; bu yüzden performans ve küçük boyut önemli.
-- Destek e-postası (ayarlar/hakkında ekranı ve mağaza): nilkaren.tuncay.demir@gmail.com
+- Destek e-postası (ayarlar/hakkında ekranı ve mağaza): destek@demirgamesstudio.com
 
 ## Ekip ve teslimler
 | Rol | Teslim |

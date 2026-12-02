@@ -4,7 +4,7 @@
  */
 (function () {
   'use strict';
-  var EMAIL = 'nilkaren.tuncay.demir@gmail.com';
+  var EMAIL = 'destek@demirgamesstudio.com';
   var UPDATED = '2026-10-25';
   var SECTIONS = [['privacy.h_data', 'privacy.p_data'], ['privacy.h_ads', 'privacy.p_ads'], ['privacy.h_buy', 'privacy.p_buy'],
                   ['privacy.h_delete', 'privacy.p_delete'], ['privacy.h_contact', 'privacy.p_contact']];

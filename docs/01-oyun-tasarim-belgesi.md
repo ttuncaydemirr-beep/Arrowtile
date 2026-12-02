@@ -98,7 +98,7 @@ Tek oturum hedefi: 1–3 dakikada bir seviye. Kayıp cezası hafif (seviye tekra
    - Ses (aç/kapat), Titreşim (aç/kapat).
    - **Dil** seçimi: Türkçe / English / Deutsch / العربية. Her dil kendi adıyla yazılır.
    - İlerlemeyi sıfırla (onay penceresiyle).
-   - Destek e-postası: **nilkaren.tuncay.demir@gmail.com** (`mailto:` bağlantısı).
+   - Destek e-postası: **destek@demirgamesstudio.com** (`mailto:` bağlantısı).
    - Gizlilik notu ve sürüm.
 
 ## 9. Dil ve RTL
