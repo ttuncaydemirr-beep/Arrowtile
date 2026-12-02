@@ -21,7 +21,10 @@ for n in ET.parse(sys.argv[1]).getroot().iter('node'):
 print(last or ''); sys.exit(0 if last else 1)
 PY
 ) || return 1; adb shell input tap $xy; }
-shot() { sleep "${3:-2}"; mkdir -p "$OUT/$1"; adb exec-out screencap -p > "$OUT/$1/$2"; log "[$1] $2"; }
+demo_bar() { # temiz durum çubuğu (her karede yeniden: ilk komut SystemUI hazır olmadan gidebiliyor)
+  local c cmd; for c in "enter" "clock -e hhmm 1200" "battery -e level 100 -e plugged false" "network -e wifi show -e level 4 -e fully true -e mobile hide -e airplane hide" "notifications -e visible false" "status -e volume hide -e bluetooth hide -e location hide -e alarm hide"; do
+    set -- $c; cmd=$1; shift; adb shell am broadcast -a com.android.systemui.demo -e command $cmd "$@" >/dev/null; done; }
+shot() { demo_bar; sleep "${3:-2}"; mkdir -p "$OUT/$1"; adb exec-out screencap -p > "$OUT/$1/$2"; log "[$1] $2"; }
 find_node() { # $1 regex; harita sanal listesinde düğüm görünene dek kaydır: önce $2 yönünde, bulunmazsa ters yönde
   local i dir
   for dir in "$2" "$([ "$2" = down ] && echo up || echo down)"; do
