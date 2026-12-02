@@ -184,7 +184,16 @@ class _CalendarBodyState extends State<_CalendarBody> {
     ];
 
     return Column(mainAxisSize: MainAxisSize.min, children: <Widget>[
-      sheetTitle(context, loc.dpTitle),
+      // 1.3.0: başlık tek satır (ru "Ежедневная головоломка" iki satıra iniyor, pencere uzayıp düğme ekran dışına taşıyordu)
+      Padding(
+        padding: const EdgeInsets.only(bottom: 8),
+        child: FitText(loc.dpTitle,
+            key: const ValueKey<String>('dp-title'),
+            style: TextStyle(color: pal.inkC, fontSize: 24, fontWeight: FontWeight.w700),
+            minFont: 18,
+            maxLines: 1,
+            shrink: true),
+      ),
       Padding(
         padding: const EdgeInsets.fromLTRB(0, 4, 0, 8),
         child: Row(children: <Widget>[
@@ -234,10 +243,14 @@ class _CalendarBodyState extends State<_CalendarBody> {
           borderRadius: BorderRadius.circular(10),
           border: isToday ? Border.all(color: pal.accentC, width: 3) : null,
         ),
-        child: Column(mainAxisAlignment: MainAxisAlignment.center, children: <Widget>[
-          Text('$d', style: TextStyle(color: pal.inkC, fontSize: 14, fontWeight: FontWeight.w700)),
-          if (done) Icon(Icons.emoji_events, size: 16, color: pal.starInkC),
-        ]),
+        // 1.3.0: dar ekran + büyük yazıda bugünün kutusu (3 px çerçeve) taşıyordu → içerik sığmazsa küçülür
+        child: FittedBox(
+          fit: BoxFit.scaleDown,
+          child: Column(mainAxisSize: MainAxisSize.min, children: <Widget>[
+            Text('$d', style: TextStyle(color: pal.inkC, fontSize: 14, fontWeight: FontWeight.w700)),
+            if (done) Icon(Icons.emoji_events, size: 16, color: pal.starInkC),
+          ]),
+        ),
       ),
     );
   }
