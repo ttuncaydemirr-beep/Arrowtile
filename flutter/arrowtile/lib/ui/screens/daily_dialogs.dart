@@ -243,10 +243,14 @@ class _CalendarBodyState extends State<_CalendarBody> {
           borderRadius: BorderRadius.circular(10),
           border: isToday ? Border.all(color: pal.accentC, width: 3) : null,
         ),
-        child: Column(mainAxisAlignment: MainAxisAlignment.center, children: <Widget>[
-          Text('$d', style: TextStyle(color: pal.inkC, fontSize: 14, fontWeight: FontWeight.w700)),
-          if (done) Icon(Icons.emoji_events, size: 16, color: pal.starInkC),
-        ]),
+        // 1.3.0: dar ekran + büyük yazıda bugünün kutusu (3 px çerçeve) taşıyordu → içerik sığmazsa küçülür
+        child: FittedBox(
+          fit: BoxFit.scaleDown,
+          child: Column(mainAxisSize: MainAxisSize.min, children: <Widget>[
+            Text('$d', style: TextStyle(color: pal.inkC, fontSize: 14, fontWeight: FontWeight.w700)),
+            if (done) Icon(Icons.emoji_events, size: 16, color: pal.starInkC),
+          ]),
+        ),
       ),
     );
   }

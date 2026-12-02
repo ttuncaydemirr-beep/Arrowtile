@@ -24,6 +24,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'fake_ads_platform.dart';
 
 bool _fontsLoaded = false;
+void Function(FlutterErrorDetails)? _prevOnError;
 Future<void> _loadRealFonts() async {
   if (_fontsLoaded) return;
   _fontsLoaded = true;
@@ -54,6 +55,7 @@ Future<AppController> _boot(WidgetTester t, String lang, Size size, double scale
     }
     prev?.call(d);
   };
+  _prevOnError = prev;
   addTearDown(() => FlutterError.onError = prev);
   SharedPreferences.setMockInitialValues(<String, Object>{});
   BoardModel.testClock = () => t.binding.clock.now().microsecondsSinceEpoch / 1000.0;
@@ -149,6 +151,7 @@ void main() {
           final AppLocalizations loc = lookupAppLocalizations(Locale(lang));
           app.navKey.currentState!.push(fadeRoute<void>(GameScreen(level: app.getLevel(60)!)));
           await _settle(t);
+          FlutterError.onError = _prevOnError; // taşmalar toplandı; expect hataları test çerçevesine gitsin
 
           // başlık: tek satır
           final Finder title = find.descendant(of: find.byKey(const ValueKey<String>('game-title')), matching: find.text(loc.gameLevel(60)));
@@ -201,6 +204,7 @@ void main() {
           final BuildContext ctx = app.navKey.currentContext!;
           openCalendar(ctx);
           await _settle(t);
+          FlutterError.onError = _prevOnError; // taşmalar toplandı; expect hataları test çerçevesine gitsin
           final Finder title = find.descendant(of: find.byKey(const ValueKey<String>('dp-title')), matching: find.text(loc.dpTitle));
           expect(title, findsOneWidget);
           final RenderParagraph p = t.renderObject<RenderParagraph>(title);
