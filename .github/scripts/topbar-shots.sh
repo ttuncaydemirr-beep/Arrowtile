@@ -29,6 +29,13 @@ find_node() { # $1 regex; harita sanal listesinde düğüm görünene dek kaydı
     for i in $(seq 1 45); do dump; if $UI has "$W/c.xml" "$1"; then sleep 0.5; return 0; fi
       if [ "$dir" = down ]; then adb shell input swipe 540 1500 540 700 250; else adb shell input swipe 540 700 540 1500 250; fi; sleep 0.4; done
   done; return 1; }
+diag() { # teşhis: ekrandaki yazılar, öndeki etkinlik, uygulama hataları, ekran görüntüsü
+  log "--- ekrandaki yazılar:"; $UI texts "$W/c.xml" | head -20 | sed 's/^/SHOT:   /'
+  log "--- öndeki etkinlik:"; adb shell dumpsys activity activities | grep -E 'mResumedActivity|topResumedActivity' | head -3 | sed 's/^/SHOT:   /'
+  log "--- paket:"; adb shell pm list packages | grep arrowtile | sed 's/^/SHOT:   /'
+  log "--- logcat:"; adb logcat -d | grep -iE 'flutter|AndroidRuntime|FATAL|arrowtile' | tail -40 | sed 's/^/SHOT:   /'
+  adb exec-out screencap -p > "$W/diag.png"; echo "RAWPNG-BEGIN diag/$V-$L.png $(sha256sum "$W/diag.png" | cut -c1-64)"; base64 -w 100 "$W/diag.png"; echo "RAWPNG-END diag/$V-$L.png"
+}
 seed() { # $1 dil, $2 sıradaki seviye (unlocked): örnek kaydı yazıp uygulamayı başlatır
   adb shell am force-stop $PKG; adb shell pm clear $PKG >/dev/null; adb shell cmd locale set-app-locales $PKG --locales "$1"
   python3 - "$1" "$2" > "$W/prefs.xml" <<'PY'
@@ -55,13 +62,13 @@ for c in "enter" "clock -e hhmm 1200" "battery -e level 100 -e plugged false" "n
   set -- $c; cmd=$1; shift; adb shell am broadcast -a com.android.systemui.demo -e command $cmd "$@" >/dev/null; done
 for V in once sonra; do
   APK="$APK_ONCE"; [ "$V" = sonra ] && APK="$APK_SONRA"
-  adb uninstall $PKG >/dev/null 2>&1; adb install -r "$APK" >/dev/null || { log "HATA: $V kurulamadı"; FAILS=$((FAILS+1)); continue; }
+  adb uninstall $PKG >/dev/null 2>&1; adb logcat -c; adb install -r "$APK" || { log "HATA: $V kurulamadı"; FAILS=$((FAILS+1)); continue; }
   OUT="$ROOT/$V"
   for L in ${SHOT_LANGS:-tr en de ar es pt ru id}; do
     RX_PAUSE=$(rx $L gamePause); RX_DP=$(rx $L dpMenu); RX_DPPLAY=$(rx $L dpPlay)
     RX_C63=$(rx $L menuContinue 63); RX_C60=$(rx $L menuContinue 60)
     seed $L 63
-    wait_for "$RX_C63" 90 || { log "[$V/$L] menü gelmedi, bir kez daha"; seed $L 63; wait_for "$RX_C63" 120; } || { log "HATA[$V/$L]: menü yok"; FAILS=$((FAILS+1)); continue; }
+    wait_for "$RX_C63" 90 || { log "[$V/$L] menü gelmedi, bir kez daha"; seed $L 63; wait_for "$RX_C63" 120; } || { log "HATA[$V/$L]: menü yok"; diag; FAILS=$((FAILS+1)); continue; }
     sleep 1; if tap "$RX_DP" && wait_for "$RX_DPPLAY" 15; then shot $L 05-gunluk-bulmaca.png 2; else log "HATA[$V/$L]: takvim"; FAILS=$((FAILS+1)); fi
     sleep 1; if tap_last "$RX_DPPLAY" && wait_for "$RX_PAUSE" 30; then shot $L 06-gunluk-tahta.png 6; else log "HATA[$V/$L]: günlük tahta"; FAILS=$((FAILS+1)); fi
     seed $L 60
