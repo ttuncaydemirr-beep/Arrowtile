@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # GEÇİCİ (claude/ust-cubuk-tasma önce/sonra görüntüleri; birleştirmeden önce geri alınır). Debug APK + SHOT_PRESOLVE=30 gerekir.
 # Kullanım: topbar-shots.sh <arb klasörü> <önce.apk> <sonra.apk> — her APK için 8 dil: 03 seviye 60, 05 takvim, 06 günlük tahta.
+# deneme 2: ölçüm temadaki yazı tipiyle (ilk denemede cihazda küçültme çalışmadı)
 # 1080x1920 (360x640 dp, 3x), temiz durum çubuğu, örnek ilerleme = tools/android/make-store-assets.py seed_state ile aynı.
 set -u
 PKG=com.arrowtile.puzzle; HERE="$(cd "$(dirname "$0")" && pwd)"; UI="python3 $HERE/ui.py"; ARB="$1"; APK_ONCE="$2"; APK_SONRA="$3"; FAILS=0

@@ -43,13 +43,13 @@ class FitText extends StatelessWidget {
       w = math.max(w, measure(word));
     }
     // satır sayısı hâlâ fazlaysa genişliği adım adım artır (en çok tek satır genişliği)
-    while (w < full && !_fits(ctx, text, st, w, maxLines, dir)) {
+    while (w < full && !_fits(ctx, text, st, w, maxLines, dir, slack: 0)) {
       w += 4;
     }
     return math.min(math.max(w, maxW), full + 1);
   }
 
-  static bool _fits(BuildContext ctx, String text, TextStyle st, double maxW, int maxLines, TextDirection dir) {
+  static bool _fits(BuildContext ctx, String text, TextStyle st, double maxW, int maxLines, TextDirection dir, {double slack = 0.5}) {
     final TextScaler ts = MediaQuery.textScalerOf(ctx);
     final TextPainter tp = TextPainter(text: TextSpan(text: text, style: st), textDirection: dir, textScaler: ts)
       ..layout(maxWidth: maxW);
@@ -62,7 +62,7 @@ class FitText extends StatelessWidget {
         ..layout();
       final double ww = wp.width;
       wp.dispose();
-      if (ww > maxW + 0.5) return false; // tek kelime sığmıyor → küçült
+      if (ww > maxW + slack) return false; // tek kelime sığmıyor → küçült
     }
     return true;
   }
@@ -71,12 +71,17 @@ class FitText extends StatelessWidget {
   Widget build(BuildContext context) {
     return LayoutBuilder(builder: (BuildContext ctx, BoxConstraints c) {
       final TextDirection dir = Directionality.of(ctx);
+      // 1.3.0: [shrink] modunda ölçüm, ekranda çizilecek yazı tipiyle (temadaki Readex Pro + Kiril yedeği) yapılır.
+      // Eskiden ölçüm temasız stille (cihazın varsayılan, daha dar yazı tipi) yapılıyor, metin sığıyor sanılıp kesiliyordu.
+      final TextStyle style = shrink ? DefaultTextStyle.of(ctx).style.merge(this.style) : this.style;
       double size = style.fontSize ?? 18;
       if (c.maxWidth.isFinite) {
-        while (size > minFont && !_fits(ctx, text, style.copyWith(fontSize: size), c.maxWidth, maxLines, dir)) {
+        // shrink modunda pay yok: kelime genişliği sınırı yarım piksel bile aşarsa satır kelime ortasından bölünür
+        final double slack = shrink ? 0 : 0.5;
+        while (size > minFont && !_fits(ctx, text, style.copyWith(fontSize: size), c.maxWidth, maxLines, dir, slack: slack)) {
           size -= 1;
         }
-        if (shrink && !_fits(ctx, text, style.copyWith(fontSize: size), c.maxWidth, maxLines, dir)) {
+        if (shrink && !_fits(ctx, text, style.copyWith(fontSize: size), c.maxWidth, maxLines, dir, slack: 0)) {
           final TextStyle st = style.copyWith(fontSize: size);
           final double w = _neededWidth(ctx, text, st, c.maxWidth, maxLines, dir);
           final AlignmentGeometry al = switch (align) {

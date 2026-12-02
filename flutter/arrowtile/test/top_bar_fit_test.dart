@@ -14,6 +14,7 @@ import 'package:arrowtile/ui/flow.dart';
 import 'package:arrowtile/ui/screens/daily_dialogs.dart';
 import 'package:arrowtile/ui/screens/game_screen.dart';
 import 'package:arrowtile/ui/tokens.dart';
+import 'package:arrowtile/ui/widgets.dart' show FitText;
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
@@ -100,7 +101,7 @@ TextPainter _painter(RenderParagraph p) => TextPainter(
       textScaler: p.textScaler,
       maxLines: p.maxLines,
       textAlign: p.textAlign,
-    )..layout(maxWidth: p.size.width + 0.01);
+    )..layout(maxWidth: p.constraints.maxWidth); // paragrafın gerçekte aldığı genişlik
 
 int _lines(RenderParagraph p) {
   final TextPainter tp = _painter(p);
@@ -140,6 +141,34 @@ Rect _rectOf(WidgetTester t, Finder f) {
 }
 
 void main() {
+  // Emülatörde bulunan hata (2 Aralık): ölçüm temadaki yazı stilini hesaba katmıyordu (cihazda daha dar varsayılan yazı tipi),
+  // metin sığıyor sanılıp kesiliyordu. Burada temadaki stil (harf aralığı) metni genişletir; ölçüm onu görmezse metin taşar.
+  testWidgets('FitText shrink: ölçüm temadaki yazı stiliyle yapılır (tema genişletse de kesilmez)', (WidgetTester t) async {
+    for (final int lines in <int>[1, 2]) {
+      await t.pumpWidget(Directionality(
+        textDirection: TextDirection.ltr,
+        child: Center(
+          child: SizedBox(
+            key: const ValueKey<String>('box'),
+            width: 120,
+            child: DefaultTextStyle(
+              style: const TextStyle(letterSpacing: 6, fontSize: 14),
+              child: FitText('Übrige Pfeile: 18', style: const TextStyle(fontSize: 14), minFont: 11, maxLines: lines, shrink: true),
+            ),
+          ),
+        ),
+      ));
+      final Finder f = find.byType(RichText);
+      final RenderParagraph p = t.renderObject<RenderParagraph>(f);
+      expect(p.didExceedMaxLines, isFalse, reason: 'maxLines=$lines');
+      expect(_midWordBreaks(p, 'Übrige Pfeile: 18'), isEmpty, reason: 'maxLines=$lines');
+      final Rect r = _rectOf(t, f);
+      final Rect box = t.getRect(find.byKey(const ValueKey<String>('box')));
+      expect(r.left, greaterThanOrEqualTo(box.left - 0.5), reason: 'maxLines=$lines');
+      expect(r.right, lessThanOrEqualTo(box.right + 0.5), reason: 'maxLines=$lines');
+    }
+  });
+
   for (final String lang in kLangs) {
     for (final Size sz in <Size>[const Size(320, 568), const Size(360, 640)]) {
       for (final double scale in <double>[1.0, 1.3]) {
