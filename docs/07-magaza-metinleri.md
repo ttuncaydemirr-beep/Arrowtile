@@ -20,7 +20,7 @@ Kaynak: `game/js/i18n.js` (`store.title`, `store.short`, `store.long`). Bu belge
 - Kategori: Oyun › Bulmaca. Hedef kitle: genel (her yaş); çocuklara yönelik "Aile" programına girilmiyor.
 - "Reklam içerir": **Evet** (seviye sonu geçiş reklamı + isteğe bağlı ödüllü reklam + yalnızca Ana menü ve Harita ekranlarında banner, AdMob). "Uygulama içi satın alma": **Evet** (`remove_ads`, tüketilmeyen, tek seferlik).
 - Gizlilik politikası URL'si: `game/privacy.html` bir web adresinde yayımlanıp girilmeli (sayfa 4 dilde, `?lang=tr|en|de|ar`). Veri güvenliği formu AdMob (reklam kimliği, cihaz/uygulama bilgileri, IP) için doldurulmalı.
-- Destek e-postası: nilkaren.tuncay.demir@gmail.com
+- Destek e-postası: destek@demirgamesstudio.com
 
 ## Türkçe (tr-TR)
 
@@ -54,7 +54,7 @@ NEDEN ARROWTILE?
 ADİL OYUN
 Seviye aralarındaki reklamlar en erken üç seviyede bir ve en az üç dakika arayla gelir. İlk 12 seviye tamamen reklamsızdır; seviye ortasında asla reklam yoktur. İstersen reklamları tek seferlik bir satın alımla kalıcı olarak kaldırabilirsin. Ödüllü reklamlar her zaman isteğe bağlıdır.
 
-Soruların ve önerilerin için: nilkaren.tuncay.demir@gmail.com
+Soruların ve önerilerin için: destek@demirgamesstudio.com
 ```
 
 ## English (en-US)
@@ -89,7 +89,7 @@ WHAT’S INSIDE
 FAIR PLAY
 Ads between levels appear at most once every three levels and at least three minutes apart. The first 12 levels are completely ad-free, and there are never ads in the middle of a level. If you like, remove ads for good with a one-time purchase. Rewarded ads are always optional.
 
-Questions or ideas? nilkaren.tuncay.demir@gmail.com
+Questions or ideas? destek@demirgamesstudio.com
 ```
 
 ## Deutsch (de-DE)
@@ -124,7 +124,7 @@ DAS ERWARTET DICH
 FAIR GESPIELT
 Werbung zwischen den Levels erscheint höchstens alle drei Level und mit mindestens drei Minuten Abstand. Die ersten 12 Level sind komplett werbefrei, und mitten im Level gibt es nie Werbung. Wenn du möchtest, entfernst du die Werbung dauerhaft mit einem einmaligen Kauf. Belohnungswerbung ist immer freiwillig.
 
-Fragen oder Ideen? nilkaren.tuncay.demir@gmail.com
+Fragen oder Ideen? destek@demirgamesstudio.com
 ```
 
 ## العربية (ar)
@@ -159,5 +159,5 @@ Arrowtile لغز أسهم هادئ وذكي. المس سهمًا فينزلق ف
 لعب عادل
 تظهر الإعلانات بين المستويات مرة كل ثلاثة مستويات على الأكثر، وبفاصل ثلاث دقائق على الأقل. أول 12 مستوى خالية تمامًا من الإعلانات، ولا تظهر الإعلانات أبدًا في منتصف المستوى. يمكنك إزالة الإعلانات نهائيًا بشراء لمرة واحدة. الإعلانات بمكافأة اختيارية دائمًا.
 
-لديك سؤال أو اقتراح؟ nilkaren.tuncay.demir@gmail.com
+لديك سؤال أو اقتراح؟ destek@demirgamesstudio.com
 ```

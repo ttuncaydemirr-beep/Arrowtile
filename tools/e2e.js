@@ -407,7 +407,7 @@ async function overflowReport(page) {
       await P.page.evaluate(() => window.__ok.show('settings')); await wait(250);
       await P.page.tap('#btn-privacy'); await wait(350);
       const txt = await P.page.textContent('#privacy-body');
-      check(`${lang}: oyun içi gizlilik politikası (AdMob, Google Play, e-posta)`, txt.includes('AdMob') && txt.includes('Google Play') && txt.includes('nilkaren.tuncay.demir@gmail.com'));
+      check(`${lang}: oyun içi gizlilik politikası (AdMob, Google Play, e-posta)`, txt.includes('AdMob') && txt.includes('Google Play') && txt.includes('destek@demirgamesstudio.com'));
       await P.page.screenshot({ path: path.join(SHOTS, `${lang}-privacy.png`) });
       const ov = await overflowReport(P.page); check(`${lang}: gizlilik ekranı taşma yok`, ov.length === 0, ov.slice(0, 4).join('; '));
       await P.page.goto(FILE.replace('index.html', 'privacy.html') + '?lang=' + lang); await wait(300);
@@ -698,7 +698,7 @@ async function overflowReport(page) {
         await page.tap('#btn-pause'); await wait(250); await shot('pause'); await page.tap('#pause-resume');
         await page.evaluate(() => window.__ok.show('settings')); await wait(300); await shot('settings');
         const mail = await page.getAttribute('#support-link', 'href');
-        check(`${lang}${suf}: destek mailto`, !!mail && mail.startsWith('mailto:nilkaren.tuncay.demir@gmail.com'));
+        check(`${lang}${suf}: destek mailto`, !!mail && mail.startsWith('mailto:destek@demirgamesstudio.com'));
         await page.tap('#btn-reset'); await wait(250); await shot('reset'); await page.tap('#confirm-no');
         await page.evaluate(() => window.__ok.show('shop')); await wait(300); await shot('shop');
         await page.tap('#tab-boosters'); await wait(200); await shot('shop-boosters');
