@@ -46,6 +46,15 @@ Ayrıntı: https://claude.ai/artifact/B8P7njW81mZjt3oxEkZtTK
 **Kontrol:** Ana dala alma önerisinden önce işi yapan dışında bir göz kontrol eder (Bağımsız Denetçi; anahtar, izin,
 gizlilik veya depo kuralı ilgilendiriyorsa Sistem Güvenliği). İşi yapan kendi işini denetlemez.
 
+## Sohbet devri (Ekip Yapısı, CEO onayı 3 Aralık 2026)
+- Ne zaman: büyük bir sürüm veya iş bittiğinde, sohbet/oturum çok uzadığında ya da en geç ayda bir. Sohbette Genel Müdür,
+  Code oturumunda Code Tuncay'a haber verir.
+- Devir notu: docs/00-DURUM.md'ye yazılır: ne bitti, ne açık, sıradaki adım, açık dallar. Yarım kalan iş, açık dal veya
+  onay bekleyen birleştirme varsa açıkça belirtilir.
+- Açılış mesajı: Tuncay'a yeni oturum için yapıştırmaya hazır tek satırlık mesaj verilir.
+  Sohbet: "Arrowtile, docs/00-DURUM.md'yi oku ve devam et." Code: "docs/00-DURUM.md'yi ve CLAUDE.md'yi oku, kaldığın yerden devam et."
+- Eski sohbet silinmez, arşiv olarak kalır.
+
 ## Raporlama
 8. Değişiklikleri sade Türkçeyle açıkla.
 9. Her maddeyi şöyle işaretle: "test edildi" / "derlendi, test edilemedi" / "telefonda denenmeli".
