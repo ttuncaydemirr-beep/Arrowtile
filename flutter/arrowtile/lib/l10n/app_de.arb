@@ -241,6 +241,8 @@
   "dpLevel": "Täglich · {v}",
   "calWeekdays": "Mo,Di,Mi,Do,Fr,Sa,So",
   "calMonths": "Januar,Februar,März,April,Mai,Juni,Juli,August,September,Oktober,November,Dezember",
+  "calDayMonth": "{d}. {m}",
+  "calMonthsDate": "Januar,Februar,März,April,Mai,Juni,Juli,August,September,Oktober,November,Dezember",
   "settingsExit": "Spiel beenden",
   "exitTitle": "Spiel beenden?",
   "exitDailyToday": "Das heutige Tagesrätsel wartet noch auf dich.",
