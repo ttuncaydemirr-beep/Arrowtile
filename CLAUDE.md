@@ -49,7 +49,7 @@ gizlilik veya depo kuralı ilgilendiriyorsa Sistem Güvenliği). İşi yapan ken
 ## Sohbet devri (Ekip Yapısı, CEO onayı 3 Aralık 2026)
 - Ne zaman: büyük bir sürüm veya iş bittiğinde, sohbet/oturum çok uzadığında ya da en geç ayda bir. Sohbette Genel Müdür,
   Code oturumunda Code Tuncay'a haber verir.
-- Devir notu: docs/00-DURUM.md'ye yazılır: ne bitti, ne açık, sıradaki adım, açık dallar. Yarım kalan iş, açık dal veya
+- Devir notu docs/00-DURUM.md'ye yazılır (ne bitti, ne açık, sıradaki adım, açık dallar). Yarım kalan iş, açık dal veya
   onay bekleyen birleştirme varsa açıkça belirtilir.
 - Açılış mesajı: Tuncay'a yeni oturum için yapıştırmaya hazır tek satırlık mesaj verilir.
   Sohbet: "Arrowtile, docs/00-DURUM.md'yi oku ve devam et." Code: "docs/00-DURUM.md'yi ve CLAUDE.md'yi oku, kaldığın yerden devam et."
