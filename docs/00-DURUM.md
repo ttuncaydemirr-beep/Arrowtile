@@ -215,3 +215,22 @@ Sahip yalnızca telefondan çalışıyor (iPhone + bir Android). Tüm konuşma *
 - **2 Aralık 2026 (19:05) — Sohbet: 8 dil yazılı mağaza görselleri dalda HAZIR** (`sohbet/magaza-gorselleri-8dil`, 940ddaa). 48 görsel yeni ham karelerle (tr/en/id 06 dahil); es/pt/ru/id başlıkları eklendi, build.py'ye Kiril (Onest) yazı tipi + başlık-çerçeve yakınlık uyarısı. Bağımsız denetçi UYGUN (de 01 önerisi uygulandı). Bekleyen: sahibin "birleştir"i; Play'e yükleme 1.3.0 günü mağaza metinleriyle. Not: tarih biçimi düzeltmesi (ru/es/pt/de "2 Декабрь" vb.) yapılırsa bu dillerin 03/05 görselleri yeniden üretilir. (A) yükleme anahtarı doğrulandı (yeni anahtar, parmak izi Play ile aynı); `upload-key-new.yml` + `KEY_BACKUP_PASSPHRASE` kaldırma sahibin onayında.
 - **3 Aralık 2026 (11:10) — Sohbet BAŞLADI: CLAUDE.md'ye "Sohbet devri" bölümü** (sahip isteği; Ekip Yapısı belgesindeki yeni kural). Dal `sohbet/claude-md-devir-kurali`. Sahibin "birleştir"ini bekleyecek. Code bu işe dokunmaz.
 - **3 Aralık 2026 (11:16) — Sohbet BİTTİ: CLAUDE.md "Sohbet devri" bölümü main'de** (sahip: birleştir; denetçi UYGUN). Bundan sonra büyük iş bitince / oturum uzayınca devir notu buraya yazılır ve Tuncay'a tek satırlık açılış mesajı verilir.
+
+## DEVİR NOTU — 3 Aralık 2026 (Sohbet → yeni sohbet)
+Açılış mesajı: "Arrowtile, docs/00-DURUM.md'yi oku ve devam et (en alttaki 3 Aralık devir notu)."
+
+**Biten (2–3 Aralık):** Yükleme anahtarı yenilendi ve doğrulandı (yeni anahtar "Demir Games Studio", SHA-256 09:F7:FD:AF…DC:F1:70:D8, Play ile aynı; GitHub'daki 4 secret güncel). 48 mağaza ham karesi güncel uygulamadan (main). Üst çubuk taşma düzeltmesi main'de. CLAUDE.md'ye birleştirme kuralı ve "Sohbet devri" bölümü eklendi. Play kontrolleri (veri güvenliği, reklam kimliği, hedef kitle 13+) değişiklik gerekmeden tamam; Play iletişim e-postası destek@demirgamesstudio.com.
+
+**Açık dallar — sahibin "birleştir"ini bekleyen:**
+- `sohbet/magaza-gorselleri-8dil` (Sohbet): 8 dil × 6 yazılı mağaza görseli, denetçi UYGUN. BEKLET: tarih düzeltmesi birleşince ru/es/pt/de 03 (günlük tahta) ve gerekirse 05 yeniden üretilecek; sonra birleştirme önerisi. Play'e yükleme 1.3.0 günü.
+- `sohbet/magaza-metni-1-3-0` (Sohbet): 8 dil mağaza metni + i18n.js store.long. 1.3.0 günü birleşir; docs/07'de main'deki e-posta değişikliğiyle çakışma çözülecek. Play Console'a 8 dil metni elle girilecek.
+- Stüdyo sitesi `sohbet/arrowtile-gizlilik-8dil` (Sohbet): 8 dil gizlilik politikası. 1.3.0 yayınından ÖNCE birleştirilmez (site kartı "8 dil" gösterir); yayın günü birleşir.
+- Eski/yedek dallar (`sohbet/destek-eposta` vb., `docs/*`, `claude/*` birleşmiş olanlar) iş taşımıyor; silmek sahibin onayıyla.
+
+**Sıradaki adımlar:**
+1. Code'a tarih biçimi görevi verilecek (metin hazır, önceki sohbette): günlük başlık tarihi ru "2 Декабрь"→"2 декабря", es "2 de diciembre", pt "2 de dezembro", de "1. Dezember"; tr/en/ar/id aynı kalır; dal `claude/tarih-bicimi`, 8 dil birim testi. Birleşince ru/es/pt/de 06 (ve 05) ham kareleri yeniden çekilir → Sohbet görselleri üretir.
+2. Yükleme anahtarı temizliği (sahip onayında): Code `upload-key-new.yml`'yi ayrı dalda kaldırır; sahip `KEY_BACKUP_PASSPHRASE` secret'ını GitHub'dan siler (önce parolanın kendisinde yazılı olduğundan emin olur).
+3. 1.3.0 yayını: Code versionCode artırır (şu an 1.2.5+17) ve kapalı test paketi hazırlar; telefonda denenecekler: çıkış penceresi, yeni simge (Samsung/temalı), Rusça yazı tipi, dil algılama, üst çubuk, tarih biçimi. Yayın günü: mağaza metni + görseller + 8 dil gizlilik dalları birleşir, Play'e girilir; kademeli yayın ilk aşama ≤%20; sonra etiket (Code).
+4. Banner deneyi kararı ~8 Aralık. Faz B (Ocak): gizlilik 3.6/3.7 ve veri güvenliği formu güncellemesi. 60 gün değerlendirmesi ~27 Ocak 2027.
+
+**Dikkat:** Sarı ile lacivert hiçbir görselde yan yana yok. Gizli değerler (parola, keystore) sohbete yazılmaz/eklenmez. Play'de "Sıfırlama talep edin"e ve uygulama imzalama anahtarına dokunulmaz.
