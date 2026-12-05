@@ -200,21 +200,24 @@ jobs:
           out.mkdir(parents=True, exist_ok=True)
           src = pathlib.Path('flutter/arrowtile/release-notes')
           found = 0
-          for lang, loc in (('tr', 'tr-TR'), ('en', 'en-US'), ('de', 'de-DE'), ('ar', 'ar')):
+          # 1.3.0: es/pt/ru/id yalnız dosyadan (girdi yok); es.txt hem es-419 hem es-ES'e gider (README'deki eşleme)
+          for lang, locs in (('tr', ('tr-TR',)), ('en', ('en-US',)), ('de', ('de-DE',)), ('ar', ('ar',)),
+                             ('es', ('es-419', 'es-ES')), ('pt', ('pt-BR',)), ('ru', ('ru-RU',)), ('id', ('id',))):
               text = os.environ.get('NOTES_' + lang.upper(), '').replace('\\n', '\n').strip()
               origin = 'girdi'
               if not text:
                   f = src / (lang + '.txt')
                   origin = str(f)
                   text = f.read_text(encoding='utf-8').strip() if f.is_file() else ''
-              if not text:
-                  print(f"::warning title=Sürüm notu yok ({loc})::{loc} için girdi de {src}/{lang}.txt de boş; bu dilde sürüm notu gönderilmeyecek.")
-                  continue
-              if len(text) > 500:
-                  raise SystemExit(f"::error title=Sürüm notu çok uzun ({loc})::{loc} sürüm notu {len(text)} karakter; Play en çok 500 kabul eder ({origin}).")
-              (out / ('whatsnew-' + loc)).write_text(text + '\n', encoding='utf-8')
-              found += 1
-              print(f"{loc}: {len(text)} karakter ({origin})")
+              for loc in locs:
+                  if not text:
+                      print(f"::warning title=Sürüm notu yok ({loc})::{loc} için girdi de {src}/{lang}.txt de boş; bu dilde sürüm notu gönderilmeyecek.")
+                      continue
+                  if len(text) > 500:
+                      raise SystemExit(f"::error title=Sürüm notu çok uzun ({loc})::{loc} sürüm notu {len(text)} karakter; Play en çok 500 kabul eder ({origin}).")
+                  (out / ('whatsnew-' + loc)).write_text(text + '\n', encoding='utf-8')
+                  found += 1
+                  print(f"{loc}: {len(text)} karakter ({origin})")
           with open(os.environ['GITHUB_OUTPUT'], 'a', encoding='utf-8') as g:
               g.write('dir=' + (str(out) if found else '') + '\n')
           PY
