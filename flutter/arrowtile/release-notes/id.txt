@@ -1,0 +1,7 @@
+Versi 1.3.0
+- Kini dalam Bahasa Indonesia! Game tersedia dalam 8 bahasa: ditambahkan Spanyol, Portugis, Rusia, dan Indonesia.
+- Ikon game baru.
+- Tombol Kembali di menu utama kini bertanya sebelum keluar; "Keluar dari game" ditambahkan di Pengaturan.
+- Tanggal teka-teki harian kini ditulis dengan benar di semua bahasa.
+- Teks lebih pas di layar sempit; perbaikan visual kecil.
+- Progres dan pembelianmu tetap aman.

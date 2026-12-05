@@ -1,0 +1,7 @@
+Versão 1.3.0
+- Agora em português! O jogo já está em 8 idiomas: foram adicionados espanhol, português, russo e indonésio.
+- Novo ícone do jogo.
+- O botão Voltar do menu principal agora pergunta antes de sair; "Sair do jogo" em Ajustes.
+- A data do desafio diário aparece certa em todos os idiomas.
+- Os textos cabem melhor em telas estreitas; pequenas melhorias visuais.
+- Seu progresso e suas compras continuam iguais.

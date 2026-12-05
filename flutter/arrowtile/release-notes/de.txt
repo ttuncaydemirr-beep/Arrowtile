@@ -1,5 +1,7 @@
-Version 1.2.5
-- Die technische Grundlage des Spiels wurde aktualisiert.
-- Verbesserte Absturzberichte, damit wir mögliche Fehler schneller finden und beheben.
-- Spielablauf, dein Fortschritt und deine Käufe bleiben unverändert.
-- Verbesserungen der Stabilität.
+Version 1.3.0
+- Das Spiel gibt es jetzt in 8 Sprachen: Spanisch, Portugiesisch, Russisch und Indonesisch sind neu.
+- Neues Spielsymbol.
+- Die Zurück-Taste im Hauptmenü fragt jetzt vor dem Beenden; „Spiel beenden“ in den Einstellungen.
+- Das Datum des Tagesrätsels wird in jeder Sprache richtig angezeigt.
+- Texte passen besser auf schmale Bildschirme; kleine optische Verbesserungen.
+- Dein Fortschritt und deine Käufe bleiben unverändert.
