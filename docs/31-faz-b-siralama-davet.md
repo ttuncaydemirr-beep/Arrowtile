@@ -43,7 +43,7 @@ Play Games tablosu her oyuncunun gönderdiği **en yüksek tek değeri** tutar, 
 - **Seviye sonu:** jetonun yanında "+{n} puan" (yalnızca puan > 0 ise).
 - **Ayarlar:** "Sıralama ve davet" bölümü: Play Games durumu + Giriş/Çıkış, "Arkadaşını davet et".
 - **Davet penceresi:** mesaj önizlemesi + "WhatsApp ile gönder" (paket `com.whatsapp`, yoksa genel paylaşım) + "Başka uygulamayla paylaş" + "Kapat". Bağlantı: `https://play.google.com/store/apps/details?id=com.arrowtile.puzzle`.
-- Metin anahtarları: `game/js/i18n.js` içindeki `lb.*`, `inv.*`, `settings.social` (tr/en/de/ar). `pv.*` yalnızca önizlemeye aittir, Flutter'a taşınmaz. 1.3.0 dilleri (es/pt/id/ru) çevirileri Sohbet verir.
+- Metin anahtarları: `game/js/i18n.js` içindeki `lb.*`, `inv.*`, `settings.social` (tr/en/de/ar). `pv.*` yalnızca önizlemeye aittir, Flutter'a taşınmaz. 1.3.0 dilleri (es/pt/id/ru) çevirileri: `docs/31-fazb-ceviriler.json` (45 anahtar; Sohbet, 5 Aralık 2026). "Google Play Games" adı her dilde çevrilmeden kalır; ru'da sayılar "Очки: {n}" kalıbıyla (çoğul eki sorunu yok, oyundaki "Монеты: {n}" gibi).
 
 ## 4. Aynı sürümde zorunlu olanlar
 
