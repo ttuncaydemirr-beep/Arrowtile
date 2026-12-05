@@ -24,7 +24,23 @@ PY
 demo_bar() { # temiz durum çubuğu (her karede yeniden: ilk komut SystemUI hazır olmadan gidebiliyor)
   local c cmd; for c in "enter" "clock -e hhmm 1200" "battery -e level 100 -e plugged false" "network -e wifi show -e level 4 -e fully true -e mobile hide -e airplane hide" "notifications -e visible false" "status -e volume hide -e bluetooth hide -e location hide -e alarm hide"; do
     set -- $c; cmd=$1; shift; adb shell am broadcast -a com.android.systemui.demo -e command $cmd "$@" >/dev/null; done; }
-shot() { demo_bar; sleep "${3:-2}"; mkdir -p "$OUT/$1"; adb exec-out screencap -p > "$OUT/$1/$2"; log "[$1] $2"; }
+bar_ok() { # durum çubuğunun sağında Wi-Fi/sinyal/pil simgeleri var mı (koyu piksel sayısı; simgesiz ~800, simgeli ~2500)
+  python3 - "$1" <<'PY'
+import sys
+from PIL import Image
+im=Image.open(sys.argv[1]).convert('RGB').crop((700,0,1080,90))
+n=sum(1 for p in im.getdata() if sum(p)<300); print('SHOT:   durum çubuğu koyu piksel', n); sys.exit(0 if n>1800 else 1)
+PY
+}
+shot() { # 1.3.0: durum çubuğu simgeleri bazen çıkmıyor → denetle, demo kipini sıfırlayıp en çok 5 kez yeniden çek
+  local t; mkdir -p "$OUT/$1"; demo_bar; sleep "${3:-2}"
+  for t in 1 2 3 4 5; do
+    adb exec-out screencap -p > "$OUT/$1/$2"
+    if bar_ok "$OUT/$1/$2"; then log "[$1] $2"; return 0; fi
+    log "[$1] $2: durum çubuğu simgeleri yok, yeniden ($t)"
+    adb shell am broadcast -a com.android.systemui.demo -e command exit >/dev/null; sleep 1; demo_bar; sleep 2
+  done
+  log "HATA[$1]: $2 durum çubuğu simgeleri gelmedi"; FAILS=$((FAILS+1)); }
 find_node() { # $1 regex; harita sanal listesinde düğüm görünene dek kaydır: önce $2 yönünde, bulunmazsa ters yönde
   local i dir
   for dir in "$2" "$([ "$2" = down ] && echo up || echo down)"; do
