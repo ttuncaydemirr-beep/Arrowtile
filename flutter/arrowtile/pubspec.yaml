@@ -2,7 +2,7 @@ name: arrowtile
 description: "Arrowtile — süre yok, internetsiz ok bulmacası. (Flutter sürümü; web referansı: game/)"
 publish_to: "none"
 
-# versionName 1.2.4, versionCode 16 (build numarası; asla düşmez). Play'e her yüklemede "+N" kısmını 1 artırın.
+# versionName 1.3.0, versionCode 18 (build numarası; asla düşmez). Play'e her yüklemede "+N" kısmını 1 artırın.
 version: 1.3.0+18
 
 environment:
