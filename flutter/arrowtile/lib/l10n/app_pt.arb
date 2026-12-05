@@ -241,6 +241,8 @@
   "dpLevel": "Diário · {v}",
   "calWeekdays": "Seg,Ter,Qua,Qui,Sex,Sáb,Dom",
   "calMonths": "Janeiro,Fevereiro,Março,Abril,Maio,Junho,Julho,Agosto,Setembro,Outubro,Novembro,Dezembro",
+  "calDayMonth": "{d} de {m}",
+  "calMonthsDate": "janeiro,fevereiro,março,abril,maio,junho,julho,agosto,setembro,outubro,novembro,dezembro",
   "settingsExit": "Sair do jogo",
   "exitTitle": "Sair do jogo?",
   "exitDailyToday": "O desafio diário de hoje ainda está esperando por você.",

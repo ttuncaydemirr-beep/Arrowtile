@@ -93,11 +93,14 @@ class _DailyRewardBody extends StatelessWidget {
 Future<void> openCalendar(BuildContext context) =>
     showSheet<void>(context, builder: (BuildContext ctx) => _CalendarBody(caller: context));
 
+/// "gün + ay" (günlük bulmaca başlığı). 1.3.0: takvim başlığının yalın ay adları (calMonths) yerine tarih için ayrı
+/// ay listesi (calMonthsDate: ru tamlama hâli "декабря", es/pt küçük harf) ve dile özgü kalıp (calDayMonth: de "2. Dezember",
+/// es/pt "2 de diciembre"). Takvim başlığındaki "Ay Yıl" calMonths ile aynı kalır.
 String dayLabel(AppLocalizations loc, String ymd) {
   final List<String> p = ymd.split('-');
-  final List<String> months = loc.calMonths.split(',');
+  final List<String> months = loc.calMonthsDate.split(',');
   final int m = int.parse(p[1]);
-  return '${int.parse(p[2])} ${m >= 1 && m <= months.length ? months[m - 1] : m}';
+  return loc.calDayMonth('${int.parse(p[2])}', m >= 1 && m <= months.length ? months[m - 1] : '$m');
 }
 
 class DpStats extends StatelessWidget {

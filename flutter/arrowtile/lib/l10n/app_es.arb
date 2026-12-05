@@ -241,6 +241,8 @@
   "dpLevel": "Diario · {v}",
   "calWeekdays": "Lun,Mar,Mié,Jue,Vie,Sáb,Dom",
   "calMonths": "Enero,Febrero,Marzo,Abril,Mayo,Junio,Julio,Agosto,Septiembre,Octubre,Noviembre,Diciembre",
+  "calDayMonth": "{d} de {m}",
+  "calMonthsDate": "enero,febrero,marzo,abril,mayo,junio,julio,agosto,septiembre,octubre,noviembre,diciembre",
   "settingsExit": "Salir del juego",
   "exitTitle": "¿Salir del juego?",
   "exitDailyToday": "El puzle diario de hoy todavía te espera.",

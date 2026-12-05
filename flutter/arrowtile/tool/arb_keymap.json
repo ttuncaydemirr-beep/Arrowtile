@@ -236,6 +236,8 @@
  "dpLevel": "dp.level",
  "calWeekdays": "cal.weekdays",
  "calMonths": "cal.months",
+ "calDayMonth": "cal.dayMonth",
+ "calMonthsDate": "cal.monthsDate",
  "settingsExit": "settings.exit",
  "exitTitle": "exit.title",
  "exitDailyToday": "exit.daily_today",
