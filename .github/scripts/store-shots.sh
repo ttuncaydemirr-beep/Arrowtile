@@ -22,7 +22,7 @@ print(last or ''); sys.exit(0 if last else 1)
 PY
 ) || return 1; adb shell input tap $xy; }
 demo_bar() { # temiz durum çubuğu (her karede yeniden: ilk komut SystemUI hazır olmadan gidebiliyor)
-  local c cmd; for c in "enter" "clock -e hhmm 1200" "battery -e level 100 -e plugged false" "network -e wifi show -e level 4 -e fully true -e mobile show -e datatype none -e airplane hide" "notifications -e visible false" "status -e volume hide -e bluetooth hide -e location hide -e alarm hide"; do
+  local c cmd; for c in "enter" "clock -e hhmm 1200" "battery -e level 100 -e plugged false" "network -e wifi show -e level 4 -e fully true -e mobile hide -e airplane hide" "notifications -e visible false" "status -e volume hide -e bluetooth hide -e location hide -e alarm hide"; do
     set -- $c; cmd=$1; shift; adb shell am broadcast -a com.android.systemui.demo -e command $cmd "$@" >/dev/null; done; }
 bar_ok() { # durum çubuğunun sağında Wi-Fi/sinyal/pil simgeleri var mı (koyu piksel sayısı; simgesiz ~800, yalnız Wi-Fi+pil ~1700, Wi-Fi+sinyal+pil ~2500). Ek paket yok: PNG'nin üst 90 satırı zlib ile çözülür
   python3 - "$1" <<'PY'
@@ -92,7 +92,7 @@ adb shell settings put global auto_time 0; adb shell settings put global auto_ti
 adb shell date 120212002026.00 || log "HATA: tarih ayarlanamadı"; log "cihaz tarihi: $(adb shell date)"
 adb shell wm size 1080x1920; adb shell wm density 480; sleep 3
 adb shell settings put global sysui_demo_allowed 1
-for c in "enter" "clock -e hhmm 1200" "battery -e level 100 -e plugged false" "network -e wifi show -e level 4 -e fully true -e mobile show -e datatype none -e airplane hide" "notifications -e visible false" "status -e volume hide -e bluetooth hide -e location hide -e alarm hide"; do
+for c in "enter" "clock -e hhmm 1200" "battery -e level 100 -e plugged false" "network -e wifi show -e level 4 -e fully true -e mobile hide -e airplane hide" "notifications -e visible false" "status -e volume hide -e bluetooth hide -e location hide -e alarm hide"; do
   set -- $c; cmd=$1; shift; adb shell am broadcast -a com.android.systemui.demo -e command $cmd "$@" >/dev/null; done
 for L in ${SHOT_LANGS:-tr en de ar es pt ru id}; do
   RX_CONT=$(rx $L menuContinue); RX_MAP=$(rx $L menuMap); RX_PAUSE=$(rx $L gamePause); RX_TOMAP=$(rx $L gameToMap)
