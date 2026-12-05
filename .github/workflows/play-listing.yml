@@ -1,7 +1,9 @@
-name: Play - mağaza görsellerini yükle
+name: Play - mağaza görsellerini ve metinlerini yükle
 
-# YALNIZCA görseller (6 telefon ekran görüntüsü + özellik grafiği; tr-TR, en-US, de-DE, ar). Metin alanlarına dokunmaz.
-# dry_run=true (varsayılan): store/ dosyalarını doğrular ve listeler; Play API'si çağrılmaz, servis hesabı kullanılmaz.
+# 1.3.0: 9 Play dili (tr-TR, en-US, de-DE, ar, es-419, es-ES, pt-BR, ru-RU, id) için 6 telefon ekran görüntüsü + özellik grafiği
+# ve mağaza METNİ (başlık, kısa, uzun açıklama; kaynak docs/07-magaza-metinleri.md) AYNI edit'te yüklenir.
+# dry_run=true (varsayılan): dosyaları ve metin sınırlarını doğrular, listeler; Play API'si çağrılmaz, servis hesabı kullanılmaz.
+# hold_for_review=true (varsayılan): incelemeye gönderilmez; Play bunu kabul etmezse HİÇBİR ŞEY kaydedilmez ve iş hata verir.
 # Gerçek yükleme için servis hesabının Play Console'da bu uygulama için "Mağaza girişini yönet" izni olmalı (docs/10).
 on:
   workflow_dispatch:
@@ -24,7 +26,7 @@ jobs:
     environment: production
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - name: Görselleri doğrula (dry-run)
+      - name: Görselleri ve metinleri doğrula (dry-run)
         env:
           DRY_RUN: "true"
         run: python3 tools/play_listing.py
