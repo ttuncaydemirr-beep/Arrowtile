@@ -93,11 +93,14 @@ class _DailyRewardBody extends StatelessWidget {
 Future<void> openCalendar(BuildContext context) =>
     showSheet<void>(context, builder: (BuildContext ctx) => _CalendarBody(caller: context));
 
+/// "gün + ay" (günlük bulmaca başlığı). 1.3.0: takvim başlığının yalın ay adları (calMonths) yerine tarih için ayrı
+/// ay listesi (calMonthsDate: ru tamlama hâli "декабря", es/pt küçük harf) ve dile özgü kalıp (calDayMonth: de "2. Dezember",
+/// es/pt "2 de diciembre"). Takvim başlığındaki "Ay Yıl" calMonths ile aynı kalır.
 String dayLabel(AppLocalizations loc, String ymd) {
   final List<String> p = ymd.split('-');
-  final List<String> months = loc.calMonths.split(',');
+  final List<String> months = loc.calMonthsDate.split(',');
   final int m = int.parse(p[1]);
-  return '${int.parse(p[2])} ${m >= 1 && m <= months.length ? months[m - 1] : m}';
+  return loc.calDayMonth('${int.parse(p[2])}', m >= 1 && m <= months.length ? months[m - 1] : '$m');
 }
 
 class DpStats extends StatelessWidget {
@@ -184,7 +187,16 @@ class _CalendarBodyState extends State<_CalendarBody> {
     ];
 
     return Column(mainAxisSize: MainAxisSize.min, children: <Widget>[
-      sheetTitle(context, loc.dpTitle),
+      // 1.3.0: başlık tek satır (ru "Ежедневная головоломка" iki satıra iniyor, pencere uzayıp düğme ekran dışına taşıyordu)
+      Padding(
+        padding: const EdgeInsets.only(bottom: 8),
+        child: FitText(loc.dpTitle,
+            key: const ValueKey<String>('dp-title'),
+            style: TextStyle(color: pal.inkC, fontSize: 24, fontWeight: FontWeight.w700),
+            minFont: 18,
+            maxLines: 1,
+            shrink: true),
+      ),
       Padding(
         padding: const EdgeInsets.fromLTRB(0, 4, 0, 8),
         child: Row(children: <Widget>[
@@ -234,10 +246,14 @@ class _CalendarBodyState extends State<_CalendarBody> {
           borderRadius: BorderRadius.circular(10),
           border: isToday ? Border.all(color: pal.accentC, width: 3) : null,
         ),
-        child: Column(mainAxisAlignment: MainAxisAlignment.center, children: <Widget>[
-          Text('$d', style: TextStyle(color: pal.inkC, fontSize: 14, fontWeight: FontWeight.w700)),
-          if (done) Icon(Icons.emoji_events, size: 16, color: pal.starInkC),
-        ]),
+        // 1.3.0: dar ekran + büyük yazıda bugünün kutusu (3 px çerçeve) taşıyordu → içerik sığmazsa küçülür
+        child: FittedBox(
+          fit: BoxFit.scaleDown,
+          child: Column(mainAxisSize: MainAxisSize.min, children: <Widget>[
+            Text('$d', style: TextStyle(color: pal.inkC, fontSize: 14, fontWeight: FontWeight.w700)),
+            if (done) Icon(Icons.emoji_events, size: 16, color: pal.starInkC),
+          ]),
+        ),
       ),
     );
   }

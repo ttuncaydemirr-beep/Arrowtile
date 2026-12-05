@@ -1,5 +1,7 @@
-Sürüm 1.2.5
-- Oyunun teknik altyapısı güncellendi.
-- Çökme raporları iyileştirildi; olası hataları daha hızlı bulup düzelteceğiz.
-- Oynanış, ilerlemen ve satın almaların aynen korunuyor.
-- Kararlılık iyileştirmeleri.
+Sürüm 1.3.0
+- Oyun artık 8 dilde: İspanyolca, Portekizce, Rusça ve Endonezce eklendi.
+- Yeni oyun simgesi.
+- Ana menüde geri tuşu artık çıkmadan önce soruyor; Ayarlar'a "Oyundan çık" eklendi.
+- Günlük bulmacada tarih her dilde doğru yazılıyor.
+- Dar ekranlarda yazılar daha düzgün sığıyor; küçük görsel düzeltmeler.
+- İlerlemen ve satın almaların aynen korunuyor.

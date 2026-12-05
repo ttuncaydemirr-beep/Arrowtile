@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'dart:io';
 import 'dart:ui' show Locale;
 
+import 'package:arrowtile/core/save_data.dart' show kLangs;
 import 'package:arrowtile/l10n/app_localizations.dart';
 import 'package:arrowtile/l10n/l10n_lookup.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -13,7 +14,7 @@ void main() {
     want.forEach((int n, String r) => expect(roman(n), r));
   });
 
-  for (final String lang in <String>['tr', 'en', 'de', 'ar']) {
+  for (final String lang in kLangs /* 1.3.0: 8 dil */) {
     test('chapterName: 18 ad döngü + Roma rakamı ($lang)', () async {
       final Map<String, dynamic> arb = jsonDecode(File('lib/l10n/app_$lang.arb').readAsStringSync()) as Map<String, dynamic>;
       final AppLocalizations loc = await AppLocalizations.delegate.load(Locale(lang));

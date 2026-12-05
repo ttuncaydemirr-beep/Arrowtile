@@ -38,7 +38,7 @@ Kaynaklar sayfanın sonunda.
 2. **Kişisel** hesap türünü seçin. (Şirketiniz yoksa kişisel hesap uygundur. Kuruluş hesabı D-U-N-S numarası ister.)
 3. Tek seferlik kayıt ücretini (25 $) ödeyin.
 4. Kimlik doğrulamasını tamamlayın: kimlik belgesi, adres ve telefon. Onay birkaç gün sürebilir.
-5. **Geliştirici adı** mağazada görünür: **Demir Games Studio** (sahip kararı; "Demir Games" Play'de alınmış — tüm projelerde aynı ad). İletişim e-postası olarak `nilkaren.tuncay.demir@gmail.com` adresini kullanın.
+5. **Geliştirici adı** mağazada görünür: **Demir Games Studio** (sahip kararı; "Demir Games" Play'de alınmış — tüm projelerde aynı ad). İletişim e-postası olarak `destek@demirgamesstudio.com` adresini kullanın.
 
 ## 2. AdMob hesabı, uygulama ve 3 reklam birimi
 
@@ -173,7 +173,7 @@ Adım adım:
 - Amaç: **Reklam veya pazarlama** ve **Analiz**. (AdMob ayrıca **dolandırıcılığı önleme** amacıyla da kullanır.)
 
 ### İçerik derecelendirmesi (IARC anketi)
-- E-posta: nilkaren.tuncay.demir@gmail.com · Kategori: **Oyun** (Bulmaca).
+- E-posta: destek@demirgamesstudio.com · Kategori: **Oyun** (Bulmaca).
 - Şiddet: **Hayır** (oklar soyut şekillerdir, karakter ya da kan yok). Korku: **Hayır**. Cinsellik/çıplaklık: **Hayır**.
 - Küfür veya kaba dil: **Hayır**. Uyuşturucu, alkol, tütün: **Hayır**.
 - Kumar: gerçek parayla kumar **Hayır**, simüle kumar **Hayır** (ganimet kutusu ya da rastgele ödül satışı yok).
@@ -255,7 +255,7 @@ Gizlilik sayfasını ben bir claude.ai Artifact sayfası olarak da yayınlayabil
 Bu yüzden Play'e GitHub Pages ya da Google Sites adresini verin.
 
 ## 9. Destek e-postası
-**nilkaren.tuncay.demir@gmail.com**. Play Console > Mağaza ayarları > İletişim bilgileri alanına yazın.
+**destek@demirgamesstudio.com**. Play Console > Mağaza ayarları > İletişim bilgileri alanına yazın.
 Bu adres oyunun Ayarlar > Destek bölümünde ve gizlilik politikasında zaten var.
 
 ## 10. Mağaza girişi

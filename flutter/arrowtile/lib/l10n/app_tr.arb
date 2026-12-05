@@ -17,8 +17,24 @@
     "description": "lang.de"
   },
   "langAr": "العربية",
+  "langEs": "Español",
+  "langPt": "Português",
+  "langRu": "Русский",
+  "langId": "Bahasa Indonesia",
   "@langAr": {
     "description": "lang.ar"
+  },
+  "@langEs": {
+    "description": "lang.es"
+  },
+  "@langPt": {
+    "description": "lang.pt"
+  },
+  "@langRu": {
+    "description": "lang.ru"
+  },
+  "@langId": {
+    "description": "lang.id"
   },
   "commonOk": "Tamam",
   "@commonOk": {
@@ -1083,5 +1099,41 @@
   "calMonths": "Ocak,Şubat,Mart,Nisan,Mayıs,Haziran,Temmuz,Ağustos,Eylül,Ekim,Kasım,Aralık",
   "@calMonths": {
     "description": "cal.months"
+  },
+  "calDayMonth": "{d} {m}",
+  "@calDayMonth": {
+    "description": "cal.dayMonth",
+    "placeholders": {
+      "d": {
+        "type": "String"
+      },
+      "m": {
+        "type": "String"
+      }
+    }
+  },
+  "calMonthsDate": "Ocak,Şubat,Mart,Nisan,Mayıs,Haziran,Temmuz,Ağustos,Eylül,Ekim,Kasım,Aralık",
+  "@calMonthsDate": {
+    "description": "cal.monthsDate"
+  },
+  "settingsExit": "Oyundan çık",
+  "@settingsExit": {
+    "description": "settings.exit"
+  },
+  "exitTitle": "Oyundan çıkılsın mı?",
+  "@exitTitle": {
+    "description": "exit.title"
+  },
+  "exitDailyToday": "Bugünün günlük bulmacası hâlâ seni bekliyor.",
+  "@exitDailyToday": {
+    "description": "exit.daily_today"
+  },
+  "exitDailyTomorrow": "Yarın yeni bir günlük bulmaca seni bekliyor.",
+  "@exitDailyTomorrow": {
+    "description": "exit.daily_tomorrow"
+  },
+  "exitYes": "Çık",
+  "@exitYes": {
+    "description": "exit.yes"
   }
 }

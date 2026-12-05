@@ -21,6 +21,7 @@ import 'package:flutter/scheduler.dart';
 import 'package:flutter/services.dart' show HardwareKeyboard;
 
 import '../../config/ads_config.dart';
+import '../../config/shot_config.dart';
 import '../../core/daily.dart' as dl;
 import '../../core/diag.dart';
 import '../../core/economy.dart' as eco;
@@ -168,7 +169,11 @@ class _GameScreenState extends State<GameScreen> with TickerProviderStateMixin, 
     // v1.3: ilk kıvrımlı ok (seviye 4) tek cümlelik baloncukla tanıtılır; bir kez
     if (tut == null && !lv.isDaily && !app.hasTip('curve_tip') && lv.arrows.any(isCurved)) curveTip = true;
     _beginAttempt();
-    if (AdsConfig.autoPlayOn && !lv.isDaily) _startAutoPlay();
+    if (AdsConfig.autoPlayOn && !lv.isDaily) {
+      _startAutoPlay();
+    } else if (kShotPresolve) {
+      _shotPresolve(); // yalnız debug + SHOT_PRESOLVE (shot_config.dart); yayında derleyici bu satırı atar
+    }
     // oyun ekranı açılınca ödüllü reklam önceden yüklenir (docs/15 §4); hazırsa/yükleniyorsa yenisi başlatılmaz
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (mounted) app.mon.preloadRewarded();
@@ -190,6 +195,31 @@ class _GameScreenState extends State<GameScreen> with TickerProviderStateMixin, 
       if (_lastSize == Size.zero || _locked || _modalOpen || g.isWon || g.isDead) return;
       final int i = g.hint();
       if (i >= 0) _tapArrow(i);
+    });
+  }
+
+  /// 1.3.0 mağaza ekran görüntüsü (yalnız debug, [kShotPresolve]): okların ~[kShotPresolvePct] yüzdesini ipucu sırasıyla alır, sonra durur.
+  void _shotPresolve() {
+    final int target = (lv.arrows.length * kShotPresolvePct / 100).round();
+    int done = 0;
+    debugPrint('SHOTMODE-PRESOLVE: level ${lv.id} target $target');
+    _autoTimer = Timer.periodic(const Duration(milliseconds: 90), (Timer t) {
+      if (!mounted) {
+        t.cancel();
+        return;
+      }
+      if (_lastSize == Size.zero || _locked || _modalOpen) return;
+      if (done >= target || g.isWon || g.isDead) {
+        t.cancel();
+        debugPrint('SHOTMODE-PRESOLVE: done $done/${lv.arrows.length}');
+        return;
+      }
+      final int i = g.hint();
+      if (i < 0) {
+        t.cancel();
+        return;
+      }
+      if (_tapArrow(i) != null) done++;
     });
   }
 
@@ -1207,7 +1237,8 @@ class _GameScreenState extends State<GameScreen> with TickerProviderStateMixin, 
                     child: CustomPaint(painter: BoardPainter(model, _repaint), size: Size.infinite),
                   ),
                 ),
-                if (lv.diff != null)
+                // 1.3.0 (küçük görsel düzeltmeler): öğretici/ipucu kutusu açıkken zorluk rozeti gizli (kutunun üstünden 2 px taşıyordu)
+                if (lv.diff != null && bubble == null)
                   Positioned(top: 6, left: 0, right: 0, child: IgnorePointer(child: Center(child: TierBadge(lv.diff!)))),
                 if (tut != null && target >= 0) _hand(target),
                 if (bubble != null) _bubble(bubble, loc, pal),
@@ -1311,9 +1342,21 @@ class _GameScreenState extends State<GameScreen> with TickerProviderStateMixin, 
           const SizedBox(width: 8),
           Expanded(
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisSize: MainAxisSize.min, children: <Widget>[
-              FitText(title, style: TextStyle(color: pal.inkC, fontSize: 18, fontWeight: FontWeight.w700), minFont: 13, maxLines: 1, align: TextAlign.start),
-              Text(loc.gameArrowsLeft(g.remaining()),
-                  maxLines: 1, style: TextStyle(color: pal.inkSoftC, fontSize: 13, fontWeight: FontWeight.w600)),
+              // 1.3.0: dar ekranda uzun dillerde (de, es, pt, ru, ar) kalan ok sayısı kesiliyordu → tek satır, sığmazsa küçülür
+              FitText(title,
+                  key: const ValueKey<String>('game-title'),
+                  style: TextStyle(color: pal.inkC, fontSize: 18, fontWeight: FontWeight.w700),
+                  minFont: 13,
+                  maxLines: 1,
+                  align: TextAlign.start,
+                  shrink: true),
+              FitText(loc.gameArrowsLeft(g.remaining()),
+                  key: const ValueKey<String>('game-arrows-left'),
+                  style: TextStyle(color: pal.inkSoftC, fontSize: 13, fontWeight: FontWeight.w600),
+                  minFont: 11,
+                  maxLines: 1,
+                  align: TextAlign.start,
+                  shrink: true),
             ]),
           ),
           const SizedBox(width: 8),
@@ -1506,9 +1549,18 @@ class _ToolButtonState extends State<_ToolButton> with SingleTickerProviderState
                 const SizedBox(width: 6),
                 Flexible(
                   child: Column(mainAxisAlignment: MainAxisAlignment.center, mainAxisSize: MainAxisSize.min, children: <Widget>[
-                    FitText(widget.label, style: TextStyle(color: pal.inkC, fontSize: 15, fontWeight: FontWeight.w700, height: 1.15), minFont: 11, maxLines: 2),
+                    // 1.3.0: kelime ortadan bölünmez (ru "Подсказка"); sığmazsa bütün olarak küçülür
+                    FitText(widget.label,
+                        style: TextStyle(color: pal.inkC, fontSize: 15, fontWeight: FontWeight.w700, height: 1.15),
+                        minFont: 11,
+                        maxLines: 2,
+                        shrink: true),
                     if (widget.sub.trim().isNotEmpty)
-                      Text(widget.sub, maxLines: 1, style: TextStyle(color: widget.subColor, fontSize: 12, fontWeight: FontWeight.w700)),
+                      FitText(widget.sub,
+                          style: TextStyle(color: widget.subColor, fontSize: 12, fontWeight: FontWeight.w700),
+                          minFont: 10,
+                          maxLines: 1,
+                          shrink: true),
                   ]),
                 ),
               ]),

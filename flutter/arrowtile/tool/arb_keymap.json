@@ -235,5 +235,16 @@
  "dpTrophyWon": "dp.trophy_won",
  "dpLevel": "dp.level",
  "calWeekdays": "cal.weekdays",
- "calMonths": "cal.months"
+ "calMonths": "cal.months",
+ "calDayMonth": "cal.dayMonth",
+ "calMonthsDate": "cal.monthsDate",
+ "settingsExit": "settings.exit",
+ "exitTitle": "exit.title",
+ "exitDailyToday": "exit.daily_today",
+ "exitDailyTomorrow": "exit.daily_tomorrow",
+ "exitYes": "exit.yes",
+ "langEs": "lang.es",
+ "langPt": "lang.pt",
+ "langRu": "lang.ru",
+ "langId": "lang.id"
 }

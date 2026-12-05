@@ -107,7 +107,7 @@ class SettingsScreen extends StatelessWidget {
                 Padding(
                   padding: const EdgeInsets.fromLTRB(0, 10, 0, 12),
                   child: Column(children: <Widget>[
-                    for (int r = 0; r < 2; r++) ...<Widget>[
+                    for (int r = 0; r < kLangs.length ~/ 2; r++) ...<Widget>[ // 1.3.0: 8 dil → 4 satır × 2
                       if (r > 0) const SizedBox(height: 8),
                       Row(children: <Widget>[
                         for (int c = 0; c < 2; c++) ...<Widget>[
@@ -168,6 +168,12 @@ class SettingsScreen extends StatelessWidget {
                   app.toast(loc.settingsResetDone);
                 }, yesLabel: loc.settingsReset, danger: true);
               }),
+              const SizedBox(height: 14),
+              // 1.3.0 (çıkış düzenlemesi): Ayarlar'ın en altında, onaylı çıkış (ana menüde görünür çıkış düğmesi yok — sahip kararı)
+              AppButton(loc.settingsExit,
+                  key: const ValueKey<String>('settings-exit'),
+                  icon: Icons.logout,
+                  onTap: () => unawaited(confirmExit(context))),
               Padding(
                 padding: const EdgeInsets.fromLTRB(8, 14, 8, 4),
                 child: Text(loc.settingsPrivacy, textAlign: TextAlign.center, style: TextStyle(color: pal.inkSoftC, fontSize: 14)),

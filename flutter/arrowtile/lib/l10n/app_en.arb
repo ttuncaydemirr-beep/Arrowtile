@@ -5,6 +5,10 @@
   "langEn": "English",
   "langDe": "Deutsch",
   "langAr": "العربية",
+  "langEs": "Español",
+  "langPt": "Português",
+  "langRu": "Русский",
+  "langId": "Bahasa Indonesia",
   "commonOk": "OK",
   "commonYes": "Yes",
   "commonNo": "No",
@@ -236,5 +240,12 @@
   "dpTrophyWon": "You won today’s trophy!",
   "dpLevel": "Daily · {v}",
   "calWeekdays": "Mon,Tue,Wed,Thu,Fri,Sat,Sun",
-  "calMonths": "January,February,March,April,May,June,July,August,September,October,November,December"
+  "calMonths": "January,February,March,April,May,June,July,August,September,October,November,December",
+  "calDayMonth": "{d} {m}",
+  "calMonthsDate": "January,February,March,April,May,June,July,August,September,October,November,December",
+  "settingsExit": "Quit game",
+  "exitTitle": "Quit the game?",
+  "exitDailyToday": "Today’s daily puzzle is still waiting for you.",
+  "exitDailyTomorrow": "A new daily puzzle will be waiting for you tomorrow.",
+  "exitYes": "Quit"
 }

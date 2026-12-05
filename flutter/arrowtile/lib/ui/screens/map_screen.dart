@@ -109,7 +109,14 @@ class _MapScreenState extends State<MapScreen> {
     return ScreenScaffold(
       child: Column(children: <Widget>[
         ScreenBar(
-          title: loc.mapTitle,
+          // 1.3.0 (küçük görsel düzeltmeler): harita başlığı her dilde TEK satır; sığmazsa yazı orantılı küçülür (kesilmez, "…" yok)
+          titleWidget: FittedBox(
+            key: const ValueKey<String>('map-title'),
+            fit: BoxFit.scaleDown,
+            alignment: AlignmentDirectional.centerStart,
+            child: Text(loc.mapTitle,
+                maxLines: 1, softWrap: false, style: TextStyle(color: pal.inkC, fontSize: 22, fontWeight: FontWeight.w700)),
+          ),
           onBack: () => Navigator.of(context).maybePop(),
           trailing: <Widget>[
             Semantics(label: loc.mapStarsTotal(total, max), child: Pill(icon: Icons.star, iconColor: pal.starInkC, text: '$total/$max')),

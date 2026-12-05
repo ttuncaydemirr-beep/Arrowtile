@@ -7,7 +7,7 @@
   'use strict';
 
   var VERSION = '1.0.0'; // Google Play versionName ile aynı (android/app/build.gradle.kts)
-  var SUPPORT_EMAIL = 'nilkaren.tuncay.demir@gmail.com';
+  var SUPPORT_EMAIL = 'destek@demirgamesstudio.com';
   var LEVELS = window.LEVELS || [];
   var I18N = window.I18N || {};
   var T = window.THEME, SFX = window.SFX, E = window.OkEngine, Store = window.Store;
@@ -310,7 +310,7 @@
     var shown = 0, placed = false;
     function row(rank, name, val, mine) {
       var li = el('li', 'lb-row' + (mine ? ' mine' : '') + (rank <= 3 ? ' top top' + rank : ''));
-      li.innerHTML = '<span class="lb-rank">' + fmt(rank) + '</span><span class="lb-av" aria-hidden="true">' + esc(name.charAt(0).toUpperCase()) + '</span><span class="lb-name"></span><span class="lb-val">' + esc(lab(val)) + '</span>';
+      li.innerHTML = '<span class="lb-rank">' + fmt(rank) + '</span><span class="lb-av" aria-hidden="true">' + esc(name.charAt(0)) + '</span><span class="lb-name"></span><span class="lb-val">' + esc(lab(val)) + '</span>';
       li.querySelector('.lb-name').textContent = name;
       list.appendChild(li);
     }

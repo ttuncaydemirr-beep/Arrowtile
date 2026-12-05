@@ -2,6 +2,7 @@
 import 'dart:convert';
 import 'dart:io';
 
+import 'package:arrowtile/core/save_data.dart' show kLangs;
 import 'package:arrowtile/config/ads_config.dart';
 import 'package:arrowtile/ui/screens/privacy_screen.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -22,7 +23,7 @@ void main() {
     expect(splitLinks(''), isEmpty);
   });
 
-  for (final String lang in <String>['tr', 'en', 'de', 'ar']) {
+  for (final String lang in kLangs) { // 1.3.0: 8 dil
     test('gizlilik ($lang): iş ortağı bağlantısı + 13 yaş altı cümlesi var', () {
       final Map<String, dynamic> arb = jsonDecode(File('lib/l10n/app_$lang.arb').readAsStringSync()) as Map<String, dynamic>;
       final String ads = arb['privacyPAds'] as String;
@@ -39,6 +40,10 @@ void main() {
         'en': 'not directed at children under 13',
         'de': 'unter 13',
         'ar': '13',
+        'es': 'menores de 13 años',
+        'pt': 'menores de 13 anos',
+        'ru': 'младше 13 лет',
+        'id': 'di bawah 13 tahun',
       };
       expect(data.contains(under13[lang]!), isTrue, reason: data);
       // 1.2.1: geliştirici adı her dilde

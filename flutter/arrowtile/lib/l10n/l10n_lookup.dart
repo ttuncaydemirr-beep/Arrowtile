@@ -105,6 +105,14 @@ String langEndonym(AppLocalizations loc, String l) {
       return loc.langDe;
     case 'ar':
       return loc.langAr;
+    case 'es':
+      return loc.langEs;
+    case 'pt':
+      return loc.langPt;
+    case 'ru':
+      return loc.langRu;
+    case 'id':
+      return loc.langId;
     default:
       return loc.langEn;
   }

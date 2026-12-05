@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Arrowtile — Google Play mağaza görselleri (1.2.3).
 Kullanım: python3 tools/android/make-store-assets.py [feature|shots]   (varsayılan: ikisi)
- - store/feature-graphic-<dil>.png : 1024x500 özellik grafiği (tr, en, de, ar; Arapça RTL).
+ - store/feature-graphic-<dil>.png : 1024x500 özellik grafiği (tr, en, de, ar, es, pt, ru, id; Arapça RTL; Kiril için Onest yedeği).
    Güncel başlatıcı simgesi (game/assets/icon.svg = store/play-icon-512.png), güncel palet (design/colors.json),
    oyunun kendi ok çizicisi (window.drawArrow) ve oyun yazı tipi Readex Pro (flutter/arrowtile/assets/fonts).
    NOT: store/icon-candidates/ (simge adayı) KULLANILMAZ.
@@ -20,7 +20,7 @@ STORE = os.path.join(ROOT, 'store')
 GAME = 'file://' + os.path.join(ROOT, 'game', 'index.html')
 FONTS = os.path.join(ROOT, 'flutter', 'arrowtile', 'assets', 'fonts')
 LANGS = (os.environ.get('LANGS') or 'tr,en,de,ar').split(',')   # LANGS=ar ile tek dil yeniden üretilebilir
-LOCALES = {'tr': 'tr-TR', 'en': 'en-US', 'de': 'de-DE', 'ar': 'ar-SA'}
+LOCALES = {'tr': 'tr-TR', 'en': 'en-US', 'de': 'de-DE', 'ar': 'ar-SA', 'es': 'es-ES', 'pt': 'pt-BR', 'ru': 'ru-RU', 'id': 'id-ID'}
 SAVE_KEY = 'arrowtile.save.v1'
 FEATURE_LEVEL = 20  # 9x13, uzun kıvrımlı 8 ok (Aşırı zor, bölüm 1)
 
@@ -29,6 +29,10 @@ TAGLINE = {
     'en': 'Slide the arrows, clear the board',
     'de': 'Pfeile schieben, Brett leeren',
     'ar': 'حرّك الأسهم وأخلِ اللوحة',
+    'es': 'Desliza las flechas, despeja el tablero',
+    'pt': 'Deslize as setas, limpe o tabuleiro',
+    'ru': 'Сдвигай стрелки, очищай поле',
+    'id': 'Geser panah, kosongkan papan',
 }
 
 
@@ -50,6 +54,9 @@ def font_face():
     for w, f in ((500, 'Medium'), (600, 'SemiBold'), (700, 'Bold')):
         out += (f'@font-face{{font-family:"Readex Pro";font-weight:{w};'
                 f'src:url(data:font/ttf;base64,{b64(os.path.join(FONTS, f"ReadexPro-{f}.ttf"))}) format("truetype")}}')
+        # Readex Pro'da Kiril yok: oyundaki gibi Onest yedeği (SIL OFL)
+        out += (f'@font-face{{font-family:"Onest";font-weight:{w};'
+                f'src:url(data:font/ttf;base64,{b64(os.path.join(FONTS, f"OnestCyrillic-{f}.ttf"))}) format("truetype")}}')
     return out
 
 
@@ -111,7 +118,7 @@ def feature_html(lang, board, bsize):
     return f'''<!doctype html><html lang="{lang}" dir="{'rtl' if rtl else 'ltr'}"><head><meta charset="utf-8"><style>
 {font_face()}
 html,body{{margin:0;width:1024px;height:500px;overflow:hidden}}
-body{{font-family:"Readex Pro",sans-serif;color:{pal['ink']};background:{pal['bg']};position:relative}}
+body{{font-family:"Readex Pro","Onest",sans-serif;color:{pal['ink']};background:{pal['bg']};position:relative}}
 .decos{{position:absolute;inset:0;overflow:hidden}}
 .deco{{position:absolute;opacity:.13}}
 .board{{position:absolute;top:56px;{other}:{board_x}px;width:{bw}px;height:{bh}px;filter:drop-shadow(0 16px 20px rgba(34,37,43,.20))}}

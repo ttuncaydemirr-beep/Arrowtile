@@ -1,12 +1,13 @@
-// ARB anahtar eşitliği: dört dilde (tr, en, de, ar) aynı anahtarlar ve aynı yer tutucular.
+// ARB anahtar eşitliği: tüm dillerde (kLangs; 1.3.0'dan itibaren 8) aynı anahtarlar ve aynı yer tutucular.
 // (Node tarafındaki karşılığı: tools/flutter/check-arb.js — ayrıca i18n.js ile değer eşitliğini de denetler.)
 import 'dart:convert';
 import 'dart:io';
 
+import 'package:arrowtile/core/save_data.dart' show kLangs;
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
-  const List<String> langs = <String>['tr', 'en', 'de', 'ar'];
+  const List<String> langs = kLangs; // 1.3.0: 8 dil
   final Map<String, Map<String, dynamic>> arb = <String, Map<String, dynamic>>{
     for (final String l in langs) l: jsonDecode(File('lib/l10n/app_$l.arb').readAsStringSync()) as Map<String, dynamic>
   };

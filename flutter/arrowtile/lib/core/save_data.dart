@@ -3,7 +3,8 @@
 // Bozuk/eksik alanlar tek tek onarılır; oyun hiçbir zaman çökmez.
 import 'daily.dart';
 
-const List<String> kLangs = <String>['tr', 'en', 'de', 'ar'];
+/// 1.3.0: es, pt, ru, id eklendi (sıra = dil seçicideki sıra, 4×2). Kayıt biçimi aynı: `lang` yine dil kodu.
+const List<String> kLangs = <String>['tr', 'en', 'de', 'ar', 'es', 'pt', 'ru', 'id'];
 const List<String> kThemeIds = <String>['emaye', 'lokum', 'cini', 'bakir', 'gece'];
 const int kMaxLevel = 99999; // sonsuz devam: kayıtta kabul edilen en büyük seviye no
 const int kMaxChapters = 5000; // Math.ceil(99999 / 20) — bölüm = 20 seviye (1.2.0)
