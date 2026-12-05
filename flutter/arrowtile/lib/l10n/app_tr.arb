@@ -1100,6 +1100,22 @@
   "@calMonths": {
     "description": "cal.months"
   },
+  "calDayMonth": "{d} {m}",
+  "@calDayMonth": {
+    "description": "cal.dayMonth",
+    "placeholders": {
+      "d": {
+        "type": "String"
+      },
+      "m": {
+        "type": "String"
+      }
+    }
+  },
+  "calMonthsDate": "Ocak,Şubat,Mart,Nisan,Mayıs,Haziran,Temmuz,Ağustos,Eylül,Ekim,Kasım,Aralık",
+  "@calMonthsDate": {
+    "description": "cal.monthsDate"
+  },
   "settingsExit": "Oyundan çık",
   "@settingsExit": {
     "description": "settings.exit"

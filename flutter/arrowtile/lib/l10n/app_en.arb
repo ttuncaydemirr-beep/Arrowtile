@@ -241,6 +241,8 @@
   "dpLevel": "Daily · {v}",
   "calWeekdays": "Mon,Tue,Wed,Thu,Fri,Sat,Sun",
   "calMonths": "January,February,March,April,May,June,July,August,September,October,November,December",
+  "calDayMonth": "{d} {m}",
+  "calMonthsDate": "January,February,March,April,May,June,July,August,September,October,November,December",
   "settingsExit": "Quit game",
   "exitTitle": "Quit the game?",
   "exitDailyToday": "Today’s daily puzzle is still waiting for you.",
