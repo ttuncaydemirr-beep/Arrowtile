@@ -1,5 +1,5 @@
 """Mağaza ekran görüntüleri (yazılı, 1080x1920). Ham ekranlar: store/screenshots-raw/<dil>/ (tools/android/make-store-assets.py).
-Başlıklar: captions.json. Çalıştırma: python3 store/captions/build.py <tr|en|de|ar>  (Playwright + Chrome; CHROME ortam değişkeni)
+Başlıklar: captions.json. Çalıştırma: python3 store/captions/build.py <tr|en|de|ar|es|pt|ru|id>  (Playwright + Chrome; CHROME ortam değişkeni)
 Çıktı: store/screenshots/<dil>/01..06-*.png -> tools/play_listing.py bunları yükler. Renkler: simge mavisi + design/colors.json (vurgu kutusu accent #1E7A78; sahip kararı 29.11.2026, sarı yerine)."""
 import sys, os, json, pathlib, asyncio, tempfile
 from playwright.async_api import async_playwright
@@ -7,14 +7,17 @@ REPO = pathlib.Path(__file__).resolve().parents[2]
 OUT = REPO/'store/screenshots'
 TMP = pathlib.Path(tempfile.mkdtemp())
 FONT = REPO/'game/assets/fonts/ReadexPro-VF.ttf'
+CYR = REPO/'flutter/arrowtile/assets/fonts'  # Readex Pro'da Kiril yok; oyundaki gibi Onest yedek yazı tipi (OFL)
 lang = sys.argv[1] if len(sys.argv) > 1 else 'tr'
 slides = json.load(open(pathlib.Path(__file__).with_name('captions.json'), encoding='utf-8'))[lang]
 rtl = lang == 'ar'
 NAMES = ['01-asiri-zor-seviye','02-kolay-seviye','03-gunluk-tahta','04-harita','05-gunluk-bulmaca','06-menu']
 TPL = """<!doctype html><html dir="{dir}"><head><meta charset="utf-8"><style>
 @font-face{{font-family:Readex;src:url('file://{font}');font-weight:160 700}}
+@font-face{{font-family:Onest;src:url('file://{cyr}/OnestCyrillic-Regular.ttf');font-weight:400}}
+@font-face{{font-family:Onest;src:url('file://{cyr}/OnestCyrillic-Bold.ttf');font-weight:700}}
 *{{margin:0;box-sizing:border-box}}
-body{{width:1080px;height:1920px;overflow:hidden;font-family:Readex;
+body{{width:1080px;height:1920px;overflow:hidden;font-family:Readex,Onest;
  background:radial-gradient(120% 70% at 50% 0%,#3A72C8 0%,#2A60B5 45%,#1F4C96 100%);position:relative}}
 .deco{{position:absolute;inset:0;opacity:.10}}
 .cap{{position:absolute;top:120px;left:70px;right:70px;text-align:center;color:#fff}}
@@ -37,9 +40,11 @@ async def main():
         pg = await b.new_page(viewport={'width':1080,'height':1920})
         for i, sl in enumerate(slides, 1):
             img = REPO/'store/screenshots-raw'/lang/sl['img']
-            html = TPL.format(dir='rtl' if rtl else 'ltr', font=FONT, h=sl['h'], s=sl['s'], img=img)
+            html = TPL.format(dir='rtl' if rtl else 'ltr', font=FONT, cyr=CYR, h=sl['h'], s=sl['s'], img=img)
             f = TMP/f'{lang}-{i}.html'; f.write_text(html, encoding='utf-8')
             await pg.goto(f'file://{f}'); await pg.wait_for_timeout(300)
+            bottom = await pg.evaluate("document.querySelector('.cap').getBoundingClientRect().bottom")
+            if bottom > 480: print(f'UYARI {lang} {i}: başlık ekran görüntüsüne çok yakın ({bottom:.0f} px > 480)')
             d = OUT/lang; d.mkdir(parents=True, exist_ok=True)
             await pg.screenshot(path=str(d/(NAMES[i-1]+'.png')))
         await b.close()

@@ -67,12 +67,12 @@
   {
    "img": "03-asiri-zor-seviye.png",
    "h": "Das <em>Pfeil-Rätsel</em> für Denker",
-   "s": "Schieb die Pfeile in der richtigen Reihenfolge weg"
+   "s": "Pfeile in richtiger Reihenfolge wegschieben"
   },
   {
    "img": "02-kolay-seviye.png",
    "h": "Leicht starten, <em>Profi werden</em>",
-   "s": "Von leicht bis extrem schwer, Schritt für Schritt"
+   "s": "Schritt für Schritt bis sehr schwer"
   },
   {
    "img": "06-gunluk-tahta.png",
@@ -125,6 +125,134 @@
    "img": "01-menu.png",
    "h": "بلا حد زمني، <em>بلا استعجال</em>",
    "s": "بإيقاعك الخاص وفي أي وقت تشاء"
+  }
+ ],
+ "es": [
+  {
+   "img": "03-asiri-zor-seviye.png",
+   "h": "El <em>puzle de flechas</em> que reta tu mente",
+   "s": "Desliza las flechas en el orden correcto"
+  },
+  {
+   "img": "02-kolay-seviye.png",
+   "h": "Empieza fácil, <em>domínalo</em>",
+   "s": "De fácil a extremo, paso a paso"
+  },
+  {
+   "img": "06-gunluk-tahta.png",
+   "h": "Cada día un <em>puzle nuevo</em>",
+   "s": "Resuelve el puzle diario, mantén tu racha"
+  },
+  {
+   "img": "04-harita.png",
+   "h": "Reúne estrellas, <em>llega a la cima</em>",
+   "s": "Avanza por capítulos, gana monedas extra"
+  },
+  {
+   "img": "05-gunluk-bulmaca.png",
+   "h": "<em>Colecciona</em> trofeos",
+   "s": "Juega cada día, completa tu calendario"
+  },
+  {
+   "img": "01-menu.png",
+   "h": "<span style='white-space:nowrap'>Sin límite de tiempo,</span> <em>sin prisas</em>",
+   "s": "A tu ritmo, cuando quieras"
+  }
+ ],
+ "pt": [
+  {
+   "img": "03-asiri-zor-seviye.png",
+   "h": "O <em>puzzle de setas</em> que desafia a mente",
+   "s": "Deslize as setas na ordem certa"
+  },
+  {
+   "img": "02-kolay-seviye.png",
+   "h": "Comece fácil, <em>vire mestre</em>",
+   "s": "Do fácil ao extremo, passo a passo"
+  },
+  {
+   "img": "06-gunluk-tahta.png",
+   "h": "Todo dia um <em>novo desafio</em>",
+   "s": "Resolva o desafio e mantenha a sequência"
+  },
+  {
+   "img": "04-harita.png",
+   "h": "Junte estrelas, <em>chegue ao topo</em>",
+   "s": "Avance por capítulos, ganhe moedas extras"
+  },
+  {
+   "img": "05-gunluk-bulmaca.png",
+   "h": "<em>Colecione</em> troféus",
+   "s": "Jogue todo dia, complete seu calendário"
+  },
+  {
+   "img": "01-menu.png",
+   "h": "<span style='white-space:nowrap'>Sem limite de tempo,</span> <em>sem pressa</em>",
+   "s": "No seu ritmo, quando quiser"
+  }
+ ],
+ "ru": [
+  {
+   "img": "03-asiri-zor-seviye.png",
+   "h": "<em>Пазл со стрелками</em> для ума",
+   "s": "Сдвигай стрелки в правильном порядке"
+  },
+  {
+   "img": "02-kolay-seviye.png",
+   "h": "Начни с простого, <em>стань мастером</em>",
+   "s": "От лёгких до очень сложных, шаг за шагом"
+  },
+  {
+   "img": "06-gunluk-tahta.png",
+   "h": "Каждый день <em>новая головоломка</em>",
+   "s": "Решай головоломку дня, не прерывай серию"
+  },
+  {
+   "img": "04-harita.png",
+   "h": "Собирай звёзды, <em>иди к вершине</em>",
+   "s": "Проходи главы, получай бонусные монеты"
+  },
+  {
+   "img": "05-gunluk-bulmaca.png",
+   "h": "<em>Собирай</em> трофеи",
+   "s": "Играй каждый день, заполняй календарь"
+  },
+  {
+   "img": "01-menu.png",
+   "h": "<span style='white-space:nowrap'>Без таймера,</span> <em>без спешки</em>",
+   "s": "В своём темпе, когда захочешь"
+  }
+ ],
+ "id": [
+  {
+   "img": "03-asiri-zor-seviye.png",
+   "h": "<em>Teka-teki panah</em> pengasah otak",
+   "s": "Geser panah dengan urutan yang tepat"
+  },
+  {
+   "img": "02-kolay-seviye.png",
+   "h": "Mulai mudah, <em>jadi jago</em>",
+   "s": "Dari mudah sampai sangat sulit, bertahap"
+  },
+  {
+   "img": "06-gunluk-tahta.png",
+   "h": "Tiap hari <em>teka-teki baru</em>",
+   "s": "Selesaikan teka-teki harian, jaga rentetanmu"
+  },
+  {
+   "img": "04-harita.png",
+   "h": "Kumpulkan bintang, <em>raih puncak</em>",
+   "s": "Lewati bab demi bab, dapatkan koin bonus"
+  },
+  {
+   "img": "05-gunluk-bulmaca.png",
+   "h": "<em>Kumpulkan</em> trofi",
+   "s": "Main setiap hari, penuhi kalendermu"
+  },
+  {
+   "img": "01-menu.png",
+   "h": "<span style='white-space:nowrap'>Tanpa batas waktu,</span> <em>tanpa buru-buru</em>",
+   "s": "Main sesuai ritmemu, kapan saja"
   }
  ]
 }
