@@ -22,9 +22,9 @@ print(last or ''); sys.exit(0 if last else 1)
 PY
 ) || return 1; adb shell input tap $xy; }
 demo_bar() { # temiz durum çubuğu (her karede yeniden: ilk komut SystemUI hazır olmadan gidebiliyor)
-  local c cmd; for c in "enter" "clock -e hhmm 1200" "battery -e level 100 -e plugged false" "network -e wifi show -e level 4 -e fully true -e mobile hide -e airplane hide" "notifications -e visible false" "status -e volume hide -e bluetooth hide -e location hide -e alarm hide"; do
+  local c cmd; for c in "enter" "clock -e hhmm 1200" "battery -e level 100 -e plugged false" "network -e wifi show -e level 4 -e fully true -e mobile show -e datatype none -e airplane hide" "notifications -e visible false" "status -e volume hide -e bluetooth hide -e location hide -e alarm hide"; do
     set -- $c; cmd=$1; shift; adb shell am broadcast -a com.android.systemui.demo -e command $cmd "$@" >/dev/null; done; }
-bar_ok() { # durum çubuğunun sağında Wi-Fi/sinyal/pil simgeleri var mı (koyu piksel sayısı; simgesiz ~800, simgeli ~2500). Ek paket yok: PNG'nin üst 90 satırı zlib ile çözülür
+bar_ok() { # durum çubuğunun sağında Wi-Fi/sinyal/pil simgeleri var mı (koyu piksel sayısı; simgesiz ~800, yalnız Wi-Fi+pil ~1700, Wi-Fi+sinyal+pil ~2500). Ek paket yok: PNG'nin üst 90 satırı zlib ile çözülür
   python3 - "$1" <<'PY'
 import sys, zlib, struct
 d=open(sys.argv[1],'rb').read(); i=8; idat=b''; w=h=0; ct=6
@@ -47,7 +47,7 @@ for y in range(90):
     for x in range(700,1080):
         if line[x*bpp]+line[x*bpp+1]+line[x*bpp+2] < 300: cnt+=1
     prev=line
-print('SHOT:   durum çubuğu koyu piksel', cnt); sys.exit(0 if cnt>1800 else 1)
+print('SHOT:   durum çubuğu koyu piksel', cnt); sys.exit(0 if cnt>1500 else 1)
 PY
 }
 shot() { # 1.3.0: durum çubuğu simgeleri bazen çıkmıyor → denetle, demo kipini sıfırlayıp en çok 5 kez yeniden çek
@@ -70,7 +70,8 @@ seed() { # $1 dil, $2 sıradaki seviye (unlocked): örnek kaydı yazıp uygulama
   python3 - "$1" "$2" > "$W/prefs.xml" <<'PY'
 import datetime,json,sys
 from xml.sax.saxutils import escape
-lang=sys.argv[1]; unl=int(sys.argv[2]); today=datetime.date.today(); yday=today-datetime.timedelta(days=1)
+lang=sys.argv[1]; unl=int(sys.argv[2]); today=datetime.date.fromisoformat('2026-12-02');  # sabit tarih: tüm dillerde aynı günlük bulmaca
+yday=today-datetime.timedelta(days=1)
 pat=[3,2,3,3,2,1,3,3,2,3]; stars={str(i):pat[i%10] for i in range(1,unl)}
 done={(today-datetime.timedelta(days=b)).isoformat():(3 if b%4 else 2) for b in range(1,41) if b not in (15,27)}
 s={'lang':lang,'sound':True,'vibration':True,'coins':860,'freeHints':2,'stars':stars,'unlocked':unl,'themesOwned':['emaye','lokum','cini'],'theme':'emaye',
@@ -85,9 +86,13 @@ PY
   adb shell "run-as $PKG sh -c 'mkdir -p shared_prefs && cp /data/local/tmp/prefs.xml shared_prefs/FlutterSharedPreferences.xml'"
   adb shell monkey -p $PKG -c android.intent.category.LAUNCHER 1 >/dev/null 2>&1
 }
+# sabit tarih 2 Aralık 2026 12:00 (diğer dillerin günlük kareleriyle aynı bulmaca); emülatör google_apis → adb root
+adb root >/dev/null 2>&1; sleep 3; adb wait-for-device
+adb shell settings put global auto_time 0; adb shell settings put global auto_time_zone 0
+adb shell date 120212002026.00 || log "HATA: tarih ayarlanamadı"; log "cihaz tarihi: $(adb shell date)"
 adb shell wm size 1080x1920; adb shell wm density 480; sleep 3
 adb shell settings put global sysui_demo_allowed 1
-for c in "enter" "clock -e hhmm 1200" "battery -e level 100 -e plugged false" "network -e wifi show -e level 4 -e fully true -e mobile hide -e airplane hide" "notifications -e visible false" "status -e volume hide -e bluetooth hide -e location hide -e alarm hide"; do
+for c in "enter" "clock -e hhmm 1200" "battery -e level 100 -e plugged false" "network -e wifi show -e level 4 -e fully true -e mobile show -e datatype none -e airplane hide" "notifications -e visible false" "status -e volume hide -e bluetooth hide -e location hide -e alarm hide"; do
   set -- $c; cmd=$1; shift; adb shell am broadcast -a com.android.systemui.demo -e command $cmd "$@" >/dev/null; done
 for L in ${SHOT_LANGS:-tr en de ar es pt ru id}; do
   RX_CONT=$(rx $L menuContinue); RX_MAP=$(rx $L menuMap); RX_PAUSE=$(rx $L gamePause); RX_TOMAP=$(rx $L gameToMap)
