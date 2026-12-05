@@ -24,12 +24,30 @@ PY
 demo_bar() { # temiz durum çubuğu (her karede yeniden: ilk komut SystemUI hazır olmadan gidebiliyor)
   local c cmd; for c in "enter" "clock -e hhmm 1200" "battery -e level 100 -e plugged false" "network -e wifi show -e level 4 -e fully true -e mobile hide -e airplane hide" "notifications -e visible false" "status -e volume hide -e bluetooth hide -e location hide -e alarm hide"; do
     set -- $c; cmd=$1; shift; adb shell am broadcast -a com.android.systemui.demo -e command $cmd "$@" >/dev/null; done; }
-bar_ok() { # durum çubuğunun sağında Wi-Fi/sinyal/pil simgeleri var mı (koyu piksel sayısı; simgesiz ~800, simgeli ~2500)
+bar_ok() { # durum çubuğunun sağında Wi-Fi/sinyal/pil simgeleri var mı (koyu piksel sayısı; simgesiz ~800, simgeli ~2500). Ek paket yok: PNG'nin üst 90 satırı zlib ile çözülür
   python3 - "$1" <<'PY'
-import sys
-from PIL import Image
-im=Image.open(sys.argv[1]).convert('RGB').crop((700,0,1080,90))
-n=sum(1 for p in im.getdata() if sum(p)<300); print('SHOT:   durum çubuğu koyu piksel', n); sys.exit(0 if n>1800 else 1)
+import sys, zlib, struct
+d=open(sys.argv[1],'rb').read(); i=8; idat=b''; w=h=0; ct=6
+while i < len(d):
+    n,t=struct.unpack('>I4s',d[i:i+8]); c=d[i+8:i+8+n]; i+=12+n
+    if t==b'IHDR': w,h,bd,ct=struct.unpack('>IIBB',c[:10])
+    elif t==b'IDAT': idat+=c
+    elif t==b'IEND': break
+bpp={6:4,2:3}[ct]; stride=w*bpp; raw=zlib.decompressobj().decompress(idat, (stride+1)*90)
+prev=bytearray(stride); cnt=0
+for y in range(90):
+    f=raw[y*(stride+1)]; line=bytearray(raw[y*(stride+1)+1:(y+1)*(stride+1)])
+    for x in range(stride):
+        a=line[x-bpp] if x>=bpp else 0; b=prev[x]; c=prev[x-bpp] if x>=bpp else 0
+        if f==1: line[x]=(line[x]+a)&255
+        elif f==2: line[x]=(line[x]+b)&255
+        elif f==3: line[x]=(line[x]+((a+b)>>1))&255
+        elif f==4:
+            pa,pb,pc=abs(b-c),abs(a-c),abs(a+b-2*c); pr=a if pa<=pb and pa<=pc else (b if pb<=pc else c); line[x]=(line[x]+pr)&255
+    for x in range(700,1080):
+        if line[x*bpp]+line[x*bpp+1]+line[x*bpp+2] < 300: cnt+=1
+    prev=line
+print('SHOT:   durum çubuğu koyu piksel', cnt); sys.exit(0 if cnt>1800 else 1)
 PY
 }
 shot() { # 1.3.0: durum çubuğu simgeleri bazen çıkmıyor → denetle, demo kipini sıfırlayıp en çok 5 kez yeniden çek
