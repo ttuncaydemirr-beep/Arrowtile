@@ -319,3 +319,7 @@ Açılış mesajı: "Arrowtile, docs/00-DURUM.md'yi oku ve devam et (en alttaki 
   yerine google_mobile_ads'in önerdiği yeni fonksiyona (`getLargeAnchoredAdaptiveBannerAdSize`) geçilecek. **Şart:** banner
   yüksekliği bugünkü 56 dp'lik yerle (kBannerSlotHeight) sınırlı kalır; yeni boyut sığmazsa küçük banner'a dönülür; oyun alanı
   küçülmez, yerleşim kaymaz. Faz B'ye karıştırılmaz, ayrı dalda yapılır.
+- `claude/google-ads-skills` bağımsız denetimi (6 Aralık 2026): **UYGUN (notlarla)**. 4 klasör ve lisans upstream 7507b18 ile
+  birebir aynı; yalnızca `.claude/skills/` altında 20 metin dosyası; gizli karakter, zararlı komut, gerçek kimlik/anahtar yok.
+  Notlar: skill'ler oyunun reklam kurallarını bilmez (CLAUDE.md önce gelir); validate, kaynaktaki test kimliklerini "uyarı"
+  sayar — bizim yapıda yanlış alarm, gerçek kimlik depoya yazılmaz. "Birleştir" bekliyor.
