@@ -323,3 +323,13 @@ Açılış mesajı: "Arrowtile, docs/00-DURUM.md'yi oku ve devam et (en alttaki 
   birebir aynı; yalnızca `.claude/skills/` altında 20 metin dosyası; gizli karakter, zararlı komut, gerçek kimlik/anahtar yok.
   Notlar: skill'ler oyunun reklam kurallarını bilmez (CLAUDE.md önce gelir); validate, kaynaktaki test kimliklerini "uyarı"
   sayar — bizim yapıda yanlış alarm, gerçek kimlik depoya yazılmaz. "Birleştir" bekliyor.
+
+### 6 Aralık 2026 — Code: birleştirmeler + UI UX Pro Max skill'i
+- Tuncay "birleştir" dedi → `claude/surum-yazisi` ve `claude/google-ads-skills` ana dala alındı (4c32bcf). Sürüm yazısı 1.4.0 ile çıkar.
+- `claude/ui-ux-pro-max` (e527e5a + KAYNAK düzeltmesi): nextlevelbuilder/ui-ux-pro-max-skill (MIT) değiştirilmeden
+  `.claude/skills/ui-ux-pro-max/` altına; LICENSE + KAYNAK.md (Kum ve Mürekkep / Readex Pro / sarı-lacivert uyarısı). Ağ yok,
+  varsayılan dosya yazma yok, gizli karakter yok. Bağımsız denetim: **UYGUN (notlarla)** — sürüm cümlesi yanlıştı, düzeltildi.
+  **Açık karar (Tuncay):** ana dal hali (etiketsiz, v2.15.0'dan sonra) mı, etiketli v2.15.0 mı? Denetçi önerisi: CLAUDE.md'ye
+  "skill kullanılırken KAYNAK.md uyarısı geçerli" satırı (CLAUDE.md değişikliği onay ister). "Birleştir" bekliyor.
+- Lider tablosu ekranı skill kontrol listesiyle incelendi; 9 öneri Tuncay'a soruldu (değişiklik yok).
+- Faz B: `claude/faz-b` 500c1bc yerel; Ayarlar testi başarısız, düzeltilecek.
