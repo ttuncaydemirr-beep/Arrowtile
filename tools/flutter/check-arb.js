@@ -22,7 +22,19 @@ for (const k of ref) { const p = (arb.tr[k].match(/\{(\w+)\}/g) || []).map(x => 
 // i18n.js ile değer eşitliği (' -> ’ dönüşümü hariç)
 const vm = require('vm'), c = { window: {} }; vm.runInNewContext(fs.readFileSync(path.join(ROOT, 'game', 'js', 'i18n.js'), 'utf8'), c);
 const map = JSON.parse(fs.readFileSync(path.join(P, 'tool', 'arb_keymap.json'), 'utf8'));
-for (const l of WEB_LANGS) for (const cam of ref) { const orig = String(c.window.I18N[l][map[cam]]).replace(/'/g, '’'); if (arb[l][cam] !== orig) errs.push(`${l}.${cam}: i18n.js ile uyuşmuyor`); }
+// 1.4.0 Faz B: web önizlemesi karar 10–14 metinleriyle güncellenmedi (docs/31 §5). Bu 15 anahtarın kaynağı docs/31-fazb-karar-metinleri.json
+// (8 dil); i18n.js yerine onunla karşılaştırılır. Faz B'nin 45 anahtarının es/pt/ru/id değerleri docs/31-fazb-ceviriler.json ile karşılaştırılır.
+const DEC = JSON.parse(fs.readFileSync(path.join(ROOT, 'docs', '31-fazb-karar-metinleri.json'), 'utf8'));
+const FZB = JSON.parse(fs.readFileSync(path.join(ROOT, 'docs', '31-fazb-ceviriler.json'), 'utf8'));
+const q = v => String(v).replace(/'/g, '’');
+for (const cam of ref) {
+  const wk = map[cam];
+  if (wk in DEC.tr) { for (const l of LANGS) if (arb[l][cam] !== q(DEC[l][wk])) errs.push(`${l}.${cam}: docs/31-fazb-karar-metinleri.json ile uyuşmuyor`); continue; }
+  for (const l of WEB_LANGS) { if (arb[l][cam] !== q(c.window.I18N[l][wk])) errs.push(`${l}.${cam}: i18n.js ile uyuşmuyor`); }
+  if (wk in FZB.es) for (const l of ['es', 'pt', 'ru', 'id']) if (arb[l][cam] !== q(FZB[l][wk])) errs.push(`${l}.${cam}: docs/31-fazb-ceviriler.json ile uyuşmuyor`);
+}
+// kaldırılan Faz B anahtarları (lb.week_note, lb.sign_out, lb.signed_in_toast) ARB'ye girmemeli
+for (const wk of DEC.kaldirilan) if (Object.values(map).includes(wk) && ref.some(cam => map[cam] === wk)) errs.push(`kaldırılan anahtar ARB'de: ${wk}`);
 // Dart kaynağı
 const used = new Set(), files = [];
 (function walk(d) { for (const f of fs.readdirSync(d)) { const p = path.join(d, f); if (fs.statSync(p).isDirectory()) { if (!/gen$/.test(f)) walk(p); } else if (p.endsWith('.dart')) files.push(p); } })(path.join(P, 'lib'));

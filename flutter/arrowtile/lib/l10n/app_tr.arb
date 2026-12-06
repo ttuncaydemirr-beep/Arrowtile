@@ -1135,5 +1135,289 @@
   "exitYes": "Çık",
   "@exitYes": {
     "description": "exit.yes"
+  },
+  "lbMenu": "Sıralama",
+  "@lbMenu": {
+    "description": "lb.menu"
+  },
+  "lbTitle": "Sıralama",
+  "@lbTitle": {
+    "description": "lb.title"
+  },
+  "lbTabPoints": "Puan",
+  "@lbTabPoints": {
+    "description": "lb.tab_points"
+  },
+  "lbTabLevel": "En yüksek seviye",
+  "@lbTabLevel": {
+    "description": "lb.tab_level"
+  },
+  "lbWeek": "Bu hafta",
+  "@lbWeek": {
+    "description": "lb.week"
+  },
+  "lbAll": "Tüm zamanlar",
+  "@lbAll": {
+    "description": "lb.all"
+  },
+  "lbAllNote": "Oyuna başladığından beri topladığın tüm puanlar.",
+  "@lbAllNote": {
+    "description": "lb.all_note"
+  },
+  "lbLevelNote": "Ulaştığın en yüksek seviye.",
+  "@lbLevelNote": {
+    "description": "lb.level_note"
+  },
+  "lbYou": "Sen",
+  "@lbYou": {
+    "description": "lb.you"
+  },
+  "lbYourRank": "Senin sıran",
+  "@lbYourRank": {
+    "description": "lb.your_rank"
+  },
+  "lbUnranked": "Sıralamada değil",
+  "@lbUnranked": {
+    "description": "lb.unranked"
+  },
+  "lbFirstHint": "İlk seviyeni bitir, sıralamaya gir!",
+  "@lbFirstHint": {
+    "description": "lb.first_hint"
+  },
+  "lbPts": "{n} puan",
+  "@lbPts": {
+    "description": "lb.pts",
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "lbLvl": "Seviye {n}",
+  "@lbLvl": {
+    "description": "lb.lvl",
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "lbHow": "Puan nasıl hesaplanır?",
+  "@lbHow": {
+    "description": "lb.how"
+  },
+  "lbHowTitle": "Puan nasıl hesaplanır?",
+  "@lbHowTitle": {
+    "description": "lb.how_title"
+  },
+  "lbHowText": "Bitirdiğin her seviye puan verir: seviye zorluğunun puanı × kazandığın yıldız.",
+  "@lbHowText": {
+    "description": "lb.how_text"
+  },
+  "lbHowReplay": "Bir seviyeyi daha çok yıldızla yeniden bitirirsen yalnızca aradaki fark eklenir.",
+  "@lbHowReplay": {
+    "description": "lb.how_replay"
+  },
+  "lbHowRelaxed": "Rahat modda puanın yarısı kazanılır.",
+  "@lbHowRelaxed": {
+    "description": "lb.how_relaxed"
+  },
+  "lbHowDaily": "Günlük bulmaca sıralamaya puan vermez; serin ve kupaların ayrı sayılır.",
+  "@lbHowDaily": {
+    "description": "lb.how_daily"
+  },
+  "lbPerStar": "{n} / yıldız",
+  "@lbPerStar": {
+    "description": "lb.per_star",
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "lbJoinTitle": "Sıralamaya katıl",
+  "@lbJoinTitle": {
+    "description": "lb.join_title"
+  },
+  "lbJoinText": "Dünyanın dört bir yanındaki oyuncularla yarış. Bunun için Google Play Games ile giriş yap.",
+  "@lbJoinText": {
+    "description": "lb.join_text"
+  },
+  "lbJoinBtn": "Google Play Games ile giriş yap",
+  "@lbJoinBtn": {
+    "description": "lb.join_btn"
+  },
+  "lbJoinLater": "Şimdi değil",
+  "@lbJoinLater": {
+    "description": "lb.join_later"
+  },
+  "lbJoinNote": "Giriş isteğe bağlıdır. Oyun internetsiz oynanmaya devam eder.",
+  "@lbJoinNote": {
+    "description": "lb.join_note"
+  },
+  "lbOfflineTitle": "İnternet bağlantısı yok",
+  "@lbOfflineTitle": {
+    "description": "lb.offline_title"
+  },
+  "lbOfflineText": "Puanların telefonunda kaydedildi. Bağlantı gelince sıralamaya gönderilecek.",
+  "@lbOfflineText": {
+    "description": "lb.offline_text"
+  },
+  "lbRetry": "Yeniden dene",
+  "@lbRetry": {
+    "description": "lb.retry"
+  },
+  "lbSignedAs": "Google Play Games: {name}",
+  "@lbSignedAs": {
+    "description": "lb.signed_as",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "lbSignedOut": "Google Play Games: giriş yapılmadı",
+  "@lbSignedOut": {
+    "description": "lb.signed_out"
+  },
+  "lbSignIn": "Giriş yap",
+  "@lbSignIn": {
+    "description": "lb.sign_in"
+  },
+  "lbEndPts": "+{n} puan",
+  "@lbEndPts": {
+    "description": "lb.end_pts",
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "invMenu": "Davet et",
+  "@invMenu": {
+    "description": "inv.menu"
+  },
+  "invBtn": "Arkadaşını davet et",
+  "@invBtn": {
+    "description": "inv.btn"
+  },
+  "invTitle": "Arkadaşını davet et",
+  "@invTitle": {
+    "description": "inv.title"
+  },
+  "invText": "Arrowtile’ı bir arkadaşına WhatsApp’tan gönder.",
+  "@invText": {
+    "description": "inv.text"
+  },
+  "invMessage": "Arrowtile’da okları doğru sırayla kaydırıp tahtayı temizliyorum, şu an Seviye {n}’deyim. Sen de dene, bakalım beni geçebilecek misin?",
+  "@invMessage": {
+    "description": "inv.message",
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "invMessageNew": "Arrowtile diye bir ok bulmacası buldum: okları doğru sırayla kaydırıp tahtayı temizliyorsun. Sen de dene!",
+  "@invMessageNew": {
+    "description": "inv.message_new"
+  },
+  "invWhatsapp": "WhatsApp ile gönder",
+  "@invWhatsapp": {
+    "description": "inv.whatsapp"
+  },
+  "invOther": "Başka uygulamayla paylaş",
+  "@invOther": {
+    "description": "inv.other"
+  },
+  "settingsSocial": "Sıralama ve davet",
+  "@settingsSocial": {
+    "description": "settings.social"
+  },
+  "lbWeekReset": "Yeni haftaya {d} g {h} sa",
+  "@lbWeekReset": {
+    "description": "lb.week_reset",
+    "placeholders": {
+      "d": {
+        "type": "String"
+      },
+      "h": {
+        "type": "String"
+      }
+    }
+  },
+  "lbWeekResetSoon": "Yeni haftaya {h} sa {m} dk",
+  "@lbWeekResetSoon": {
+    "description": "lb.week_reset_soon",
+    "placeholders": {
+      "h": {
+        "type": "String"
+      },
+      "m": {
+        "type": "String"
+      }
+    }
+  },
+  "lbWeekResetMin": "Yeni haftaya {m} dk",
+  "@lbWeekResetMin": {
+    "description": "lb.week_reset_min",
+    "placeholders": {
+      "m": {
+        "type": "String"
+      }
+    }
+  },
+  "lbJoinBtnReady": "Sıralamaya katıl",
+  "@lbJoinBtnReady": {
+    "description": "lb.join_btn_ready"
+  },
+  "lbJoinTextReady": "Google Play Games hesabın hazır. Katılırsan puanların dünya sıralamasına gönderilir.",
+  "@lbJoinTextReady": {
+    "description": "lb.join_text_ready"
+  },
+  "lbJoinedToast": "Sıralamaya katıldın",
+  "@lbJoinedToast": {
+    "description": "lb.joined_toast"
+  },
+  "lbLeave": "Sıralamadan ayrıl",
+  "@lbLeave": {
+    "description": "lb.leave"
+  },
+  "lbLeaveTitle": "Sıralamadan ayrılmak istiyor musun?",
+  "@lbLeaveTitle": {
+    "description": "lb.leave_title"
+  },
+  "lbLeaveText": "Puanların artık sıralamaya gönderilmez. Daha önce gönderilen puanlar Play Games’te kalır. İstediğin zaman yeniden katılabilirsin.",
+  "@lbLeaveText": {
+    "description": "lb.leave_text"
+  },
+  "lbLeaveConfirm": "Ayrıl",
+  "@lbLeaveConfirm": {
+    "description": "lb.leave_confirm"
+  },
+  "lbLeftToast": "Sıralamadan ayrıldın",
+  "@lbLeftToast": {
+    "description": "lb.left_toast"
+  },
+  "lbManageNote": "Play Games hesabını telefonunun Google ayarlarından yönetebilirsin.",
+  "@lbManageNote": {
+    "description": "lb.manage_note"
+  },
+  "lbAccountChangedTitle": "Farklı bir Play Games hesabı",
+  "@lbAccountChangedTitle": {
+    "description": "lb.account_changed_title"
+  },
+  "lbAccountChangedText": "Bu telefonda başka bir Play Games hesabı açık: {name}. Puanların bu hesapla sıralamaya gönderilsin mi?",
+  "@lbAccountChangedText": {
+    "description": "lb.account_changed_text",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "lbAccountChangedYes": "Evet, katıl",
+  "@lbAccountChangedYes": {
+    "description": "lb.account_changed_yes"
   }
 }
