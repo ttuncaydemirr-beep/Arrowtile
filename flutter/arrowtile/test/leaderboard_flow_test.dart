@@ -220,13 +220,13 @@ void main() {
 
   group('uygulama (eski kayıt güvenliği)', () {
     Map<String, Object> oldPrefs() => <String, Object>{
-          SaveStore.key: jsonEncode(<String, dynamic>{
-            'lang': 'tr',
-            'coins': 321,
-            'stars': <String, int>{for (int i = 1; i <= 20; i++) '$i': 2},
-            'unlocked': 21,
-          }),
-        };
+      SaveStore.key: jsonEncode(<String, dynamic>{
+        'lang': 'tr',
+        'coins': 321,
+        'stars': <String, int>{for (int i = 1; i <= 20; i++) '$i': 2},
+        'unlocked': 21,
+      }),
+    };
 
     test('1.3.0 kaydıyla açılış: yıldız, kilit, jeton aynı; ana kayıt biçimi aynı; toplam puan yıldızlardan', () async {
       SharedPreferences.setMockInitialValues(oldPrefs());
@@ -285,8 +285,14 @@ void main() {
   });
 
   group('ekranlar', () {
-    Future<(AppController, FakePlayGames)> boot(WidgetTester t, Widget home,
-        {FakePlayGames? api, String lang = 'tr', Size size = const Size(412, 915), double scale = 1.0}) async {
+    Future<(AppController, FakePlayGames)> boot(
+      WidgetTester t,
+      Widget home, {
+      FakePlayGames? api,
+      String lang = 'tr',
+      Size size = const Size(412, 915),
+      double scale = 1.0,
+    }) async {
       t.view.physicalSize = size;
       t.view.devicePixelRatio = 1.0;
       t.platformDispatcher.textScaleFactorTestValue = scale;
@@ -296,21 +302,23 @@ void main() {
       final FakePlayGames pg = api ?? FakePlayGames();
       final AppController app = (await t.runAsync(() => AppController.create(adsPlatform: FakePlatform(), playGames: pg)))!;
       app.save.lang = lang;
-      await t.pumpWidget(AppScope(
-        controller: app,
-        child: MaterialApp(
-          navigatorKey: app.navKey,
-          locale: Locale(lang),
-          supportedLocales: AppLocalizations.supportedLocales,
-          localizationsDelegates: const <LocalizationsDelegate<dynamic>>[
-            AppLocalizations.delegate,
-            GlobalMaterialLocalizations.delegate,
-            GlobalWidgetsLocalizations.delegate,
-            GlobalCupertinoLocalizations.delegate,
-          ],
-          home: home,
+      await t.pumpWidget(
+        AppScope(
+          controller: app,
+          child: MaterialApp(
+            navigatorKey: app.navKey,
+            locale: Locale(lang),
+            supportedLocales: AppLocalizations.supportedLocales,
+            localizationsDelegates: const <LocalizationsDelegate<dynamic>>[
+              AppLocalizations.delegate,
+              GlobalMaterialLocalizations.delegate,
+              GlobalWidgetsLocalizations.delegate,
+              GlobalCupertinoLocalizations.delegate,
+            ],
+            home: home,
+          ),
         ),
-      ));
+      );
       await t.pump(const Duration(milliseconds: 400));
       return (app, pg);
     }
@@ -391,7 +399,9 @@ void main() {
       final (AppController app, _) = await boot(t, const SettingsScreen(), api: pg);
       await t.runAsync(() => app.lb.start());
       await t.pump();
-      await t.scrollUntilVisible(k('set-lb-join'), 200, scrollable: find.byType(Scrollable).first);
+      await t.scrollUntilVisible(k('set-invite'), 200, scrollable: find.byType(Scrollable).first);
+      await t.ensureVisible(k('set-lb-join'));
+      await t.pump(const Duration(milliseconds: 300));
       expect(k('set-invite'), findsOneWidget);
       expect(k('set-lb-leave'), findsNothing);
       await t.tap(k('set-lb-join'));
@@ -402,6 +412,8 @@ void main() {
       expect(k('set-lb-manage'), findsOneWidget);
       final AppLocalizations loc = lookupAppLocalizations(const Locale('tr'));
       expect(find.text(loc.lbSignedAs('Oyuncu A')), findsOneWidget);
+      await t.ensureVisible(k('set-lb-leave'));
+      await t.pump(const Duration(milliseconds: 300));
       await t.tap(k('set-lb-leave'));
       await t.pump();
       await t.pump(const Duration(milliseconds: 500));
@@ -457,8 +469,10 @@ void main() {
             await t.pump(const Duration(milliseconds: 100));
           }
         }
-        expect(overflow, isEmpty, reason: overflow.join('\n'));
         await end(t);
+        // önce hata yakalayıcıyı geri koy, sonra karşılaştır (yoksa test çerçevesi kapanırken takılır)
+        FlutterError.onError = prev;
+        expect(overflow, isEmpty, reason: overflow.join('\n'));
       });
     }
   });

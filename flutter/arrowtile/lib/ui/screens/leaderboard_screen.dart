@@ -32,25 +32,42 @@ Future<void> askChangedAccount(BuildContext context) async {
   if (name == null) return;
   final AppLocalizations loc = locOf(context);
   bool decided = false;
-  await showSheet<void>(context, dismissible: false, builder: (BuildContext ctx) {
-    return Column(key: const ValueKey<String>('lb-account-changed'), mainAxisSize: MainAxisSize.min, children: <Widget>[
-      sheetTitle(ctx, loc.lbAccountChangedTitle),
-      sheetText(ctx, loc.lbAccountChangedText(name)),
-      actionsColumn(<Widget>[
-        AppButton(loc.lbAccountChangedYes, key: const ValueKey<String>('lb-acct-yes'), kind: BtnKind.primary, onTap: () {
-          decided = true;
-          Navigator.of(ctx).pop();
-          lb.acceptChangedAccount();
-          app.toast(loc.lbJoinedToast);
-        }),
-        AppButton(loc.lbJoinLater, key: const ValueKey<String>('lb-acct-no'), onTap: () {
-          decided = true;
-          Navigator.of(ctx).pop();
-          lb.declineChangedAccount();
-        }),
-      ]),
-    ]);
-  });
+  await showSheet<void>(
+    context,
+    dismissible: false,
+    builder: (BuildContext ctx) {
+      return Column(
+        key: const ValueKey<String>('lb-account-changed'),
+        mainAxisSize: MainAxisSize.min,
+        children: <Widget>[
+          sheetTitle(ctx, loc.lbAccountChangedTitle),
+          sheetText(ctx, loc.lbAccountChangedText(name)),
+          actionsColumn(<Widget>[
+            AppButton(
+              loc.lbAccountChangedYes,
+              key: const ValueKey<String>('lb-acct-yes'),
+              kind: BtnKind.primary,
+              onTap: () {
+                decided = true;
+                Navigator.of(ctx).pop();
+                lb.acceptChangedAccount();
+                app.toast(loc.lbJoinedToast);
+              },
+            ),
+            AppButton(
+              loc.lbJoinLater,
+              key: const ValueKey<String>('lb-acct-no'),
+              onTap: () {
+                decided = true;
+                Navigator.of(ctx).pop();
+                lb.declineChangedAccount();
+              },
+            ),
+          ]),
+        ],
+      );
+    },
+  );
   if (!decided) lb.declineChangedAccount();
 }
 
@@ -72,50 +89,81 @@ Future<bool> joinLeaderboard(BuildContext context) async {
 Future<void> confirmLeave(BuildContext context) {
   final AppController app = AppScope.read(context);
   final AppLocalizations loc = locOf(context);
-  return showSheet<void>(context, builder: (BuildContext ctx) {
-    return Column(key: const ValueKey<String>('lb-leave-sheet'), mainAxisSize: MainAxisSize.min, children: <Widget>[
-      sheetTitle(ctx, loc.lbLeaveTitle),
-      sheetText(ctx, loc.lbLeaveText),
-      actionsColumn(<Widget>[
-        AppButton(loc.lbLeaveConfirm, key: const ValueKey<String>('lb-leave-yes'), kind: BtnKind.danger, onTap: () {
-          Navigator.of(ctx).pop();
-          app.lb.leave();
-          app.toast(loc.lbLeftToast);
-        }),
-        AppButton(loc.commonCancel, key: const ValueKey<String>('lb-leave-no'), onTap: () => Navigator.of(ctx).pop()),
-      ]),
-    ]);
-  });
+  return showSheet<void>(
+    context,
+    builder: (BuildContext ctx) {
+      return Column(
+        key: const ValueKey<String>('lb-leave-sheet'),
+        mainAxisSize: MainAxisSize.min,
+        children: <Widget>[
+          sheetTitle(ctx, loc.lbLeaveTitle),
+          sheetText(ctx, loc.lbLeaveText),
+          actionsColumn(<Widget>[
+            AppButton(
+              loc.lbLeaveConfirm,
+              key: const ValueKey<String>('lb-leave-yes'),
+              kind: BtnKind.danger,
+              onTap: () {
+                Navigator.of(ctx).pop();
+                app.lb.leave();
+                app.toast(loc.lbLeftToast);
+              },
+            ),
+            AppButton(loc.commonCancel, key: const ValueKey<String>('lb-leave-no'), onTap: () => Navigator.of(ctx).pop()),
+          ]),
+        ],
+      );
+    },
+  );
 }
 
 /// "Puan nasıl hesaplanır?" penceresi.
 Future<void> openHowPoints(BuildContext context) {
   final AppLocalizations loc = locOf(context);
-  return showSheet<void>(context, builder: (BuildContext ctx) {
-    final Palette pal = Palette.of(ctx);
-    return Column(key: const ValueKey<String>('lb-how-sheet'), mainAxisSize: MainAxisSize.min, children: <Widget>[
-      sheetTitle(ctx, loc.lbHowTitle),
-      sheetText(ctx, loc.lbHowText),
-      for (final String t in const <String>['easy', 'medium', 'hard', 'extreme'])
-        Padding(
-          padding: const EdgeInsets.symmetric(vertical: 3),
-          child: Row(children: <Widget>[
-            Expanded(child: Text(diffName(loc, t), style: TextStyle(color: pal.inkC, fontSize: 16, fontWeight: FontWeight.w700))),
-            Text(loc.lbPerStar(lbFmt(kLbBase[t]!, loc.localeName)), style: TextStyle(color: pal.inkSoftC, fontSize: 16)),
-          ]),
-        ),
-      const SizedBox(height: 8),
-      for (final String b in <String>[loc.lbHowReplay, loc.lbHowRelaxed, loc.lbHowDaily])
-        Padding(
-          padding: const EdgeInsets.symmetric(vertical: 3),
-          child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: <Widget>[
-            Text('•  ', style: TextStyle(color: pal.inkSoftC, fontSize: 15)),
-            Expanded(child: Text(b, style: TextStyle(color: pal.inkSoftC, fontSize: 15))),
-          ]),
-        ),
-      actionsColumn(<Widget>[AppButton(loc.commonClose, onTap: () => Navigator.of(ctx).pop())]),
-    ]);
-  });
+  return showSheet<void>(
+    context,
+    builder: (BuildContext ctx) {
+      final Palette pal = Palette.of(ctx);
+      return Column(
+        key: const ValueKey<String>('lb-how-sheet'),
+        mainAxisSize: MainAxisSize.min,
+        children: <Widget>[
+          sheetTitle(ctx, loc.lbHowTitle),
+          sheetText(ctx, loc.lbHowText),
+          for (final String t in const <String>['easy', 'medium', 'hard', 'extreme'])
+            Padding(
+              padding: const EdgeInsets.symmetric(vertical: 3),
+              child: Row(
+                children: <Widget>[
+                  Expanded(
+                    child: Text(
+                      diffName(loc, t),
+                      style: TextStyle(color: pal.inkC, fontSize: 16, fontWeight: FontWeight.w700),
+                    ),
+                  ),
+                  Text(loc.lbPerStar(lbFmt(kLbBase[t]!, loc.localeName)), style: TextStyle(color: pal.inkSoftC, fontSize: 16)),
+                ],
+              ),
+            ),
+          const SizedBox(height: 8),
+          for (final String b in <String>[loc.lbHowReplay, loc.lbHowRelaxed, loc.lbHowDaily])
+            Padding(
+              padding: const EdgeInsets.symmetric(vertical: 3),
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: <Widget>[
+                  Text('•  ', style: TextStyle(color: pal.inkSoftC, fontSize: 15)),
+                  Expanded(
+                    child: Text(b, style: TextStyle(color: pal.inkSoftC, fontSize: 15)),
+                  ),
+                ],
+              ),
+            ),
+          actionsColumn(<Widget>[AppButton(loc.commonClose, onTap: () => Navigator.of(ctx).pop())]),
+        ],
+      );
+    },
+  );
 }
 
 class LeaderboardScreen extends StatefulWidget {
@@ -184,19 +232,18 @@ class _LeaderboardScreenState extends State<LeaderboardScreen> {
     final AppController app = AppScope.of(context);
     final AppLocalizations loc = locOf(context);
     return ScreenScaffold(
-      child: Column(children: <Widget>[
-        ScreenBar(title: loc.lbTitle, onBack: () => Navigator.of(context).maybePop()),
-        Expanded(
-          child: ListenableBuilder(
-            listenable: app.lb,
-            builder: (BuildContext c, Widget? _) => ListView(
-              key: const ValueKey<String>('lb-list'),
-              padding: const EdgeInsets.fromLTRB(16, 4, 16, 24),
-              children: _body(c, app, loc),
+      child: Column(
+        children: <Widget>[
+          ScreenBar(title: loc.lbTitle, onBack: () => Navigator.of(context).maybePop()),
+          Expanded(
+            child: ListenableBuilder(
+              listenable: app.lb,
+              builder: (BuildContext c, Widget? _) =>
+                  ListView(key: const ValueKey<String>('lb-list'), padding: const EdgeInsets.fromLTRB(16, 4, 16, 24), children: _body(c, app, loc)),
             ),
           ),
-        ),
-      ]),
+        ],
+      ),
     );
   }
 
@@ -226,67 +273,109 @@ class _LeaderboardScreenState extends State<LeaderboardScreen> {
   Widget _joinCard(BuildContext context, LeaderboardController lb, AppLocalizations loc) {
     final Palette pal = Palette.of(context);
     final bool ready = lb.ready;
-    return _card(context, key: const ValueKey<String>('lb-join-card'), children: <Widget>[
-      Text(loc.lbJoinTitle, textAlign: TextAlign.center, style: TextStyle(color: pal.inkC, fontSize: 20, fontWeight: FontWeight.w700)),
-      const SizedBox(height: 8),
-      Text(ready ? loc.lbJoinTextReady : loc.lbJoinText,
-          textAlign: TextAlign.center, style: TextStyle(color: pal.inkSoftC, fontSize: 16)),
-      const SizedBox(height: 14),
-      AppButton(ready ? loc.lbJoinBtnReady : loc.lbJoinBtn,
-          key: const ValueKey<String>('lb-join'), kind: BtnKind.primary, onTap: lb.busy ? null : () => unawaited(_join())),
-      const SizedBox(height: 10),
-      AppButton(loc.lbJoinLater, key: const ValueKey<String>('lb-later'), onTap: () => Navigator.of(context).maybePop()),
-      const SizedBox(height: 10),
-      Text(loc.lbJoinNote, textAlign: TextAlign.center, style: TextStyle(color: pal.inkSoftC, fontSize: 13)),
-    ]);
+    return _card(
+      context,
+      key: const ValueKey<String>('lb-join-card'),
+      children: <Widget>[
+        Text(
+          loc.lbJoinTitle,
+          textAlign: TextAlign.center,
+          style: TextStyle(color: pal.inkC, fontSize: 20, fontWeight: FontWeight.w700),
+        ),
+        const SizedBox(height: 8),
+        Text(
+          ready ? loc.lbJoinTextReady : loc.lbJoinText,
+          textAlign: TextAlign.center,
+          style: TextStyle(color: pal.inkSoftC, fontSize: 16),
+        ),
+        const SizedBox(height: 14),
+        AppButton(
+          ready ? loc.lbJoinBtnReady : loc.lbJoinBtn,
+          key: const ValueKey<String>('lb-join'),
+          kind: BtnKind.primary,
+          onTap: lb.busy ? null : () => unawaited(_join()),
+        ),
+        const SizedBox(height: 10),
+        AppButton(loc.lbJoinLater, key: const ValueKey<String>('lb-later'), onTap: () => Navigator.of(context).maybePop()),
+        const SizedBox(height: 10),
+        Text(
+          loc.lbJoinNote,
+          textAlign: TextAlign.center,
+          style: TextStyle(color: pal.inkSoftC, fontSize: 13),
+        ),
+      ],
+    );
   }
 
   Widget _offlineCard(BuildContext context, LeaderboardController lb, AppLocalizations loc) {
     final Palette pal = Palette.of(context);
     final TextStyle lab = TextStyle(color: pal.inkSoftC, fontSize: 15);
     final TextStyle val = TextStyle(color: pal.inkC, fontSize: 16, fontWeight: FontWeight.w700);
-    return _card(context, key: const ValueKey<String>('lb-offline-card'), children: <Widget>[
-      Text(loc.lbOfflineTitle, textAlign: TextAlign.center, style: TextStyle(color: pal.inkC, fontSize: 20, fontWeight: FontWeight.w700)),
-      const SizedBox(height: 8),
-      Text(loc.lbOfflineText, textAlign: TextAlign.center, style: TextStyle(color: pal.inkSoftC, fontSize: 16)),
-      const SizedBox(height: 12),
-      Row(children: <Widget>[
-        Expanded(child: Text(loc.lbWeek, style: lab)),
-        Text(loc.lbPts(lbFmt(lb.weekPts, loc.localeName)), style: val),
-      ]),
-      const SizedBox(height: 4),
-      Row(children: <Widget>[
-        Expanded(child: Text(loc.lbAll, style: lab)),
-        Text(loc.lbPts(lbFmt(lb.total, loc.localeName)), style: val),
-      ]),
-      const SizedBox(height: 14),
-      AppButton(loc.lbRetry, key: const ValueKey<String>('lb-retry'), onTap: () => unawaited(_retry())),
-    ]);
+    return _card(
+      context,
+      key: const ValueKey<String>('lb-offline-card'),
+      children: <Widget>[
+        Text(
+          loc.lbOfflineTitle,
+          textAlign: TextAlign.center,
+          style: TextStyle(color: pal.inkC, fontSize: 20, fontWeight: FontWeight.w700),
+        ),
+        const SizedBox(height: 8),
+        Text(
+          loc.lbOfflineText,
+          textAlign: TextAlign.center,
+          style: TextStyle(color: pal.inkSoftC, fontSize: 16),
+        ),
+        const SizedBox(height: 12),
+        Row(
+          children: <Widget>[
+            Expanded(child: Text(loc.lbWeek, style: lab)),
+            Text(loc.lbPts(lbFmt(lb.weekPts, loc.localeName)), style: val),
+          ],
+        ),
+        const SizedBox(height: 4),
+        Row(
+          children: <Widget>[
+            Expanded(child: Text(loc.lbAll, style: lab)),
+            Text(loc.lbPts(lbFmt(lb.total, loc.localeName)), style: val),
+          ],
+        ),
+        const SizedBox(height: 14),
+        AppButton(loc.lbRetry, key: const ValueKey<String>('lb-retry'), onTap: () => unawaited(_retry())),
+      ],
+    );
   }
 
   List<Widget> _tabs(BuildContext context, AppLocalizations loc) {
     final Palette pal = Palette.of(context);
     Widget seg(List<(String, String, Key)> items, String current, void Function(String) onPick) => Container(
-          padding: const EdgeInsets.all(4),
-          margin: const EdgeInsets.only(bottom: 10),
-          decoration: BoxDecoration(color: pal.cellC, border: pal.hcBorder, borderRadius: BorderRadius.circular(16)),
-          child: Row(children: <Widget>[
-            for (int i = 0; i < items.length; i++) ...<Widget>[
-              if (i > 0) const SizedBox(width: 6),
-              Expanded(child: _segBtn(pal, items[i].$2, items[i].$1 == current, () => onPick(items[i].$1), items[i].$3)),
-            ],
-          ]),
-        );
+      padding: const EdgeInsets.all(4),
+      margin: const EdgeInsets.only(bottom: 10),
+      decoration: BoxDecoration(color: pal.cellC, border: pal.hcBorder, borderRadius: BorderRadius.circular(16)),
+      child: Row(
+        children: <Widget>[
+          for (int i = 0; i < items.length; i++) ...<Widget>[
+            if (i > 0) const SizedBox(width: 6),
+            Expanded(child: _segBtn(pal, items[i].$2, items[i].$1 == current, () => onPick(items[i].$1), items[i].$3)),
+          ],
+        ],
+      ),
+    );
     return <Widget>[
-      seg(<(String, String, Key)>[
-        ('points', loc.lbTabPoints, const ValueKey<String>('lbt-points')),
-        ('level', loc.lbTabLevel, const ValueKey<String>('lbt-level')),
-      ], _tab, (String t) => _select(tab: t)),
+      seg(
+        <(String, String, Key)>[
+          ('points', loc.lbTabPoints, const ValueKey<String>('lbt-points')),
+          ('level', loc.lbTabLevel, const ValueKey<String>('lbt-level')),
+        ],
+        _tab,
+        (String t) => _select(tab: t),
+      ),
       if (_tab == 'points')
-        seg(<(String, String, Key)>[
-          ('week', loc.lbWeek, const ValueKey<String>('lbs-week')),
-          ('all', loc.lbAll, const ValueKey<String>('lbs-all')),
-        ], _span, (String s) => _select(span: s)),
+        seg(
+          <(String, String, Key)>[('week', loc.lbWeek, const ValueKey<String>('lbs-week')), ('all', loc.lbAll, const ValueKey<String>('lbs-all'))],
+          _span,
+          (String s) => _select(span: s),
+        ),
     ];
   }
 
@@ -309,7 +398,15 @@ class _LeaderboardScreenState extends State<LeaderboardScreen> {
             boxShadow: on ? <BoxShadow>[BoxShadow(color: pal.edgeC, offset: const Offset(0, 2))] : null,
           ),
           child: withSelectedMark(
-              pal, FitText(label, style: TextStyle(color: pal.inkC, fontSize: 16, fontWeight: FontWeight.w700), minFont: 12, maxLines: 3), on),
+            pal,
+            FitText(
+              label,
+              style: TextStyle(color: pal.inkC, fontSize: 16, fontWeight: FontWeight.w700),
+              minFont: 12,
+              maxLines: 3,
+            ),
+            on,
+          ),
         ),
       ),
     );
@@ -320,7 +417,11 @@ class _LeaderboardScreenState extends State<LeaderboardScreen> {
     final LbKind k = _kind;
     final String lang = loc.localeName;
     String label(int v) => k == LbKind.level ? loc.lbLvl(lbFmt(v, lang)) : loc.lbPts(lbFmt(v, lang));
-    final String note = switch (k) { LbKind.week => weekResetText(loc, lb.now()), LbKind.all => loc.lbAllNote, LbKind.level => loc.lbLevelNote };
+    final String note = switch (k) {
+      LbKind.week => weekResetText(loc, lb.now()),
+      LbKind.all => loc.lbAllNote,
+      LbKind.level => loc.lbLevelNote,
+    };
     final LbBoard? b = lb.boards[k];
     final LbMine? mine = b?.mine;
     final int local = lb.localValue(k);
@@ -329,36 +430,72 @@ class _LeaderboardScreenState extends State<LeaderboardScreen> {
     final List<Widget> out = <Widget>[
       Padding(
         padding: const EdgeInsets.only(bottom: 10),
-        child: Text(note, key: const ValueKey<String>('lb-note'), textAlign: TextAlign.center, style: TextStyle(color: pal.inkSoftC, fontSize: 14)),
+        child: Text(
+          note,
+          key: const ValueKey<String>('lb-note'),
+          textAlign: TextAlign.center,
+          style: TextStyle(color: pal.inkSoftC, fontSize: 14),
+        ),
       ),
       Container(
         key: const ValueKey<String>('lb-me'),
         margin: const EdgeInsets.only(bottom: 12),
         padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
-        decoration: BoxDecoration(
-          color: Color.alphaBlend(rgba(pal.accent, 0.14), pal.boardC),
-          border: pal.hcBorder,
-          borderRadius: BorderRadius.circular(16),
+        decoration: BoxDecoration(color: Color.alphaBlend(rgba(pal.accent, 0.14), pal.boardC), border: pal.hcBorder, borderRadius: BorderRadius.circular(16)),
+        child: Row(
+          children: <Widget>[
+            Expanded(
+              child: Text(
+                loc.lbYourRank,
+                style: TextStyle(color: pal.inkC, fontSize: 16, fontWeight: FontWeight.w700),
+              ),
+            ),
+            const SizedBox(width: 8),
+            // dar ekranda / büyük yazıda sıra ve değer taşmasın: gerekirse birlikte küçülür
+            Flexible(
+              child: FittedBox(
+                fit: BoxFit.scaleDown,
+                alignment: AlignmentDirectional.centerEnd,
+                child: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: <Widget>[
+                    Text(
+                      mine != null ? '#${lbFmt(mine.rank, lang)}' : '–',
+                      style: TextStyle(color: pal.inkC, fontSize: 20, fontWeight: FontWeight.w700),
+                    ),
+                    const SizedBox(width: 12),
+                    Text(
+                      myVal > 0 ? label(myVal) : loc.lbUnranked,
+                      style: TextStyle(color: pal.inkSoftC, fontSize: 15, fontWeight: FontWeight.w700),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ],
         ),
-        child: Row(children: <Widget>[
-          Expanded(child: Text(loc.lbYourRank, style: TextStyle(color: pal.inkC, fontSize: 16, fontWeight: FontWeight.w700))),
-          Text(mine != null ? '#${lbFmt(mine.rank, lang)}' : '–',
-              style: TextStyle(color: pal.inkC, fontSize: 20, fontWeight: FontWeight.w700)),
-          const SizedBox(width: 12),
-          Text(myVal > 0 ? label(myVal) : loc.lbUnranked, style: TextStyle(color: pal.inkSoftC, fontSize: 15, fontWeight: FontWeight.w700)),
-        ]),
       ),
       if (myVal <= 0)
         Padding(
           padding: const EdgeInsets.only(bottom: 10),
-          child: Text(loc.lbFirstHint, textAlign: TextAlign.center, style: TextStyle(color: pal.inkC, fontSize: 15)),
+          child: Text(
+            loc.lbFirstHint,
+            textAlign: TextAlign.center,
+            style: TextStyle(color: pal.inkC, fontSize: 15),
+          ),
         ),
     ];
     if (b == null) {
-      out.add(Padding(
-        padding: const EdgeInsets.symmetric(vertical: 18),
-        child: Text(loc.commonLoading, textAlign: TextAlign.center, style: TextStyle(color: pal.inkSoftC, fontSize: 15)),
-      ));
+      out.add(
+        Padding(
+          padding: const EdgeInsets.symmetric(vertical: 18),
+          child: Text(
+            loc.commonLoading,
+            textAlign: TextAlign.center,
+            style: TextStyle(color: pal.inkSoftC, fontSize: 15),
+          ),
+        ),
+      );
       return out;
     }
     bool placed = false;
@@ -368,11 +505,17 @@ class _LeaderboardScreenState extends State<LeaderboardScreen> {
       out.add(_row(pal, r.rank, me ? you : r.name, label(r.value), me, lang));
     }
     if (mine != null && !placed) {
-      out.add(Padding(
-        key: const ValueKey<String>('lb-gap'),
-        padding: const EdgeInsets.symmetric(vertical: 2),
-        child: Text('⋯', textAlign: TextAlign.center, style: TextStyle(color: pal.inkSoftC, fontSize: 18)),
-      ));
+      out.add(
+        Padding(
+          key: const ValueKey<String>('lb-gap'),
+          padding: const EdgeInsets.symmetric(vertical: 2),
+          child: Text(
+            '⋯',
+            textAlign: TextAlign.center,
+            style: TextStyle(color: pal.inkSoftC, fontSize: 18),
+          ),
+        ),
+      );
       out.add(_row(pal, mine.rank, you, label(mine.value), true, lang));
     }
     return out;
@@ -389,23 +532,44 @@ class _LeaderboardScreenState extends State<LeaderboardScreen> {
         border: me ? Border.all(color: pal.accentC, width: 2) : pal.hcBorder,
         borderRadius: BorderRadius.circular(14),
       ),
-      child: Row(children: <Widget>[
-        Container(
-          width: 34,
-          height: 34,
-          alignment: Alignment.center,
-          decoration: BoxDecoration(color: medal ? pal.accentC : pal.cellC, shape: BoxShape.circle),
-          child: FitText(lbFmt(rank, lang),
-              style: TextStyle(color: medal ? pal.accentInkC : pal.inkC, fontSize: 14, fontWeight: FontWeight.w700), minFont: 8, maxLines: 1),
-        ),
-        const SizedBox(width: 12),
-        Expanded(
-          child: Text(name,
-              maxLines: 1, overflow: TextOverflow.ellipsis, style: TextStyle(color: pal.inkC, fontSize: 16, fontWeight: me ? FontWeight.w700 : FontWeight.w500)),
-        ),
-        const SizedBox(width: 8),
-        Text(value, style: TextStyle(color: pal.inkSoftC, fontSize: 15, fontWeight: FontWeight.w700)),
-      ]),
+      child: Row(
+        children: <Widget>[
+          Container(
+            width: 34,
+            height: 34,
+            alignment: Alignment.center,
+            decoration: BoxDecoration(color: medal ? pal.accentC : pal.cellC, shape: BoxShape.circle),
+            child: FitText(
+              lbFmt(rank, lang),
+              style: TextStyle(color: medal ? pal.accentInkC : pal.inkC, fontSize: 14, fontWeight: FontWeight.w700),
+              minFont: 8,
+              maxLines: 1,
+            ),
+          ),
+          const SizedBox(width: 12),
+          Expanded(
+            child: Text(
+              name,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: TextStyle(color: pal.inkC, fontSize: 16, fontWeight: me ? FontWeight.w700 : FontWeight.w500),
+            ),
+          ),
+          const SizedBox(width: 8),
+          // uzun değer taşmasın: ada en az yarı yer kalır, değer gerekirse küçülür
+          Flexible(
+            child: FittedBox(
+              fit: BoxFit.scaleDown,
+              alignment: AlignmentDirectional.centerEnd,
+              child: Text(
+                value,
+                maxLines: 1,
+                style: TextStyle(color: pal.inkSoftC, fontSize: 15, fontWeight: FontWeight.w700),
+              ),
+            ),
+          ),
+        ],
+      ),
     );
   }
 
@@ -418,7 +582,10 @@ class _LeaderboardScreenState extends State<LeaderboardScreen> {
         child: TextButton(
           key: const ValueKey<String>('lb-how'),
           onPressed: () => unawaited(openHowPoints(context)),
-          child: Text(loc.lbHow, style: TextStyle(color: pal.accentC, fontSize: 15, fontWeight: FontWeight.w700)),
+          child: Text(
+            loc.lbHow,
+            style: TextStyle(color: pal.accentC, fontSize: 15, fontWeight: FontWeight.w700),
+          ),
         ),
       ),
     ];
