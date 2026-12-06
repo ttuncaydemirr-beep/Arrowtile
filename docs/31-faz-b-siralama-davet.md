@@ -34,7 +34,7 @@ Play Games tablosu her oyuncunun gönderdiği **en yüksek tek değeri** tutar, 
 
 - Sıralama düzeni: büyük değer üstte. Hile koruması: Play'in "aralık dışı skorları gizle" ayarı açık (makul üst sınırlar Code önersin).
 - Haftanın sınırı Play Games'in haftalık sıfırlamasıyla eşlenir (yerel saat değil): **Pazar 07:00 UTC** — Google belgesi ve denetim (docs/32) doğruladı.
-- Hile koruması üst sınırları (denetim önerisi, kurcalama koruması açık): Toplam puan 1–60.000.000; Haftalık puan 1–1.500.000; En yüksek seviye 1–99.999.
+- Hile koruması sınırları (Play Console'da **kuruldu, 7 Aralık 2026**; yayından sonra değiştirilemez; kurcalama koruması açık). Denetimin önerisi (60M / 1,5M / 99.999) sonsuz bölümler için dar bulunduğundan sahip onayıyla genişletildi: **Haftalık puan 1–5.000.000; Toplam puan 1–200.000.000; En yüksek seviye 1–999.999.** Kimlikler: docs/33 "Kurulum sonucu".
 - İnternet yokken puanlar yerelde kuyrukta bekler, bağlantı gelince gönderilir (kayıt biçimi değişirse geçiş kodu + test — CLAUDE.md "Kullanıcı verisi").
 - Mevcut oyuncuların geçmiş ilerlemesi: Toplam puan ve En yüksek seviye ilk girişte mevcut yıldızlardan hesaplanıp gönderilir (rahat mod yarılaması geçmişe uygulanamaz — kayıt rahat mod bilgisini tutmuyorsa tam puan sayılır; Code kaydı kontrol edip raporlasın).
 
