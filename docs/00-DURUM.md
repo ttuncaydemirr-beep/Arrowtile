@@ -9,10 +9,10 @@
 |---|---|
 | Uygulama | **Arrowtile: Ok Bulmacası** — `com.arrowtile.puzzle` (Flutter; web önizleme `game/`) |
 | Geliştirici | **Demir Games Studio** (Play Console kişisel hesap, %15 hizmet ücreti grubu) |
-| Üretimdeki sürüm | **1.2.4 (versionCode 16)** — 28 Kasım 2026'da üretime çıktı, kademeli yayın (ilk aşama ≤ %20). Önceki: 1.2.3 (15), 24 Kasım'dan beri %100 |
+| Üretimdeki sürüm | **1.3.0 (versionCode 18)** — 6 Aralık 2026 19:16'da üretimde %100 (etiket `v1.3.0` = `f676960`). Önceki: 1.2.4 (16), 28 Kasım |
 | Kapalı test (Alpha) | 1.2.3 (15); 35 adres davetli, test programı açık kalıyor (yeni sürümler önce oraya) |
 | Dahili test | 1.2.3 |
-| Diller | tr, en, de, ar (Arapça RTL). 1.3.0'da es, pt, id, ru eklenecek |
+| Diller | tr, en, de, ar (Arapça RTL), es, pt, id, ru (1.3.0'dan beri 8 dil) |
 | Gizlilik | https://ttuncaydemirr-beep.github.io/privacy/arrowtile/ (stüdyo sitesi deposu ayrı; tarih 19 Kasım 2026) |
 | Destek e-postası | destek@demirgamesstudio.com (1.3.0'dan itibaren; eskisi kişisel adresti) |
 | AdMob | Uygulama **Hazır**, Google Play'e bağlı, app-ads.txt doğrulandı (25 Kasım). 3 reklam birimi (banner, geçiş, ödüllü). EEA onay mesajı yayında (Rıza ver / Rıza verme / Seçenekleri yönet; en, de, tr) |
