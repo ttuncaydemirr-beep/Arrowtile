@@ -21,7 +21,7 @@ Gizli değildir; Code bu değerleri kullanır.
 - Özellikler: görünen ad + kısa açıklama 8 dilde, simge `store/play-icon-512.png`, özellik grafiği `store/feature-graphic-tr.png`, kategori Bulmaca; Kaydedilmiş oyunlar KAPALI (yayından sonra kapatılamaz), Recall depolama kapalı.
 - Test: test kullanıcısı `ttuncay.demirr@gmail.com` (sahibin Android telefonu); sürüm kanalları `internal` + `alpha` eklendi.
 - Not (Play Paneli sohbetine): aynı Cloud projesinde Play Paneli'nin `play-paneli-youtube` ve `play-paneli-adsense` web OAuth istemcileri duruyor; ileride ayrı projeye taşınması değerlendirilmeli. Bu kurulumda dokunulmadı.
-- Kalan: tablo adlarının 7 dil çevirisi (F bölümü tablosu), 3 tablo simgesi (Sohbet, isteğe bağlı) ve 1.4.0 günü G bölümü.
+- Tablo adları 8 dilde girildi (7 Aralık 01:12). Kalan: 3 tablo simgesi (Sohbet, isteğe bağlı) ve 1.4.0 günü G bölümü.
 
 ---
 
