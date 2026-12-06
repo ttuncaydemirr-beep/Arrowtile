@@ -16,10 +16,10 @@ Kaynak kararlar: docs/17 (09.11.2026) + bu belgedeki 30.11.2026 kararları.
 | 7 | **Günlük bulmaca sıralamaya puan vermez** (seri ve kupalar ayrı). | 30.11 |
 | 8 | **Tekrar oynamada yalnızca fark:** seviye daha çok yıldızla yeniden bitirilirse `puan(yeni) − puan(eski)` eklenir; aynı yıldızla tekrar 0. | 30.11 |
 | 9 | Davet mesajında oyuncunun seviyesi yazar ("…şu an Seviye {n}'deyim…"); hiç seviye bitirmemişse genel mesaj. | 30.11 |
-| 10 | **Giriş "yumuşak yol":** Play Games'in açılıştaki sessiz girişi (Google'ın standart davranışı) **kalır**; profil oluşturma penceresi kapatılır (`SUPPRESS_GAME_PROFILE_CREATION`). Oyuncu adı gösterilmez, oyuncu kimliği alınmaz ve **puan gönderilmez**; bunlar ancak oyuncu "Sıralamaya katıl"a bastıktan sonra başlar. Otomatik başlatıcı (`PlayGamesInitProvider`) kaldırılmaz. (Denetim docs/32 🟠2'deki "tamamen kapat" önerisi yerine.) | 06.12 |
-| 11 | **Haftalık sıfırlama geri sayımla gösterilir:** "Yeni haftaya 2 g 5 sa" (1 günden az kalınca "… {h} sa {m} dk"). Sabit gün/saat metni (`lb.week_note`) kaldırılır. Hafta sınırı Play Games'inkiyle aynı: **Pazar 07:00 UTC** (Cumartesi→Pazar gece yarısı UTC-7; Türkiye'de Pazar 10:00). Geri sayım cihaz saatinden bu sınıra göre hesaplanır. | 06.12 |
+| 10 | **Giriş "yumuşak yol":** Play Games'in açılıştaki sessiz girişi (Google'ın standart davranışı) **kalır**; profil oluşturma penceresi kapatılır (`SUPPRESS_GAME_PROFILE_CREATION`). Oyuncu adı gösterilmez, oyuncu kimliği alınmaz ve **puan gönderilmez**; bunlar ancak oyuncu "Sıralamaya katıl"a bastıktan sonra başlar. (İstisna: daha önce katılmış oyuncuda kimlik yalnızca karar 13'teki hesap karşılaştırması için okunur; katılmamış oyuncuda hiç okunmaz.) Otomatik başlatıcı (`PlayGamesInitProvider`) kaldırılmaz. (Denetim docs/32 🟠2'deki "tamamen kapat" önerisi yerine.) | 06.12 |
+| 11 | **Haftalık sıfırlama geri sayımla gösterilir:** "Yeni haftaya 2 g 5 sa" (1 günden az kalınca saat + dakika, 1 saatten az kalınca yalnız dakika). Sabit gün/saat metni (`lb.week_note`) kaldırılır. Hafta sınırı Play Games'inkiyle aynı: **Pazar 07:00 UTC** (Cumartesi→Pazar gece yarısı UTC-7; Türkiye'de Pazar 10:00). Kaynak: developer.android.com/games/pgs/leaderboards — UTC-7 "yıl boyu" sabit, yaz saatiyle kaymaz (6 Aralık 2026'da okundu). Üç biçim: 1 gün ve üstü `lb.week_reset` ("2 g 5 sa"), 1 günden az `lb.week_reset_soon` ("5 sa 12 dk"), 1 saatten az `lb.week_reset_min` ("12 dk"). Geri sayım cihaz saatinden bu sınıra göre hesaplanır. | 06.12 |
 | 12 | **"Çıkış" yerine "Sıralamadan ayrıl":** puan göndermeyi durdurur, onay penceresi sorar; altta "Play Games hesabını telefonun Google ayarlarından yönetebilirsin" notu. Daha önce gönderilen puanlar Play Games'te kalır; oyuncu istediği an yeniden katılır. | 06.12 |
-| 13 | **İnternetsiz kuyruk:** her bekleyen puan kaydına hafta etiketi konur; gönderilirken hafta geçmişse haftalık puan gönderilmez (toplam puan ve en yüksek seviye gönderilir). **Yedekten dönüş / başka hesap:** oyuncu kimliği yerelde saklanmaz; "katıldı" seçimi hangi Play Games hesabı için verildiği (yalnızca karşılaştırma için tek yönlü özet) ile tutulur. Farklı bir hesap görülürse seçim sıfırlanır, kuyruk o hesaba gönderilmez ve oyuncuya yeniden sorulur ("Farklı bir Play Games hesabı" penceresi). | 06.12 |
+| 13 | **İnternetsiz kuyruk:** her bekleyen puan kaydına hafta etiketi konur; gönderilirken hafta geçmişse haftalık puan gönderilmez (toplam puan ve en yüksek seviye gönderilir). **Yedekten dönüş / başka hesap:** oyuncu kimliği düz hâliyle saklanmaz; yerelde yalnızca karşılaştırma için tuzlu tek yönlü özeti (ör. SHA-256) tutulur, özet başka yere gönderilmez ve Crashlytics/loglara yazılmaz (gizlilik 3.6'da belirtilir). Farklı bir hesap görülürse seçim sıfırlanır, kuyruk o hesaba gönderilmez ve oyuncuya yeniden sorulur ("Farklı bir Play Games hesabı" penceresi). | 06.12 |
 | 14 | **Veri güvenliği formu temkinli yol:** Ad (oyuncu adı), Kullanıcı kimlikleri (oyuncu kimliği) ve Uygulama etkinliği (puanlar) — toplanıyor, isteğe bağlı, amaç uygulama işlevselliği, **paylaşılıyor** işaretli. Form 1.4.0 günü sahip tarafından, Sohbet adımlarıyla doldurulur. | 06.12 |
 
 ## 2. Play Console'da açılacak tablolar (sahip yapar, Code adımları verir)
@@ -57,17 +57,17 @@ Play Games tablosu her oyuncunun gönderdiği **en yüksek tek değeri** tutar, 
 ## 4. Aynı sürümde zorunlu olanlar
 
 - Uyumluluk + güvenlik denetimi (CLAUDE.md kural 19; yeni SDK: Play Games Services). Önce yalnızca rapor.
-- Gizlilik politikası 3.6 (liderlik) ve 3.7 (davet) bölümleri gerçek davranışa göre (Sohbet, 4 dil) + Play veri güvenliği formu: "Kişisel bilgiler: Ad / Kullanıcı kimlikleri" (Play Games oyuncu adı/kimliği) — sahip.
+- Gizlilik politikası 3.6 (liderlik) ve 3.7 (davet) bölümleri gerçek davranışa göre (Sohbet, 8 dil) + Play veri güvenliği formu: "Kişisel bilgiler: Ad / Kullanıcı kimlikleri" + "Uygulama etkinliği" (puanlar), paylaşılıyor (karar 14) — sahip.
 - Yeni Android izni beklenmiyor (Play Games ve paylaşım ek izin istemez); çıkarsa önceden bildirilir.
 - Reklam kuralları değişmez; Sıralama ekranına banner konmaz (yalnızca menü/harita).
 
 ## 5. Metin değişiklikleri (6 Aralık 2026, kararlar 10–14)
 
-Yeni anahtarlar 8 dilde: `docs/31-fazb-karar-metinleri.json` (14 anahtar). Code bunları ARB'lere taşır; eski anahtarlardan **`lb.week_note`, `lb.sign_out`, `lb.signed_in_toast` kaldırılır**.
+Yeni anahtarlar 8 dilde: `docs/31-fazb-karar-metinleri.json` (15 anahtar). Code bunları ARB'lere taşır; eski anahtarlardan **`lb.week_note`, `lb.sign_out`, `lb.signed_in_toast` kaldırılır** (`docs/31-fazb-ceviriler.json` ve `game/js/i18n.js`'teki karşılıkları Flutter'a taşınmaz). Ayarlar'daki durum satırı: katılmışsa `lb.signed_as` ({name}), katılmamışsa `lb.signed_out`.
 
 | Anahtar | Türkçe | Nerede |
 |---|---|---|
-| `lb.week_reset` / `lb.week_reset_soon` | Yeni haftaya {d} g {h} sa / {h} sa {m} dk | Bu hafta görünümünün açıklama satırı |
+| `lb.week_reset` / `lb.week_reset_soon` / `lb.week_reset_min` | Yeni haftaya {d} g {h} sa / {h} sa {m} dk / {m} dk | Bu hafta görünümünün açıklama satırı |
 | `lb.join_btn_ready`, `lb.join_text_ready` | Sıralamaya katıl / Google Play Games hesabın hazır… | Katılma kartı (sessiz giriş başarılı) |
 | `lb.joined_toast` | Sıralamaya katıldın | Katılınca kısa bildirim |
 | `lb.leave`, `lb.leave_title`, `lb.leave_text`, `lb.leave_confirm`, `lb.left_toast` | Sıralamadan ayrıl… | Ayarlar + onay penceresi (vazgeç: `common.cancel`) |

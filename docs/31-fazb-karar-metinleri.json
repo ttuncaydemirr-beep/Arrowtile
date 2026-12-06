@@ -1,5 +1,5 @@
 {
-  "_aciklama": "Faz B karar güncellemesi (6 Aralık 2026, sahip onaylı). Yeni anahtarlar 8 dilde. Kaldırılanlar: lb.week_note, lb.sign_out, lb.signed_in_toast (yerlerine lb.week_reset/lb.week_reset_soon, lb.leave, lb.joined_toast). Ayrıntı: docs/31-faz-b-siralama-davet.md bölüm 5.",
+  "_aciklama": "Faz B karar güncellemesi (6 Aralık 2026, sahip onaylı). Yeni anahtarlar 8 dilde. Kaldırılanlar: lb.week_note, lb.sign_out, lb.signed_in_toast (yerlerine lb.week_reset/_soon/_min, lb.leave, lb.joined_toast). Ayrıntı: docs/31-faz-b-siralama-davet.md bölüm 5.",
   "kaldirilan": [
     "lb.week_note",
     "lb.sign_out",
@@ -8,6 +8,7 @@
   "tr": {
     "lb.week_reset": "Yeni haftaya {d} g {h} sa",
     "lb.week_reset_soon": "Yeni haftaya {h} sa {m} dk",
+    "lb.week_reset_min": "Yeni haftaya {m} dk",
     "lb.join_btn_ready": "Sıralamaya katıl",
     "lb.join_text_ready": "Google Play Games hesabın hazır. Katılırsan puanların dünya sıralamasına gönderilir.",
     "lb.joined_toast": "Sıralamaya katıldın",
@@ -24,6 +25,7 @@
   "en": {
     "lb.week_reset": "New week in {d}d {h}h",
     "lb.week_reset_soon": "New week in {h}h {m}m",
+    "lb.week_reset_min": "New week in {m}m",
     "lb.join_btn_ready": "Join the rankings",
     "lb.join_text_ready": "Your Google Play Games account is ready. Join to send your points to the world rankings.",
     "lb.joined_toast": "You joined the rankings",
@@ -40,6 +42,7 @@
   "de": {
     "lb.week_reset": "Neue Woche in {d} T. {h} Std.",
     "lb.week_reset_soon": "Neue Woche in {h} Std. {m} Min.",
+    "lb.week_reset_min": "Neue Woche in {m} Min.",
     "lb.join_btn_ready": "Der Rangliste beitreten",
     "lb.join_text_ready": "Dein Google Play Games-Konto ist bereit. Tritt bei, um deine Punkte an die Weltrangliste zu senden.",
     "lb.joined_toast": "Du bist der Rangliste beigetreten",
@@ -54,8 +57,9 @@
     "lb.account_changed_yes": "Ja, beitreten"
   },
   "ar": {
-    "lb.week_reset": "الأسبوع الجديد بعد {d}ي {h}س",
-    "lb.week_reset_soon": "الأسبوع الجديد بعد {h}س {m}د",
+    "lb.week_reset": "الأسبوع الجديد بعد {d} ي {h} س",
+    "lb.week_reset_soon": "الأسبوع الجديد بعد {h} س {m} د",
+    "lb.week_reset_min": "الأسبوع الجديد بعد {m} د",
     "lb.join_btn_ready": "انضم إلى الترتيب",
     "lb.join_text_ready": "حسابك في Google Play Games جاهز. انضم لإرسال نقاطك إلى الترتيب العالمي.",
     "lb.joined_toast": "انضممت إلى الترتيب",
@@ -72,6 +76,7 @@
   "es": {
     "lb.week_reset": "Nueva semana en {d} d {h} h",
     "lb.week_reset_soon": "Nueva semana en {h} h {m} min",
+    "lb.week_reset_min": "Nueva semana en {m} min",
     "lb.join_btn_ready": "Únete a la clasificación",
     "lb.join_text_ready": "Tu cuenta de Google Play Games está lista. Únete para enviar tus puntos a la clasificación mundial.",
     "lb.joined_toast": "Te uniste a la clasificación",
@@ -88,6 +93,7 @@
   "pt": {
     "lb.week_reset": "Nova semana em {d} d {h} h",
     "lb.week_reset_soon": "Nova semana em {h} h {m} min",
+    "lb.week_reset_min": "Nova semana em {m} min",
     "lb.join_btn_ready": "Entre no ranking",
     "lb.join_text_ready": "Sua conta do Google Play Games está pronta. Participe para enviar seus pontos ao ranking mundial.",
     "lb.joined_toast": "Você entrou no ranking",
@@ -104,14 +110,15 @@
   "ru": {
     "lb.week_reset": "Новая неделя через {d} д {h} ч",
     "lb.week_reset_soon": "Новая неделя через {h} ч {m} мин",
+    "lb.week_reset_min": "Новая неделя через {m} мин",
     "lb.join_btn_ready": "Участвовать в рейтинге",
     "lb.join_text_ready": "Аккаунт Google Play Games готов. Участвуй, чтобы твои очки попадали в мировой рейтинг.",
-    "lb.joined_toast": "Ты участвуешь в рейтинге",
+    "lb.joined_toast": "Участие в рейтинге включено",
     "lb.leave": "Выйти из рейтинга",
     "lb.leave_title": "Выйти из рейтинга?",
     "lb.leave_text": "Твои очки больше не будут отправляться в рейтинг. Уже отправленные очки останутся в Play Games. Вернуться можно в любой момент.",
     "lb.leave_confirm": "Выйти",
-    "lb.left_toast": "Ты вышел из рейтинга",
+    "lb.left_toast": "Участие в рейтинге отключено",
     "lb.manage_note": "Аккаунтом Play Games можно управлять в настройках Google на телефоне.",
     "lb.account_changed_title": "Другой аккаунт Play Games",
     "lb.account_changed_text": "На этом телефоне активен другой аккаунт Play Games: {name}. Отправлять очки в рейтинг с этого аккаунта?",
@@ -120,9 +127,10 @@
   "id": {
     "lb.week_reset": "Minggu baru dalam {d} hr {h} jam",
     "lb.week_reset_soon": "Minggu baru dalam {h} jam {m} mnt",
+    "lb.week_reset_min": "Minggu baru dalam {m} mnt",
     "lb.join_btn_ready": "Ikut peringkat",
     "lb.join_text_ready": "Akun Google Play Games kamu sudah siap. Ikut untuk mengirim poinmu ke peringkat dunia.",
-    "lb.joined_toast": "Kamu ikut peringkat",
+    "lb.joined_toast": "Kamu sudah ikut peringkat",
     "lb.leave": "Keluar dari peringkat",
     "lb.leave_title": "Keluar dari peringkat?",
     "lb.leave_text": "Poinmu tidak akan dikirim ke peringkat lagi. Poin yang sudah dikirim tetap ada di Play Games. Kamu bisa ikut lagi kapan saja.",
