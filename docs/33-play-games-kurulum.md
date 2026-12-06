@@ -30,7 +30,7 @@ Gizli bilgi yok: Proje kimliği ve tablo kimlikleri gizli değildir, Code'a ve s
 1. Aynı sayfada **Properties → Edit Properties**.
 2. **Display name:** `Arrowtile: Ok Bulmacası` (mağaza adıyla aynı).
 3. **Description:** mağazadaki kısa açıklamayı yapıştır (docs/07, Türkçe kısa metin).
-4. Kaydet. (Görsel istenirse: simge = `store/play-icon-512.png`, öne çıkan görsel = `store/feature-graphic-tr.png`.)
+4. Kaydet. Görsel alanları varsa şimdi doldur (yayın günü Publishing ekranı bunları zorunlu isteyebilir): simge = `store/play-icon-512.png`, öne çıkan görsel = `store/feature-graphic-tr.png`.
 5. **Game details** sekmesinde diller eklenebiliyorsa 8 dili ekle (tr, en, de, ar, es, pt, ru, id) — tablo adı çevirileri buna bağlı.
 
 ## C. OAuth onay ekranı (EN ÖNEMLİ ADIM)
@@ -39,9 +39,11 @@ Bu yapılmazsa canlıda yalnız test hesapları giriş yapabilir.
 
 1. **Credentials** bölümünde **Configure** çıkarsa tıkla → Google Cloud'a götürür (Google Auth Platform / OAuth consent screen).
 2. **Branding:** Uygulama adı `Arrowtile`, destek e-postası **destek@demirgamesstudio.com** (listede yoksa Google hesabının e-postası), geliştirici iletişim e-postası aynı. Uygulama ana sayfası `https://ttuncaydemirr-beep.github.io/`, gizlilik politikası `https://ttuncaydemirr-beep.github.io/privacy/arrowtile/`.
-   - **Logo YÜKLEME.** Logo eklemek Google'ın marka doğrulamasını başlatır ve haftalar sürebilir; logo zorunlu değil.
+   - **Logo YÜKLEME.** Logo eklemek Google'ın marka doğrulamasını başlatır ve uzun sürebilir; logo zorunlu değil.
+   - Ana sayfa / gizlilik adresi alanında Google alan adı hatası verirse (github.io kabul edilmeyebilir) bu iki alanı **boş bırak** (zorunlu değiller) ve bana yaz.
+   - Herhangi bir adımda **"doğrulama" (verification) istenirse dur**, ekran görüntüsü at.
 3. **Audience:** Kullanıcı türü **External**.
-4. **Data access / Scopes:** `games`, `games_lite`, `drive.appdata` olmalı (Play Console genelde kendisi ekler; eksikse ekle). Bu üçü doğrulama gerektirmez.
+4. **Data access / Scopes:** listede `games`, `games_lite`, `drive.appdata` üçünün de olduğunu **kontrol et**; eksik olanı ekle. Bu üçü doğrulama gerektirmez.
 5. **Audience → Publish app → Confirm.** Durum **"In production"** olmalı. (Test durumunda kalırsa en fazla 100 test kullanıcısı girebilir ve girişleri 7 günde düşer.)
 6. Play Console'a dön → **Done**.
 
@@ -58,7 +60,7 @@ Arrowtile "Play uygulama imzalama" kullanıyor; telefonlardaki uygulama Google'�
 Her biri için:
 1. Play Console **Credentials → Add credential → Android**.
 2. **Name:** 1. için `Arrowtile`, 2. için `Arrowtile (yükleme anahtarı)`.
-3. **Anti-piracy:** 1.'de **açık**, 2.'de **kapalı** (açık olursa CI deneme paketiyle giriş çalışmaz).
+3. **Anti-piracy:** 1.'de **açık**, 2.'de **kapalı** (açık olursa CI deneme paketiyle giriş çalışmaz). Play'den (iç/kapalı test veya mağaza) kurulan her sürüm 1. kimlik bilgisiyle çalışır.
 4. **Create OAuth client** → Google Cloud açılır: tür **Android**, ad aynı, **Package name** `com.arrowtile.puzzle`, **SHA-1** kutusuna ilgili parmak izini yapıştır → **Create**.
 5. Play Console'a dön → **Done** → açılır listeden yeni istemciyi seç → **Save changes** (taslak olarak kaydolur).
 
@@ -83,7 +85,7 @@ Her biri için:
 
 - **Sıralama düzeni (Larger is better) yayından sonra değiştirilemez** — üçünde de "Larger is better" olduğundan emin ol.
 - **Save as draft.** Her tablonun üstünde Play'in verdiği **Leaderboard ID** çıkar (CgkI… ile başlar). **Üçünü bana yaz** → Code'a gidecek.
-- **Simge:** 512×512 PNG, yazısız, koyu gri zeminde okunur olmalı. Sohbet `design/colors.json` renkleriyle 3 simge hazırlayabilir (ayrı iş, onayınla). Simge zorunlu değilse şimdilik boş bırakılabilir; yayın ekranı isterse G'den önce eklenir.
+- **Simge:** 512×512 PNG, yazısız, koyu gri zeminde okunur olmalı. Yayın günü Publishing ekranı tablo simgelerini zorunlu isteyebilir; şimdiden hazırlamak o günü kısaltır. Sohbet `design/colors.json` renkleriyle 3 simge hazırlar (ayrı iş, onayınla); hazır olana kadar boş bırakıp taslak kaydedebilirsin.
 - **Çeviriler** (her tabloda dil sekmesi; B-5'teki diller ekliyse):
 
 | Dil | Haftalık puan | Toplam puan | En yüksek seviye |
@@ -96,7 +98,7 @@ Her biri için:
 | ru | Очки за неделю | Всего очков | Лучший уровень |
 | id | Poin mingguan | Total poin | Level tertinggi |
 
-(Oyundaki sekme adlarıyla uyumlu: "En yüksek seviye" `lb.tab_level` ile aynı.)
+("En yüksek seviye" oyundaki `lb.tab_level` sekmesiyle birebir aynı. "Haftalık/Toplam puan" Play Games'te görünen tablo adlarıdır; oyundaki "Bu hafta / Tüm zamanlar" sekmeleriyle çelişmez.)
 
 **A–F bitince bana yaz:** Project ID + 3 Leaderboard ID + "onay ekranı In production" + ekran görüntüsü (Credentials bölümünde 2 Android kimlik bilgisi görünsün). Sonra Code'a Faz B görev metnini veririm.
 
@@ -104,10 +106,11 @@ Her biri için:
 
 ## G. Yayın günü (1.4.0) — şimdi YAPMA
 
+0. Önce kontrol: Code'un Faz B kod dalı için **Aşama 2 denetimi** bitti ve birleşik manifestte **yeni izin yok** (docs/32 sonu, kural 19).
 1. **Setup and management → Publishing**: eksik bir şey varsa ekran listeler (simge, açıklama vb.) → düzelt → **Publish game**.
 2. Bu, mağazada bir şey değiştirmez; değişikliklerin oyunculara ulaşması **2 saate kadar** sürer → 1.4.0'ı üretime en az 2 saat sonra çıkar.
 3. Aynı gün: veri güvenliği formu (docs/31 karar 14: Ad + Kullanıcı kimlikleri + Uygulama etkinliği, isteğe bağlı, uygulama işlevselliği, paylaşılıyor) ve stüdyo sitesinde gizlilik 3.6/3.7 (dal `sohbet/arrowtile-gizlilik-faz-b`).
-4. 1.4.0 kademeli yayın: ilk aşama **en fazla %20** (kural 15; 1.3.0'daki %100 istisnası bitti).
+4. 1.4.0 kademeli yayın: ilk aşama **en fazla %20** (kural 15; 1.3.0'daki tek seferlik %100 kararı yalnız o sürüm içindi). **Üretim ekranında yüzdeyi elle %20 yaz — varsayılan %100 gelir** (1.2.4'te bu yüzden atlanmıştı).
 
 ## Sık sorunlar
 
