@@ -1,8 +1,9 @@
 # UI UX Pro Max — kaynak notu
 
 - Kaynak: https://github.com/nextlevelbuilder/ui-ux-pro-max-skill, klasör `.claude/skills/ui-ux-pro-max`
-- Alınan sürüm: 2.15.0 (ana dal, commit 10c940056cce709c05df020b40e7113d62b3a30e, 6 Aralık 2026). Depodaki son sürüm
-  etiketi v2.9.0 eski kaldığı için ana daldaki en güncel hal alındı.
+- Alınan hal: deponun ana dalı, commit 10c940056cce709c05df020b40e7113d62b3a30e (6 Aralık 2026). Bu, son yayımlanmış sürüm
+  etiketi v2.15.0'dan (a38d04c, 14 Ağustos 2026) SONRAKİ, henüz etiketlenmemiş haldir; skill klasöründe etikete göre 46 dosya
+  farklıdır. Dosyalardaki "2.15.0" yazısı bu yüzden etiketli sürümle birebir aynı değildir.
 - Dosyalar değiştirilmeden kopyalandı. Eklenenler yalnızca bu not ve `LICENSE` (deponun MIT lisansı, Copyright (c) 2024 Next Level Builder).
 - Ekleme: Tuncay'ın isteğiyle, 6 Aralık 2026 (Code, dal `claude/ui-ux-pro-max`).
 
