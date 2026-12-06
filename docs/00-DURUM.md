@@ -358,3 +358,11 @@ Açılış mesajı: "Arrowtile, docs/00-DURUM.md'yi oku ve devam et (en alttaki 
 - [ ] Tablo yüklenirken iskelet (skeleton) görünümü.
 - [ ] Aşağı çekerek yenileme (pull-to-refresh).
 - [ ] 2.0× yazı boyutu ve yatay ekran testleri.
+- **7 Aralık 2026 (Code) — Faz B Aşama 2 denetimine HAZIR (`claude/faz-b`, 84e4de4).** Bağımsız denetim: **UYGUN (notlarla)**;
+  2 mantık bulgusu düzeltildi (gönderim sürerken gelen puanın kaybolması; oturum içinde Play Games hesabı değişiminin fark
+  edilmemesi) + 3 yeni test. Yerel: flutter test 758/758, analyze 0 hata, check-arb GEÇTİ. CI 14/14 yeşil:
+  https://github.com/ttuncaydemirr-beep/Arrowtile/actions/runs/47717333419 (deneme APK: `arrowtile-deneme-apk`). Birleşik release
+  manifesti: 12 izin, ana dalla birebir aynı (yeni izin yok). versionCode değişmedi (1.3.0+18). Açık notlar: 2 ek metnin çevirileri
+  Sohbet kontrolü bekliyor; gizlilik politikası 3.6'ya "yedekten dönüşte önceki katılım sürer" cümlesi (Sohbet). Telefonda denenmeli.
+- `claude/ui-ux-pro-max` (fd4562d, v2.15.0): yeni bağımsız denetim **UYGUN (notlarla)**; tek not (uyarı cümlesi iki satıra bölünmüştü)
+  düzeltildi. Sahibin "birleştir"i bekleniyor. `claude/claude-md-uiux` da "birleştir" bekliyor.
