@@ -313,3 +313,9 @@ Açılış mesajı: "Arrowtile, docs/00-DURUM.md'yi oku ve devam et (en alttaki 
   (çalışıyor; değişiklik Tuncay onayına bağlı).
 - Ana dala alınmadı; "birleştir" bekliyor. Faz B (`claude/faz-b`) bu iş için kısa süre durduruldu; yarım iş dalda yerel kayıtlı
   (500c1bc, henüz gönderilmedi), akış testi dosyası takılıyor — sıradaki adım onu düzeltmek.
+
+### Faz B (1.4.0) sonrası sürüm listesi (CEO kararı, 6 Aralık 2026)
+- [ ] **Banner boyut fonksiyonu (Code):** `ad_banner.dart`'taki eski işaretli `getCurrentOrientationAnchoredAdaptiveBannerAdSize`
+  yerine google_mobile_ads'in önerdiği yeni fonksiyona (`getLargeAnchoredAdaptiveBannerAdSize`) geçilecek. **Şart:** banner
+  yüksekliği bugünkü 56 dp'lik yerle (kBannerSlotHeight) sınırlı kalır; yeni boyut sığmazsa küçük banner'a dönülür; oyun alanı
+  küçülmez, yerleşim kaymaz. Faz B'ye karıştırılmaz, ayrı dalda yapılır.
