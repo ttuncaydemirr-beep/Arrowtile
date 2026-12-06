@@ -90,7 +90,7 @@ Yok (Aşama 1: yalnız inceleme). Önerilen düzeltme işleri sahip onayına sun
 
 ## 📱 Android uyumluluk durumu
 
-- compileSdk **36**, targetSdk **36**, minSdk **24** (`android/app/build.gradle.kts:45,64,65`). Google: 31 Ağustos 2026'dan itibaren güncellemeler API 36 hedeflemeli → **karşılanıyor** (developer.android.com'dan doğrulandı; support.google.com sayfası doğrulanamadı). 2027 için API 37 şartı henüz açıklanmadı/doğrulanamadı; Mayıs 2027 hazırlığı DURUM'da planlı.
+- compileSdk **36**, targetSdk **36**, minSdk **24** (`android/app/build.gradle.kts:39,57,58`). Google: 31 Ağustos 2026'dan itibaren güncellemeler API 36 hedeflemeli → **karşılanıyor** (developer.android.com'dan doğrulandı; support.google.com sayfası doğrulanamadı). 2027 için API 37 şartı henüz açıklanmadı/doğrulanamadı; Mayıs 2027 hazırlığı DURUM'da planlı.
 - Flutter 3.50.1, AGP 9.5.3, Gradle 9.9.2, Kotlin 2.4.21, Java 17 — uyumlu, yayın derlemesi bunlarla başarılı.
 - Edge-to-edge (API 35/36 şartı) açık; geri hareketi (predictive back) destekli.
 - Ekran yönü: telefonda dikey, tablet/katlanabilirde serbest. Döndürmede ekran yeniden kurulmuyor.
@@ -144,7 +144,7 @@ Kod incelemesine göre iyi durumda: oyun döngüsü yalnız animasyon varken ça
 
 ### Yeni Android izni gerekiyor mu?
 
-**Hayır.** Play Games ve WhatsApp paylaşımı yeni izin istemez. Manifeste yalnız izin olmayan şu satırlar eklenir: Play Games proje kimliği (`APP_ID`, gizli değil), profil oluşturma ekranını kapatma ayarı, otomatik başlatıcıyı kaldırma satırı. WhatsApp'ı önceden "kurulu mu" diye sorgulamazsak `<queries>` da gerekmez (önerilen yol). Derlemeden sonra birleşik manifest karşılaştırılıp yeni izin gelmediği doğrulanmalı; gelirse önceden bildirilir.
+**Hayır.** Play Games ve WhatsApp paylaşımı yeni izin istemez. Manifeste yalnız izin olmayan şu satırlar eklenir: Play Games proje kimliği (`APP_ID`, gizli değil), profil oluşturma ekranını kapatma ayarı, otomatik başlatıcıyı kaldırma satırı. WhatsApp'ı önceden "kurulu mu" diye sorgulamazsak yeni bir `<queries>` girdisi de gerekmez (manifestte zaten olan `<queries>` bloğu değişmez; önerilen yol). Derlemeden sonra birleşik manifest karşılaştırılıp yeni izin gelmediği doğrulanmalı; gelirse önceden bildirilir.
 
 ### Veri güvenliği formuna etkisi (sahip, Play Console)
 
