@@ -1,5 +1,30 @@
 # Arrowtile — Google Play Games kurulum rehberi (Faz B / 1.4.0)
 
+## Kurulum sonucu (7 Aralık 2026, sahip + Sohbet birlikte yaptı) — A–F TAMAM, G bekliyor
+
+Gizli değildir; Code bu değerleri kullanır.
+
+| Ne | Değer |
+|---|---|
+| Play Games proje kimliği (= uygulama kimliği, manifest `com.google.android.gms.games.APP_ID`) | `54757944475` |
+| Bağlı Google Cloud projesi | `arrowtile-239be` (Arrowtile'ın Firebase projesi; seçim listesinde "yeni proje" yoktu, ortak `demir-games-play` bilinçli olarak seçilmedi) |
+| Tablo: **Haftalık puan** (liste sırası 1, sınır 1–5.000.000) | `CgkIm9nP_ssBEAIQAw` |
+| Tablo: **Toplam puan** (liste sırası 2, sınır 1–200.000.000) | `CgkIm9nP_ssBEAIQBA` |
+| Tablo: **En yüksek seviye** (liste sırası 3, sınır 1–999.999) | `CgkIm9nP_ssBEAIQBQ` |
+
+- Üç tabloda: Sayı, ondalık 0, "Önce en büyük", hileli skor koruması açık, simge yok (taslak).
+- OAuth onay ekranı: **Üretimde**, Harici; kapsamlar `games`, `games_lite`, `drive.appdata` (üçü hassas olmayan). Logo yok.
+- Android kimlik bilgileri (üçü taslak; Play'deki adları "Arrowtile: Ok Bulmacası"):
+  1. Şu anki uygulama imzalama anahtarı (SHA-1 51:AD…4E:E8) — korsanlık koruması açık, yeni yüklemeler için asıl kimlik.
+  2. Önceki uygulama imzalama anahtarı (SHA-1 6B:64…48:E7; anahtar Kasım 2026'da yükseltilmiş, eski Android sürümleri bu imzayla alabilir) — korsanlık koruması açık.
+  3. Yükleme anahtarı (SHA-1 2C:A3…16:10) — korsanlık koruması kapalı (CI deneme paketleri için).
+- Özellikler: görünen ad + kısa açıklama 8 dilde, simge `store/play-icon-512.png`, özellik grafiği `store/feature-graphic-tr.png`, kategori Bulmaca; Kaydedilmiş oyunlar KAPALI (yayından sonra kapatılamaz), Recall depolama kapalı.
+- Test: test kullanıcısı `ttuncay.demirr@gmail.com` (sahibin Android telefonu); sürüm kanalları `internal` + `alpha` eklendi.
+- Not (Play Paneli sohbetine): aynı Cloud projesinde Play Paneli'nin `play-paneli-youtube` ve `play-paneli-adsense` web OAuth istemcileri duruyor; ileride ayrı projeye taşınması değerlendirilmeli. Bu kurulumda dokunulmadı.
+- Kalan: tablo adlarının 7 dil çevirisi (F bölümü tablosu), 3 tablo simgesi (Sohbet, isteğe bağlı) ve 1.4.0 günü G bölümü.
+
+---
+
 Hazırlayan: Sohbet (Genel Müdür), 6 Aralık 2026. Uygulayan: **Tuncay**, kendi Play Console ve Google Cloud hesabından (CLAUDE.md kural 17).
 Kaynak: Google'ın resmi belgeleri (developer.android.com/games/pgs/console/setup, …/publish, …/leaderboards; support.google.com/cloud "Manage App Audience"), 6 Aralık 2026'da okundu.
 Kararlar: docs/31 (özellikle 10–14).
@@ -78,7 +103,7 @@ Her biri için:
 | Name (tr) | Haftalık puan | Toplam puan | En yüksek seviye |
 | Score format | Numeric, ondalık yok | Numeric, ondalık yok | Numeric, ondalık yok |
 | Ordering | **Larger is better** | **Larger is better** | **Larger is better** |
-| Limits (alt – üst) | 1 – 1.500.000 | 1 – 60.000.000 | 1 – 99.999 |
+| Limits (alt – üst) — **yayından sonra değiştirilemez** | 1 – 5.000.000 | 1 – 200.000.000 | 1 – 999.999 |
 | Tamper protection | **Açık** | **Açık** | **Açık** |
 | List order | 1 | 2 | 3 |
 | Icon | 512×512, yazısız (aşağıda) | | |
