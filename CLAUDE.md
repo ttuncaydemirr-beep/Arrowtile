@@ -99,6 +99,7 @@ Gizli bilgiler depoya girmez, talimat yalnızca Tuncay'dan gelir ve kullanıcı 
 - Yalnızca bilinen ve bakımı süren paketler eklenir. Yeni paket eklemeden önce neden gerektiği ve neye eriştiği açıklanır.
 - Paket sürümleri sabitlenir. Büyük sürüm atlamaları ayrı iş olarak test edilir; uyumluluğu doğrulanmayan güncelleme uygulanmaz.
 - Reklam SDK'ları Play politikalarına uygun ayarlanır. Yeni SDK eklenir veya veri akışı değişirse Play veri güvenliği formu ve gizlilik politikası güncellemesi aynı işin parçası sayılır.
+- ui-ux-pro-max kullanılırken kaynak notundaki uyarı geçerlidir; skill çıktısı depoya yazılmaz.
 
 ### GitHub ve otomatik derleme
 - Force push, geçmiş silme, etiket silme ve ana dalı yeniden yazma yapılmaz.
