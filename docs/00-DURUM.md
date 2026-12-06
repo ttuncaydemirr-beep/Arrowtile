@@ -334,3 +334,27 @@ Açılış mesajı: "Arrowtile, docs/00-DURUM.md'yi oku ve devam et (en alttaki 
 - Lider tablosu ekranı skill kontrol listesiyle incelendi; 9 öneri Tuncay'a soruldu (değişiklik yok).
 - Faz B: `claude/faz-b` 500c1bc yerel; Ayarlar testi başarısız, düzeltilecek.
 - **7 Aralık 2026 (02:15) — CEO kararı: banner deneyi bitti, herkese banner.** Gerekçe: iş kararı (kullanıcı sayısı ~25, docs/27'deki ölçüm şartı — grup başına ~1.000 kullanıcı — karşılanamıyordu; veriyle kanıtlanmış sonuç değil). Uygulama iki parça: (1) **Sahip, Firebase Remote Config'te** `banner_holdout_pct` = `0` yapıp yayınlar (yoksa üç parametreyi docs/27 §A6'daki gibi oluşturur; `banner_menu_enabled` ve `banner_map_enabled` = true). Yeni sürüm gerekmez; oyuncuda en geç ~12 saat + 1 açılış sonra geçerli. (2) **Code:** koddaki varsayılan `kDefaultBannerHoldoutPct` 50 → 0 (Firebase'e ulaşamayan cihazlar da banner görsün) + test güncellemesi; ayrı dal `claude/banner-herkese`, 1.4.0 ile çıkar, versionCode artırılmaz. Değişmeyenler: banner yalnız menü ve haritada, ilk 12 seviye ve seviye ortası reklamsız, geçiş reklamı kuralları aynı; gizlilik politikası ve veri güvenliği formu değişmez (banner zaten yazılı). Takip: AdMob banner tıklama oranı %2–3'ü geçerse ilgili yerleşim kapatılır (docs/27).
+
+### 7 Aralık 2026 — Code: sahip kararları uygulandı (Faz B lider tablosu, ui-ux-pro-max v2.15.0, CLAUDE.md satırı)
+- **Faz B (`claude/faz-b`, GitHub'a gönderildi: 36521cd → 500c1bc → f946b43 → b42fbaf).** Akış testi takılmasının nedeni bulundu:
+  tabloda 320 px / 1.3× yazıda gerçek taşma vardı; test bunu bildirirken hata yakalayıcıyı geri koymadan durduğu için test çerçevesi
+  kapanamıyordu. Taşma düzeltildi (uzun değer gerekirse küçülür), test sırası düzeltildi; Ayarlar testi (düğme ekran dışındaydı) düzeldi.
+- **Lider tablosu iyileştirmeleri (sahip kararı 3):** (1) kontrast — "Puan nasıl hesaplanır?" koyu mürekkep + alt çizgi, vurgulu satır
+  ve "Senin sıran" değeri koyu mürekkep; (2) TalkBack — satır tek parça okunur, "⋯" okunmaz; (3) sıra rozeti uzun sayıda genişleyen hap;
+  "Sıralamaya katıl" düğmesinde dönen gösterge (azaltılmış harekette kum saati; Ayarlar'daki aynı düğmede de); bağlantı yokken
+  önbellekteki tablo için "Çevrimdışı, son bilinen tablo" notu. 2 yeni metin × 8 dil (`lb.offline_cached`, `lb.row_a11y`) →
+  `docs/31-fazb-ek-metinler.json`; **çeviriler Code taslağı, Sohbet kontrol etmeli.** Yerel: flutter test 755/755, analyze 0 hata,
+  check-arb GEÇTİ. CI sürüyor.
+- **ui-ux-pro-max (`claude/ui-ux-pro-max`, df3a322):** içerik yayımlanmış **v2.15.0** (a38d04c, 14 Ağustos 2026) ile birebir değiştirildi;
+  LICENSE aynı, KAYNAK.md güncellendi (uyarı aynen). Yeniden tarama temiz (ağ yok, gizli karakter yok, dosya yazma yalnız
+  `--persist/--page/--output-dir/--force` ile; bu sürümde `preview.py` yok). Yeni bağımsız denetim sürüyor. "Birleştir" bekliyor.
+- **CLAUDE.md satırı (`claude/claude-md-uiux`):** "ui-ux-pro-max kullanılırken kaynak notundaki uyarı geçerlidir; skill çıktısı depoya
+  yazılmaz." (Paketler bölümü). Sahibin bu dal için "birleştir"i bekleniyor.
+- Not: `claude/banner-herkese` (banner varsayılanı 50 → 0) DURUM'da Code'a yazılmış; henüz başlanmadı, sahibin sırası bekleniyor.
+
+### Faz B sonrası listeye eklenen lider tablosu önerileri (sahip kararı 3, 7 Aralık 2026)
+- [ ] Sayılar için eşit genişlikli rakamlar (tabular figures) ve sağa hizalı değer sütunu.
+- [ ] Uzun değerli satırlarda ad için en az genişlik kuralı (şimdilik ada en az yarı yer kalıyor).
+- [ ] Tablo yüklenirken iskelet (skeleton) görünümü.
+- [ ] Aşağı çekerek yenileme (pull-to-refresh).
+- [ ] 2.0× yazı boyutu ve yatay ekran testleri.
