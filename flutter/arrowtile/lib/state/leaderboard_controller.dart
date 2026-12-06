@@ -113,8 +113,15 @@ class LeaderboardController extends ChangeNotifier {
       }
       final PgPlayer? p = await api.player();
       if (p == null) return false;
+      final String h = lbAccountHash(st.salt, p.id);
+      if (st.acct != null && st.acct != h) {
+        // daha önce başka hesapla katılmış (ör. yedekten dönüş): sessizce geçilmez, oyuncuya sorulur (karar 13)
+        changedName = p.name;
+        _changedHash = h;
+        return false;
+      }
       st
-        ..acct = lbAccountHash(st.salt, p.id)
+        ..acct = h
         ..joined = true
         ..dirty = true
         ..dirtyWeek = st.weekKey;

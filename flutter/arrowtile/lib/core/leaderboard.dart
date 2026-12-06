@@ -239,7 +239,7 @@ class LbSubmission {
   final int value;
   const LbSubmission(this.board, this.value);
   @override
-  bool operator ==(Object o) => o is LbSubmission && o.board == board && o.value == value;
+  bool operator ==(Object other) => other is LbSubmission && other.board == board && other.value == value;
   @override
   int get hashCode => Object.hash(board, value);
   @override

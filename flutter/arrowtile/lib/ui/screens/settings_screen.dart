@@ -11,10 +11,13 @@ import '../../l10n/app_localizations.dart';
 import '../../l10n/l10n_lookup.dart';
 import '../../state/app_controller.dart';
 import '../../state/app_scope.dart';
+import '../../state/leaderboard_controller.dart';
 import '../flow.dart';
+import '../invite.dart';
 import '../tokens.dart';
 import '../widgets.dart';
 import 'diag_screen.dart';
+import 'leaderboard_screen.dart' show confirmLeave, joinLeaderboard;
 import 'privacy_screen.dart';
 import 'shop_screen.dart' show AdsCard;
 
@@ -119,6 +122,7 @@ class SettingsScreen extends StatelessWidget {
                   ]),
                 ),
               ]),
+              const _SocialGroup(),
               _Group(label: loc.settingsSupport, children: <Widget>[
                 Padding(
                   padding: const EdgeInsets.fromLTRB(0, 10, 0, 6),
@@ -337,6 +341,54 @@ class _CodeBox extends StatelessWidget {
           enabledBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(12), borderSide: BorderSide(color: pal.edgeC, width: 2)),
         ),
       ),
+    );
+  }
+}
+
+/// 1.4.0 Faz B (docs/31 karar 12): "Sıralama ve davet" bölümü. Durum satırı; katılmamışsa "Sıralamaya katıl", katılmışsa
+/// "Sıralamadan ayrıl" (onay penceresi) + hesap yönetimi notu; "Arkadaşını davet et". "Çıkış yap" yok.
+class _SocialGroup extends StatelessWidget {
+  const _SocialGroup();
+
+  @override
+  Widget build(BuildContext context) {
+    final AppController app = AppScope.of(context);
+    final AppLocalizations loc = locOf(context);
+    final Palette pal = Palette.of(context);
+    return ListenableBuilder(
+      listenable: app.lb,
+      builder: (BuildContext context, Widget? _) {
+        final LeaderboardController lb = app.lb;
+        final bool joined = lb.st.joined;
+        final String? name = lb.playerName;
+        return _Group(label: loc.settingsSocial, children: <Widget>[
+          Padding(
+            padding: const EdgeInsets.fromLTRB(0, 10, 0, 8),
+            child: Text(joined && name != null ? loc.lbSignedAs(name) : loc.lbSignedOut,
+                key: const ValueKey<String>('set-lb-status'), style: TextStyle(color: pal.inkSoftC, fontSize: 17)),
+          ),
+          if (!joined)
+            AppButton(lb.ready ? loc.lbJoinBtnReady : loc.lbSignIn,
+                key: const ValueKey<String>('set-lb-join'),
+                icon: Icons.leaderboard_outlined,
+                onTap: lb.busy ? null : () => unawaited(joinLeaderboard(context)))
+          else ...<Widget>[
+            AppButton(loc.lbLeave, key: const ValueKey<String>('set-lb-leave'), onTap: () => unawaited(confirmLeave(context))),
+            Padding(
+              padding: const EdgeInsets.only(top: 6),
+              child: Text(loc.lbManageNote,
+                  key: const ValueKey<String>('set-lb-manage'), style: TextStyle(color: pal.inkSoftC, fontSize: 14)),
+            ),
+          ],
+          Padding(
+            padding: const EdgeInsets.only(top: 10, bottom: 12),
+            child: AppButton(loc.invBtn,
+                key: const ValueKey<String>('set-invite'),
+                icon: Icons.person_add_alt_outlined,
+                onTap: () => unawaited(openInvite(context))),
+          ),
+        ]);
+      },
     );
   }
 }

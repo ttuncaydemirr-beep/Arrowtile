@@ -11,9 +11,11 @@ import '../../state/app_controller.dart';
 import '../../state/app_scope.dart';
 import '../ad_banner.dart';
 import '../flow.dart';
+import '../invite.dart';
 import '../tokens.dart';
 import '../widgets.dart';
 import 'daily_dialogs.dart';
+import 'leaderboard_screen.dart';
 import 'map_screen.dart';
 import 'settings_screen.dart';
 import 'shop_screen.dart';
@@ -93,6 +95,23 @@ class MenuScreen extends StatelessWidget {
                       child: AppButton(loc.menuShop,
                           icon: Icons.shopping_bag_outlined,
                           onTap: () => Navigator.of(context).push(fadeRoute<void>(const ShopScreen()))),
+                    ),
+                  ]),
+                  const SizedBox(height: 14),
+                  // 1.4.0 Faz B (docs/31 karar 5): Sıralama | Davet et
+                  Row(children: <Widget>[
+                    Expanded(
+                      child: AppButton(loc.lbMenu,
+                          key: const ValueKey<String>('menu-lb'),
+                          icon: Icons.leaderboard_outlined,
+                          onTap: () => Navigator.of(context).push(fadeRoute<void>(const LeaderboardScreen()))),
+                    ),
+                    const SizedBox(width: 12),
+                    Expanded(
+                      child: AppButton(loc.invMenu,
+                          key: const ValueKey<String>('menu-invite'),
+                          icon: Icons.person_add_alt_outlined,
+                          onTap: () => unawaited(openInvite(context))),
                     ),
                   ]),
                   const SizedBox(height: 14),
