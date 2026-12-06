@@ -56,6 +56,7 @@ class LeaderboardController extends ChangeNotifier {
   bool busy = false;
   final Map<LbKind, LbBoard> boards = <LbKind, LbBoard>{};
   bool _flushing = false;
+  int _awardGen = 0; // her yeni puanda artar: gönderim sürerken gelen puan kaybolmasın
   bool _started = false;
 
   bool get joined => st.joined;
@@ -84,7 +85,8 @@ class LeaderboardController extends ChangeNotifier {
   /// Play Games durumunu yeniden sorar; katılmışsa hesabı doğrular ve bekleyenleri gönderir. (Açılış, uygulamaya dönüş, ekrana giriş.)
   Future<void> refresh() async {
     ready = await api.isAuthenticated();
-    if (st.joined && ready && playerName == null && changedName == null) await _verifyAccount();
+    // katılmış oyuncuda her dönüşte hesap yeniden doğrulanır: arka planda Play Games hesabı değiştiyse kuyruk yeni hesaba gitmesin (karar 13)
+    if (st.joined && ready && changedName == null) await _verifyAccount();
     notifyListeners();
     await flush();
   }
@@ -96,6 +98,7 @@ class LeaderboardController extends ChangeNotifier {
     if (h == st.acct) {
       playerName = p.name;
     } else {
+      playerName = null;
       changedName = p.name;
       _changedHash = h;
     }
@@ -187,6 +190,7 @@ class LeaderboardController extends ChangeNotifier {
   int award(int id, int prevStars, int stars, bool relaxed) {
     final int pts = lbLevelDelta(id, prevStars, stars, relaxed);
     st.award(pts, _clock());
+    if (pts > 0) _awardGen++;
     _persist();
     if (pts > 0) {
       boards.clear();
@@ -202,15 +206,17 @@ class LeaderboardController extends ChangeNotifier {
     final List<LbSubmission> plan = lbPlan(st, best, _clock());
     if (plan.isEmpty) return;
     _flushing = true;
+    final int gen = _awardGen;
+    bool ok = true;
     try {
-      bool ok = true;
       for (final LbSubmission s in plan) {
         if (!await api.submit(s.board, s.value)) {
           ok = false;
           break;
         }
       }
-      if (ok && st.joined) {
+      // gönderim sürerken yeni puan geldiyse bekleyen işaret kalır, aşağıda yeniden gönderilir
+      if (ok && st.joined && gen == _awardGen) {
         st
           ..dirty = false
           ..dirtyWeek = null;
@@ -221,6 +227,7 @@ class LeaderboardController extends ChangeNotifier {
     } finally {
       _flushing = false;
     }
+    if (ok && gen != _awardGen) await flush();
   }
 
   /// Tablo verisini yükler (ilk 20 + kendi sıran). Katılmamış / oturum yoksa bir şey yapmaz.

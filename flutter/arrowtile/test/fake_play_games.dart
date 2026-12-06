@@ -12,6 +12,8 @@ class FakePlayGames implements PlayGamesApi {
   LbMine? myRank;
   /// doluysa signIn() bu tamamlanana kadar bekler ("işlem sürüyor" göstergesi testi)
   Completer<void>? signInGate;
+  /// doluysa submit() bu tamamlanana kadar bekler (gönderim sırasında yeni puan testi)
+  Completer<void>? submitGate;
 
   int authCalls = 0;
   int signInCalls = 0;
@@ -41,6 +43,7 @@ class FakePlayGames implements PlayGamesApi {
 
   @override
   Future<bool> submit(String board, int value) async {
+    if (submitGate != null) await submitGate!.future;
     if (!online) return false;
     submitted.add((board, value));
     return true;

@@ -150,6 +150,46 @@ void main() {
       expect(api2.submitted.map(((String, int) e) => e.$1), contains(kLbTotal));
     });
 
+    test('gönderim sürerken yeni puan gelirse kaybolmaz: ilk gönderim bitince yeni toplam da gönderilir', () async {
+      final FakePlayGames api = FakePlayGames()..authenticated = true;
+      final LeaderboardController lb = await _ctl(api);
+      await lb.start();
+      await lb.join();
+      await Future<void>.delayed(Duration.zero);
+      api.submitted.clear();
+      api.submitGate = Completer<void>();
+      lb.award(11, 0, 3, false); // gönderim başlar, kapıda bekler
+      await Future<void>.delayed(Duration.zero);
+      final int totalBefore = lb.total;
+      lb.award(12, 0, 3, false); // gönderim sürerken yeni puan
+      final int totalAfter = lb.total;
+      expect(totalAfter, greaterThan(totalBefore));
+      api.submitGate!.complete();
+      for (int i = 0; i < 10; i++) {
+        await Future<void>.delayed(Duration.zero);
+      }
+      final List<int> totals = <int>[for (final (String, int) e in api.submitted) if (e.$1 == kLbTotal) e.$2];
+      expect(totals.last, totalAfter, reason: 'son toplam Play Games’e gitmeli');
+      expect(_savedLb(await SharedPreferences.getInstance())['dirty'], isFalse);
+    });
+
+    test('oturum içinde Play Games hesabı değişirse: uygulamaya dönüşte fark edilir, gönderim durur, sorulur', () async {
+      final FakePlayGames api = FakePlayGames()..authenticated = true;
+      final LeaderboardController lb = await _ctl(api);
+      await lb.start();
+      await lb.join();
+      await Future<void>.delayed(Duration.zero);
+      expect(lb.playerName, 'Oyuncu A');
+      api.me = const PgPlayer('player-B', 'Oyuncu B');
+      api.submitted.clear();
+      await lb.refresh(); // uygulamaya dönüş
+      expect(lb.changedName, 'Oyuncu B');
+      expect(lb.playerName, isNull);
+      lb.award(11, 0, 3, false);
+      await Future<void>.delayed(Duration.zero);
+      expect(api.submitted, isEmpty, reason: 'kuyruk sorulmadan yeni hesaba gitmemeli (karar 13)');
+    });
+
     for (final bool accept in <bool>[true, false]) {
       test('farklı Play Games hesabı: gönderim durur, sorulur → ${accept ? "evet, katıl" : "şimdi değil"}', () async {
         final FakePlayGames api = FakePlayGames()..authenticated = true;
@@ -409,6 +449,20 @@ void main() {
       await t.pump(const Duration(milliseconds: 500));
       expect(app.lb.joined, isTrue);
       expect(k('busy-spinner'), findsNothing);
+      await end(t);
+    });
+
+    testWidgets('azaltılmış harekette katıl düğmesinde dönmeyen kum saati', (WidgetTester t) async {
+      final FakePlayGames pg = FakePlayGames()..signInGate = Completer<void>();
+      final (AppController app, _) = await boot(t, const MediaQuery(data: MediaQueryData(disableAnimations: true), child: LeaderboardScreen()), api: pg);
+      await t.tap(k('lb-join'));
+      await t.pump();
+      expect(app.lb.busy, isTrue);
+      expect(find.descendant(of: k('busy-spinner'), matching: find.byIcon(Icons.hourglass_top)), findsOneWidget);
+      expect(find.byType(CircularProgressIndicator), findsNothing);
+      pg.signInGate!.complete();
+      await t.pump();
+      await t.pump(const Duration(milliseconds: 500));
       await end(t);
     });
 
