@@ -304,5 +304,7 @@
   "lbManageNote": "Dein Play Games-Konto verwaltest du in den Google-Einstellungen deines Handys.",
   "lbAccountChangedTitle": "Anderes Play Games-Konto",
   "lbAccountChangedText": "Auf diesem Handy ist ein anderes Play Games-Konto aktiv: {name}. Sollen deine Punkte mit diesem Konto an die Rangliste gesendet werden?",
-  "lbAccountChangedYes": "Ja, beitreten"
+  "lbAccountChangedYes": "Ja, beitreten",
+  "lbOfflineCached": "Offline – zuletzt bekannte Rangliste",
+  "lbRowA11y": "Platz {rank}, {name}, {value}"
 }

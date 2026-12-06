@@ -1,0 +1,35 @@
+{
+  "_aciklama": "Faz B ek metinleri (6 Aralık 2026). Lider tablosu kontrol listesi önerileri için sahip kararıyla eklendi (çevrimdışı notu, ekran okuyucu satır okunuşu). Çeviriler Code taslağıdır; yayından önce Sohbet kontrol etmeli. check-arb.js bu dosyayla 8 dilde karşılaştırır.",
+  "tr": {
+    "lb.offline_cached": "Çevrimdışı, son bilinen tablo",
+    "lb.row_a11y": "{rank}. sıra, {name}, {value}"
+  },
+  "en": {
+    "lb.offline_cached": "Offline – last known rankings",
+    "lb.row_a11y": "Rank {rank}, {name}, {value}"
+  },
+  "de": {
+    "lb.offline_cached": "Offline – zuletzt bekannte Rangliste",
+    "lb.row_a11y": "Platz {rank}, {name}, {value}"
+  },
+  "ar": {
+    "lb.offline_cached": "غير متصل – آخر ترتيب معروف",
+    "lb.row_a11y": "المرتبة {rank}، {name}، {value}"
+  },
+  "es": {
+    "lb.offline_cached": "Sin conexión: última clasificación conocida",
+    "lb.row_a11y": "Puesto {rank}, {name}, {value}"
+  },
+  "pt": {
+    "lb.offline_cached": "Offline – última classificação conhecida",
+    "lb.row_a11y": "Posição {rank}, {name}, {value}"
+  },
+  "ru": {
+    "lb.offline_cached": "Нет сети — последняя известная таблица",
+    "lb.row_a11y": "Место {rank}, {name}, {value}"
+  },
+  "id": {
+    "lb.offline_cached": "Offline – peringkat terakhir yang diketahui",
+    "lb.row_a11y": "Peringkat {rank}, {name}, {value}"
+  }
+}

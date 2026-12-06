@@ -293,6 +293,7 @@ class _LeaderboardScreenState extends State<LeaderboardScreen> {
           ready ? loc.lbJoinBtnReady : loc.lbJoinBtn,
           key: const ValueKey<String>('lb-join'),
           kind: BtnKind.primary,
+          leading: lb.busy ? busySpinner(pal.accentInkC) : null,
           onTap: lb.busy ? null : () => unawaited(_join()),
         ),
         const SizedBox(height: 10),
@@ -428,6 +429,26 @@ class _LeaderboardScreenState extends State<LeaderboardScreen> {
     final int myVal = mine?.value ?? local;
     final String you = lb.playerName == null ? loc.lbYou : '${loc.lbYou} (${lb.playerName})';
     final List<Widget> out = <Widget>[
+      // bağlantı yokken önbellekteki tablo gösteriliyorsa bunu açıkça söyle
+      if (lb.offline && b != null)
+        Padding(
+          padding: const EdgeInsets.only(bottom: 8),
+          child: Row(
+            key: const ValueKey<String>('lb-offline-note'),
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: <Widget>[
+              ExcludeSemantics(child: Icon(Icons.cloud_off_outlined, size: 18, color: pal.inkC)),
+              const SizedBox(width: 6),
+              Flexible(
+                child: Text(
+                  loc.lbOfflineCached,
+                  textAlign: TextAlign.center,
+                  style: TextStyle(color: pal.inkC, fontSize: 14, fontWeight: FontWeight.w600),
+                ),
+              ),
+            ],
+          ),
+        ),
       Padding(
         padding: const EdgeInsets.only(bottom: 10),
         child: Text(
@@ -466,7 +487,8 @@ class _LeaderboardScreenState extends State<LeaderboardScreen> {
                     const SizedBox(width: 12),
                     Text(
                       myVal > 0 ? label(myVal) : loc.lbUnranked,
-                      style: TextStyle(color: pal.inkSoftC, fontSize: 15, fontWeight: FontWeight.w700),
+                      // vurgulu zeminde soluk mürekkep 4.5:1'in altına düşüyor (açık tema 4.46) → koyu mürekkep
+                      style: TextStyle(color: pal.inkC, fontSize: 15, fontWeight: FontWeight.w700),
                     ),
                   ],
                 ),
@@ -502,73 +524,87 @@ class _LeaderboardScreenState extends State<LeaderboardScreen> {
     for (final LbRow r in b.rows) {
       final bool me = mine != null && r.rank == mine.rank;
       if (me) placed = true;
-      out.add(_row(pal, r.rank, me ? you : r.name, label(r.value), me, lang));
+      out.add(_row(pal, loc, r.rank, me ? you : r.name, label(r.value), me, lang));
     }
     if (mine != null && !placed) {
       out.add(
         Padding(
           key: const ValueKey<String>('lb-gap'),
           padding: const EdgeInsets.symmetric(vertical: 2),
-          child: Text(
-            '⋯',
-            textAlign: TextAlign.center,
-            style: TextStyle(color: pal.inkSoftC, fontSize: 18),
+          // yalnız görsel ayraç: ekran okuyucu "üç nokta" diye okumasın
+          child: ExcludeSemantics(
+            child: Text(
+              '⋯',
+              textAlign: TextAlign.center,
+              style: TextStyle(color: pal.inkSoftC, fontSize: 18),
+            ),
           ),
         ),
       );
-      out.add(_row(pal, mine.rank, you, label(mine.value), true, lang));
+      out.add(_row(pal, loc, mine.rank, you, label(mine.value), true, lang));
     }
     return out;
   }
 
-  Widget _row(Palette pal, int rank, String name, String value, bool me, String lang) {
+  Widget _row(Palette pal, AppLocalizations loc, int rank, String name, String value, bool me, String lang) {
     final bool medal = rank >= 1 && rank <= 3;
-    return Container(
-      key: me ? const ValueKey<String>('lb-row-me') : null,
-      margin: const EdgeInsets.only(bottom: 6),
-      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
-      decoration: BoxDecoration(
-        color: me ? Color.alphaBlend(rgba(pal.accent, 0.14), pal.boardC) : pal.boardC,
-        border: me ? Border.all(color: pal.accentC, width: 2) : pal.hcBorder,
-        borderRadius: BorderRadius.circular(14),
-      ),
-      child: Row(
-        children: <Widget>[
-          Container(
-            width: 34,
-            height: 34,
-            alignment: Alignment.center,
-            decoration: BoxDecoration(color: medal ? pal.accentC : pal.cellC, shape: BoxShape.circle),
-            child: FitText(
-              lbFmt(rank, lang),
-              style: TextStyle(color: medal ? pal.accentInkC : pal.inkC, fontSize: 14, fontWeight: FontWeight.w700),
-              minFont: 8,
-              maxLines: 1,
-            ),
+    final String rankTxt = lbFmt(rank, lang);
+    // TalkBack satırı tek parça okur: "1. sıra, Ahmet, 9.000 puan"
+    return Semantics(
+      container: true,
+      label: loc.lbRowA11y(rankTxt, name, value),
+      child: ExcludeSemantics(
+        child: Container(
+          key: me ? const ValueKey<String>('lb-row-me') : null,
+          margin: const EdgeInsets.only(bottom: 6),
+          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+          decoration: BoxDecoration(
+            color: me ? Color.alphaBlend(rgba(pal.accent, 0.14), pal.boardC) : pal.boardC,
+            border: me ? Border.all(color: pal.accentC, width: 2) : pal.hcBorder,
+            borderRadius: BorderRadius.circular(14),
           ),
-          const SizedBox(width: 12),
-          Expanded(
-            child: Text(
-              name,
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
-              style: TextStyle(color: pal.inkC, fontSize: 16, fontWeight: me ? FontWeight.w700 : FontWeight.w500),
-            ),
-          ),
-          const SizedBox(width: 8),
-          // uzun değer taşmasın: ada en az yarı yer kalır, değer gerekirse küçülür
-          Flexible(
-            child: FittedBox(
-              fit: BoxFit.scaleDown,
-              alignment: AlignmentDirectional.centerEnd,
-              child: Text(
-                value,
-                maxLines: 1,
-                style: TextStyle(color: pal.inkSoftC, fontSize: 15, fontWeight: FontWeight.w700),
+          child: Row(
+            children: <Widget>[
+              // sıra rozeti: kısa sayıda daire, uzun sayıda sayıyla birlikte genişleyen hap (yazı küçülmez)
+              Container(
+                key: const ValueKey<String>('lb-rank'),
+                constraints: const BoxConstraints(minWidth: 34, minHeight: 34),
+                padding: const EdgeInsets.symmetric(horizontal: 8),
+                alignment: Alignment.center,
+                decoration: BoxDecoration(color: medal ? pal.accentC : pal.cellC, borderRadius: BorderRadius.circular(17)),
+                child: Text(
+                  rankTxt,
+                  maxLines: 1,
+                  softWrap: false,
+                  style: TextStyle(color: medal ? pal.accentInkC : pal.inkC, fontSize: 14, fontWeight: FontWeight.w700),
+                ),
               ),
-            ),
+              const SizedBox(width: 12),
+              Expanded(
+                child: Text(
+                  name,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: TextStyle(color: pal.inkC, fontSize: 16, fontWeight: me ? FontWeight.w700 : FontWeight.w500),
+                ),
+              ),
+              const SizedBox(width: 8),
+              // uzun değer taşmasın: ada en az yarı yer kalır, değer gerekirse küçülür
+              Flexible(
+                child: FittedBox(
+                  fit: BoxFit.scaleDown,
+                  alignment: AlignmentDirectional.centerEnd,
+                  child: Text(
+                    value,
+                    maxLines: 1,
+                    // kendi satırın vurgulu zeminde: koyu mürekkep (açık temada soluk mürekkep 4.46:1 kalıyordu)
+                    style: TextStyle(color: me ? pal.inkC : pal.inkSoftC, fontSize: 15, fontWeight: FontWeight.w700),
+                  ),
+                ),
+              ),
+            ],
           ),
-        ],
+        ),
       ),
     );
   }
@@ -582,9 +618,10 @@ class _LeaderboardScreenState extends State<LeaderboardScreen> {
         child: TextButton(
           key: const ValueKey<String>('lb-how'),
           onPressed: () => unawaited(openHowPoints(context)),
+          // bağlantı: koyu mürekkep + alt çizgi (vurgu rengi açık temada 4.27:1 kalıyordu)
           child: Text(
             loc.lbHow,
-            style: TextStyle(color: pal.accentC, fontSize: 15, fontWeight: FontWeight.w700),
+            style: TextStyle(color: pal.inkC, fontSize: 15, fontWeight: FontWeight.w700, decoration: TextDecoration.underline, decorationColor: pal.inkC),
           ),
         ),
       ),

@@ -4,6 +4,7 @@
 //  - Sıralamadan ayrıl (karar 12); ilerlemeyi sıfırla / yedek içe aktarma
 //  - Eski kayıt: ana kayıt biçimi değişmez, yıldızlar ve ilerleme asla sıfırlanmaz
 //  - Menü düğmeleri, Ayarlar bölümü, Sıralama ekranı durumları, davet mesajı
+import 'dart:async';
 import 'dart:convert';
 
 import 'package:arrowtile/core/leaderboard.dart';
@@ -391,6 +392,54 @@ void main() {
       await t.pump(const Duration(milliseconds: 300));
       expect(k('lb-offline-card'), findsNothing);
       expect(k('lb-me'), findsOneWidget);
+      await end(t);
+    });
+
+    testWidgets('Sıralama: katılırken düğmede "işlem sürüyor" göstergesi; bitince kalkar', (WidgetTester t) async {
+      final FakePlayGames pg = FakePlayGames()..signInGate = Completer<void>();
+      final (AppController app, _) = await boot(t, const LeaderboardScreen(), api: pg);
+      expect(k('busy-spinner'), findsNothing);
+      await t.tap(k('lb-join'));
+      await t.pump();
+      await t.pump(const Duration(milliseconds: 100));
+      expect(app.lb.busy, isTrue);
+      expect(k('busy-spinner'), findsOneWidget);
+      pg.signInGate!.complete();
+      await t.pump();
+      await t.pump(const Duration(milliseconds: 500));
+      expect(app.lb.joined, isTrue);
+      expect(k('busy-spinner'), findsNothing);
+      await end(t);
+    });
+
+    testWidgets('Sıralama: önbellekteki tablo + internet yok → "son bilinen tablo" notu; satır tek parça okunur; ayraç okunmaz; uzun sırada rozet genişler',
+        (WidgetTester t) async {
+      final SemanticsHandle sem = t.ensureSemantics();
+      final FakePlayGames pg = FakePlayGames()
+        ..authenticated = true
+        ..myRank = const LbMine(123456, 1200);
+      final (AppController app, _) = await boot(t, const MenuScreen(), api: pg);
+      await t.runAsync(() => app.lb.join());
+      app.navKey.currentState!.push(MaterialPageRoute<void>(builder: (_) => const LeaderboardScreen()));
+      await t.pump();
+      await t.pump(const Duration(milliseconds: 500));
+      expect(k('lb-offline-note'), findsNothing);
+      expect(find.bySemanticsLabel('1. sıra, Birinci, 9.000 puan'), findsOneWidget);
+      expect(find.bySemanticsLabel('⋯'), findsNothing);
+      expect(k('lb-gap'), findsOneWidget);
+      final double small = t.getSize(find.descendant(of: find.bySemanticsLabel('1. sıra, Birinci, 9.000 puan'), matching: k('lb-rank'))).width;
+      final double big = t.getSize(find.descendant(of: k('lb-row-me'), matching: k('lb-rank'))).width;
+      expect(small, 34);
+      expect(big, greaterThan(34));
+      pg.online = false;
+      await t.runAsync(() => app.lb.loadBoard(LbKind.week));
+      await t.pump();
+      expect(app.lb.offline, isTrue);
+      expect(k('lb-offline-card'), findsNothing);
+      expect(k('lb-offline-note'), findsOneWidget);
+      expect(find.text('Çevrimdışı, son bilinen tablo'), findsOneWidget);
+      expect(find.text('Birinci'), findsOneWidget);
+      sem.dispose();
       await end(t);
     });
 

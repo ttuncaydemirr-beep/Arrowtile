@@ -304,5 +304,7 @@
   "lbManageNote": "Você pode gerenciar sua conta do Play Games nas configurações do Google do seu celular.",
   "lbAccountChangedTitle": "Outra conta do Play Games",
   "lbAccountChangedText": "Há outra conta do Play Games ativa neste celular: {name}. Enviar seus pontos ao ranking com esta conta?",
-  "lbAccountChangedYes": "Sim, participar"
+  "lbAccountChangedYes": "Sim, participar",
+  "lbOfflineCached": "Offline – última classificação conhecida",
+  "lbRowA11y": "Posição {rank}, {name}, {value}"
 }

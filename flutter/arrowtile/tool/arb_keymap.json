@@ -303,5 +303,7 @@
  "lbManageNote": "lb.manage_note",
  "lbAccountChangedTitle": "lb.account_changed_title",
  "lbAccountChangedText": "lb.account_changed_text",
- "lbAccountChangedYes": "lb.account_changed_yes"
+ "lbAccountChangedYes": "lb.account_changed_yes",
+ "lbOfflineCached": "lb.offline_cached",
+ "lbRowA11y": "lb.row_a11y"
 }

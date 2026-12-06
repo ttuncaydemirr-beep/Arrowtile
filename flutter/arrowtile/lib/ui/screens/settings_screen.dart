@@ -370,7 +370,8 @@ class _SocialGroup extends StatelessWidget {
           if (!joined)
             AppButton(lb.ready ? loc.lbJoinBtnReady : loc.lbSignIn,
                 key: const ValueKey<String>('set-lb-join'),
-                icon: Icons.leaderboard_outlined,
+                icon: lb.busy ? null : Icons.leaderboard_outlined,
+                leading: lb.busy ? busySpinner(pal.inkC) : null,
                 onTap: lb.busy ? null : () => unawaited(joinLeaderboard(context)))
           else ...<Widget>[
             AppButton(loc.lbLeave, key: const ValueKey<String>('set-lb-leave'), onTap: () => unawaited(confirmLeave(context))),

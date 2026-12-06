@@ -1,4 +1,6 @@
 // Sahte Play Games (Faz B testleri): ağ/eklenti yok; çağrılar kaydedilir.
+import 'dart:async';
+
 import 'package:arrowtile/services/play_games_service.dart';
 
 class FakePlayGames implements PlayGamesApi {
@@ -8,6 +10,8 @@ class FakePlayGames implements PlayGamesApi {
   PgPlayer? me = const PgPlayer('player-A', 'Oyuncu A');
   List<LbRow> rows = const <LbRow>[LbRow(1, 'Birinci', 9000), LbRow(2, 'İkinci', 8000)];
   LbMine? myRank;
+  /// doluysa signIn() bu tamamlanana kadar bekler ("işlem sürüyor" göstergesi testi)
+  Completer<void>? signInGate;
 
   int authCalls = 0;
   int signInCalls = 0;
@@ -24,6 +28,7 @@ class FakePlayGames implements PlayGamesApi {
   @override
   Future<bool> signIn() async {
     signInCalls++;
+    if (signInGate != null) await signInGate!.future;
     if (signInOk) authenticated = true;
     return signInOk;
   }

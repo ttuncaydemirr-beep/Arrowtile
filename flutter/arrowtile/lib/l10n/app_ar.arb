@@ -304,5 +304,7 @@
   "lbManageNote": "يمكنك إدارة حسابك في Play Games من إعدادات Google في هاتفك.",
   "lbAccountChangedTitle": "حساب Play Games مختلف",
   "lbAccountChangedText": "يوجد حساب Play Games آخر نشط على هذا الهاتف: {name}. هل تريد إرسال نقاطك إلى الترتيب بهذا الحساب؟",
-  "lbAccountChangedYes": "نعم، انضم"
+  "lbAccountChangedYes": "نعم، انضم",
+  "lbOfflineCached": "غير متصل – آخر ترتيب معروف",
+  "lbRowA11y": "المرتبة {rank}، {name}، {value}"
 }

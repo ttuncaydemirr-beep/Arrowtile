@@ -304,5 +304,7 @@
   "lbManageNote": "Аккаунтом Play Games можно управлять в настройках Google на телефоне.",
   "lbAccountChangedTitle": "Другой аккаунт Play Games",
   "lbAccountChangedText": "На этом телефоне активен другой аккаунт Play Games: {name}. Отправлять очки в рейтинг с этого аккаунта?",
-  "lbAccountChangedYes": "Да, участвовать"
+  "lbAccountChangedYes": "Да, участвовать",
+  "lbOfflineCached": "Нет сети — последняя известная таблица",
+  "lbRowA11y": "Место {rank}, {name}, {value}"
 }

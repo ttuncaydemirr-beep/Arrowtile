@@ -304,5 +304,7 @@
   "lbManageNote": "You can manage your Play Games account in your phone’s Google settings.",
   "lbAccountChangedTitle": "Different Play Games account",
   "lbAccountChangedText": "Another Play Games account is active on this phone: {name}. Send your points to the rankings with this account?",
-  "lbAccountChangedYes": "Yes, join"
+  "lbAccountChangedYes": "Yes, join",
+  "lbOfflineCached": "Offline – last known rankings",
+  "lbRowA11y": "Rank {rank}, {name}, {value}"
 }

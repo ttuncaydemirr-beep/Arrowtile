@@ -304,5 +304,7 @@
   "lbManageNote": "Puedes gestionar tu cuenta de Play Games en los ajustes de Google de tu teléfono.",
   "lbAccountChangedTitle": "Otra cuenta de Play Games",
   "lbAccountChangedText": "Hay otra cuenta de Play Games activa en este teléfono: {name}. ¿Enviar tus puntos a la clasificación con esta cuenta?",
-  "lbAccountChangedYes": "Sí, unirme"
+  "lbAccountChangedYes": "Sí, unirme",
+  "lbOfflineCached": "Sin conexión: última clasificación conocida",
+  "lbRowA11y": "Puesto {rank}, {name}, {value}"
 }

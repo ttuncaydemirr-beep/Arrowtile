@@ -1419,5 +1419,24 @@
   "lbAccountChangedYes": "Evet, katıl",
   "@lbAccountChangedYes": {
     "description": "lb.account_changed_yes"
+  },
+  "lbOfflineCached": "Çevrimdışı, son bilinen tablo",
+  "@lbOfflineCached": {
+    "description": "Sıralama: bağlantı yokken önbellekteki tablo gösterilirken üstteki kısa not"
+  },
+  "lbRowA11y": "{rank}. sıra, {name}, {value}",
+  "@lbRowA11y": {
+    "description": "Ekran okuyucu: sıralama satırının tek parça okunuşu",
+    "placeholders": {
+      "rank": {
+        "type": "String"
+      },
+      "name": {
+        "type": "String"
+      },
+      "value": {
+        "type": "String"
+      }
+    }
   }
 }
