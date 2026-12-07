@@ -240,6 +240,7 @@ void main() {
         expect(p.group, 'banner');
         expect(p.allows(AdScreen.menu), isTrue);
         expect(p.allows(AdScreen.map), isTrue);
+        expect(p.allows(AdScreen.leaderboard), isTrue); // 1.4.0: Sıralama da aynı kova kuralıyla
         expect(p.allows(AdScreen.game), isFalse);
         expect(p.source, 'default');
       }
@@ -255,6 +256,17 @@ void main() {
       expect(BannerPolicy.allOn.holdout, isFalse);
       expect(BannerPolicy.allOn.allows(AdScreen.menu), isTrue);
       expect(BannerPolicy.allOn.allows(AdScreen.map), isTrue);
+      expect(BannerPolicy.allOn.allows(AdScreen.leaderboard), isTrue);
+    });
+
+    test('1.4.0: banner_leaderboard_enabled = false yalnızca Sıralama banner\'ını kapatır; tanılamada görünür', () {
+      final BannerPolicy p = BannerPolicy.from(const StaticRemoteFlags(<String, Object>{kRcBannerLeaderboard: false, kRcBannerHoldoutPct: 0}), 0);
+      expect(p.allows(AdScreen.leaderboard), isFalse);
+      expect(p.allows(AdScreen.menu), isTrue);
+      expect(p.allows(AdScreen.map), isTrue);
+      expect(p.toDiag()['banner_leaderboard'], isFalse);
+      expect(kRemoteDefaults[kRcBannerLeaderboard], isTrue);
+      expect(BannerPolicy.from(const DefaultRemoteFlags(), 99).toDiag()['banner_leaderboard'], isTrue);
     });
 
     test('kurulum kovası kalıcı (ikinci açılışta aynı grup); bozuk değer yenilenir', () async {

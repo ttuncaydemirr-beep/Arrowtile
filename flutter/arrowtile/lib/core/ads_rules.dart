@@ -19,7 +19,7 @@
 //    AdActivity 3 sn'den geç açılabiliyor). Bu yüzden show() çağrıldıysa sonraki seviye, SDK "kapandı"/"gösterilemedi" bildirene ya da
 //    uygulama arka plandan (reklamdan) geri dönene dek BAŞLAMAZ. Süre sınırı (20 sn, [kAdHoldMax]) yalnızca "yavaş" uyarısı içindir;
 //    bekleme o zaman da sürer. show() dışında hiçbir yol (yükleme geri çağrısı, zamanlayıcı, öne gelme) reklam göstermez.
-//  - Banner (v1.1, docs/15 §3): yalnızca Ana menü ve Harita ekranlarında ([kBannerScreens]); oyun, seviye sonu, mağaza, ayarlar ve
+//  - Banner (v1.1, docs/15 §3): yalnızca Ana menü, Harita ve (1.4.0) Sıralama ekranlarında ([kBannerScreens]); oyun, seviye sonu, mağaza, ayarlar ve
 //    günlük bulmacada yok; "Reklamları kaldır" alınmışsa yok ([Monetization.bannerVisible]).
 //  - Önceden yükleme (docs/15 §4): ödüllü reklam oyun ekranı açılınca ve can 1'e düşünce ([Monetization.preloadRewarded]), geçiş
 //    reklamı seviye bitmeden, son oklar çıkarken ([Monetization.preloadInterstitial]); zaten yükleniyor/hazırsa tekrar başlatılmaz.
@@ -54,9 +54,10 @@ const String kProductRemoveAds = 'remove_ads';
 const Duration kLoadingOverlayDelay = Duration(milliseconds: 300);
 
 /// Banner'ın görüneceği ekranlar (docs/15 §3).
-enum AdScreen { menu, map, game, levelEnd, shop, settings, daily, privacy }
+enum AdScreen { menu, map, game, levelEnd, shop, settings, daily, privacy, leaderboard }
 
-const Set<AdScreen> kBannerScreens = <AdScreen>{AdScreen.menu, AdScreen.map};
+// 1.4.0 (CEO kararı 7 Aralık 2026): Sıralama ekranı da banner'lı (yalnızca menüden açılır; oyun sahnesinin üstünde değil).
+const Set<AdScreen> kBannerScreens = <AdScreen>{AdScreen.menu, AdScreen.map, AdScreen.leaderboard};
 
 /// Önceden yükleme sonucu (ads.js preloadRewarded/preloadInterstitial ile aynı sözlük).
 enum PreloadState {

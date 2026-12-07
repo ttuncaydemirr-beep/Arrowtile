@@ -6,12 +6,14 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 
 import '../../core/leaderboard.dart';
+import '../../core/ads_rules.dart' show AdScreen;
 import '../../l10n/app_localizations.dart';
 import '../../l10n/l10n_lookup.dart' show diffName;
 import '../../services/play_games_service.dart' show LbRow, LbMine;
 import '../../state/app_controller.dart';
 import '../../state/app_scope.dart';
 import '../../state/leaderboard_controller.dart';
+import '../ad_banner.dart';
 import '../invite.dart';
 import '../tokens.dart';
 import '../widgets.dart';
@@ -243,6 +245,8 @@ class _LeaderboardScreenState extends State<LeaderboardScreen> {
                   ListView(key: const ValueKey<String>('lb-list'), padding: const EdgeInsets.fromLTRB(16, 4, 16, 24), children: _body(c, app, loc)),
             ),
           ),
+          // 1.4.0 banner (menü/harita kurallarıyla aynı): en altta sabit 56 dp yer + üstte 16 dp boşluk; reklamsızda / kapalıysa yer yok
+          const AdBannerSlot(screen: AdScreen.leaderboard),
         ],
       ),
     );

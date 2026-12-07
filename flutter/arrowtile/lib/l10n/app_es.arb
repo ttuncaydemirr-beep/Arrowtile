@@ -106,7 +106,7 @@
   "appName": "Arrowtile",
   "adsSection": "Anuncios",
   "adsRemoveTitle": "Quitar anuncios",
-  "adsRemoveDesc": "Se desactivan para siempre los anuncios entre niveles y los banners del menú y del mapa. Una sola compra.",
+  "adsRemoveDesc": "Se desactivan para siempre los anuncios entre niveles y todos los banners (menú, mapa y clasificación). Una sola compra.",
   "adsRestore": "Restaurar compras",
   "adsAdFree": "Versión sin anuncios activa",
   "adsPurchased": "¡Gracias! Anuncios quitados.",
