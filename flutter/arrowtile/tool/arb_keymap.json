@@ -305,5 +305,6 @@
  "lbAccountChangedText": "lb.account_changed_text",
  "lbAccountChangedYes": "lb.account_changed_yes",
  "lbOfflineCached": "lb.offline_cached",
- "lbRowA11y": "lb.row_a11y"
+ "lbRowA11y": "lb.row_a11y",
+ "lbJoinFailed": "lb.join_failed"
 }

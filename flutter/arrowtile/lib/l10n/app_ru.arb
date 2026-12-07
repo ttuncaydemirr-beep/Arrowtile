@@ -306,5 +306,6 @@
   "lbAccountChangedText": "На этом телефоне активен другой аккаунт Play Games: {name}. Отправлять очки в рейтинг с этого аккаунта?",
   "lbAccountChangedYes": "Да, участвовать",
   "lbOfflineCached": "Нет сети — последняя известная таблица",
-  "lbRowA11y": "Место {rank}, {name}, {value}"
+  "lbRowA11y": "Место {rank}, {name}, {value}",
+  "lbJoinFailed": "Сейчас не удалось войти. Попробуйте позже."
 }

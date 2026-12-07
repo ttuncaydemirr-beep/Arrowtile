@@ -190,6 +190,48 @@ void main() {
       expect(api.submitted, isEmpty, reason: 'kuyruk sorulmadan yeni hesaba gitmemeli (karar 13)');
     });
 
+    test('hesap okunamazsa (player() boş döner) doğrulanmamış sayılır: gönderim durur', () async {
+      final FakePlayGames api = FakePlayGames()..authenticated = true;
+      final LeaderboardController lb = await _ctl(api);
+      await lb.start();
+      await lb.join();
+      await Future<void>.delayed(Duration.zero);
+      expect(lb.playerName, 'Oyuncu A');
+      api.me = null; // hata / zaman aşımı
+      api.submitted.clear();
+      await lb.refresh();
+      expect(lb.playerName, isNull);
+      lb.award(11, 0, 3, false);
+      await Future<void>.delayed(Duration.zero);
+      expect(api.submitted, isEmpty, reason: 'hesap doğrulanmadan gönderilmemeli (karar 13)');
+      api.me = const PgPlayer('player-A', 'Oyuncu A');
+      await lb.refresh();
+      expect(lb.playerName, 'Oyuncu A');
+      expect(api.submitted, isNotEmpty, reason: 'hesap yeniden doğrulanınca bekleyen gönderilir');
+    });
+
+    test('yedek kodu gönderim sürerken içe aktarılırsa yeni toplam da gönderilir', () async {
+      final FakePlayGames api = FakePlayGames()..authenticated = true;
+      final Map<int, int> stars = <int, int>{1: 3, 16: 3};
+      final LeaderboardController lb = await _ctl(api, stars: stars);
+      await lb.start();
+      await lb.join();
+      await Future<void>.delayed(Duration.zero);
+      api.submitted.clear();
+      api.submitGate = Completer<void>();
+      lb.award(11, 0, 3, false); // gönderim başlar, kapıda bekler
+      await Future<void>.delayed(Duration.zero);
+      stars.addAll(<int, int>{20: 3, 30: 3, 40: 3});
+      lb.onBackupImported();
+      final int total = lb.total;
+      api.submitGate!.complete();
+      for (int i = 0; i < 10; i++) {
+        await Future<void>.delayed(Duration.zero);
+      }
+      final List<int> totals = <int>[for (final (String, int) e in api.submitted) if (e.$1 == kLbTotal) e.$2];
+      expect(totals.last, total);
+    });
+
     for (final bool accept in <bool>[true, false]) {
       test('farklı Play Games hesabı: gönderim durur, sorulur → ${accept ? "evet, katıl" : "şimdi değil"}', () async {
         final FakePlayGames api = FakePlayGames()..authenticated = true;
@@ -494,6 +536,45 @@ void main() {
       expect(find.text('Çevrimdışı, son bilinen tablo'), findsOneWidget);
       expect(find.text('Birinci'), findsOneWidget);
       sem.dispose();
+      await end(t);
+    });
+
+    testWidgets('Sıralama: giriş olmazsa (iptal / hizmet yok) sakin mesaj gösterilir, katılım olmaz', (WidgetTester t) async {
+      final FakePlayGames pg = FakePlayGames()..signInOk = false;
+      final (AppController app, _) = await boot(t, const LeaderboardScreen(), api: pg);
+      await t.tap(k('lb-join'));
+      await t.pump();
+      await t.pump(const Duration(milliseconds: 100));
+      expect(app.lb.joined, isFalse);
+      expect(app.toastText, lookupAppLocalizations(const Locale('tr')).lbJoinFailed);
+      await end(t);
+    });
+
+    testWidgets('Sıralama: aynı sırada başka oyuncu varsa onun satırı "Sen" diye işaretlenmez', (WidgetTester t) async {
+      final FakePlayGames pg = FakePlayGames()
+        ..authenticated = true
+        ..myRank = const LbMine(2, 1200); // tabloda 2. sırada "İkinci" 8000 var
+      final (AppController app, _) = await boot(t, const MenuScreen(), api: pg);
+      await t.runAsync(() => app.lb.join());
+      app.navKey.currentState!.push(MaterialPageRoute<void>(builder: (_) => const LeaderboardScreen()));
+      await t.pump();
+      await t.pump(const Duration(milliseconds: 500));
+      expect(find.text('İkinci'), findsOneWidget);
+      expect(k('lb-row-me'), findsOneWidget);
+      await end(t);
+    });
+
+    testWidgets('Ayarlar: katılmış ama hesap doğrulanmamışken "giriş yapılmadı" demez', (WidgetTester t) async {
+      final FakePlayGames pg = FakePlayGames()..authenticated = true;
+      final (AppController app, _) = await boot(t, const SettingsScreen(), api: pg);
+      await t.runAsync(() => app.lb.join());
+      pg.me = null;
+      await t.runAsync(() => app.lb.refresh());
+      await t.pump();
+      final AppLocalizations loc = lookupAppLocalizations(const Locale('tr'));
+      await t.scrollUntilVisible(k('set-lb-status'), 300, scrollable: find.byType(Scrollable).first);
+      expect(t.widget<Text>(k('set-lb-status')).data, isNot(loc.lbSignedOut));
+      expect(t.widget<Text>(k('set-lb-status')).data, loc.commonLoading);
       await end(t);
     });
 

@@ -306,5 +306,6 @@
   "lbAccountChangedText": "Hay otra cuenta de Play Games activa en este teléfono: {name}. ¿Enviar tus puntos a la clasificación con esta cuenta?",
   "lbAccountChangedYes": "Sí, unirme",
   "lbOfflineCached": "Sin conexión: última clasificación conocida",
-  "lbRowA11y": "Puesto {rank}, {name}, {value}"
+  "lbRowA11y": "Puesto {rank}, {name}, {value}",
+  "lbJoinFailed": "No se pudo iniciar sesión ahora. Inténtalo más tarde."
 }

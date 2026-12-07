@@ -93,7 +93,11 @@ class LeaderboardController extends ChangeNotifier {
 
   Future<void> _verifyAccount() async {
     final PgPlayer? p = await api.player();
-    if (p == null) return;
+    if (p == null) {
+      // hesap okunamadı (hata / zaman aşımı): doğrulanmamış sayılır, gönderim durur (karar 13: doğrulanmadan gönderme)
+      playerName = null;
+      return;
+    }
     final String h = lbAccountHash(st.salt, p.id);
     if (h == st.acct) {
       playerName = p.name;
@@ -258,6 +262,7 @@ class LeaderboardController extends ChangeNotifier {
   /// Yedek kodu içe aktarıldıktan sonra (AppController.importBackup).
   void onBackupImported() {
     st.onBackupImported(stars());
+    _awardGen++; // gönderim sürerken içe aktarılırsa yeni toplam da gönderilsin
     _persist();
     notifyListeners();
     unawaited(flush());

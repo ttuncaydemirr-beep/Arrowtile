@@ -1438,5 +1438,9 @@
         "type": "String"
       }
     }
+  },
+  "lbJoinFailed": "Şu an giriş yapılamadı. Daha sonra tekrar dene.",
+  "@lbJoinFailed": {
+    "description": "Sıralamaya katılırken Play Games girişi olmazsa kısa bilgi (iptal, hizmet yok, bağlantı yok)"
   }
 }

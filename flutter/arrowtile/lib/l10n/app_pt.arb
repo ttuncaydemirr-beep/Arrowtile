@@ -306,5 +306,6 @@
   "lbAccountChangedText": "Há outra conta do Play Games ativa neste celular: {name}. Enviar seus pontos ao ranking com esta conta?",
   "lbAccountChangedYes": "Sim, participar",
   "lbOfflineCached": "Offline – última classificação conhecida",
-  "lbRowA11y": "Posição {rank}, {name}, {value}"
+  "lbRowA11y": "Posição {rank}, {name}, {value}",
+  "lbJoinFailed": "Não foi possível entrar agora. Tente novamente mais tarde."
 }

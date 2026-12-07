@@ -81,7 +81,8 @@ Future<bool> joinLeaderboard(BuildContext context) async {
     await askChangedAccount(context);
     return app.lb.st.joined;
   }
-  if (ok) app.toast(loc.lbJoinedToast);
+  // giriş olmadı (iptal, Google Play hizmetleri yok, bağlantı yok): sessiz kalma, sakin bir mesaj göster
+  app.toast(ok ? loc.lbJoinedToast : loc.lbJoinFailed);
   return ok;
 }
 
@@ -522,7 +523,8 @@ class _LeaderboardScreenState extends State<LeaderboardScreen> {
     }
     bool placed = false;
     for (final LbRow r in b.rows) {
-      final bool me = mine != null && r.rank == mine.rank;
+      // eşit sırada iki oyuncu olabilir: sıra ile birlikte değer de tutmalı
+      final bool me = mine != null && r.rank == mine.rank && r.value == mine.value;
       if (me) placed = true;
       out.add(_row(pal, loc, r.rank, me ? you : r.name, label(r.value), me, lang));
     }

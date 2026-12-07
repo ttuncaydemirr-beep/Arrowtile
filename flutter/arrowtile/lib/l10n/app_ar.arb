@@ -306,5 +306,6 @@
   "lbAccountChangedText": "يوجد حساب Play Games آخر نشط على هذا الهاتف: {name}. هل تريد إرسال نقاطك إلى الترتيب بهذا الحساب؟",
   "lbAccountChangedYes": "نعم، انضم",
   "lbOfflineCached": "غير متصل – آخر ترتيب معروف",
-  "lbRowA11y": "المرتبة {rank}، {name}، {value}"
+  "lbRowA11y": "المرتبة {rank}، {name}، {value}",
+  "lbJoinFailed": "تعذّر تسجيل الدخول الآن. حاول مرة أخرى لاحقًا."
 }

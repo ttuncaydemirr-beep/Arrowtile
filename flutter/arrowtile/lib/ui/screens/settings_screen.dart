@@ -364,7 +364,15 @@ class _SocialGroup extends StatelessWidget {
         return _Group(label: loc.settingsSocial, children: <Widget>[
           Padding(
             padding: const EdgeInsets.fromLTRB(0, 10, 0, 8),
-            child: Text(joined && name != null ? loc.lbSignedAs(name) : loc.lbSignedOut,
+            // katılmış ama hesap henüz doğrulanmadıysa "giriş yapılmadı" demez; farklı hesap bekliyorsa onu söyler
+            child: Text(
+                !joined
+                    ? loc.lbSignedOut
+                    : lb.changedName != null
+                        ? loc.lbAccountChangedTitle
+                        : name != null
+                            ? loc.lbSignedAs(name)
+                            : loc.commonLoading,
                 key: const ValueKey<String>('set-lb-status'), style: TextStyle(color: pal.inkSoftC, fontSize: 17)),
           ),
           if (!joined)

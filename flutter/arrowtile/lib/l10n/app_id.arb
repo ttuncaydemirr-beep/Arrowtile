@@ -306,5 +306,6 @@
   "lbAccountChangedText": "Ada akun Play Games lain yang aktif di ponsel ini: {name}. Kirim poinmu ke peringkat dengan akun ini?",
   "lbAccountChangedYes": "Ya, ikut",
   "lbOfflineCached": "Offline – peringkat terakhir yang diketahui",
-  "lbRowA11y": "Peringkat {rank}, {name}, {value}"
+  "lbRowA11y": "Peringkat {rank}, {name}, {value}",
+  "lbJoinFailed": "Belum bisa masuk sekarang. Coba lagi nanti."
 }

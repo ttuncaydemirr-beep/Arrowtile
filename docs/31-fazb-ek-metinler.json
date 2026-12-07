@@ -1,35 +1,43 @@
 {
-  "_aciklama": "Faz B ek metinleri (6 Aralık 2026). Lider tablosu kontrol listesi önerileri için sahip kararıyla eklendi (çevrimdışı notu, ekran okuyucu satır okunuşu). Çeviriler Code taslağıdır; yayından önce Sohbet kontrol etmeli. check-arb.js bu dosyayla 8 dilde karşılaştırır.",
+  "_aciklama": "Faz B ek metinleri (6 Aralık 2026). Lider tablosu kontrol listesi önerileri için sahip kararıyla eklendi (çevrimdışı notu, ekran okuyucu satır okunuşu). Çeviriler Code taslağıdır; yayından önce Sohbet kontrol etmeli. check-arb.js bu dosyayla 8 dilde karşılaştırır. 7 Aralık 2026: lb.offline_cached ve lb.row_a11y Sohbet kontrolünden geçti (UYGUN). lb.join_failed (Aşama 2 düzeltmesi, giriş başarısızsa mesaj) Code taslağıdır; Sohbet kontrol etmeli.",
   "tr": {
     "lb.offline_cached": "Çevrimdışı, son bilinen tablo",
-    "lb.row_a11y": "{rank}. sıra, {name}, {value}"
+    "lb.row_a11y": "{rank}. sıra, {name}, {value}",
+    "lb.join_failed": "Şu an giriş yapılamadı. Daha sonra tekrar dene."
   },
   "en": {
     "lb.offline_cached": "Offline – last known rankings",
-    "lb.row_a11y": "Rank {rank}, {name}, {value}"
+    "lb.row_a11y": "Rank {rank}, {name}, {value}",
+    "lb.join_failed": "Couldn’t sign in right now. Please try again later."
   },
   "de": {
     "lb.offline_cached": "Offline – zuletzt bekannte Rangliste",
-    "lb.row_a11y": "Platz {rank}, {name}, {value}"
+    "lb.row_a11y": "Platz {rank}, {name}, {value}",
+    "lb.join_failed": "Anmeldung gerade nicht möglich. Versuche es später noch einmal."
   },
   "ar": {
     "lb.offline_cached": "غير متصل – آخر ترتيب معروف",
-    "lb.row_a11y": "المرتبة {rank}، {name}، {value}"
+    "lb.row_a11y": "المرتبة {rank}، {name}، {value}",
+    "lb.join_failed": "تعذّر تسجيل الدخول الآن. حاول مرة أخرى لاحقًا."
   },
   "es": {
     "lb.offline_cached": "Sin conexión: última clasificación conocida",
-    "lb.row_a11y": "Puesto {rank}, {name}, {value}"
+    "lb.row_a11y": "Puesto {rank}, {name}, {value}",
+    "lb.join_failed": "No se pudo iniciar sesión ahora. Inténtalo más tarde."
   },
   "pt": {
     "lb.offline_cached": "Offline – última classificação conhecida",
-    "lb.row_a11y": "Posição {rank}, {name}, {value}"
+    "lb.row_a11y": "Posição {rank}, {name}, {value}",
+    "lb.join_failed": "Não foi possível entrar agora. Tente novamente mais tarde."
   },
   "ru": {
     "lb.offline_cached": "Нет сети — последняя известная таблица",
-    "lb.row_a11y": "Место {rank}, {name}, {value}"
+    "lb.row_a11y": "Место {rank}, {name}, {value}",
+    "lb.join_failed": "Сейчас не удалось войти. Попробуйте позже."
   },
   "id": {
     "lb.offline_cached": "Offline – peringkat terakhir yang diketahui",
-    "lb.row_a11y": "Peringkat {rank}, {name}, {value}"
+    "lb.row_a11y": "Peringkat {rank}, {name}, {value}",
+    "lb.join_failed": "Belum bisa masuk sekarang. Coba lagi nanti."
   }
 }
