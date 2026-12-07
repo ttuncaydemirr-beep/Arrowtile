@@ -687,7 +687,7 @@
   "@privacyHData": {
     "description": "privacy.h_data"
   },
-  "privacyPData": "Arrowtile hesap istemez. İlerlemen (seviyeler, yıldızlar, jetonlar ve ayarlar) cihazında saklanır; bize gönderilmez (aşağıda anlatılan takma adlı istatistikler hariç). Android’de bu kayıt, cihazının Google bulut yedeğine dahil edilebilir; yedek senin Google hesabında durur, bize ulaşmaz. Oyun; reklam, satın alma ve Firebase hizmetleri (analiz, çökme raporu, Remote Config) dışında internete bağlanmaz. Bu oyun 13 yaş altındaki çocuklara yönelik değildir.",
+  "privacyPData": "Arrowtile hesap istemez. İlerlemen (seviyeler, yıldızlar, jetonlar ve ayarlar) cihazında saklanır; bize gönderilmez (aşağıda anlatılan takma adlı istatistikler hariç). Android’de bu kayıt, cihazının Google bulut yedeğine dahil edilebilir; yedek senin Google hesabında durur, bize ulaşmaz. Oyun yalnızca reklam, satın alma, Firebase hizmetleri (analiz, çökme raporu, Remote Config) ve Google Play Games (isteğe bağlı sıralama) için internete bağlanır. Bu oyun 13 yaş altındaki çocuklara yönelik değildir.",
   "@privacyPData": {
     "description": "privacy.p_data"
   },
@@ -706,6 +706,22 @@
   "privacyPAnalytics": "Arrowtile, oyunu iyileştirmek için Google Firebase Analytics ve Firebase Crashlytics kullanır. Firebase Analytics takma adlı kullanım istatistikleri toplar (bir uygulama örneği kimliğiyle; adın veya e-postan olmadan): seviye ilerlemesi (başlatma, tamamlama, yıldız, hata ve ipucu sayısı, süre), reklam ve satın alma olayları, dil ve tema gibi ayarlar ile cihaz ve uygulama bilgileri (model, işletim sistemi sürümü, uygulama sürümü, yaklaşık konum için kısaltılmış IP adresi). Firebase Crashlytics çökme raporları toplar: cihaz modeli, işletim sistemi sürümü, hata izi (stack trace) ve kurulum kimliği. Firebase Remote Config, banner gibi uygulama ayarlarını sunucudan almak için kullanılır; kişisel veri içermez. Amaç; oyunun zorluğunu ayarlamak, hataları bulmak ve kararlılığı artırmaktır. Adını, e-posta adresini veya serbest metin girdini toplamayız; bu veriler kimliğinle eşleştirilmez ve reklam kişiselleştirme için kullanılmaz. Google bu verileri bizim adımıza işleyen hizmet sağlayıcıdır. Çökme raporları ve Remote Config uygulama açılır açılmaz çalışır. Onay gereken bölgelerde (Avrupa Ekonomik Alanı, Birleşik Krallık, İsviçre) Analytics yalnızca onay verirsen başlar; reklamlar ise onay formunda seçimini yaptıktan sonra başlar. Onay vermezsen yalnızca kişiselleştirilmemiş veya sınırlı reklam gösterilir. Seçimini istediğin zaman gizlilik seçeneklerinden değiştirebilirsin. Ayrıntılar: https://firebase.google.com/support/privacy",
   "@privacyPAnalytics": {
     "description": "privacy.p_analytics"
+  },
+  "privacyHGames": "Sıralama (Google Play Games)",
+  "@privacyHGames": {
+    "description": "privacy.h_games"
+  },
+  "privacyPGames": "Sıralama isteğe bağlıdır; katılmasan da oyun internetsiz ve eksiksiz oynanır. Telefonunda Google Play Games varsa, Google’ın standart davranışı olarak oyun açılırken Play Games hesabına sessizce bağlanabilir; ancak sen “Sıralamaya katıl” demedikçe oyun oyuncu adını göstermez, oyuncu kimliğini okumaz ve puan göndermez. Katıldığında oyun Google Play Games’e üç değer gönderir: bu haftaki puanın, tüm zamanlardaki puanın ve bitirdiğin en yüksek seviye (ilk katılımda bu değerler daha önce kazandığın yıldızlardan hesaplanır). Tabloları göstermek için en iyi oyuncular ve senin sıran Google’dan alınır. Oyuncu adın, avatarın ve puanların tablolarda diğer oyunculara görünür; Google bu verileri kendi koşullarına göre işler. İnternet yokken puanlar cihazında bekler, bağlantı gelince gönderilir. Günlük bulmaca puan vermez. Farklı bir hesap fark edilebilsin diye cihazında oyuncu kimliğinin yalnızca geri çevrilemez bir özeti tutulur; bu özet hiçbir yere gönderilmez. Telefon yedeğinden geri yüklediğinde katılım tercihin devam eder; başka bir Play Games hesabıyla girersen katılım sıfırlanır ve sana yeniden sorulur. Ayarlar > Sıralama ve davet > Sıralamadan ayrıl ile puan göndermeyi istediğin zaman durdurabilirsin; daha önce gönderilen puanlar Play Games’te kalır. Play Games profilini ve verilerini Google Play Games ayarlarından yönetebilir veya silebilirsin. Bu verileri kendi sunucularımızda almayız ve saklamayız.",
+  "@privacyPGames": {
+    "description": "privacy.p_games"
+  },
+  "privacyHInvite": "Arkadaş daveti",
+  "@privacyHInvite": {
+    "description": "privacy.h_invite"
+  },
+  "privacyPInvite": "“Arkadaşını davet et” WhatsApp’ı (yüklü değilse telefonunun paylaşım ekranını) hazır bir mesajla açar. Mesajda oyunun Google Play bağlantısı ve, bir seviye bitirdiysen, şu anki seviyen yer alır. Mesajı kime göndereceğini sen seçersin; oyun kendiliğinden mesaj göndermez, rehberine erişmez ve kime ne gönderdiğini öğrenmez. Davet için ödül verilmez ve ek izin istenmez.",
+  "@privacyPInvite": {
+    "description": "privacy.p_invite"
   },
   "privacyHBuy": "Satın alımlar",
   "@privacyHBuy": {
