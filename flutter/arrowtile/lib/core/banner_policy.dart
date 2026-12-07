@@ -1,9 +1,10 @@
-// Arrowtile — banner_policy.dart: banner yerleştirmelerinin uzaktan aç/kapa anahtarı + %50 kontrol grubu (1.2.1, docs/27). Saf Dart.
+// Arrowtile — banner_policy.dart: banner yerleştirmelerinin uzaktan aç/kapa anahtarı + kontrol grubu (1.2.1, docs/27). Saf Dart.
+// 1.4.0 (CEO kararı 7 Aralık 2026): banner deneyi bitti, herkese banner → koddaki kontrol grubu varsayılanı %0.
 //
 // Parametreler (Firebase Remote Config; yapılandırma/bağlantı yoksa koddaki varsayılanlar geçerlidir):
 //   banner_menu_enabled (bool, true)   — ana menü banner'ı
 //   banner_map_enabled  (bool, true)   — harita banner'ı
-//   banner_holdout_pct  (int, 50)      — kontrol grubu yüzdesi (0..100): bu gruptakiler HİÇ banner görmez
+//   banner_holdout_pct  (int, 0)       — kontrol grubu yüzdesi (0..100): bu gruptakiler HİÇ banner görmez
 // Grup kurulum başına SABİTTİR: ilk açılışta 0..99 arası rastgele bir kova üretilip kalıcı yazılır (SaveStore, `arrowtile.bb.v1`);
 // kova < yüzde ise "holdout". Geçiş/ödüllü reklam kuralları bu sınıftan ETKİLENMEZ (yalnızca banner).
 // Değerler oturum boyunca değişmez: Remote Config değerleri yalnızca açılışta etkinleştirilir (bkz. services/remote_flags_firebase.dart),
@@ -58,7 +59,7 @@ const String kRcBannerHoldoutPct = 'banner_holdout_pct';
 /// Koddaki varsayılanlar (docs/27 §A6).
 const bool kDefaultBannerMenu = true;
 const bool kDefaultBannerMap = true;
-const int kDefaultBannerHoldoutPct = 50;
+const int kDefaultBannerHoldoutPct = 0; // 1.4.0: 50 → 0 (Firebase'e ulaşamayan cihazlar da banner görür)
 
 /// Remote Config `setDefaults` için (Firebase konsolunda parametre olmasa da aynı değerler).
 const Map<String, Object> kRemoteDefaults = <String, Object>{

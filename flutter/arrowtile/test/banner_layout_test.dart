@@ -153,20 +153,22 @@ void main() {
     }
   });
 
-  testWidgets('kontrol grubu (kova < %50): menü ve haritada banner yok, yer de ayrılmaz; istek atılmaz', (WidgetTester t) async {
+  testWidgets('kontrol grubu (Remote Config %50, kova < 50): menü ve haritada banner yok, yer de ayrılmaz; istek atılmaz', (WidgetTester t) async {
     int calls = 0;
     AdBannerSlot.debugLoader = (int w, {required onLoaded, required onFailed, onImpression}) => calls++;
-    final AppController app = await _boot(t, const MenuScreen(), bucket: 10);
+    // 1.4.0: koddaki varsayılan %0; kontrol grubu yalnızca Remote Config ile yeniden açılabilir
+    const RemoteFlags rf = StaticRemoteFlags(<String, Object>{kRcBannerHoldoutPct: 50});
+    final AppController app = await _boot(t, const MenuScreen(), bucket: 10, remote: rf);
     expect(app.bannerPolicy.holdout, isTrue);
     expect(app.bannerPolicy.group, 'holdout');
     expect(find.byKey(_strip), findsNothing);
     await _end(t);
-    await _boot(t, const MapScreen(), bucket: 49);
+    await _boot(t, const MapScreen(), bucket: 49, remote: rf);
     expect(find.byKey(_strip), findsNothing);
     expect(calls, 0);
     await _end(t);
     // sınır: kova 50 → banner grubu
-    final AppController b = await _boot(t, const MenuScreen(), bucket: 50);
+    final AppController b = await _boot(t, const MenuScreen(), bucket: 50, remote: rf);
     expect(b.bannerPolicy.group, 'banner');
     expect(find.byKey(_strip), findsOneWidget);
     await _end(t);
@@ -176,9 +178,9 @@ void main() {
     neverLoads();
     final AppController app = await _boot(t, const MenuScreen(), bucket: 10);
     final String rep = diagReport(app);
-    expect(rep, contains('banner_group: holdout'));
+    expect(rep, contains('banner_group: banner'));
     expect(rep, contains('banner_bucket: 10'));
-    expect(rep, contains('banner_holdout_pct: 50'));
+    expect(rep, contains('banner_holdout_pct: 0'));
     expect(rep, contains('banner_menu: true'));
     expect(rep, contains('banner_cfg: default'));
     await _end(t);
@@ -229,12 +231,15 @@ void main() {
   });
 
   group('BannerPolicy', () {
-    test('varsayılanlar: menü + harita açık, %50 kontrol grubu; kova kararlı', () {
+    test('varsayılanlar (1.4.0): menü + harita açık, kontrol grubu yok — Firebase’e ulaşamayan her kova banner görür', () {
+      expect(kDefaultBannerHoldoutPct, 0);
+      expect(kRemoteDefaults[kRcBannerHoldoutPct], 0);
       for (int b = 0; b < 100; b++) {
         final BannerPolicy p = BannerPolicy.from(const DefaultRemoteFlags(), b);
-        expect(p.holdout, b < 50, reason: 'kova $b');
-        expect(p.allows(AdScreen.menu), b >= 50);
-        expect(p.allows(AdScreen.map), b >= 50);
+        expect(p.holdout, isFalse, reason: 'kova $b');
+        expect(p.group, 'banner');
+        expect(p.allows(AdScreen.menu), isTrue);
+        expect(p.allows(AdScreen.map), isTrue);
         expect(p.allows(AdScreen.game), isFalse);
         expect(p.source, 'default');
       }
