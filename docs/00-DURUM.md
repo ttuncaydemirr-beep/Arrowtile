@@ -394,3 +394,11 @@ Açılış mesajı: "Arrowtile, docs/00-DURUM.md'yi oku ve devam et (en alttaki 
 - **Sahip kararı (7 Aralık):** Play veri formunda "Fotoğraflar" gerekmiyor (Sohbet doğruladı: profil resmi cihazdan dışarı gönderilmiyor).
 - **Bekleyen:** oyun içi gizlilik metni (Sohbet hazırlıyor, Code'a iletilecek); sürüm hazırlığı 1.4.0 / versionCode 19 sahibin sözüne kadar
   BEKLEMEDE (telefon testleri + düzeltmeler bitince). Birleştirme yalnızca sahibin "birleştir" demesiyle.
+
+### 7 Aralık 2026 — Code: Sıralama ekranına banner (dal `claude/banner-siralama`, 0784bf1; `claude/faz-b` üzerine)
+- **Yapılan:** Sıralama ekranının en altına banner, menü/harita kurallarıyla (sabit 56 dp yer + 16 dp boşluk, ekranda tek reklam,
+  reklamsızda yer de yok, onay formu öncesi istek yok). Remote Config `banner_leaderboard_enabled` (varsayılan true, aynı kova),
+  Analytics placement `leaderboard`, Tanılama satırı `banner_leaderboard`. `adsRemoveDesc` 8 dil docs/35'ten; web `game/js/i18n.js`
+  Sohbet dalındakiyle birebir aynı değişiklik (check-arb için). versionCode değişmedi. Yeni test dosyası `test/banner_leaderboard_test.dart`
+  (320×568 / 360×640, yazı 1,0/1,3, 5 dil; reklamsız; anahtar kapalı; kontrol grubu; onay öncesi). Yerel 784/784, analiz 0 hata.
+  CI ve bağımsız denetim sürüyor. Birleştirme sahibin "birleştir"iyle; `sohbet/banner-siralama-metin` ile aynı sürümde.
