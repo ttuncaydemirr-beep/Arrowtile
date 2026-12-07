@@ -84,6 +84,9 @@ class PrivacyScreen extends StatelessWidget {
       <String>[loc.privacyHData, loc.privacyPData],
       <String>[loc.privacyHAds, loc.privacyPAds],
       <String>[loc.privacyHAnalytics, loc.privacyPAnalytics],
+      // 1.4.0 Faz B (docs/36): Play Games sıralaması ve davet, Analiz'den sonra
+      <String>[loc.privacyHGames, loc.privacyPGames],
+      <String>[loc.privacyHInvite, loc.privacyPInvite],
       <String>[loc.privacyHBuy, loc.privacyPBuy],
       <String>[loc.privacyHDelete, loc.privacyPDelete],
       <String>[loc.privacyHContact, loc.privacyPContact],

@@ -84,4 +84,78 @@ void main() {
       });
     }
   }
+
+  // 1.4.0 Faz B (docs/36): Sıralama (Play Games) ve Davet bölümleri, Analiz'den sonra; 320 px, yazı 1.3×, 8 dil: taşma yok, sona kadar okunur
+  Future<AppController> bootPrivacy(WidgetTester t, String lang, Size size, double scale) async {
+    t.view.physicalSize = size;
+    t.view.devicePixelRatio = 1.0;
+    addTearDown(t.view.reset);
+    SharedPreferences.setMockInitialValues(<String, Object>{});
+    final AppController app = (await t.runAsync(() => AppController.create(adsPlatform: FakePlatform())))!;
+    app.save.lang = lang;
+    await t.pumpWidget(AppScope(
+      controller: app,
+      child: MaterialApp(
+        locale: Locale(lang),
+        supportedLocales: AppLocalizations.supportedLocales,
+        localizationsDelegates: const <LocalizationsDelegate<dynamic>>[
+          AppLocalizations.delegate,
+          GlobalMaterialLocalizations.delegate,
+          GlobalWidgetsLocalizations.delegate,
+          GlobalCupertinoLocalizations.delegate,
+        ],
+        builder: (BuildContext c, Widget? child) =>
+            MediaQuery(data: MediaQuery.of(c).copyWith(textScaler: TextScaler.linear(scale)), child: child!),
+        home: const PrivacyScreen(),
+      ),
+    ));
+    await t.pump(const Duration(milliseconds: 300));
+    return app;
+  }
+
+  for (final String lang in <String>['de', 'ar', 'tr', 'en', 'es', 'pt', 'ru', 'id']) {
+    testWidgets('1.4.0 gizlilik ($lang): Sıralama ve Davet bölümleri Analiz\'den sonra, Satın alımlardan önce', (WidgetTester t) async {
+      // çok uzun görünüm: tüm bölümler aynı anda çizilir, sıraları ölçülür
+      await bootPrivacy(t, lang, const Size(360, 30000), 1.0);
+      final AppLocalizations loc = lookupAppLocalizations(Locale(lang));
+      final List<String> heads = <String>[loc.privacyHAnalytics, loc.privacyHGames, loc.privacyHInvite, loc.privacyHBuy];
+      final List<double> ys = <double>[for (final String h in heads) t.getTopLeft(find.text(h)).dy];
+      for (int i = 1; i < ys.length; i++) {
+        expect(ys[i], greaterThan(ys[i - 1]), reason: '$lang: ${heads[i]} ${heads[i - 1]} bölümünden sonra olmalı');
+      }
+      expect(find.textContaining(loc.privacyPGames, findRichText: true), findsOneWidget);
+      expect(find.textContaining(loc.privacyPInvite, findRichText: true), findsOneWidget);
+      expect(find.textContaining(loc.privacyPData, findRichText: true), findsOneWidget);
+      await t.pumpWidget(const SizedBox.shrink());
+      await t.pump(const Duration(seconds: 5));
+    });
+
+    for (final Size size in <Size>[const Size(320, 568), const Size(360, 640)]) {
+      testWidgets('1.4.0 gizlilik $lang ${size.width.toInt()}x${size.height.toInt()} yazı 1.3×: yeni bölümler taşmadan sona kadar okunur',
+          (WidgetTester t) async {
+        final List<String> overflows = <String>[];
+        final void Function(FlutterErrorDetails)? prev = FlutterError.onError;
+        FlutterError.onError = (FlutterErrorDetails d) {
+          if (d.exceptionAsString().contains('overflowed')) {
+            overflows.add(d.exceptionAsString().split('\n').first);
+            return;
+          }
+          prev?.call(d);
+        };
+        addTearDown(() => FlutterError.onError = prev);
+        await bootPrivacy(t, lang, size, 1.3);
+        final AppLocalizations loc = lookupAppLocalizations(Locale(lang));
+        for (final String h in <String>[loc.privacyHGames, loc.privacyHInvite, loc.privacyHContact]) {
+          final Finder f = find.text(h);
+          await t.scrollUntilVisible(f, 300, scrollable: find.byType(Scrollable).first);
+          await t.pump();
+          expect(f, findsOneWidget, reason: '$lang: $h');
+        }
+        await t.pumpWidget(const SizedBox.shrink());
+        await t.pump(const Duration(seconds: 5));
+        FlutterError.onError = prev;
+        expect(overflows, isEmpty, reason: overflows.join('\n'));
+      });
+    }
+  }
 }
