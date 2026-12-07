@@ -366,3 +366,14 @@ Açılış mesajı: "Arrowtile, docs/00-DURUM.md'yi oku ve devam et (en alttaki 
   Sohbet kontrolü bekliyor; gizlilik politikası 3.6'ya "yedekten dönüşte önceki katılım sürer" cümlesi (Sohbet). Telefonda denenmeli.
 - `claude/ui-ux-pro-max` (fd4562d, v2.15.0): yeni bağımsız denetim **UYGUN (notlarla)**; tek not (uyarı cümlesi iki satıra bölünmüştü)
   düzeltildi. Sahibin "birleştir"i bekleniyor. `claude/claude-md-uiux` da "birleştir" bekliyor.
+
+### 7 Aralık 2026 — Code: sahip kararları (birleştirmeler, banner herkese, Faz B Aşama 2)
+- **Birleştirildi (Tuncay "birleştir"):** `claude/ui-ux-pro-max` (v2.15.0) → main 29f8c9f. `claude/claude-md-uiux` (satır sahibin
+  ifadesiyle: "…skill çıktısı Tuncay onayı olmadan depoya yazılmaz.") → main 9ac97f0.
+- **`claude/banner-herkese` BİTTİ (318f31a):** `kDefaultBannerHoldoutPct` 50 → 0 (Remote Config varsayılanı da 0); kontrol grubu
+  Remote Config ile yine açılabilir (testli). Yerel 707/707, CI 14/14 yeşil: https://github.com/ttuncaydemirr-beep/Arrowtile/actions/runs/47722073312 .
+  Bağımsız denetim UYGUN (notlarla; not: docs/27 tarihsel olarak %50 yazıyor, isteğe bağlı not). versionCode değişmedi; 1.4.0 ile çıkar.
+  Sahibin "birleştir"i bekleniyor. Sahibin Firebase'te `banner_holdout_pct` = 0 yayınlaması ayrıca gerekli.
+- **Faz B Aşama 2 denetimi (yalnız inceleme):** rapor `docs/34-denetim-1-4-0-asama-2.md`, dal `claude/denetim-1-4-0-asama-2` (b6ace66).
+  Kritik yok; 2 yüksek: (1) oyun içi gizlilik metni (8 dil) + tarih Faz B'yi anlatmıyor; (2) sürüm hazırlığı (main'i dala alma,
+  1.4.0+19, AppInfo.version). 12 küçük bulgu. Düzeltmeler sahibin onayından sonra ayrı dalda. 1.4.0 henüz yayına hazır değil.
