@@ -339,15 +339,15 @@ void main() {
   });
 
   // ------------------------------------------------------------------ v1.1: banner (docs/15 §3)
-  group('banner: yalnızca menü ve harita, reklamsızda asla', () {
-    test('görünür ekranlar kümesi tam olarak {menu, map}', () {
-      expect(kBannerScreens, <AdScreen>{AdScreen.menu, AdScreen.map});
+  group('banner: yalnızca menü, harita ve sıralama, reklamsızda asla', () {
+    test('görünür ekranlar kümesi tam olarak {menu, map, leaderboard}', () {
+      expect(kBannerScreens, <AdScreen>{AdScreen.menu, AdScreen.map, AdScreen.leaderboard});
     });
 
-    test('her ekran için: yalnızca menü ve harita görünür', () {
+    test('her ekran için: yalnızca menü, harita ve sıralama görünür', () {
       final Rig r = Rig();
       for (final AdScreen sc in AdScreen.values) {
-        expect(r.m.bannerVisible(sc), sc == AdScreen.menu || sc == AdScreen.map, reason: '$sc');
+        expect(r.m.bannerVisible(sc), sc == AdScreen.menu || sc == AdScreen.map || sc == AdScreen.leaderboard, reason: '$sc');
       }
       // oyun, seviye sonu, mağaza, ayarlar, günlük bulmaca, gizlilik: asla
       for (final AdScreen sc in <AdScreen>[AdScreen.game, AdScreen.levelEnd, AdScreen.shop, AdScreen.settings, AdScreen.daily, AdScreen.privacy]) {

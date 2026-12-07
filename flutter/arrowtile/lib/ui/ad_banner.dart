@@ -1,5 +1,5 @@
 // Arrowtile — ad_banner.dart: KÜÇÜK banner reklam alanı (docs/15 §3; 1.2.1: docs/27 §A).
-// Yalnızca Ana menü ve Harita ekranlarının EN ALTINDA (güvenli alanın üstünde: ScreenScaffold SafeArea içinde) kullanılır;
+// Yalnızca Ana menü, Harita ve (1.4.0) Sıralama ekranlarının EN ALTINDA (güvenli alanın üstünde: ScreenScaffold SafeArea içinde) kullanılır;
 // görünürlük kuralı core/ads_rules.dart Monetization.bannerVisible(): oyun, seviye sonu, mağaza, ayarlar, günlük bulmacada YOK,
 // "Reklamları kaldır" alınmışsa YOK, 1.2.1: kontrol grubunda (holdout) ve yerleştirme uzaktan kapatılmışsa YOK.
 //  - 1.2.1 YER AYIRMA: banner'a izin varsa yuva, reklam yüklenmeden ÖNCE sabit yükseklikte ([kBannerSlotHeight] = 56 dp) boş bir alan

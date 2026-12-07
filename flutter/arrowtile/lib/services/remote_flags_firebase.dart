@@ -72,5 +72,5 @@ class FirebaseRemoteFlags extends RemoteFlags {
   }
 
   @override
-  String get source => (_remote(kRcBannerMenu) || _remote(kRcBannerMap) || _remote(kRcBannerHoldoutPct)) ? 'remote' : 'default';
+  String get source => (_remote(kRcBannerMenu) || _remote(kRcBannerMap) || _remote(kRcBannerLeaderboard) || _remote(kRcBannerHoldoutPct)) ? 'remote' : 'default';
 }
