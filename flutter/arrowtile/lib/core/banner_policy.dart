@@ -4,6 +4,7 @@
 // Parametreler (Firebase Remote Config; yapılandırma/bağlantı yoksa koddaki varsayılanlar geçerlidir):
 //   banner_menu_enabled (bool, true)   — ana menü banner'ı
 //   banner_map_enabled  (bool, true)   — harita banner'ı
+//   banner_leaderboard_enabled (bool, true) — 1.4.0: Sıralama ekranı banner'ı (kontrol grubu kovası aynı)
 //   banner_holdout_pct  (int, 0)       — kontrol grubu yüzdesi (0..100): bu gruptakiler HİÇ banner görmez
 // Grup kurulum başına SABİTTİR: ilk açılışta 0..99 arası rastgele bir kova üretilip kalıcı yazılır (SaveStore, `arrowtile.bb.v1`);
 // kova < yüzde ise "holdout". Geçiş/ödüllü reklam kuralları bu sınıftan ETKİLENMEZ (yalnızca banner).
@@ -54,23 +55,29 @@ class StaticRemoteFlags extends RemoteFlags {
 
 const String kRcBannerMenu = 'banner_menu_enabled';
 const String kRcBannerMap = 'banner_map_enabled';
+const String kRcBannerLeaderboard = 'banner_leaderboard_enabled';
 const String kRcBannerHoldoutPct = 'banner_holdout_pct';
 
 /// Koddaki varsayılanlar (docs/27 §A6).
 const bool kDefaultBannerMenu = true;
 const bool kDefaultBannerMap = true;
+const bool kDefaultBannerLeaderboard = true;
 const int kDefaultBannerHoldoutPct = 0; // 1.4.0: 50 → 0 (Firebase'e ulaşamayan cihazlar da banner görür)
 
 /// Remote Config `setDefaults` için (Firebase konsolunda parametre olmasa da aynı değerler).
 const Map<String, Object> kRemoteDefaults = <String, Object>{
   kRcBannerMenu: kDefaultBannerMenu,
   kRcBannerMap: kDefaultBannerMap,
+  kRcBannerLeaderboard: kDefaultBannerLeaderboard,
   kRcBannerHoldoutPct: kDefaultBannerHoldoutPct,
 };
 
 class BannerPolicy {
   final bool menuEnabled;
   final bool mapEnabled;
+
+  /// 1.4.0: Sıralama ekranı.
+  final bool leaderboardEnabled;
 
   /// 0..100 (kırpılmış).
   final int holdoutPct;
@@ -84,27 +91,30 @@ class BannerPolicy {
   const BannerPolicy({
     required this.menuEnabled,
     required this.mapEnabled,
+    this.leaderboardEnabled = kDefaultBannerLeaderboard,
     required this.holdoutPct,
     required this.bucket,
     this.source = 'default',
   });
 
   /// Kısıt yok (tüm yerleştirmeler açık, kontrol grubu yok). [Monetization] varsayılanı; testler.
-  static const BannerPolicy allOn = BannerPolicy(menuEnabled: true, mapEnabled: true, holdoutPct: 0, bucket: 99, source: 'static');
+  static const BannerPolicy allOn = BannerPolicy(menuEnabled: true, mapEnabled: true, leaderboardEnabled: true, holdoutPct: 0, bucket: 99, source: 'static');
 
   factory BannerPolicy.from(RemoteFlags f, int bucket) {
     int pct = kDefaultBannerHoldoutPct;
     try {
       pct = f.getInt(kRcBannerHoldoutPct, kDefaultBannerHoldoutPct);
     } catch (_) {}
-    bool menu = kDefaultBannerMenu, map = kDefaultBannerMap;
+    bool menu = kDefaultBannerMenu, map = kDefaultBannerMap, board = kDefaultBannerLeaderboard;
     try {
       menu = f.getBool(kRcBannerMenu, kDefaultBannerMenu);
       map = f.getBool(kRcBannerMap, kDefaultBannerMap);
+      board = f.getBool(kRcBannerLeaderboard, kDefaultBannerLeaderboard);
     } catch (_) {}
     return BannerPolicy(
       menuEnabled: menu,
       mapEnabled: map,
+      leaderboardEnabled: board,
       holdoutPct: pct.clamp(0, 100).toInt(),
       bucket: bucket.clamp(0, 99).toInt(),
       source: f.source,
@@ -125,6 +135,8 @@ class BannerPolicy {
         return menuEnabled;
       case AdScreen.map:
         return mapEnabled;
+      case AdScreen.leaderboard:
+        return leaderboardEnabled;
       default:
         return false;
     }
@@ -137,6 +149,7 @@ class BannerPolicy {
         'banner_holdout_pct': holdoutPct,
         'banner_menu': menuEnabled,
         'banner_map': mapEnabled,
+        'banner_leaderboard': leaderboardEnabled,
         'banner_cfg': source,
       };
 }

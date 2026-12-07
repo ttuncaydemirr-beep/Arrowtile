@@ -122,7 +122,7 @@ packages:
     source: hosted
     version: "1.19.1"
   crypto:
-    dependency: transitive
+    dependency: "direct main"
     description:
       name: crypto
       sha256: e3626ae6270383c9e3a549f34c9e4cd26c09ae6a9adaab2bf4737a00340efdc4
@@ -301,6 +301,22 @@ packages:
     description: flutter
     source: sdk
     version: "0.0.0"
+  games_services:
+    dependency: "direct main"
+    description:
+      name: games_services
+      sha256: ee42b3b1a86fc20f27ccd383f8c32d1a0297cd6afd121c8827d2b946118c3507
+      url: "https://pub.dev"
+    source: hosted
+    version: "5.3.0"
+  games_services_platform_interface:
+    dependency: "direct main"
+    description:
+      name: games_services_platform_interface
+      sha256: "171eb476db388e2162bd4a29a36153e8bcd28a67f4712a99763f38e7d1b70a03"
+      url: "https://pub.dev"
+    source: hosted
+    version: "5.3.0"
   google_mobile_ads:
     dependency: "direct main"
     description:

@@ -105,7 +105,7 @@ abstract class Telemetry {
   void banner({required String result, int code = -1, required String screen}) =>
       _log('banner', <String, Object>{'result': result, 'code': code, 'screen': screen});
 
-  /// 1.2.1 (docs/27): banner yüklendi. [placement]: menu | map.
+  /// 1.2.1 (docs/27): banner yüklendi. [placement]: menu | map | leaderboard (1.4.0).
   void bannerLoaded({required String placement}) => _log('banner_loaded', <String, Object>{'placement': placement});
 
   /// 1.2.1 (docs/27): banner yüklenemedi. [code]: AdMob hata kodu (3 = no fill …) ya da yerel kod (-2 boyut istisnası, -3 boyut yok,

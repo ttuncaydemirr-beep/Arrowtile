@@ -25,6 +25,7 @@ import '../../config/shot_config.dart';
 import '../../core/daily.dart' as dl;
 import '../../core/diag.dart';
 import '../../core/economy.dart' as eco;
+import '../../core/leaderboard.dart' show lbFmt;
 import '../../core/engine.dart';
 import '../../core/ads_rules.dart' show Unsubscribe, kLoadingOverlayDelay;
 import '../../core/levelgen.dart' show chapterOf, isCurved, kDesigned;
@@ -848,16 +849,17 @@ class _GameScreenState extends State<GameScreen> with TickerProviderStateMixin, 
         shaped: lv.mask != null);
     model.minimap = false;
     final eco.CompleteResult res = app.finishLevel(id, stars, g.relaxed);
+    final int lbPts = app.lastLbPts; // Faz B: sıralama puanı (seviye sonu "+{n} puan")
     _hideTutorial();
     tut = null;
     app.sfx.levelWin();
     app.buzz('levelWin');
     _laterAlways(_reduced ? 50 : 250, () {
-      if (my == session) _showEnd(stars, res);
+      if (my == session) _showEnd(stars, res, lbPts);
     });
   }
 
-  Future<void> _showEnd(int stars, eco.CompleteResult res) async {
+  Future<void> _showEnd(int stars, eco.CompleteResult res, int lbPts) async {
     final int id = lv.id;
     final int collisions = g.collisions;
     final bool relaxed = g.relaxed;
@@ -882,6 +884,7 @@ class _GameScreenState extends State<GameScreen> with TickerProviderStateMixin, 
         cel: cel,
         stars: stars,
         res: res,
+        lbPts: lbPts,
         collisions: collisions,
         relaxed: relaxed,
         reduced: _reduced,
@@ -1612,6 +1615,7 @@ class _BouncingHandState extends State<_BouncingHand> with SingleTickerProviderS
 class _EndSheet extends StatefulWidget {
   final Celebration cel;
   final int stars, collisions, levelId;
+  final int lbPts; // Faz B: kazanılan sıralama puanı (0 ise gösterilmez)
   final eco.CompleteResult res;
   final bool relaxed, reduced, allDone;
   final Future<void> Function() onNext, onReplay, onMap;
@@ -1621,6 +1625,7 @@ class _EndSheet extends StatefulWidget {
     required this.adWait,
     required this.stars,
     required this.res,
+    this.lbPts = 0,
     required this.collisions,
     required this.relaxed,
     required this.reduced,
@@ -1706,6 +1711,19 @@ class _EndSheetState extends State<_EndSheet> {
           Flexible(child: Text(loc.endReward(res.coins), style: TextStyle(color: pal.coinInkC, fontSize: 26, fontWeight: FontWeight.w700))),
         ]),
       ),
+      // Faz B (docs/31 §3): jetonun altında sıralama puanı, yalnızca > 0 ise
+      if (widget.lbPts > 0)
+        Padding(
+          key: const ValueKey<String>('end-pts'),
+          padding: const EdgeInsets.only(top: 2),
+          child: Row(mainAxisAlignment: MainAxisAlignment.center, mainAxisSize: MainAxisSize.min, children: <Widget>[
+            Icon(Icons.leaderboard_outlined, size: 20, color: pal.inkSoftC),
+            const SizedBox(width: 6),
+            Flexible(
+                child: Text(loc.lbEndPts(lbFmt(widget.lbPts, loc.localeName)),
+                    style: TextStyle(color: pal.inkSoftC, fontSize: 17, fontWeight: FontWeight.w700))),
+          ]),
+        ),
       Wrap(alignment: WrapAlignment.center, children: <Widget>[
         if (cel.fast && cel.fastMsg != null)
           Padding(

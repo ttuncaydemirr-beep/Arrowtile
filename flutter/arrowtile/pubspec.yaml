@@ -2,8 +2,8 @@ name: arrowtile
 description: "Arrowtile — süre yok, internetsiz ok bulmacası. (Flutter sürümü; web referansı: game/)"
 publish_to: "none"
 
-# versionName 1.3.0, versionCode 18 (build numarası; asla düşmez). Play'e her yüklemede "+N" kısmını 1 artırın.
-version: 1.3.0+18
+# versionName 1.4.0, versionCode 19 (build numarası; asla düşmez). Play'e her yüklemede "+N" kısmını 1 artırın.
+version: 1.4.0+19
 
 environment:
   sdk: ">=3.10.0 <4.0.0" # google_mobile_ads 9.x: Dart >=3.10 / Flutter >=3.38.1; önerilen: Flutter stable >= 3.41
@@ -23,6 +23,13 @@ dependencies:
   audioplayers: ^6.5.0
   vibration: ^3.1.0
   url_launcher: ^6.3.0
+  # 1.4.0 Faz B (docs/31, docs/32): Google Play Games girişi + lider tabloları. SABİT sürüm (5.4.x yeni ve gereksiz; güncelleme ayrı iş).
+  # Yalnızca lib/services/play_games_service.dart kullanır. Yeni Android izni eklemez (birleşik manifest CI'da denetlenir).
+  games_services: 5.3.0
+  games_services_platform_interface: 5.3.0 # games_services 5.3.0 ile birlikte yayınlanan arayüz; 5.4.0 (5 Ara 2026) alınmasın
+  # 1.4.0 Faz B (docs/31 karar 13): oyuncu kimliğinin tuzlu SHA-256 özeti. Dart ekibinin paketi; zaten uygulamada (geçişli bağımlılık,
+  # kilitte 3.0.8) — yalnızca doğrudan kullanım için yazıldı, sürüm aynı. Ağ/izin yok.
+  crypto: 3.0.8
   # Analiz + çökme raporu (docs/19). Yalnızca lib/services/firebase_telemetry.dart kullanır; yapılandırma yoksa uygulama
   # bunlar olmadan çalışır. Android yapılandırması google-services.json'dır (depoda YOK; release.yml GitHub secret'tan yazar).
   firebase_core: ^5.1.0

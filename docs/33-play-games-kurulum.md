@@ -19,7 +19,7 @@ Gizli değildir; Code bu değerleri kullanır.
   2. Önceki uygulama imzalama anahtarı (SHA-1 6B:64…48:E7; anahtar Kasım 2026'da yükseltilmiş, eski Android sürümleri bu imzayla alabilir) — korsanlık koruması açık.
   3. Yükleme anahtarı (SHA-1 2C:A3…16:10) — korsanlık koruması kapalı (CI deneme paketleri için).
 - Özellikler: görünen ad + kısa açıklama 8 dilde, simge `store/play-icon-512.png`, özellik grafiği `store/feature-graphic-tr.png`, kategori Bulmaca; Kaydedilmiş oyunlar KAPALI (yayından sonra kapatılamaz), Recall depolama kapalı.
-- Test: test kullanıcısı `ttuncay.demirr@gmail.com` (sahibin Android telefonu); sürüm kanalları `internal` + `alpha` eklendi.
+- Test: test kullanıcısı: sahibin test hesabı, sahibin Android telefonunda (e-posta adresi depoda tutulmaz); sürüm kanalları `internal` + `alpha` eklendi.
 - Not (Play Paneli sohbetine): aynı Cloud projesinde Play Paneli'nin `play-paneli-youtube` ve `play-paneli-adsense` web OAuth istemcileri duruyor; ileride ayrı projeye taşınması değerlendirilmeli. Bu kurulumda dokunulmadı.
 - Tablo adları 8 dilde girildi (7 Aralık 01:12). Kalan: 3 tablo simgesi (Sohbet, isteğe bağlı) ve 1.4.0 günü G bölümü.
 

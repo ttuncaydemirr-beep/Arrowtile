@@ -1,11 +1,13 @@
 package com.arrowtile.puzzle
 
+import android.content.ActivityNotFoundException
 import android.content.Context
 import android.content.Intent
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.enableEdgeToEdge
 import androidx.core.view.WindowCompat
+import com.google.android.gms.games.PlayGames
 import io.flutter.embedding.android.FlutterActivity
 import io.flutter.embedding.engine.FlutterEngine
 import io.flutter.plugin.common.MethodChannel
@@ -57,6 +59,46 @@ class MainActivity : FlutterActivity() {
                         }
                         startActivity(Intent.createChooser(send, null))
                         result.success(true)
+                    } catch (e: Exception) {
+                        result.success(false)
+                    }
+                } else if (call.method == "whatsapp") {
+                    // 1.4.0 Faz B (docs/31 karar 4): davet yalnızca WhatsApp'a; WhatsApp yoksa genel paylaşım penceresi.
+                    // Kurulu mu diye önceden SORULMAZ (paket görünürlüğü / <queries> gerekmez): doğrudan denenir, bulunamazsa seçici açılır.
+                    // Dönüş: "whatsapp" | "chooser" | "fail". Kişi listesine erişilmez, izin gerekmez.
+                    val text = call.argument<String>("text") ?: ""
+                    val send = Intent(Intent.ACTION_SEND).apply {
+                        type = "text/plain"
+                        putExtra(Intent.EXTRA_TEXT, text)
+                    }
+                    try {
+                        startActivity(Intent(send).setPackage("com.whatsapp"))
+                        result.success("whatsapp")
+                    } catch (e: ActivityNotFoundException) {
+                        try {
+                            startActivity(Intent.createChooser(send, null))
+                            result.success("chooser")
+                        } catch (e2: Exception) {
+                            result.success("fail")
+                        }
+                    } catch (e: Exception) {
+                        result.success("fail")
+                    }
+                } else {
+                    result.notImplemented()
+                }
+            }
+        // 1.4.0 Faz B (docs/31 karar 10): Play Games açılışta sessizce giriş yapmış mı? Yalnızca evet/hayır döner; oyuncu adı ve
+        // kimliği OKUNMAZ (games_services eklentisinin oyuncu akışı dinlendiği anda kimliği okur; o akış yalnızca "Sıralamaya katıl"dan
+        // sonra kullanılır). Hata / Google Play hizmetleri yok → false.
+        MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "com.arrowtile.puzzle/pg")
+            .setMethodCallHandler { call, result ->
+                if (call.method == "isAuthenticated") {
+                    try {
+                        PlayGames.getGamesSignInClient(this).isAuthenticated
+                            .addOnCompleteListener { task ->
+                                result.success(task.isSuccessful && task.result?.isAuthenticated == true)
+                            }
                     } catch (e: Exception) {
                         result.success(false)
                     }

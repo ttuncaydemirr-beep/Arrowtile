@@ -1,0 +1,13 @@
+{
+  "_aciklama": "Sıralama ekranına banner (CEO onayı 7 Aralık 2026). ARB anahtarı adsRemoveDesc (web: ads.remove_desc) 8 dilde bu metinle değişir. 'Sıralama' kelimeleri lbTitle ile aynı: tr Sıralama, en rankings, de Rangliste, ar الترتيب, es clasificación, pt ranking, ru рейтинг, id peringkat. 1.4.0 ile, banner kodu (claude/banner-siralama) ile aynı sürümde çıkmalı.",
+  "adsRemoveDesc": {
+    "tr": "Seviye aralarındaki reklamlar ve tüm banner reklamlar (menü, harita ve sıralama) kalıcı olarak kapanır. Tek seferlik satın alma.",
+    "en": "Ads between levels and all banner ads (menu, map and rankings) are switched off for good. A single purchase.",
+    "de": "Werbung zwischen den Levels und alle Werbebanner (Menü, Karte und Rangliste) werden dauerhaft abgeschaltet. Einmaliger Kauf.",
+    "ar": "تتوقف الإعلانات بين المستويات وجميع إعلانات البانر (القائمة والخريطة والترتيب) نهائيًا. شراء لمرة واحدة.",
+    "es": "Se desactivan para siempre los anuncios entre niveles y todos los banners (menú, mapa y clasificación). Una sola compra.",
+    "pt": "Os anúncios entre as fases e todos os banners (menu, mapa e ranking) são desativados para sempre. Compra única.",
+    "ru": "Реклама между уровнями и все баннеры (меню, карта и рейтинг) отключатся навсегда. Разовая покупка.",
+    "id": "Iklan di antara level dan semua iklan banner (menu, peta, dan peringkat) dimatikan selamanya. Sekali beli."
+  }
+}

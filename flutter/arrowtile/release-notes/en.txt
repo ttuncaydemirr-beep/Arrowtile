@@ -1,7 +1,6 @@
-Version 1.3.0
-- The game now speaks 8 languages: Spanish, Portuguese, Russian and Indonesian added.
-- New game icon.
-- The back button on the main menu now asks before quitting; "Quit game" added to Settings.
-- Daily puzzle dates are now written correctly in every language.
-- Text fits better on narrow screens; small visual fixes.
+Version 1.4.0
+- New: Rankings! See where you stand on weekly and all-time leaderboards with Google Play Games. Joining is optional; the game still plays fully offline.
+- New: "Invite a friend" lets you share the game on WhatsApp or any app you like.
+- The privacy notice now covers rankings and invites.
+- Small fixes and improvements.
 - Your progress and purchases stay exactly the same.

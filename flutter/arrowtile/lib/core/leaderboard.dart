@@ -1,0 +1,271 @@
+// Arrowtile — leaderboard.dart: Faz B (1.4.0) sıralama puanı, Play Games haftası, yerel sıralama durumu ve gönderim planı.
+// Saf Dart (Flutter/eklenti yok) → birim testleriyle denetlenir. Kararlar: docs/31 (1–14).
+//
+// - Puan = kademe tabanı × yıldız (Kolay 100, Orta 150, Zor 200, Aşırı zor 300) — karar 2.
+// - Tekrar oynamada yalnızca fark; rahat modda farkın yarısı (aşağı yuvarlanır) — kararlar 6, 8. Günlük bulmaca puan vermez — karar 7.
+// - Hafta sınırı Play Games ile aynı: Pazar 07:00 UTC (Cumartesi→Pazar gece yarısı, sabit UTC-7) — karar 11.
+// - Play Games tablosu oyuncunun gönderdiği EN YÜKSEK tek değeri tutar; bu yüzden yerelde biriken toplamlar gönderilir (docs/31 §2).
+// - İnternetsiz kuyruk: gönderilmemiş değişiklik + o değişikliğin hafta etiketi; hafta geçtiyse haftalık puan gönderilmez — karar 13.
+// - Oyuncu kimliği saklanmaz; yalnızca kurulum tuzuyla tek yönlü özeti (SHA-256) — karar 13.
+//
+// Kayıt: ana kayıttan (arrowtile.save.v1, web ile ortak şema, yedek kodu) AYRI anahtar `arrowtile.lb.v1` (services/save_store.dart).
+// Böylece ana kayıt biçimi DEĞİŞMEZ; eski kayıtlar olduğu gibi açılır. Yıldızlar/ilerleme bu dosyada hiçbir zaman değiştirilmez.
+import 'dart:convert';
+
+import 'package:crypto/crypto.dart' show sha256;
+
+import 'levelgen.dart' show tierOf;
+
+/// Kademe başına yıldız puanı (karar 2; web önizleme LB.BASE ile aynı).
+const Map<String, int> kLbBase = <String, int>{'easy': 100, 'medium': 150, 'hard': 200, 'extreme': 300};
+
+/// Play Console'daki tablolar (docs/33 "Kurulum sonucu"; gizli değildir).
+const String kLbWeekly = 'CgkIm9nP_ssBEAIQAw'; // Haftalık puan (sınır 1–5.000.000)
+const String kLbTotal = 'CgkIm9nP_ssBEAIQBA'; // Toplam puan (sınır 1–200.000.000)
+const String kLbBest = 'CgkIm9nP_ssBEAIQBQ'; // En yüksek seviye (sınır 1–999.999)
+
+/// Play Console'daki hile koruması üst sınırları (sahip onayı, docs/31 §2). Bu sınırların üstündeki değer gönderilmez
+/// (Play zaten gizler; gereksiz istek yapılmaz).
+const int kLbMaxWeekly = 5000000;
+const int kLbMaxTotal = 200000000;
+const int kLbMaxBest = 999999;
+
+/// Mağaza bağlantısı (davet mesajı; karar 4).
+const String kStoreUrl = 'https://play.google.com/store/apps/details?id=com.arrowtile.puzzle';
+
+/// Bir seviyenin [stars] yıldızlı puanı.
+int lbPoints(int id, int stars) => (kLbBase[tierOf(id)] ?? 100) * stars.clamp(0, 3);
+
+/// Seviye sonu kazanılan sıralama puanı: yalnızca yıldız artışının farkı; rahat modda yarısı (aşağı yuvarlanır).
+int lbLevelDelta(int id, int prevStars, int stars, bool relaxed) {
+  if (stars <= prevStars) return 0;
+  final int d = lbPoints(id, stars) - lbPoints(id, prevStars);
+  return relaxed ? d ~/ 2 : d;
+}
+
+/// Mevcut yıldızlardan geçmiş toplam puan. Kayıt rahat modu seviye başına tutmadığı için TAM puan sayılır (docs/31 §2).
+int lbHistoricalTotal(Map<int, int> stars) {
+  int n = 0;
+  stars.forEach((int id, int s) {
+    if (id >= 1 && s >= 1) n += lbPoints(id, s);
+  });
+  return n;
+}
+
+/// Bitirilen (en az 1 yıldızlı) en yüksek seviye no; hiç yoksa 0.
+int lbBestLevel(Map<int, int> stars) {
+  int b = 0;
+  stars.forEach((int id, int s) {
+    if (s >= 1 && id > b) b = id;
+  });
+  return b;
+}
+
+// ---------------------------------------------------------------- Play Games haftası (Pazar 07:00 UTC)
+
+/// [now] anının içinde bulunduğu Play Games haftasının başlangıcı (UTC): son Pazar 07:00 UTC (dahil).
+DateTime lbWeekStart(DateTime now) {
+  final DateTime t = now.toUtc().subtract(const Duration(hours: 7)); // UTC-7 "duvar saati" (yaz saati yok)
+  final int back = t.weekday % 7; // Pazar=7 → 0, Pazartesi=1 → 1 … Cumartesi=6 → 6
+  final DateTime sunday = DateTime.utc(t.year, t.month, t.day).subtract(Duration(days: back));
+  return sunday.add(const Duration(hours: 7));
+}
+
+/// Hafta etiketi: haftanın başladığı Pazar (UTC-7 takvimi) "yyyy-aa-gg".
+String lbWeekKey(DateTime now) {
+  final DateTime s = lbWeekStart(now).subtract(const Duration(hours: 7));
+  String two(int v) => v < 10 ? '0$v' : '$v';
+  return '${s.year}-${two(s.month)}-${two(s.day)}';
+}
+
+/// Yeni haftaya kalan süre, karar 11'deki üç biçimden biriyle: (d, h, m). Kural: 1 gün ve üstü → gün + saat (m = null);
+/// 1 günden az → saat + dakika (d = null); 1 saatten az → yalnız dakika (d, h = null). Dakika yukarı yuvarlanır (en az 1).
+class WeekCountdown {
+  final int? d;
+  final int? h;
+  final int? m;
+  const WeekCountdown(this.d, this.h, this.m);
+  @override
+  String toString() => 'WeekCountdown($d, $h, $m)';
+}
+
+WeekCountdown lbWeekCountdown(DateTime now) {
+  final DateTime next = lbWeekStart(now).add(const Duration(days: 7));
+  final int secs = next.difference(now.toUtc()).inSeconds;
+  int mins = (secs + 59) ~/ 60;
+  if (mins < 1) mins = 1;
+  if (mins >= 1440) return WeekCountdown(mins ~/ 1440, (mins % 1440) ~/ 60, null);
+  if (mins >= 60) return WeekCountdown(null, mins ~/ 60, mins % 60);
+  return WeekCountdown(null, null, mins);
+}
+
+// ---------------------------------------------------------------- hesap özeti
+
+/// Oyuncu kimliğinin kurulum tuzuyla tek yönlü özeti (karar 13). Kimliğin kendisi hiçbir yere yazılmaz.
+String lbAccountHash(String salt, String playerId) => sha256.convert(utf8.encode('arrowtile.lb|$salt|$playerId')).toString();
+
+// ---------------------------------------------------------------- yerel durum
+
+final RegExp _keyRe = RegExp(r'^\d{4}-\d{2}-\d{2}$');
+final RegExp _hexRe = RegExp(r'^[0-9a-f]{16,128}$');
+
+int _int(dynamic v, int max) {
+  if (v is int) return v < 0 ? 0 : (v > max ? max : v);
+  if (v is double && v.isFinite) return _int(v.floor(), max);
+  return 0;
+}
+
+class LbState {
+  /// Oyuncu "Sıralamaya katıl"a bastı mı (karar 10). false iken hiçbir puan gönderilmez, oyuncu adı/kimliği okunmaz.
+  bool joined;
+
+  /// Kurulum başına rastgele tuz (hex). Yedekle birlikte taşınır: yeni cihazda aynı hesap tanınır, başka hesap tanınmaz.
+  String salt;
+
+  /// Katılan hesabın özeti ([lbAccountHash]); katılmamışsa null.
+  String? acct;
+
+  /// Yerel geçmiş puan hesabı yapıldı mı (1.4.0'a ilk geçişte bir kez, mevcut yıldızlardan).
+  bool init;
+
+  /// Bu haftanın etiketi ve yerel haftalık puanı.
+  String weekKey;
+  int weekPts;
+
+  /// Tüm zamanların yerel toplam puanı.
+  int total;
+
+  /// Gönderilmemiş değişiklik var mı + o değişikliğin hafta etiketi (karar 13: hafta geçtiyse haftalık gönderilmez).
+  bool dirty;
+  String? dirtyWeek;
+
+  LbState({
+    this.joined = false,
+    required this.salt,
+    this.acct,
+    this.init = false,
+    this.weekKey = '',
+    this.weekPts = 0,
+    this.total = 0,
+    this.dirty = false,
+    this.dirtyWeek,
+  });
+
+  Map<String, dynamic> toJson() => <String, dynamic>{
+        'v': 1,
+        'joined': joined,
+        'salt': salt,
+        if (acct != null) 'acct': acct,
+        'init': init,
+        'wk': weekKey,
+        'wp': weekPts,
+        'tot': total,
+        'dirty': dirty,
+        if (dirtyWeek != null) 'dwk': dirtyWeek,
+      };
+
+  /// Bozuk/eksik alanlar tek tek onarılır (oyun hiçbir zaman çökmez). [newSalt]: tuz yoksa/bozuksa kullanılacak yeni tuz.
+  factory LbState.fromJson(dynamic raw, String Function() newSalt) {
+    if (raw is! Map) return LbState(salt: newSalt());
+    final dynamic salt = raw['salt'];
+    final dynamic acct = raw['acct'];
+    final dynamic wk = raw['wk'];
+    final dynamic dwk = raw['dwk'];
+    final bool validSalt = salt is String && _hexRe.hasMatch(salt);
+    final LbState s = LbState(
+      salt: validSalt ? salt : newSalt(),
+      joined: raw['joined'] == true,
+      acct: (validSalt && acct is String && _hexRe.hasMatch(acct)) ? acct : null,
+      init: raw['init'] == true,
+      weekKey: (wk is String && _keyRe.hasMatch(wk)) ? wk : '',
+      weekPts: _int(raw['wp'], kLbMaxWeekly),
+      total: _int(raw['tot'], kLbMaxTotal),
+      dirty: raw['dirty'] == true,
+      dirtyWeek: (dwk is String && _keyRe.hasMatch(dwk)) ? dwk : null,
+    );
+    if (s.joined && s.acct == null) s.joined = false; // hesap özeti olmadan katılım geçersiz → yeniden sorulur
+    return s;
+  }
+
+  /// Hafta değiştiyse yerel haftalık puanı sıfırla. Toplam puan ve yıldızlar etkilenmez.
+  void rollWeek(DateTime now) {
+    final String k = lbWeekKey(now);
+    if (weekKey != k) {
+      weekKey = k;
+      weekPts = 0;
+    }
+  }
+
+  /// 1.4.0'a ilk geçiş (veya durum kaydı yoksa): toplam = mevcut yıldızların tam puanı. Bir kez uygulanır.
+  void ensureInit(Map<int, int> stars) {
+    if (init) return;
+    total = lbHistoricalTotal(stars).clamp(0, kLbMaxTotal);
+    init = true;
+    dirty = true;
+  }
+
+  /// Seviye sonunda kazanılan [pts] puanı işler.
+  void award(int pts, DateTime now) {
+    rollWeek(now);
+    if (pts <= 0) return;
+    weekPts = (weekPts + pts).clamp(0, kLbMaxWeekly);
+    total = (total + pts).clamp(0, kLbMaxTotal);
+    dirty = true;
+    dirtyWeek = weekKey;
+  }
+
+  /// "İlerlemeyi sıfırla" (oyuncunun kendi isteği): yerel puanlar sıfırlanır; böylece aynı seviyeleri yeniden oynamak sıralamada
+  /// puanı şişirmez (Play zaten en yüksek değeri tutar). Katılım ve hesap özeti korunur.
+  void onProgressReset(DateTime now) {
+    rollWeek(now);
+    weekPts = 0;
+    total = 0;
+    init = true;
+    dirty = false;
+    dirtyWeek = null;
+  }
+
+  /// Yedek kodu içe aktarıldı: toplam, aktarılan yıldızlardan yeniden hesaplanır (geçmiş puan kuralıyla aynı).
+  void onBackupImported(Map<int, int> stars) {
+    total = lbHistoricalTotal(stars).clamp(0, kLbMaxTotal);
+    init = true;
+    dirty = true;
+  }
+}
+
+/// Bir tabloya gönderilecek değer.
+class LbSubmission {
+  final String board;
+  final int value;
+  const LbSubmission(this.board, this.value);
+  @override
+  bool operator ==(Object other) => other is LbSubmission && other.board == board && other.value == value;
+  @override
+  int get hashCode => Object.hash(board, value);
+  @override
+  String toString() => 'LbSubmission($board, $value)';
+}
+
+/// Gönderim planı (karar 13). Katılmamışsa ya da gönderilecek değişiklik yoksa boş. Haftalık puan yalnızca değişiklik BU haftaya
+/// aitse gönderilir; toplam puan ve en yüksek seviye her zaman (değer > 0 ise). [best]: bitirilen en yüksek seviye.
+List<LbSubmission> lbPlan(LbState s, int best, DateTime now) {
+  if (!s.joined || !s.dirty) return const <LbSubmission>[];
+  s.rollWeek(now);
+  final List<LbSubmission> out = <LbSubmission>[];
+  if (s.dirtyWeek == s.weekKey && s.weekPts > 0) out.add(LbSubmission(kLbWeekly, s.weekPts.clamp(1, kLbMaxWeekly)));
+  if (s.total > 0) out.add(LbSubmission(kLbTotal, s.total.clamp(1, kLbMaxTotal)));
+  if (best > 0) out.add(LbSubmission(kLbBest, best.clamp(1, kLbMaxBest)));
+  return out;
+}
+
+/// Binlik ayırıcıyla sayı (Batı rakamı her dilde; docs/31 §5). tr/de/es/pt/id ".", en/ar ",", ru boşluk (bölünmez).
+String lbFmt(int n, String lang) {
+  final String sep = switch (lang) { 'en' || 'ar' => ',', 'ru' => ' ', _ => '.' };
+  final String s = n.abs().toString();
+  final StringBuffer b = StringBuffer(n < 0 ? '-' : '');
+  for (int i = 0; i < s.length; i++) {
+    if (i > 0 && (s.length - i) % 3 == 0) b.write(sep);
+    b.write(s[i]);
+  }
+  return b.toString();
+}

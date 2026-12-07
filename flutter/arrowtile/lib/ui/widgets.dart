@@ -272,6 +272,19 @@ class AppButton extends StatelessWidget {
   }
 }
 
+/// 1.4.0 Faz B: düğme içinde "işlem sürüyor" göstergesi (AppButton.leading için).
+/// Azaltılmış harekette dönmeyen kum saati simgesi gösterilir.
+Widget busySpinner(Color color) => Builder(
+      builder: (BuildContext ctx) => SizedBox(
+        key: const ValueKey<String>('busy-spinner'),
+        width: 20,
+        height: 20,
+        child: MediaQuery.of(ctx).disableAnimations
+            ? Icon(Icons.hourglass_top, size: 20, color: color)
+            : CircularProgressIndicator(strokeWidth: 2.5, color: color),
+      ),
+    );
+
 // ---------------------------------------------------------------- kare simge düğmesi (geri, duraklat …)
 class IconSquareButton extends StatelessWidget {
   final IconData icon;

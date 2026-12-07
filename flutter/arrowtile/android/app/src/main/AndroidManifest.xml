@@ -30,6 +30,17 @@
             android:name="com.google.android.gms.ads.APPLICATION_ID"
             android:value="@string/admob_app_id" />
 
+        <!-- 1.4.0 Faz B (docs/31 karar 10): Google Play Games Services. Proje kimliği res/values/games.xml. Açılıştaki sessiz giriş
+             (PlayGamesInitProvider, Google'ın standart davranışı) KALIR; profil oluşturma penceresi otomatik AÇILMAZ. Oyuncu adı/kimliği
+             okunmaz ve puan gönderilmez — bunlar yalnızca oyuncu "Sıralamaya katıl"a bastıktan sonra başlar (Dart: leaderboard_controller).
+             Yeni izin YOK. -->
+        <meta-data
+            android:name="com.google.android.gms.games.APP_ID"
+            android:value="@string/game_services_project_id" />
+        <meta-data
+            android:name="com.google.android.gms.games.SUPPRESS_GAME_PROFILE_CREATION"
+            android:value="true" />
+
         <!-- Firebase Analytics gizlilik varsayılanları (docs/19): Google sinyalleri ve reklam kişiselleştirme KAPALI; tüm onay sinyalleri
              varsayılan REDDEDİLMİŞ başlar. Uygulama UMP sonucuna göre Dart'tan setConsent çağırır (core/consent_gate.dart). -->
         <meta-data android:name="google_analytics_default_allow_ad_personalization_signals" android:value="false" />

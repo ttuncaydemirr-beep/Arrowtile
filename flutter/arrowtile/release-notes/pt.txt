@@ -1,7 +1,6 @@
-Versão 1.3.0
-- Agora em português! O jogo já está em 8 idiomas: foram adicionados espanhol, português, russo e indonésio.
-- Novo ícone do jogo.
-- O botão Voltar do menu principal agora pergunta antes de sair; "Sair do jogo" em Ajustes.
-- A data do desafio diário aparece certa em todos os idiomas.
-- Os textos cabem melhor em telas estreitas; pequenas melhorias visuais.
+Versão 1.4.0
+- Novo: Ranking! Veja sua posição nas tabelas semanais e de todos os tempos com o Google Play Games. Participar é opcional; o jogo continua completo sem internet.
+- Novo: "Convide um amigo" para compartilhar o jogo pelo WhatsApp ou pelo app que quiser.
+- O aviso de privacidade agora explica o ranking e os convites.
+- Pequenas correções e melhorias.
 - Seu progresso e suas compras continuam iguais.
