@@ -33,7 +33,7 @@
   "ru": {
     "lb.offline_cached": "Нет сети — последняя известная таблица",
     "lb.row_a11y": "Место {rank}, {name}, {value}",
-    "lb.join_failed": "Сейчас не удалось войти. Попробуйте позже."
+    "lb.join_failed": "Сейчас не удалось войти. Попробуй позже."
   },
   "id": {
     "lb.offline_cached": "Offline – peringkat terakhir yang diketahui",
