@@ -1,10 +1,11 @@
 // 1.4.0 (CEO kararı 7 Aralık 2026): Sıralama ekranına banner — menü/harita kurallarıyla aynı.
-//  - En altta sabit 56 dp yer + üstünde 16 dp boşluk; 320×568 ve 360×640, yazı 1,0 ve 1,3: düğmeler yuvaya 16 dp'den yakın değil, taşma yok.
+//  - En altta sabit 56 dp yer + üstünde 16 dp boşluk; 320×568 ve 360×640, yazı 1,0 ve 1,3, 8 dil: düğmeler yuvaya 16 dp'den yakın değil, taşma yok.
 //  - Ekranda tek reklam: Sıralama menünün üstüne açılınca menünün reklamı bırakılır.
 //  - "Reklamları kaldır" alınmışsa banner da ayrılan yer de yok; banner_leaderboard_enabled=false ise yok; kontrol grubunda yok.
 //  - Onay formu yanıtlanmadan (SDK hazır değil) reklam istenmez; Analytics placement = leaderboard; Tanılama satırı.
 import 'package:arrowtile/core/ads_rules.dart';
 import 'package:arrowtile/core/banner_policy.dart';
+import 'package:arrowtile/core/save_data.dart' show kLangs;
 import 'package:arrowtile/l10n/app_localizations.dart';
 import 'package:arrowtile/services/play_games_service.dart' show LbRow, LbMine;
 import 'package:arrowtile/state/app_controller.dart';
@@ -130,7 +131,7 @@ void main() {
 
   for (final Size size in <Size>[const Size(320, 568), const Size(360, 640)]) {
     for (final double scale in <double>[1.0, 1.3]) {
-      for (final String lang in <String>['en', 'tr', 'ar', 'ru', 'de']) {
+      for (final String lang in kLangs) {
         testWidgets('Sıralama ${size.width.toInt()}×${size.height.toInt()} $lang yazı ×$scale: yuva altta, düğmeler ≥16 dp uzakta, taşma yok', (
           WidgetTester t,
         ) async {
