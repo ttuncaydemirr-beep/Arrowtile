@@ -34,7 +34,7 @@ Future<void> main() async {
   // Firebase Analytics + Crashlytics (docs/19): yapılandırma (google-services.json) yoksa ya da başlatma başarısızsa
   // NoopTelemetry kullanılır, çökme kancaları takılmaz ve uygulama normal çalışır.
   Telemetry telemetry = const NoopTelemetry();
-  // 1.2.1 (docs/27): banner aç/kapa + kontrol grubu yüzdesi. Firebase yoksa koddaki varsayılanlar (menü/harita açık, %50 kontrol grubu).
+  // 1.2.1 (docs/27): banner aç/kapa + kontrol grubu yüzdesi. Firebase yoksa koddaki varsayılanlar (menü/harita açık, 1.4.0'dan beri kontrol grubu yok: %0).
   RemoteFlags remote = const DefaultRemoteFlags();
   try {
     final FirebaseTelemetry fb = FirebaseTelemetry();
