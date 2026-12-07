@@ -385,7 +385,10 @@ Açılış mesajı: "Arrowtile, docs/00-DURUM.md'yi oku ve devam et (en alttaki 
   8 dilde **Code taslağı — Sohbet kontrolü bekliyor**, `docs/31-fazb-ek-metinler.json` içinde `lb.join_failed`); hesap okunamazsa doğrulanmamış
   sayılır, gönderim durur; yedek içe aktarılırken süren gönderim yarışı kapatıldı; aynı sırada başka oyuncu varken kendi satırı yanlış
   işaretlenmiyor; Ayarlar'da katılmış ama hesap doğrulanmamışken "Yükleniyor". `docs/33`ten sahibin kişisel e-posta adresi kaldırıldı
-  (geçmiş yeniden yazılmadı). 5 yeni test; yerel 763/763 geçti, analiz 0 hata. CI tetiklendi; bağımsız denetim sürüyor.
+  (geçmiş yeniden yazılmadı). 5 yeni test; yerel 763/763 geçti, analiz 0 hata. CI 14/14 yeşil: https://github.com/ttuncaydemirr-beep/Arrowtile/actions/runs/47764155794 .
+  Bağımsız denetim: BİRLEŞTİRMEYE UYGUN (kritik/yüksek yok). Orta not: puan tam o anda değişirse kendi satırı geçici olarak iki kez
+  görünebilir (yenileyince düzelir; ileride oyuncu kimliğiyle eşleşme düşünülebilir). Eski destek adresi DURUM günlüğünde duruyor (sahip kararı).
+  Sahibin "birleştir"i ve Sohbet'in `lbJoinFailed` kontrolü bekleniyor.
 - **Uygulanmayan:** `isAuthenticated` için 20 sn zaman aşımı denendi, testlerde bekleyen sayaç bıraktığı için geri alındı (yerel çağrı
   Android'de her zaman sonuçlanıyor; küçük risk, not olarak kaldı).
 - **Sahip kararı (7 Aralık):** Play veri formunda "Fotoğraflar" gerekmiyor (Sohbet doğruladı: profil resmi cihazdan dışarı gönderilmiyor).
