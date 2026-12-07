@@ -416,5 +416,8 @@ Açılış mesajı: "Arrowtile, docs/00-DURUM.md'yi oku ve devam et (en alttaki 
 - **`claude/gizlilik-oyun-ici` (bba9aaa; `claude/faz-b` üzerine) — Code:** oyun içi gizlilik metni docs/36'dan (Sohbet + denetçi onaylı):
   `privacyPData` değişti; `privacyHGames/PGames` + `privacyHInvite/PInvite` eklendi (ekranda Analiz'den sonra), keymap; web `i18n.js` +
   `privacy.js` + docs/36 Sohbet dalıyla birebir. Tarih DEĞİŞMEDİ (1.4.0 günü site ile aynı gün). Yeni taşma/sıra testleri (8 dil, 320/360 px,
-  yazı 1,3). Yerel 787/787, analiz 0 hata, check-arb + validate-i18n geçti. CI ve bağımsız denetim sürüyor.
+  yazı 1,3). Yerel 787/787, analiz 0 hata, check-arb + validate-i18n geçti. CI 14/14 yeşil:
+  https://github.com/ttuncaydemirr-beep/Arrowtile/actions/runs/47783495737 . Bağımsız denetim: BİRLEŞTİRMEYE UYGUN (kritik/yüksek/orta yok;
+  metin kodla tutarlı). Düşük notlar (Sohbet/sahip kararı): "özet hiçbir yere gönderilmez" → özet telefonun Google yedeğine girebilir;
+  "üç değer gönderir" → en fazla üç; hesap değişince yalnızca "Şimdi değil" seçilirse katılım sıfırlanır. Sahibin "birleştir"i bekleniyor.
 - **`claude/banner-siralama`:** sahibin 3. maddesi ("şimdi başla") geldiğinde iş zaten bitmişti (yukarıdaki kayıt); yeniden yapılmadı, "birleştir" bekliyor.
