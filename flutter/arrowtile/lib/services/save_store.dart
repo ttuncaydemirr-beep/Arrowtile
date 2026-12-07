@@ -5,6 +5,7 @@ import 'dart:math' as math;
 
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../core/leaderboard.dart';
 import '../core/levelgen.dart';
 import '../core/models.dart';
 import '../core/save_data.dart';
@@ -16,6 +17,9 @@ class SaveStore {
   /// 1.2.1 (docs/27): banner kontrol grubu kovası 0..99, kurulum başına sabit. Ayrı anahtar: kayıt şeması (web ile ortak, yedek kodu,
   /// altın testler) değişmez; "İlerlemeyi sıfırla" ve yedek kodu içe aktarma kovayı DEĞİŞTİRMEZ (grup kurulum boyunca aynı kalır).
   static const String bannerBucketKey = 'arrowtile.bb.v1';
+  /// 1.4.0 Faz B (docs/31): sıralama durumu (katılım, hesap özeti, yerel haftalık/toplam puan, gönderilmemiş değişiklik). Ayrı anahtar:
+  /// ana kayıt şeması (web ile ortak, yedek kodu, altın testler) DEĞİŞMEZ → eski kayıtlar için geçiş gerekmez.
+  static const String lbKey = 'arrowtile.lb.v1';
 
   final SharedPreferences? _prefs;
   SaveStore._(this._prefs);
@@ -78,6 +82,26 @@ class SaveStore {
       _prefs?.setInt(bannerBucketKey, b);
     } catch (_) {}
     return b;
+  }
+
+  /// Sıralama durumunu yükler; yoksa/bozuksa yeni durum (yeni tuz). Kalıcılık yoksa da çalışır.
+  LbState loadLb([math.Random? rng]) {
+    String newSalt() {
+      final math.Random r = rng ?? math.Random.secure();
+      return List<String>.generate(32, (_) => r.nextInt(256).toRadixString(16).padLeft(2, '0')).join();
+    }
+
+    try {
+      final String? txt = _prefs?.getString(lbKey);
+      if (txt != null && txt.isNotEmpty) return LbState.fromJson(jsonDecode(txt), newSalt);
+    } catch (_) {}
+    return LbState(salt: newSalt());
+  }
+
+  void saveLb(LbState s) {
+    try {
+      _prefs?.setString(lbKey, jsonEncode(s.toJson()));
+    } catch (_) {}
   }
 
   void clearProgress() {

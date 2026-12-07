@@ -25,7 +25,9 @@ import '../services/audio_service.dart';
 import '../services/billing_service.dart';
 import '../services/consent_signals.dart';
 import '../services/haptics_service.dart';
+import '../services/play_games_service.dart';
 import '../services/save_store.dart';
+import 'leaderboard_controller.dart';
 
 /// Arka plan izolatında sonsuz seviye üretir (UI takılmaz). Üst düzey işlev: izolata yalnızca int geçer.
 Map<String, dynamic> _generateLevelJson(int id) => makeLevel(id).toLevel().toJson();
@@ -48,7 +50,10 @@ class AppController extends ChangeNotifier {
     this.telemetry = const NoopTelemetry(),
     AdsPlatform? adsPlatform,
     BannerPolicy bannerPolicy = BannerPolicy.allOn,
+    PlayGamesApi? playGames,
   }) {
+    // 1.4.0 Faz B (docs/31): sıralama. Testlerde sahte PlayGamesApi; normalde games_services + MainActivity "pg" kanalı.
+    lb = LeaderboardController(store: store, api: playGames ?? GamesServicesApi(), stars: () => save.stars);
     sfx.enabled = save.sound;
     haptics.enabled = save.vibration;
     platform = FlutterAdsPlatform(
@@ -90,6 +95,12 @@ class AppController extends ChangeNotifier {
   late final FlutterAdsPlatform platform;
   late final Monetization mon;
 
+  /// 1.4.0 Faz B: sıralama (Play Games) durumu.
+  late final LeaderboardController lb;
+
+  /// Son bitirilen seviyenin sıralama puanı (seviye sonu "+{n} puan"; yalnızca > 0 ise gösterilir).
+  int lastLbPts = 0;
+
   Map<int, Level> _endless = <int, Level>{};
   /// Uygulama gezgini (oyun ekranı kapandıktan sonra pencere açmak için).
   final GlobalKey<NavigatorState> navKey = GlobalKey<NavigatorState>();
@@ -116,7 +127,8 @@ class AppController extends ChangeNotifier {
   /// [remote]: Remote Config değerleri (main.dart; Firebase yoksa koddaki varsayılanlar). [bannerBucket]: kontrol grubu kovası
   /// (verilmezse kalıcı kurulum kovası). Testte sahte platform enjekte edildiyse ve kova verilmediyse kova 99 (banner grubu) alınır:
   /// mevcut düzen testleri rastgele kontrol grubuna düşmesin; holdout testleri kovayı açıkça verir.
-  static Future<AppController> create({AdsPlatform? adsPlatform, Telemetry? telemetry, RemoteFlags? remote, int? bannerBucket}) async {
+  static Future<AppController> create(
+      {AdsPlatform? adsPlatform, Telemetry? telemetry, RemoteFlags? remote, int? bannerBucket, PlayGamesApi? playGames}) async {
     final SaveStore store = await SaveStore.open();
     final SaveData save = store.load(detectLang());
     final int bucket = bannerBucket ?? (adsPlatform != null ? 99 : store.bannerBucket());
@@ -140,7 +152,8 @@ class AppController extends ChangeNotifier {
         billing: billing,
         telemetry: telemetry ?? const NoopTelemetry(),
         adsPlatform: adsPlatform,
-        bannerPolicy: policy);
+        bannerPolicy: policy,
+        playGames: playGames);
   }
 
   /// 1.2.1: banner yerleştirme politikası (Tanılama, telemetri).
@@ -154,6 +167,7 @@ class AppController extends ChangeNotifier {
     unawaited(billing.start());
     unawaited(platform.refreshOnline());
     unawaited(platform.gatherConsent());
+    unawaited(lb.start()); // Faz B: yalnızca "Play Games hazır mı?" sorulur; katılmamışsa ad/kimlik okunmaz, puan gönderilmez
   }
 
   /// UMP durumu güncellendi: Firebase Analytics onay sinyallerini (analytics_storage / ad_storage / ad_user_data /
@@ -175,6 +189,7 @@ class AppController extends ChangeNotifier {
     sfx.onLifecycle(foreground: true); // takılı/bozuk ses oyuncularını yeniden kur (1.1.4)
     mon.onAppLifecycle(foreground: true);
     platform.onResume();
+    unawaited(lb.refresh()); // Faz B: bekleyen puanlar (internet geldiyse) gönderilir
   }
 
   void onAppBackgrounded() {
@@ -205,6 +220,7 @@ class AppController extends ChangeNotifier {
   void dispose() {
     platform.dispose();
     billing.dispose();
+    lb.dispose();
     sfx.dispose();
     super.dispose();
   }
@@ -302,6 +318,7 @@ class AppController extends ChangeNotifier {
   void resetAll() {
     save = eco.resetProgress(save);
     store.clearProgress();
+    lb.onProgressReset(); // Faz B: yerel sıralama puanları da sıfırlanır (yeniden oynayarak şişirilmez); katılım korunur
     sfx.enabled = save.sound;
     haptics.enabled = save.vibration;
     commit();
@@ -317,6 +334,7 @@ class AppController extends ChangeNotifier {
     final SaveData? s = eco.importCode(save, code);
     if (s == null) return false;
     save = s;
+    lb.onBackupImported(); // Faz B: toplam puan aktarılan yıldızlardan yeniden hesaplanır
     sfx.enabled = save.sound;
     haptics.enabled = save.vibration;
     commit();
@@ -405,7 +423,9 @@ class AppController extends ChangeNotifier {
 
   // ------------------------------------------------------------------ oyun sonu kayıtları
   eco.CompleteResult finishLevel(int id, int stars, bool relaxed) {
+    final int prevStars = save.stars[id] ?? 0;
     final eco.CompleteResult r = eco.completeLevel(save, id, stars, relaxed);
+    lastLbPts = lb.award(id, prevStars, stars, relaxed); // Faz B: kademe tabanı × yıldız farkı (rahat modda yarısı); günlük bulmaca yok
     mon.onLevelComplete(id); // reklam sayacı: yalnızca başarıyla tamamlanan seviyeler (13+) sayılır
     if (id <= 3 && !save.tutorialDone.contains(id)) save.tutorialDone.add(id);
     commit();

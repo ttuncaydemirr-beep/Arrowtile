@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 1.4.0 Faz B (docs/31, docs/33 "Kurulum sonucu"): Google Play Games Services proje kimliği. Gizli DEĞİLDİR
+         (Play Console > Play Games Services > Yapılandırma'da görünen sayısal kimlik). Manifest APP_ID bunu okur. -->
+    <string name="game_services_project_id" translatable="false">54757944475</string>
+</resources>
