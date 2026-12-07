@@ -59,7 +59,7 @@ Play Games tablosu her oyuncunun gönderdiği **en yüksek tek değeri** tutar, 
 - Uyumluluk + güvenlik denetimi (CLAUDE.md kural 19; yeni SDK: Play Games Services). Önce yalnızca rapor.
 - Gizlilik politikası 3.6 (liderlik) ve 3.7 (davet) bölümleri gerçek davranışa göre (Sohbet, 8 dil) + Play veri güvenliği formu: "Kişisel bilgiler: Ad / Kullanıcı kimlikleri" + "Uygulama etkinliği" (puanlar), paylaşılıyor (karar 14) — sahip.
 - Yeni Android izni beklenmiyor (Play Games ve paylaşım ek izin istemez); çıkarsa önceden bildirilir.
-- Reklam kuralları değişmez; Sıralama ekranına banner konmaz (yalnızca menü/harita).
+- Reklam kuralları değişmez. Banner: menü, harita ve (CEO kararı 7 Aralık 2026) Sıralama ekranı; ayrıntı docs/35 ve DURUM.
 
 ## 5. Metin değişiklikleri (6 Aralık 2026, kararlar 10–14)
 
