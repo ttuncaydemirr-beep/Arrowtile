@@ -1,7 +1,6 @@
-Versión 1.3.0
-- ¡Ahora en español! El juego ya está en 8 idiomas: se añaden español, portugués, ruso e indonesio.
-- Nuevo icono del juego.
-- El botón Atrás del menú principal ahora pregunta antes de salir; «Salir del juego» en Ajustes.
-- La fecha del puzle diario se muestra bien en todos los idiomas.
-- Los textos caben mejor en pantallas estrechas; pequeñas mejoras visuales.
+Versión 1.4.0
+- Nuevo: ¡Clasificación! Mira tu puesto en las tablas semanales y de todos los tiempos con Google Play Games. Unirte es opcional; el juego sigue funcionando completo sin conexión.
+- Nuevo: «Invita a un amigo» para compartir el juego por WhatsApp o la app que quieras.
+- El aviso de privacidad ahora incluye la clasificación y las invitaciones.
+- Pequeñas correcciones y mejoras.
 - Tu progreso y tus compras se mantienen igual.

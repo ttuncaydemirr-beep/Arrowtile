@@ -1,7 +1,6 @@
-Sürüm 1.3.0
-- Oyun artık 8 dilde: İspanyolca, Portekizce, Rusça ve Endonezce eklendi.
-- Yeni oyun simgesi.
-- Ana menüde geri tuşu artık çıkmadan önce soruyor; Ayarlar'a "Oyundan çık" eklendi.
-- Günlük bulmacada tarih her dilde doğru yazılıyor.
-- Dar ekranlarda yazılar daha düzgün sığıyor; küçük görsel düzeltmeler.
+Sürüm 1.4.0
+- Yeni: Sıralama! Google Play Games ile haftalık ve tüm zamanlar tablolarında yerini gör. Katılmak isteğe bağlı; oyun internetsiz ve eksiksiz oynanmaya devam eder.
+- Yeni: "Arkadaşını davet et" ile oyunu WhatsApp'tan ya da dilediğin uygulamadan paylaş.
+- Gizlilik metni sıralama ve davet bilgileriyle güncellendi.
+- Küçük düzeltmeler ve iyileştirmeler.
 - İlerlemen ve satın almaların aynen korunuyor.
