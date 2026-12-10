@@ -95,7 +95,7 @@ dependencies {
     implementation("androidx.core:core-ktx:1.16.0")
     // 1.4.0 Faz B: MainActivity'deki "pg" kanalı (Play Games'in hazır olup olmadığını oyuncu kimliği OKUMADAN sorar; docs/31 karar 10).
     // games_services 5.3.0 eklentisinin kendi kullandığı sürümle AYNI (yeni kütüphane değil; yalnızca uygulama modülünden de erişim).
-    implementation("com.google.android.gms:play-services-games-v2:21.0.0")
+    implementation("com.google.android.gms:play-services-games-v2:22.1.0")
 }
 
 flutter {
