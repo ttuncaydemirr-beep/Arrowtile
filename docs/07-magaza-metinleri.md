@@ -10,14 +10,14 @@ Oyun terimleri: 1.3.0 oyun içi çevirilerinde bu metinlerdeki adlar kullanılac
 
 | Dil | Başlık | Kısa açıklama | Uzun |
 |---|---|---|---|
-| tr | Arrowtile: Ok Bulmacası (23/30) | 5.000 ok bulmacası! Süre sınırı yok, internetsiz oyna, sıralamada yarış. (72/80) | 2367/4000 |
-| en | Arrowtile: Arrow Puzzle (23/30) | 5,000 arrow puzzles! No timers, play offline and climb the leaderboards. (72/80) | 2379/4000 |
-| de | Arrowtile: Pfeil-Rätsel (23/30) | 5.000 Rätsel! Kein Zeitlimit, ohne Internet spielbar und mit Rangliste. (71/80) | 2589/4000 |
-| ar | Arrowtile: لغز الأسهم (21/30) | 5000 لغز أسهم! بلا وقت محدد، بلا إنترنت، وتنافس في الترتيب. (59/80) | 2024/4000 |
-| es | Arrowtile: Puzle de flechas (27/30) | ¡5000 puzles de flechas! Sin límite de tiempo, sin internet y con clasificación. (80/80) | 2634/4000 |
-| pt | Arrowtile: Puzzle de Setas (26/30) | 5.000 quebra-cabeças! Sem limite de tempo, sem internet e com ranking. (70/80) | 2555/4000 |
-| ru | Arrowtile: Пазл со стрелками (28/30) | 5000 головоломок! Без таймера, без интернета и с рейтингом игроков. (67/80) | 2463/4000 |
-| id | Arrowtile: Teka-teki Panah (26/30) | 5.000 teka-teki panah! Tanpa batas waktu, tanpa internet, ada peringkat. (72/80) | 2490/4000 |
+| tr | Arrowtile: Ok Bulmacası (23/30) | 5.000 ok bulmacası! Süre sınırı yok, internetsiz oyna, sıralamada yarış. (72/80) | 2425/4000 |
+| en | Arrowtile: Arrow Puzzle (23/30) | 5,000 arrow puzzles! No timers, play offline and climb the rankings. (68/80) | 2385/4000 |
+| de | Arrowtile: Pfeil-Rätsel (23/30) | 5.000 Rätsel! Kein Zeitlimit, ohne Internet spielbar und mit Rangliste. (71/80) | 2645/4000 |
+| ar | Arrowtile: لغز الأسهم (21/30) | 5000 لغز أسهم! بلا وقت محدد، بلا إنترنت، وتنافس في لوحة الترتيب. (64/80) | 2085/4000 |
+| es | Arrowtile: Puzle de flechas (27/30) | ¡5000 puzles de flechas! Sin límite de tiempo, sin internet y con clasificación. (80/80) | 2703/4000 |
+| pt | Arrowtile: Puzzle de Setas (26/30) | 5.000 quebra-cabeças! Sem limite de tempo, sem internet e com ranking. (70/80) | 2608/4000 |
+| ru | Arrowtile: Пазл со стрелками (28/30) | 5000 головоломок! Без таймера, без интернета и с рейтингом игроков. (67/80) | 2542/4000 |
+| id | Arrowtile: Teka-teki Panah (26/30) | 5.000 teka-teki panah! Tanpa batas waktu, tanpa internet, ada peringkat. (72/80) | 2578/4000 |
 
 ## Play Console notları
 
@@ -32,7 +32,7 @@ Oyun terimleri: 1.3.0 oyun içi çevirilerinde bu metinlerdeki adlar kullanılac
 
 **Kısa açıklama (72/80):** 5.000 ok bulmacası! Süre sınırı yok, internetsiz oyna, sıralamada yarış.
 
-**Uzun açıklama (2367/4000):**
+**Uzun açıklama (2425/4000):**
 
 ```
 Hangi ok önce çıkmalı? Doğru sırayı bul, okların yolunu aç ve tahtayı tamamen boşalt!
@@ -77,7 +77,7 @@ OYUNUNU KİŞİSELLEŞTİR
 • İlerlemeni bir kodla dışa ve içe aktarma.
 
 REKLAM DENEYİMİ
-Oyun ekranında ve seviye ortasında reklam gösterilmez. İlk 12 seviyede geçiş reklamı yoktur. Sonrasında geçiş reklamları en erken üç tamamlanan seviyede bir ve en az üç dakika arayla gösterilir.
+Oyun ekranında ve seviye ortasında kendiliğinden reklam gösterilmez; ödüllü reklam yalnızca sen istersen açılır. İlk 12 seviyede geçiş reklamı yoktur. Sonrasında geçiş reklamları en erken üç tamamlanan seviyede bir ve en az üç dakika arayla gösterilir.
 
 Banner reklamlar yalnızca ana menü, harita ve sıralama ekranlarının altında görünür.
 
@@ -94,9 +94,9 @@ Soruların ve önerilerin için: destek@demirgamesstudio.com
 
 **Başlık (23/30):** Arrowtile: Arrow Puzzle
 
-**Kısa açıklama (72/80):** 5,000 arrow puzzles! No timers, play offline and climb the leaderboards.
+**Kısa açıklama (68/80):** 5,000 arrow puzzles! No timers, play offline and climb the rankings.
 
-**Uzun açıklama (2379/4000):**
+**Uzun açıklama (2385/4000):**
 
 ```
 Which arrow should escape first? Find the right order, clear the paths and empty the board!
@@ -120,19 +120,19 @@ PLAY AT YOUR OWN PACE
 • A fresh daily puzzle every day.
 • Daily rewards, trophies and streak tracking.
 
-CLIMB THE LEADERBOARDS
-Join the optional Google Play Games leaderboards and compare your progress with other players.
-• Weekly leaderboard.
-• All-time leaderboard.
-• Highest level leaderboard.
+CLIMB THE RANKINGS
+Join the optional Google Play Games rankings and compare your progress with other players.
+• Weekly ranking.
+• All-time ranking.
+• Highest level ranking.
 
 Invite your friends to Arrowtile through WhatsApp or any app you like.
 
-Leaderboard participation is optional. Online leaderboards and invitations require an internet connection.
+Ranking participation is optional. Online rankings and invitations require an internet connection.
 
 MAKE IT YOUR OWN
 • Five arrow themes: Enamel, Delight, Tile, Copper, Night Light.
-• Colourful or single-colour arrows.
+• Colorful or single-color arrows.
 • Light, dark or automatic appearance.
 • High-contrast option.
 • Zoom and fit the board to your screen.
@@ -141,7 +141,7 @@ MAKE IT YOUR OWN
 • Export and import your progress with a code.
 
 AD EXPERIENCE
-No ads are displayed on the gameplay screen or in the middle of a level. There are no interstitial ads during the first 12 levels. After that, interstitial ads appear no more often than once every three completed levels and at least three minutes apart.
+No ads pop up on the gameplay screen or in the middle of a level; rewarded ads play only if you choose them. There are no interstitial ads during the first 12 levels. After that, interstitial ads appear no more often than once every three completed levels and at least three minutes apart.
 
 Banner ads appear only at the bottom of the main menu, map and leaderboard screens.
 
@@ -160,7 +160,7 @@ Questions or suggestions? destek@demirgamesstudio.com
 
 **Kısa açıklama (71/80):** 5.000 Rätsel! Kein Zeitlimit, ohne Internet spielbar und mit Rangliste.
 
-**Uzun açıklama (2589/4000):**
+**Uzun açıklama (2645/4000):**
 
 ```
 Welcher Pfeil soll zuerst raus? Finde die richtige Reihenfolge, mach die Wege frei und räume das Brett komplett leer!
@@ -205,7 +205,7 @@ GESTALTE DEIN SPIEL
 • Fortschritt mit einem Code exportieren und importieren.
 
 WERBUNG IM SPIEL
-Auf dem Spielbildschirm und mitten im Level wird keine Werbung angezeigt. In den ersten 12 Leveln gibt es keine Zwischenwerbung. Danach erscheint Zwischenwerbung frühestens alle drei abgeschlossenen Level und mit mindestens drei Minuten Abstand.
+Auf dem Spielbildschirm und mitten im Level erscheint keine Werbung von selbst; Belohnungswerbung startet nur, wenn du es willst. In den ersten 12 Leveln gibt es keine Zwischenwerbung. Danach erscheint Zwischenwerbung frühestens alle drei abgeschlossenen Level und mit mindestens drei Minuten Abstand.
 
 Bannerwerbung erscheint nur am unteren Rand des Hauptmenüs, der Karte und der Rangliste.
 
@@ -222,9 +222,9 @@ Fragen oder Ideen? destek@demirgamesstudio.com
 
 **Başlık (21/30):** Arrowtile: لغز الأسهم
 
-**Kısa açıklama (59/80):** 5000 لغز أسهم! بلا وقت محدد، بلا إنترنت، وتنافس في الترتيب.
+**Kısa açıklama (64/80):** 5000 لغز أسهم! بلا وقت محدد، بلا إنترنت، وتنافس في لوحة الترتيب.
 
-**Uzun açıklama (2024/4000):**
+**Uzun açıklama (2085/4000):**
 
 ```
 أي سهم يجب أن يخرج أولًا؟ اعثر على الترتيب الصحيح، وافتح مسارات الأسهم، وأفرغ اللوحة تمامًا!
@@ -245,7 +245,7 @@ Arrowtile لغز أسهم تستخدم فيه منطقك، وتتقدم بالس
 • لوحات لعب كبيرة تصل إلى 28×45.
 • أسهم منحنية وألغاز تتطلب التفكير.
 • فصول لا تنتهي بعد المستوى 5000.
-• لغز يومي جديد كل يوم.
+• لغز اليوم: لغز جديد كل يوم.
 • مكافآت يومية وكؤوس وتتبّع للسلسلة.
 
 تنافس في الترتيب
@@ -269,7 +269,7 @@ Arrowtile لغز أسهم تستخدم فيه منطقك، وتتقدم بالس
 • تصدير تقدّمك واستيراده برمز.
 
 تجربة الإعلانات
-لا تظهر إعلانات على شاشة اللعب ولا في منتصف المستوى. لا توجد إعلانات بينية في أول 12 مستوى. بعد ذلك تظهر الإعلانات البينية مرة واحدة كل ثلاثة مستويات مكتملة على الأكثر، وبفاصل ثلاث دقائق على الأقل.
+لا تظهر إعلانات تلقائيًا على شاشة اللعب ولا في منتصف المستوى؛ والإعلان بمكافأة لا يُعرض إلا إذا اخترته أنت. لا توجد إعلانات بينية في أول 12 مستوى. بعد ذلك تظهر الإعلانات البينية مرة واحدة كل ثلاثة مستويات مكتملة على الأكثر، وبفاصل ثلاث دقائق على الأقل.
 
 تظهر إعلانات البانر فقط في أسفل شاشات القائمة الرئيسية والخريطة والترتيب.
 
@@ -288,7 +288,7 @@ Arrowtile لغز أسهم تستخدم فيه منطقك، وتتقدم بالس
 
 **Kısa açıklama (80/80):** ¡5000 puzles de flechas! Sin límite de tiempo, sin internet y con clasificación.
 
-**Uzun açıklama (2634/4000):**
+**Uzun açıklama (2703/4000):**
 
 ```
 ¿Qué flecha debe salir primero? ¡Encuentra el orden correcto, despeja el camino de las flechas y vacía el tablero por completo!
@@ -333,7 +333,7 @@ PERSONALIZA TU JUEGO
 • Exporta e importa tu progreso con un código.
 
 ANUNCIOS
-No se muestran anuncios en la pantalla de juego ni a mitad de un nivel. No hay anuncios intersticiales en los primeros 12 niveles. Después, los anuncios intersticiales aparecen como máximo una vez cada tres niveles completados y con al menos tres minutos de diferencia.
+No aparecen anuncios por sí solos en la pantalla de juego ni a mitad de un nivel; el anuncio con recompensa solo se muestra si tú lo eliges. No hay anuncios intersticiales en los primeros 12 niveles. Después, los anuncios intersticiales aparecen como máximo una vez cada tres niveles completados y con al menos tres minutos de diferencia.
 
 Los anuncios de banner solo aparecen en la parte inferior de las pantallas del menú principal, del mapa y de la clasificación.
 
@@ -352,7 +352,7 @@ Para preguntas y sugerencias: destek@demirgamesstudio.com
 
 **Kısa açıklama (70/80):** 5.000 quebra-cabeças! Sem limite de tempo, sem internet e com ranking.
 
-**Uzun açıklama (2555/4000):**
+**Uzun açıklama (2608/4000):**
 
 ```
 Qual seta deve sair primeiro? Descubra a ordem certa, abra o caminho das setas e esvazie o tabuleiro por completo!
@@ -397,7 +397,7 @@ PERSONALIZE SEU JOGO
 • Exporte e importe seu progresso com um código.
 
 ANÚNCIOS
-Não são exibidos anúncios na tela de jogo nem no meio de uma fase. Não há anúncios intersticiais nas primeiras 12 fases. Depois disso, os anúncios intersticiais aparecem no máximo uma vez a cada três fases concluídas e com pelo menos três minutos de intervalo.
+Nenhum anúncio aparece sozinho na tela de jogo nem no meio de uma fase; o anúncio premiado só é exibido se você quiser. Não há anúncios intersticiais nas primeiras 12 fases. Depois disso, os anúncios intersticiais aparecem no máximo uma vez a cada três fases concluídas e com pelo menos três minutos de intervalo.
 
 Os anúncios de banner aparecem apenas na parte inferior das telas do menu principal, do mapa e do ranking.
 
@@ -416,14 +416,14 @@ Dúvidas e sugestões: destek@demirgamesstudio.com
 
 **Kısa açıklama (67/80):** 5000 головоломок! Без таймера, без интернета и с рейтингом игроков.
 
-**Uzun açıklama (2463/4000):**
+**Uzun açıklama (2542/4000):**
 
 ```
 Какая стрелка должна выйти первой? Найди правильный порядок, освободи путь стрелкам и полностью очисти поле!
 
 Arrowtile — головоломка со стрелками, в которой можно использовать логику, двигаться в своём темпе и каждый день решать новые задачи.
 
-Коснись стрелки, и она поедет туда, куда смотрит. Если путь свободен, она покинет поле. Если впереди другая стрелка, она ударится, вернётся назад, и ты потеряешь жизнь. Обдумывай каждый ход и решай головоломку!
+Коснись стрелки, и она сдвинется туда, куда указывает. Если путь свободен, она покинет поле. Если впереди другая стрелка, она ударится, вернётся назад, и ты потеряешь жизнь. Обдумывай каждый ход и решай головоломку!
 
 ИГРАЙ В СВОЁМ ТЕМПЕ
 • Без ограничения по времени. Думай не торопясь.
@@ -461,7 +461,7 @@ Arrowtile — головоломка со стрелками, в которой 
 • Экспорт и импорт прогресса с помощью кода.
 
 РЕКЛАМА
-На игровом экране и в середине уровня реклама не показывается. В первые 12 уровней нет межуровневой рекламы. Затем межуровневая реклама появляется не чаще одного раза за три пройденных уровня и с интервалом не менее трёх минут.
+На игровом экране и в середине уровня реклама сама не появляется; реклама с вознаграждением запускается только если ты сам этого хочешь. В первые 12 уровней нет межуровневой рекламы. Затем межуровневая реклама появляется не чаще одного раза за три пройденных уровня и с интервалом не менее трёх минут.
 
 Баннерная реклама показывается только внизу экранов главного меню, карты и рейтинга.
 
@@ -480,7 +480,7 @@ Arrowtile — головоломка со стрелками, в которой 
 
 **Kısa açıklama (72/80):** 5.000 teka-teki panah! Tanpa batas waktu, tanpa internet, ada peringkat.
 
-**Uzun açıklama (2490/4000):**
+**Uzun açıklama (2578/4000):**
 
 ```
 Panah mana yang harus keluar lebih dulu? Temukan urutan yang tepat, bukakan jalur panah, dan kosongkan papan sepenuhnya!
@@ -519,13 +519,13 @@ SESUAIKAN GAMEMU
 • Panah berwarna atau satu warna.
 • Tampilan terang, gelap, atau otomatis.
 • Opsi kontras tinggi.
-• Zoom dan pas-kan papan ke layar.
+• Zoom dan sesuaikan papan dengan layar.
 • Opsi “Pilih dulu, baru luncurkan”.
 • Petunjuk saat kamu membutuhkannya.
 • Ekspor dan impor kemajuanmu dengan kode.
 
 PENGALAMAN IKLAN
-Tidak ada iklan di layar permainan maupun di tengah level. Tidak ada iklan sela (interstisial) pada 12 level pertama. Setelah itu, iklan sela muncul paling cepat sekali setiap tiga level yang diselesaikan dan berjarak minimal tiga menit.
+Tidak ada iklan yang muncul dengan sendirinya di layar permainan maupun di tengah level; iklan berhadiah hanya diputar jika kamu memilihnya. Tidak ada iklan sela (interstisial) pada 12 level pertama. Setelah itu, iklan sela muncul paling cepat sekali setiap tiga level yang diselesaikan dan berjarak minimal tiga menit.
 
 Iklan banner hanya muncul di bagian bawah layar menu utama, peta, dan peringkat.
 
