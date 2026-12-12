@@ -29,6 +29,11 @@
    "img": "01-menu.png",
    "h": "<span style='white-space:nowrap'>Süre sınırı yok,</span> <em>acele yok</em>",
    "s": "Kendi hızında, istediğin zaman oyna"
+  },
+  {
+   "img": "07-siralama.png",
+   "h": "Sıralamada <em>yerini al</em>",
+   "s": "Haftalık ve tüm zamanlar tablosunda yarış"
   }
  ],
  "en": [
@@ -61,6 +66,11 @@
    "img": "01-menu.png",
    "h": "<span style='white-space:nowrap'>No time limit,</span> <em>no rush</em>",
    "s": "Play at your pace, anytime you like"
+  },
+  {
+   "img": "07-siralama.png",
+   "h": "Climb the <em>rankings</em>",
+   "s": "Compete on weekly and all-time boards"
   }
  ],
  "de": [
@@ -93,6 +103,11 @@
    "img": "01-menu.png",
    "h": "Kein Zeitlimit, <em>kein Stress</em>",
    "s": "In deinem Tempo, wann du willst"
+  },
+  {
+   "img": "07-siralama.png",
+   "h": "Erobere die <em>Rangliste</em>",
+   "s": "Wochen- und Gesamtwertung im Blick"
   }
  ],
  "ar": [
@@ -125,6 +140,11 @@
    "img": "01-menu.png",
    "h": "بلا حد زمني، <em>بلا استعجال</em>",
    "s": "بإيقاعك الخاص وفي أي وقت تشاء"
+  },
+  {
+   "img": "07-siralama.png",
+   "h": "نافس في <em>لوحة الترتيب</em>",
+   "s": "تنافس في ترتيب الأسبوع وكل الأوقات"
   }
  ],
  "es": [
@@ -157,6 +177,11 @@
    "img": "01-menu.png",
    "h": "<span style='white-space:nowrap'>Sin límite de tiempo,</span> <em>sin prisas</em>",
    "s": "A tu ritmo, cuando quieras"
+  },
+  {
+   "img": "07-siralama.png",
+   "h": "Sube en la <em>clasificación</em>",
+   "s": "Compite en la tabla semanal y total"
   }
  ],
  "pt": [
@@ -189,6 +214,11 @@
    "img": "01-menu.png",
    "h": "<span style='white-space:nowrap'>Sem limite de tempo,</span> <em>sem pressa</em>",
    "s": "No seu ritmo, quando quiser"
+  },
+  {
+   "img": "07-siralama.png",
+   "h": "Suba no <em>ranking</em>",
+   "s": "Dispute o ranking semanal e geral"
   }
  ],
  "ru": [
@@ -221,6 +251,11 @@
    "img": "01-menu.png",
    "h": "<span style='white-space:nowrap'>Без таймера,</span> <em>без спешки</em>",
    "s": "В своём темпе, когда захочешь"
+  },
+  {
+   "img": "07-siralama.png",
+   "h": "Поднимайся в <em>рейтинге</em>",
+   "s": "Соревнуйся в недельном и общем рейтинге"
   }
  ],
  "id": [
@@ -253,6 +288,11 @@
    "img": "01-menu.png",
    "h": "<span style='white-space:nowrap'>Tanpa batas waktu,</span> <em>tanpa buru-buru</em>",
    "s": "Main sesuai ritmemu, kapan saja"
+  },
+  {
+   "img": "07-siralama.png",
+   "h": "Naik di <em>peringkat</em>",
+   "s": "Bersaing di papan mingguan dan sepanjang masa"
   }
  ]
 }
