@@ -10,14 +10,14 @@ Oyun terimleri: 1.3.0 oyun içi çevirilerinde bu metinlerdeki adlar kullanılac
 
 | Dil | Başlık | Kısa açıklama | Uzun |
 |---|---|---|---|
-| tr | Arrowtile: Ok Bulmacası (23/30) | Süre yok, internetsiz: 5.000 zorlu seviye, sonra sonsuz bölüm ve günlük bulmaca! (80/80) | 2188/4000 |
-| en | Arrowtile: Arrow Puzzle (23/30) | No timers, no internet: 5,000 tough levels, endless chapters and a daily puzzle! (80/80) | 2398/4000 |
-| de | Arrowtile: Pfeil-Rätsel (23/30) | Kein Zeitlimit, ohne Internet: 5.000 knifflige Level, dann endlos, täglich neu! (79/80) | 2667/4000 |
-| ar | Arrowtile: لغز الأسهم (21/30) | بلا وقت محدد، بلا إنترنت: 5000 مستوى صعب ثم فصول لا تنتهي ولغز جديد كل يوم! (75/80) | 2025/4000 |
-| es | Arrowtile: Puzle de flechas (27/30) | Sin tiempo ni internet: 5000 niveles difíciles, capítulos sin fin y reto diario (79/80) | 2605/4000 |
-| pt | Arrowtile: Puzzle de Setas (26/30) | Sem timer nem internet: 5.000 fases difíceis, capítulos sem fim e desafio diário (80/80) | 2570/4000 |
-| ru | Arrowtile: Пазл со стрелками (28/30) | Без таймера и интернета: 5000 сложных уровней, бесконечные главы и задача дня (77/80) | 2542/4000 |
-| id | Arrowtile: Teka-teki Panah (26/30) | Tanpa timer & internet: 5.000 level sulit, bab tanpa akhir, teka-teki harian! (77/80) | 2534/4000 |
+| tr | Arrowtile: Ok Bulmacası (23/30) | 5.000 ok bulmacası! Süre sınırı yok, internetsiz oyna, sıralamada yarış. (72/80) | 2367/4000 |
+| en | Arrowtile: Arrow Puzzle (23/30) | 5,000 arrow puzzles! No timers, play offline and climb the leaderboards. (72/80) | 2379/4000 |
+| de | Arrowtile: Pfeil-Rätsel (23/30) | 5.000 Rätsel! Kein Zeitlimit, ohne Internet spielbar und mit Rangliste. (71/80) | 2589/4000 |
+| ar | Arrowtile: لغز الأسهم (21/30) | 5000 لغز أسهم! بلا وقت محدد، بلا إنترنت، وتنافس في الترتيب. (59/80) | 2024/4000 |
+| es | Arrowtile: Puzle de flechas (27/30) | ¡5000 puzles de flechas! Sin límite de tiempo, sin internet y con clasificación. (80/80) | 2634/4000 |
+| pt | Arrowtile: Puzzle de Setas (26/30) | 5.000 quebra-cabeças! Sem limite de tempo, sem internet e com ranking. (70/80) | 2555/4000 |
+| ru | Arrowtile: Пазл со стрелками (28/30) | 5000 головоломок! Без таймера, без интернета и с рейтингом игроков. (67/80) | 2463/4000 |
+| id | Arrowtile: Teka-teki Panah (26/30) | 5.000 teka-teki panah! Tanpa batas waktu, tanpa internet, ada peringkat. (72/80) | 2490/4000 |
 
 ## Play Console notları
 
@@ -30,34 +30,62 @@ Oyun terimleri: 1.3.0 oyun içi çevirilerinde bu metinlerdeki adlar kullanılac
 
 **Başlık (23/30):** Arrowtile: Ok Bulmacası
 
-**Kısa açıklama (80/80):** Süre yok, internetsiz: 5.000 zorlu seviye, sonra sonsuz bölüm ve günlük bulmaca!
+**Kısa açıklama (72/80):** 5.000 ok bulmacası! Süre sınırı yok, internetsiz oyna, sıralamada yarış.
 
-**Uzun açıklama (2188/4000):**
+**Uzun açıklama (2367/4000):**
 
 ```
-Arrowtile sakin ve akıllı bir ok bulmacası. Tahtadaki bir oka dokun; ok baktığı yöne kayar. Yolu açıksa tahtadan kaçar, önünde başka bir ok varsa çarpıp geri döner. Doğru sırayı bul ve tahtayı boşalt!
+Hangi ok önce çıkmalı? Doğru sırayı bul, okların yolunu aç ve tahtayı tamamen boşalt!
 
-NEDEN ARROWTILE?
-• Süre sınırı yok: Hiçbir seviyede geri sayım yok. İstediğin kadar düşün.
-• İnternetsiz oynanır: Uçakta, metroda, yaylada… Bütün bulmacalar cihazında.
-• Gerçekten zorlu bulmacalar: 28x45’e varan dev tahtalar, kıvrımlı yılan oklar, yüzlerce ince ok ve her gün yeni bir günlük bulmaca. Her çarpışma bir can götürür; acele etme, düşün.
+Arrowtile, mantığını kullanabileceğin, kendi hızında ilerleyebileceğin ve her gün yeni bulmacalar çözebileceğin bir ok bulmacası oyunudur.
 
-İÇİNDEKİLER
-• 250 bölümde 5.000 seviye, ardından sonsuz devam: her bölümde 20 seviye var; 5 Kolay, 5 Orta, 5 Zor ve 5 Aşırı zor sırayla gelir. Tahta bölümden bölüme büyür; en büyüğe ulaşınca yeni bir tur küçük tahtayla yeniden başlar.
-• Dürüst zorluk etiketleri: Kolay, Orta, Zor, Aşırı zor. Her seviyenin kademesi çözücünün ölçtüğü doluluk, başta çıkabilen ok oranı ve derinlikle doğrulanır; Aşırı zor seviyeler daha çok jeton verir.
-• Günlük bulmaca: Her gün yeni bir bulmaca, seri sayacı ve kupa takvimi.
-• Günlük ödül: 7 günlük seride her gün jeton, son gün ücretsiz ipucu.
-• İpucu: Çıkabilecek bir oku parlatır. Jetonla al ya da isteğe bağlı bir reklam izleyerek kazan.
-• Rahat mod: Can yok, yalnızca bulmaca.
-• “Önce seç, sonra fırlat” seçeneği: İlk dokunuş oku ve yolunu gösterir, ikinci dokunuş fırlatır. Komşu oka yanlışlıkla dokunmak tarih oluyor.
-• İki parmakla yakınlaştır, tek parmakla tahtada gez; tek dokunuşla tahtayı ekrana sığdır.
-• Renkli ya da tek renk oklar ve beş ok teması: Emaye, Lokum, Çini, Bakır, Gece Lambası.
-• Açık, koyu ya da otomatik görünüm; yüksek kontrast seçeneği.
-• 8 dil: Türkçe, İngilizce, Almanca, Arapça (sağdan sola tam destek), İspanyolca, Portekizce, Rusça ve Endonezce.
-• İlerlemeni bir kodla dışa aktar, yeni cihazında içe aktar.
+Bir oka dokun, baktığı yönde hareket etsin. Yolu açıksa tahtadan çıkar. Önünde başka bir ok varsa çarpar, geri döner ve bir can kaybedersin. Her hamleni düşün ve bulmacayı çöz!
 
-ADİL OYUN
-Seviye aralarındaki reklamlar en erken üç seviyede bir ve en az üç dakika arayla gelir. İlk 12 seviye tamamen reklamsızdır; seviye ortasında asla reklam yoktur. İstersen reklamları tek seferlik bir satın alımla kalıcı olarak kaldırabilirsin. Ödüllü reklamlar her zaman isteğe bağlıdır.
+KENDİ HIZINDA OYNA
+• Süre sınırı yok. Acele etmeden düşün.
+• İnternetsiz bulmaca çöz. Uçakta, metroda veya evde oyna.
+• Rahat modda can yok; yalnızca bulmacanın tadını çıkar.
+• Kolay seviyelerden büyük ve karmaşık tahtalara kadar ilerle.
+
+5.000 SEVİYE VE DAHA FAZLASI
+• 250 bölümde 5.000 bulmaca.
+• Dört zorluk seviyesi: Kolay, Orta, Zor ve Aşırı zor.
+• 28×45 boyutuna ulaşan büyük oyun tahtaları.
+• Kıvrımlı oklar ve düşündüren bulmacalar.
+• 5.000 seviyeden sonra devam eden sonsuz bölümler.
+• Her gün yeni bir günlük bulmaca.
+• Günlük ödüller, kupalar ve seri takibi.
+
+SIRALAMADA YERİNİ AL
+İstersen Google Play Games üzerinden sıralamaya katıl ve performansını diğer oyuncularla karşılaştır.
+• Haftalık sıralama.
+• Tüm zamanların sıralaması.
+• En yüksek seviye sıralaması.
+
+Arkadaşlarını WhatsApp veya dilediğin uygulamayla Arrowtile'a davet et.
+
+Sıralamaya katılım isteğe bağlıdır. Çevrimiçi sıralama ve davet özellikleri internet bağlantısı gerektirir.
+
+OYUNUNU KİŞİSELLEŞTİR
+• Beş ok teması: Emaye, Lokum, Çini, Bakır, Gece Lambası.
+• Renkli veya tek renk oklar.
+• Açık, koyu veya otomatik görünüm.
+• Yüksek kontrast seçeneği.
+• Yakınlaştırma ve tahtayı ekrana sığdırma.
+• "Önce seç, sonra fırlat" seçeneği.
+• İhtiyaç duyduğunda kullanabileceğin ipuçları.
+• İlerlemeni bir kodla dışa ve içe aktarma.
+
+REKLAM DENEYİMİ
+Oyun ekranında ve seviye ortasında reklam gösterilmez. İlk 12 seviyede geçiş reklamı yoktur. Sonrasında geçiş reklamları en erken üç tamamlanan seviyede bir ve en az üç dakika arayla gösterilir.
+
+Banner reklamlar yalnızca ana menü, harita ve sıralama ekranlarının altında görünür.
+
+Tek seferlik satın almayla geçiş ve banner reklamlarını kalıcı olarak kaldırabilirsin. Ödüllü reklamlar isteğe bağlı olarak kullanılmaya devam eder.
+
+Arrowtile sekiz dilde oynanabilir: Türkçe, İngilizce, Almanca, Arapça, İspanyolca, Portekizce, Rusça ve Endonezce.
+
+Doğru sırayı bulmaya hazır mısın?
 
 Soruların ve önerilerin için: destek@demirgamesstudio.com
 ```
@@ -66,70 +94,126 @@ Soruların ve önerilerin için: destek@demirgamesstudio.com
 
 **Başlık (23/30):** Arrowtile: Arrow Puzzle
 
-**Kısa açıklama (80/80):** No timers, no internet: 5,000 tough levels, endless chapters and a daily puzzle!
+**Kısa açıklama (72/80):** 5,000 arrow puzzles! No timers, play offline and climb the leaderboards.
 
-**Uzun açıklama (2398/4000):**
+**Uzun açıklama (2379/4000):**
 
 ```
-Arrowtile is a calm, clever arrow puzzle. Tap an arrow and it slides the way it points. If the path is clear it escapes the board; if another arrow is in the way it bumps and slides back. Find the right order and clear the board!
+Which arrow should escape first? Find the right order, clear the paths and empty the board!
 
-WHY ARROWTILE?
-• No timers: There is no countdown in any level. Take all the time you need.
-• Play without internet: On a plane, on the subway, in the mountains… every puzzle lives on your device.
-• Genuinely tough puzzles: giant boards up to 28×45, bending snake arrows, hundreds of slim arrows and a fresh daily puzzle every day. Every crash costs a life, so take your time and think.
+Arrowtile is a relaxing logic puzzle game where you can challenge your mind, play at your own pace and discover new puzzles every day.
 
-WHAT’S INSIDE
-• 5,000 levels in 250 chapters, then it never ends: every chapter has 20 levels, and 5 Easy, 5 Medium, 5 Hard and 5 Very hard levels come in turn. The board grows from chapter to chapter; once it reaches the largest size, a new round starts again with a small board.
-• Honest difficulty labels: Easy, Medium, Hard, Very hard. Each level’s tier is verified by our solver from density, the share of arrows free at the start and depth; Very hard levels pay more coins.
-• Daily puzzle: a fresh puzzle every day, a streak counter and a trophy calendar.
-• Daily reward: in a 7-day streak you get coins every day and a free hint on the last day.
-• Hint: highlights an arrow that can escape. Buy it with coins or earn it by watching an optional ad.
-• Relaxed mode: no lives, just the puzzle.
-• “Select, then launch” option: the first tap shows the arrow and its path, the second tap launches it. No more accidental taps on the neighbouring arrow.
-• Pinch with two fingers to zoom, drag with one finger to move around the board; fit the whole board to the screen with one tap.
-• Coloured or single-colour arrows and five arrow themes: Enamel, Delight, Tile, Copper and Night Light.
-• Light, dark or automatic appearance; a high-contrast option.
-• 8 languages: Turkish, English, German, Arabic (full right-to-left support), Spanish, Portuguese, Russian and Indonesian.
-• Export your progress as a code and import it on a new device.
+Tap an arrow to move it in the direction it points. If its path is clear, it escapes the board. If another arrow blocks the way, it bumps into it, slides back and you lose a life. Think through each move and solve the puzzle!
 
-FAIR PLAY
-Ads between levels appear at most once every three levels and at least three minutes apart. The first 12 levels are completely ad-free, and there are never ads in the middle of a level. If you like, remove ads for good with a one-time purchase. Rewarded ads are always optional.
+PLAY AT YOUR OWN PACE
+• No timers. Take all the time you need.
+• Solve puzzles offline, on a plane, on the subway or at home.
+• Relaxed mode has no lives, just the puzzle.
+• Progress from easy puzzles to large, complex boards.
 
-Questions or ideas? destek@demirgamesstudio.com
+5,000 LEVELS AND MORE
+• 5,000 puzzles across 250 chapters.
+• Four difficulty levels: Easy, Medium, Hard and Very hard.
+• Large boards up to 28×45.
+• Curved arrows and challenging puzzles.
+• Endless chapters beyond the first 5,000 levels.
+• A fresh daily puzzle every day.
+• Daily rewards, trophies and streak tracking.
+
+CLIMB THE LEADERBOARDS
+Join the optional Google Play Games leaderboards and compare your progress with other players.
+• Weekly leaderboard.
+• All-time leaderboard.
+• Highest level leaderboard.
+
+Invite your friends to Arrowtile through WhatsApp or any app you like.
+
+Leaderboard participation is optional. Online leaderboards and invitations require an internet connection.
+
+MAKE IT YOUR OWN
+• Five arrow themes: Enamel, Delight, Tile, Copper, Night Light.
+• Colourful or single-colour arrows.
+• Light, dark or automatic appearance.
+• High-contrast option.
+• Zoom and fit the board to your screen.
+• "Select, then launch" option.
+• Helpful hints when you need them.
+• Export and import your progress with a code.
+
+AD EXPERIENCE
+No ads are displayed on the gameplay screen or in the middle of a level. There are no interstitial ads during the first 12 levels. After that, interstitial ads appear no more often than once every three completed levels and at least three minutes apart.
+
+Banner ads appear only at the bottom of the main menu, map and leaderboard screens.
+
+A one-time purchase permanently removes interstitial and banner ads. Rewarded ads remain optional.
+
+Arrowtile is available in eight languages: Turkish, English, German, Arabic, Spanish, Portuguese, Russian and Indonesian.
+
+Ready to find the right order?
+
+Questions or suggestions? destek@demirgamesstudio.com
 ```
 
 ## Deutsch (de-DE)
 
 **Başlık (23/30):** Arrowtile: Pfeil-Rätsel
 
-**Kısa açıklama (79/80):** Kein Zeitlimit, ohne Internet: 5.000 knifflige Level, dann endlos, täglich neu!
+**Kısa açıklama (71/80):** 5.000 Rätsel! Kein Zeitlimit, ohne Internet spielbar und mit Rangliste.
 
-**Uzun açıklama (2667/4000):**
+**Uzun açıklama (2589/4000):**
 
 ```
-Arrowtile ist ein ruhiges, cleveres Pfeil-Rätsel. Tippe auf einen Pfeil, und er gleitet in seine Richtung. Ist der Weg frei, verlässt er das Brett; steht ein anderer Pfeil im Weg, stößt er an und gleitet zurück. Finde die richtige Reihenfolge und räume das Brett leer!
+Welcher Pfeil soll zuerst raus? Finde die richtige Reihenfolge, mach die Wege frei und räume das Brett komplett leer!
 
-WARUM ARROWTILE?
-• Kein Zeitlimit: In keinem Level läuft ein Countdown. Denk so lange nach, wie du willst.
-• Ohne Internet spielbar: Im Flugzeug, in der U-Bahn, in den Bergen… alle Rätsel sind auf deinem Gerät.
-• Richtig knifflig: riesige Bretter bis 28×45, gebogene Schlangenpfeile, Hunderte schmale Pfeile und jeden Tag ein neues Tagesrätsel. Jeder Zusammenstoß kostet ein Leben – lass dir Zeit und denk nach.
+Arrowtile ist ein Pfeil-Rätsel, bei dem du deine Logik einsetzen, in deinem eigenen Tempo vorankommen und jeden Tag neue Rätsel lösen kannst.
 
-DAS ERWARTET DICH
-• 5.000 Level in 250 Kapiteln, danach geht es endlos weiter: Jedes Kapitel hat 20 Level; 5 leichte, 5 mittlere, 5 schwere und 5 sehr schwere Level wechseln sich ab. Das Brett wächst von Kapitel zu Kapitel; hat es die größte Größe erreicht, beginnt eine neue Runde wieder mit einem kleinen Brett.
-• Ehrliche Schwierigkeitsangaben: Leicht, Mittel, Schwer, Sehr schwer. Die Stufe jedes Levels prüft unser Löser anhand von Dichte, Anteil der anfangs freien Pfeile und Tiefe; sehr schwere Level bringen mehr Münzen.
-• Tagesrätsel: jeden Tag ein neues Rätsel, eine Serienzählung und ein Pokal-Kalender.
-• Tagesbelohnung: In einer 7-Tage-Serie gibt es jeden Tag Münzen und am letzten Tag einen kostenlosen Tipp.
-• Tipp: lässt einen Pfeil aufleuchten, der herauskann. Kaufe ihn mit Münzen oder verdiene ihn, indem du eine freiwillige Werbung ansiehst.
-• Entspannter Modus: keine Leben, nur das Rätsel.
-• Die Option „Erst wählen, dann starten“: Der erste Tipp zeigt den Pfeil und seinen Weg, der zweite startet ihn. Kein versehentliches Antippen des Nachbarpfeils mehr.
-• Mit zwei Fingern zoomen, mit einem Finger über das Brett wandern; mit einem Tipp das ganze Brett auf den Bildschirm einpassen.
-• Bunte oder einfarbige Pfeile und fünf Pfeil-Designs: Emaille, Lokum, Fliese, Kupfer und Nachtlicht.
-• Helle, dunkle oder automatische Darstellung; eine Option für hohen Kontrast.
-• 8 Sprachen: Türkisch, Englisch, Deutsch, Arabisch (volle Rechts-nach-links-Unterstützung), Spanisch, Portugiesisch, Russisch und Indonesisch.
-• Fortschritt als Code exportieren und auf einem neuen Gerät importieren.
+Tippe auf einen Pfeil, und er bewegt sich in die Richtung, in die er zeigt. Ist sein Weg frei, verlässt er das Brett. Steht ein anderer Pfeil im Weg, stößt er an, gleitet zurück und du verlierst ein Leben. Überlege dir jeden Zug und löse das Rätsel!
 
-FAIR GESPIELT
-Werbung zwischen den Levels erscheint höchstens alle drei Level und mit mindestens drei Minuten Abstand. Die ersten 12 Level sind komplett werbefrei, und mitten im Level gibt es nie Werbung. Wenn du möchtest, entfernst du die Werbung dauerhaft mit einem einmaligen Kauf. Belohnungswerbung ist immer freiwillig.
+IN DEINEM EIGENEN TEMPO SPIELEN
+• Kein Zeitlimit. Denk in aller Ruhe nach.
+• Rätsel ohne Internet lösen. Im Flugzeug, in der U-Bahn oder zu Hause.
+• Im Entspannten Modus gibt es keine Leben, nur das Rätsel.
+• Von leichten Leveln bis zu großen, komplexen Brettern.
+
+5.000 LEVEL UND MEHR
+• 5.000 Rätsel in 250 Kapiteln.
+• Vier Schwierigkeitsstufen: Leicht, Mittel, Schwer und Sehr schwer.
+• Große Spielbretter bis 28×45.
+• Gebogene Pfeile und knifflige Rätsel.
+• Endlose Kapitel nach den 5.000 Leveln.
+• Jeden Tag ein neues Tagesrätsel.
+• Tagesbonus, Pokale und Serienverfolgung.
+
+KLETTERE IN DER RANGLISTE
+Wenn du möchtest, nimm über Google Play Games an der Rangliste teil und vergleiche deine Leistung mit anderen Spielern.
+• Wochenrangliste.
+• Rangliste aller Zeiten.
+• Rangliste für das höchste Level.
+
+Lade deine Freunde über WhatsApp oder eine App deiner Wahl zu Arrowtile ein.
+
+Die Teilnahme an der Rangliste ist freiwillig. Die Online-Rangliste und Einladungen benötigen eine Internetverbindung.
+
+GESTALTE DEIN SPIEL
+• Fünf Pfeil-Designs: Emaille, Lokum, Fliese, Kupfer, Nachtlicht.
+• Bunte oder einfarbige Pfeile.
+• Helle, dunkle oder automatische Darstellung.
+• Option für hohen Kontrast.
+• Zoomen und das Brett an den Bildschirm anpassen.
+• Option „Erst wählen, dann starten“.
+• Tipps, wenn du sie brauchst.
+• Fortschritt mit einem Code exportieren und importieren.
+
+WERBUNG IM SPIEL
+Auf dem Spielbildschirm und mitten im Level wird keine Werbung angezeigt. In den ersten 12 Leveln gibt es keine Zwischenwerbung. Danach erscheint Zwischenwerbung frühestens alle drei abgeschlossenen Level und mit mindestens drei Minuten Abstand.
+
+Bannerwerbung erscheint nur am unteren Rand des Hauptmenüs, der Karte und der Rangliste.
+
+Mit einem einmaligen Kauf entfernst du Zwischenwerbung und Bannerwerbung dauerhaft. Belohnungswerbung bleibt freiwillig.
+
+Arrowtile ist in acht Sprachen spielbar: Türkisch, Englisch, Deutsch, Arabisch, Spanisch, Portugiesisch, Russisch und Indonesisch.
+
+Bereit, die richtige Reihenfolge zu finden?
 
 Fragen oder Ideen? destek@demirgamesstudio.com
 ```
@@ -138,70 +222,126 @@ Fragen oder Ideen? destek@demirgamesstudio.com
 
 **Başlık (21/30):** Arrowtile: لغز الأسهم
 
-**Kısa açıklama (75/80):** بلا وقت محدد، بلا إنترنت: 5000 مستوى صعب ثم فصول لا تنتهي ولغز جديد كل يوم!
+**Kısa açıklama (59/80):** 5000 لغز أسهم! بلا وقت محدد، بلا إنترنت، وتنافس في الترتيب.
 
-**Uzun açıklama (2025/4000):**
+**Uzun açıklama (2024/4000):**
 
 ```
-Arrowtile لغز أسهم هادئ وذكي. المس سهمًا فينزلق في الاتجاه الذي يشير إليه. إذا كان الطريق مفتوحًا يخرج من اللوحة، وإذا اعترضه سهم آخر يصطدم به ويعود. اعثر على الترتيب الصحيح وأفرغ اللوحة!
+أي سهم يجب أن يخرج أولًا؟ اعثر على الترتيب الصحيح، وافتح مسارات الأسهم، وأفرغ اللوحة تمامًا!
 
-لماذا Arrowtile؟
-• بلا وقت محدد: لا يوجد عدّ تنازلي في أي مستوى. فكّر كما تشاء.
-• تلعب بلا إنترنت: في الطائرة أو المترو أو الجبال… كل الألغاز على جهازك.
-• ألغاز صعبة فعلًا: لوحات ضخمة حتى 28×45، وأسهم منحنية كالأفعى، ومئات الأسهم الرفيعة، ولغز يومي جديد كل يوم. كل اصطدام يكلّفك روحًا، فلا تستعجل وفكّر.
+Arrowtile لغز أسهم تستخدم فيه منطقك، وتتقدم بالسرعة التي تناسبك، وتحل ألغازًا جديدة كل يوم.
 
-ماذا ستجد؟
-• 5000 مستوى في 250 فصلًا، ثم تستمر اللعبة بلا نهاية: في كل فصل 20 مستوى، وتتوالى 5 مستويات سهلة و5 متوسطة و5 صعبة و5 صعبة جدًا. تكبر اللوحة من فصل إلى آخر؛ وعندما تبلغ أكبر حجم تبدأ جولة جديدة بلوحة صغيرة من جديد.
-• تصنيفات صعوبة صادقة: سهل، متوسط، صعب، صعب جدًا. يتحقق برنامج الحل من مستوى كل مستوى عبر الكثافة ونسبة الأسهم الحرة في البداية والعمق؛ والمستويات الصعبة جدًا تمنح عملات أكثر.
-• لغز اليوم: لغز جديد كل يوم، مع عدّاد للسلسلة وتقويم للكؤوس.
-• المكافأة اليومية: في سلسلة من 7 أيام تحصل كل يوم على عملات، وفي اليوم الأخير على تلميح مجاني.
-• التلميح: يُبرز سهمًا يمكنه الخروج. اشتره بالعملات أو اكسبه بمشاهدة إعلان اختياري.
-• الوضع المريح: بلا أرواح، اللغز فقط.
-• خيار «اختر أولًا ثم أطلق»: اللمسة الأولى تُظهر السهم ومساره، والثانية تطلقه. لا مزيد من لمس السهم المجاور بالخطأ.
-• كبّر بإصبعين وتنقّل في اللوحة بإصبع واحد، وأدخل اللوحة كاملة في الشاشة بلمسة واحدة.
-• أسهم ملوّنة أو بلون واحد، وخمسة أشكال للأسهم: مينا، راحة الحلقوم، قيشاني، نحاس، ضوء الليل.
-• مظهر فاتح أو داكن أو تلقائي، مع خيار التباين العالي.
-• 8 لغات: التركية والإنجليزية والألمانية والعربية (دعم كامل للكتابة من اليمين إلى اليسار) والإسبانية والبرتغالية والروسية والإندونيسية.
-• صدّر تقدّمك برمز واستورده على جهاز جديد.
+المس سهمًا ليتحرك في الاتجاه الذي يشير إليه. إذا كان طريقه مفتوحًا يخرج من اللوحة. وإذا اعترضه سهم آخر يصطدم به ويعود وتخسر روحًا. فكّر في كل حركة وحل اللغز!
 
-لعب عادل
-تظهر الإعلانات بين المستويات مرة كل ثلاثة مستويات على الأكثر، وبفاصل ثلاث دقائق على الأقل. أول 12 مستوى خالية تمامًا من الإعلانات، ولا تظهر الإعلانات أبدًا في منتصف المستوى. يمكنك إزالة الإعلانات نهائيًا بشراء لمرة واحدة. الإعلانات بمكافأة اختيارية دائمًا.
+العب بالسرعة التي تناسبك
+• بلا وقت محدد. فكّر بلا استعجال.
+• حل الألغاز بلا إنترنت. في الطائرة أو المترو أو في البيت.
+• في الوضع المريح لا توجد أرواح، بل اللغز فقط.
+• تقدّم من المستويات السهلة إلى اللوحات الكبيرة والمعقدة.
 
-لديك سؤال أو اقتراح؟ destek@demirgamesstudio.com
+5000 مستوى وأكثر
+• 5000 لغز في 250 فصلًا.
+• أربعة مستويات صعوبة: سهل ومتوسط وصعب وصعب جدًا.
+• لوحات لعب كبيرة تصل إلى 28×45.
+• أسهم منحنية وألغاز تتطلب التفكير.
+• فصول لا تنتهي بعد المستوى 5000.
+• لغز يومي جديد كل يوم.
+• مكافآت يومية وكؤوس وتتبّع للسلسلة.
+
+تنافس في الترتيب
+إن شئت، شارك في الترتيب عبر Google Play Games وقارن أداءك بأداء اللاعبين الآخرين.
+• الترتيب الأسبوعي.
+• ترتيب كل الأوقات.
+• ترتيب أعلى مستوى.
+
+ادعُ أصدقاءك إلى Arrowtile عبر WhatsApp أو أي تطبيق تفضّله.
+
+المشاركة في الترتيب اختيارية. الترتيب عبر الإنترنت والدعوات يتطلبان اتصالًا بالإنترنت.
+
+خصّص لعبتك
+• خمسة أشكال للأسهم: مينا، راحة الحلقوم، قيشاني، نحاس، ضوء الليل.
+• أسهم ملوّنة أو بلون واحد.
+• مظهر فاتح أو داكن أو تلقائي.
+• خيار التباين العالي.
+• التكبير وملاءمة اللوحة للشاشة.
+• خيار «اختر أولًا ثم أطلق».
+• تلميحات تستخدمها عندما تحتاج إليها.
+• تصدير تقدّمك واستيراده برمز.
+
+تجربة الإعلانات
+لا تظهر إعلانات على شاشة اللعب ولا في منتصف المستوى. لا توجد إعلانات بينية في أول 12 مستوى. بعد ذلك تظهر الإعلانات البينية مرة واحدة كل ثلاثة مستويات مكتملة على الأكثر، وبفاصل ثلاث دقائق على الأقل.
+
+تظهر إعلانات البانر فقط في أسفل شاشات القائمة الرئيسية والخريطة والترتيب.
+
+بشراء لمرة واحدة تزيل الإعلانات البينية وإعلانات البانر نهائيًا. وتبقى الإعلانات بمكافأة اختيارية.
+
+يمكن لعب Arrowtile بثماني لغات: التركية والإنجليزية والألمانية والعربية والإسبانية والبرتغالية والروسية والإندونيسية.
+
+هل أنت مستعد للعثور على الترتيب الصحيح؟
+
+لأسئلتك واقتراحاتك: destek@demirgamesstudio.com
 ```
 
 ## Español (es-419 + es-ES)
 
 **Başlık (27/30):** Arrowtile: Puzle de flechas
 
-**Kısa açıklama (79/80):** Sin tiempo ni internet: 5000 niveles difíciles, capítulos sin fin y reto diario
+**Kısa açıklama (80/80):** ¡5000 puzles de flechas! Sin límite de tiempo, sin internet y con clasificación.
 
-**Uzun açıklama (2605/4000):**
+**Uzun açıklama (2634/4000):**
 
 ```
-Arrowtile es un puzle de flechas tranquilo e ingenioso. Toca una flecha del tablero y se desliza hacia donde apunta. Si el camino está libre, sale del tablero; si hay otra flecha delante, choca y vuelve atrás. ¡Encuentra el orden correcto y vacía el tablero!
+¿Qué flecha debe salir primero? ¡Encuentra el orden correcto, despeja el camino de las flechas y vacía el tablero por completo!
 
-¿POR QUÉ ARROWTILE?
-• Sin límite de tiempo: ningún nivel tiene cuenta atrás. Piensa todo lo que quieras.
-• Se juega sin internet: en el avión, en el metro, en la montaña… Todos los puzles están en tu dispositivo.
-• Puzles realmente difíciles: tableros gigantes de hasta 28x45, flechas serpiente con curvas, cientos de flechas finas y un puzle diario nuevo cada día. Cada choque te cuesta una vida; no tengas prisa, piensa.
+Arrowtile es un puzle de flechas en el que puedes usar tu lógica, avanzar a tu propio ritmo y resolver puzles nuevos cada día.
 
-QUÉ INCLUYE
-• 5000 niveles en 250 capítulos y luego sigue sin fin: cada capítulo tiene 20 niveles; llegan en orden 5 Fáciles, 5 Medios, 5 Difíciles y 5 Extremos. El tablero crece de un capítulo a otro; al llegar al más grande, empieza una nueva vuelta con un tablero pequeño.
-• Etiquetas de dificultad honestas: Fácil, Medio, Difícil, Extremo. El nivel de cada reto se verifica con la ocupación que mide el solucionador, la proporción de flechas que pueden salir al inicio y la profundidad; los niveles Extremos dan más monedas.
-• Puzle diario: un puzle nuevo cada día, contador de racha y calendario de trofeos.
-• Recompensa diaria: en una racha de 7 días, monedas cada día y una pista gratis el último día.
-• Pista: ilumina una flecha que puede salir. Consíguela con monedas o ganándola al ver un anuncio opcional.
-• Modo relajado: sin vidas, solo el puzle.
-• Opción «Primero elige, luego lanza»: el primer toque muestra la flecha y su camino, el segundo la lanza. Tocar sin querer la flecha de al lado es cosa del pasado.
-• Zoom con dos dedos y desplazamiento por el tablero con uno; con un toque, el tablero se ajusta a la pantalla.
-• Flechas de colores o de un solo color y cinco temas de flechas: Esmalte, Delicia, Azulejo, Cobre, Luz nocturna.
-• Aspecto claro, oscuro o automático; opción de alto contraste.
-• 8 idiomas: turco, inglés, alemán, árabe (con compatibilidad total de derecha a izquierda), español, portugués, ruso e indonesio.
-• Exporta tu progreso con un código e impórtalo en tu nuevo dispositivo.
+Toca una flecha y se moverá hacia donde apunta. Si su camino está libre, sale del tablero. Si delante tiene otra flecha, choca, vuelve atrás y pierdes una vida. ¡Piensa cada movimiento y resuelve el puzle!
 
-JUEGO LIMPIO
-Los anuncios entre niveles aparecen como mínimo cada tres niveles y con al menos tres minutos de diferencia. Los primeros 12 niveles no tienen ningún anuncio; nunca hay anuncios en mitad de un nivel. Si quieres, puedes quitar los anuncios para siempre con una compra única. Los anuncios con recompensa siempre son opcionales.
+JUEGA A TU RITMO
+• Sin límite de tiempo. Piensa sin prisa.
+• Resuelve puzles sin internet. En el avión, en el metro o en casa.
+• En el modo relajado no hay vidas; solo el puzle.
+• Avanza desde niveles fáciles hasta tableros grandes y complejos.
+
+5000 NIVELES Y MÁS
+• 5000 puzles en 250 capítulos.
+• Cuatro niveles de dificultad: Fácil, Medio, Difícil y Extremo.
+• Tableros de juego grandes, de hasta 28x45.
+• Flechas con curvas y puzles que te harán pensar.
+• Capítulos sin fin después de los 5000 niveles.
+• Un puzle diario nuevo cada día.
+• Recompensas diarias, trofeos y seguimiento de racha.
+
+SUBE EN LA CLASIFICACIÓN
+Si quieres, únete a la clasificación de Google Play Games y compara tu rendimiento con el de otros jugadores.
+• Clasificación semanal.
+• Clasificación de todos los tiempos.
+• Clasificación del nivel más alto.
+
+Invita a tus amigos a Arrowtile por WhatsApp o con la aplicación que prefieras.
+
+La participación en la clasificación es opcional. La clasificación en línea y las invitaciones requieren conexión a internet.
+
+PERSONALIZA TU JUEGO
+• Cinco temas de flechas: Esmalte, Delicia, Azulejo, Cobre, Luz nocturna.
+• Flechas de colores o de un solo color.
+• Aspecto claro, oscuro o automático.
+• Opción de alto contraste.
+• Zoom y ajuste del tablero a la pantalla.
+• Opción «Primero elige, luego lanza».
+• Pistas para cuando las necesites.
+• Exporta e importa tu progreso con un código.
+
+ANUNCIOS
+No se muestran anuncios en la pantalla de juego ni a mitad de un nivel. No hay anuncios intersticiales en los primeros 12 niveles. Después, los anuncios intersticiales aparecen como máximo una vez cada tres niveles completados y con al menos tres minutos de diferencia.
+
+Los anuncios de banner solo aparecen en la parte inferior de las pantallas del menú principal, del mapa y de la clasificación.
+
+Con una compra única puedes quitar para siempre los anuncios intersticiales y de banner. Los anuncios con recompensa siguen siendo opcionales.
+
+Arrowtile se puede jugar en ocho idiomas: turco, inglés, alemán, árabe, español, portugués, ruso e indonesio.
+
+¿Listo para encontrar el orden correcto?
 
 Para preguntas y sugerencias: destek@demirgamesstudio.com
 ```
@@ -210,34 +350,62 @@ Para preguntas y sugerencias: destek@demirgamesstudio.com
 
 **Başlık (26/30):** Arrowtile: Puzzle de Setas
 
-**Kısa açıklama (80/80):** Sem timer nem internet: 5.000 fases difíceis, capítulos sem fim e desafio diário
+**Kısa açıklama (70/80):** 5.000 quebra-cabeças! Sem limite de tempo, sem internet e com ranking.
 
-**Uzun açıklama (2570/4000):**
+**Uzun açıklama (2555/4000):**
 
 ```
-Arrowtile é um quebra-cabeça de setas calmo e inteligente. Toque em uma seta do tabuleiro e ela desliza para onde aponta. Se o caminho estiver livre, ela sai do tabuleiro; se houver outra seta na frente, ela bate e volta. Descubra a ordem certa e esvazie o tabuleiro!
+Qual seta deve sair primeiro? Descubra a ordem certa, abra o caminho das setas e esvazie o tabuleiro por completo!
 
-POR QUE ARROWTILE?
-• Sem limite de tempo: nenhuma fase tem contagem regressiva. Pense o quanto quiser.
-• Joga-se sem internet: no avião, no metrô, no sítio… Todos os quebra-cabeças ficam no seu dispositivo.
-• Quebra-cabeças realmente difíceis: tabuleiros gigantes de até 28x45, setas-cobra cheias de curvas, centenas de setas finas e um desafio diário novo todo dia. Cada batida custa uma vida; não tenha pressa, pense.
+Arrowtile é um quebra-cabeça de setas em que você pode usar a lógica, avançar no seu próprio ritmo e resolver quebra-cabeças novos todo dia.
 
-O QUE VEM NO JOGO
-• 5.000 fases em 250 capítulos e depois segue sem fim: cada capítulo tem 20 fases; vêm em sequência 5 Fáceis, 5 Médias, 5 Difíceis e 5 Extremas. O tabuleiro cresce de capítulo em capítulo; ao chegar ao maior, começa uma nova volta com um tabuleiro pequeno.
-• Rótulos de dificuldade honestos: Fácil, Média, Difícil, Extrema. O nível de cada fase é verificado pela ocupação medida pelo solucionador, pela proporção de setas que podem sair no início e pela profundidade; as fases Extremas dão mais moedas.
-• Desafio diário: um quebra-cabeça novo todo dia, contador de sequência e calendário de troféus.
-• Recompensa diária: em uma sequência de 7 dias, moedas todo dia e uma dica grátis no último dia.
-• Dica: destaca uma seta que pode sair. Ganhe com moedas ou assistindo a um anúncio opcional.
-• Modo relaxado: sem vidas, só o quebra-cabeça.
-• Opção “Primeiro escolha, depois lance”: o primeiro toque mostra a seta e seu caminho, o segundo a lança. Tocar sem querer na seta vizinha virou coisa do passado.
-• Zoom com dois dedos e navegação pelo tabuleiro com um; com um toque, o tabuleiro se ajusta à tela.
-• Setas coloridas ou de uma cor só e cinco temas de setas: Esmalte, Delícia, Azulejo, Cobre, Luz de Cabeceira.
-• Aparência clara, escura ou automática; opção de alto contraste.
-• 8 idiomas: turco, inglês, alemão, árabe (com suporte total da direita para a esquerda), espanhol, português, russo e indonésio.
-• Exporte seu progresso com um código e importe no seu novo dispositivo.
+Toque em uma seta e ela se move na direção em que aponta. Se o caminho estiver livre, ela sai do tabuleiro. Se houver outra seta na frente, ela bate, volta e você perde uma vida. Pense em cada jogada e resolva o quebra-cabeça!
 
-JOGO LIMPO
-Os anúncios entre as fases aparecem no mínimo a cada três fases e com pelo menos três minutos de intervalo. As primeiras 12 fases não têm nenhum anúncio; nunca há anúncios no meio de uma fase. Se quiser, você pode remover os anúncios para sempre com uma compra única. Os anúncios premiados são sempre opcionais.
+JOGUE NO SEU RITMO
+• Sem limite de tempo. Pense sem pressa.
+• Resolva quebra-cabeças sem internet. No avião, no metrô ou em casa.
+• No modo relaxado não há vidas; só o quebra-cabeça.
+• Avance de fases fáceis até tabuleiros grandes e complexos.
+
+5.000 FASES E MAIS
+• 5.000 quebra-cabeças em 250 capítulos.
+• Quatro níveis de dificuldade: Fácil, Média, Difícil e Extrema.
+• Tabuleiros grandes de até 28x45.
+• Setas com curvas e quebra-cabeças que fazem você pensar.
+• Capítulos sem fim depois das 5.000 fases.
+• Um novo desafio diário todo dia.
+• Recompensas diárias, troféus e acompanhamento de sequência.
+
+SUBA NO RANKING
+Se quiser, participe do ranking pelo Google Play Games e compare seu desempenho com o de outros jogadores.
+• Ranking semanal.
+• Ranking de todos os tempos.
+• Ranking da fase mais alta.
+
+Convide seus amigos para o Arrowtile pelo WhatsApp ou pelo aplicativo que preferir.
+
+A participação no ranking é opcional. O ranking on-line e os convites exigem conexão com a internet.
+
+PERSONALIZE SEU JOGO
+• Cinco temas de setas: Esmalte, Delícia, Azulejo, Cobre, Luz de Cabeceira.
+• Setas coloridas ou de cor única.
+• Aparência clara, escura ou automática.
+• Opção de alto contraste.
+• Zoom e ajuste do tabuleiro à tela.
+• Opção “Primeiro escolha, depois lance”.
+• Dicas para quando você precisar.
+• Exporte e importe seu progresso com um código.
+
+ANÚNCIOS
+Não são exibidos anúncios na tela de jogo nem no meio de uma fase. Não há anúncios intersticiais nas primeiras 12 fases. Depois disso, os anúncios intersticiais aparecem no máximo uma vez a cada três fases concluídas e com pelo menos três minutos de intervalo.
+
+Os anúncios de banner aparecem apenas na parte inferior das telas do menu principal, do mapa e do ranking.
+
+Com uma compra única, você remove para sempre os anúncios intersticiais e de banner. Os anúncios premiados continuam opcionais.
+
+O Arrowtile pode ser jogado em oito idiomas: turco, inglês, alemão, árabe, espanhol, português, russo e indonésio.
+
+Pronto para descobrir a ordem certa?
 
 Dúvidas e sugestões: destek@demirgamesstudio.com
 ```
@@ -246,34 +414,62 @@ Dúvidas e sugestões: destek@demirgamesstudio.com
 
 **Başlık (28/30):** Arrowtile: Пазл со стрелками
 
-**Kısa açıklama (77/80):** Без таймера и интернета: 5000 сложных уровней, бесконечные главы и задача дня
+**Kısa açıklama (67/80):** 5000 головоломок! Без таймера, без интернета и с рейтингом игроков.
 
-**Uzun açıklama (2542/4000):**
+**Uzun açıklama (2463/4000):**
 
 ```
-Arrowtile — спокойная и хитрая головоломка со стрелками. Коснись стрелки на поле, и она поедет туда, куда смотрит. Если путь свободен, она покинет поле; если впереди другая стрелка, она ударится и вернётся. Найди правильный порядок и очисти поле!
+Какая стрелка должна выйти первой? Найди правильный порядок, освободи путь стрелкам и полностью очисти поле!
 
-ПОЧЕМУ ARROWTILE?
-• Без ограничения по времени: ни на одном уровне нет обратного отсчёта. Думай сколько хочешь.
-• Играй без интернета: в самолёте, в метро, на даче… Все головоломки — на твоём устройстве.
-• Действительно сложные головоломки: огромные поля до 28x45, изогнутые стрелки-змейки, сотни тонких стрелок и новая ежедневная головоломка каждый день. Каждое столкновение отнимает жизнь; не спеши, думай.
+Arrowtile — головоломка со стрелками, в которой можно использовать логику, двигаться в своём темпе и каждый день решать новые задачи.
 
-ЧТО ВНУТРИ
-• 5000 уровней в 250 главах, а дальше — бесконечно: в каждой главе по 20 уровней; по порядку идут 5 лёгких, 5 средних, 5 сложных и 5 очень сложных. Поле растёт от главы к главе; дойдя до самого большого, начинается новый круг с маленького поля.
-• Честные метки сложности: Лёгкий, Средний, Сложный, Очень сложный. Ступень каждого уровня подтверждается заполненностью, которую измеряет решатель, долей стрелок, способных выйти в начале, и глубиной; очень сложные уровни дают больше монет.
-• Ежедневная головоломка: новая головоломка каждый день, счётчик серии и календарь трофеев.
-• Ежедневная награда: в серии из 7 дней — монеты каждый день и бесплатная подсказка в последний день.
-• Подсказка: подсвечивает стрелку, которая может выйти. Получай за монеты или за просмотр необязательной рекламы.
-• Спокойный режим: без жизней, только головоломка.
-• Опция «Сначала выбери, потом запусти»: первое касание показывает стрелку и её путь, второе запускает её. Случайно задеть соседнюю стрелку — больше не проблема.
-• Масштабируй двумя пальцами, перемещайся по полю одним; одним касанием поле помещается на экран.
-• Цветные или одноцветные стрелки и пять тем стрелок: Эмаль, Рахат-лукум, Изразец, Медь, Ночник.
-• Светлое, тёмное или автоматическое оформление; режим высокой контрастности.
-• 8 языков: турецкий, английский, немецкий, арабский (с полной поддержкой письма справа налево), испанский, португальский, русский и индонезийский.
-• Экспортируй свой прогресс в виде кода и импортируй его на новом устройстве.
+Коснись стрелки, и она поедет туда, куда смотрит. Если путь свободен, она покинет поле. Если впереди другая стрелка, она ударится, вернётся назад, и ты потеряешь жизнь. Обдумывай каждый ход и решай головоломку!
 
-ЧЕСТНАЯ ИГРА
-Реклама между уровнями появляется не чаще чем раз в три уровня и с интервалом не менее трёх минут. Первые 12 уровней полностью без рекламы; в середине уровня рекламы не бывает никогда. Если хочешь, можно навсегда отключить рекламу разовой покупкой. Реклама с вознаграждением всегда необязательна.
+ИГРАЙ В СВОЁМ ТЕМПЕ
+• Без ограничения по времени. Думай не торопясь.
+• Решай головоломки без интернета. В самолёте, в метро или дома.
+• В спокойном режиме жизней нет; только головоломка.
+• Двигайся от лёгких уровней к большим и сложным полям.
+
+5000 УРОВНЕЙ И БОЛЬШЕ
+• 5000 головоломок в 250 главах.
+• Четыре уровня сложности: Лёгкий, Средний, Сложный и Очень сложный.
+• Большие игровые поля до 28x45.
+• Изогнутые стрелки и головоломки, над которыми придётся подумать.
+• Бесконечные главы после 5000 уровней.
+• Каждый день новая ежедневная головоломка.
+• Ежедневные награды, трофеи и счётчик серии.
+
+ПОДНИМАЙСЯ В РЕЙТИНГЕ
+При желании участвуй в рейтинге через Google Play Games и сравнивай свои результаты с другими игроками.
+• Недельный рейтинг.
+• Рейтинг за всё время.
+• Рейтинг по самому высокому уровню.
+
+Приглашай друзей в Arrowtile через WhatsApp или любое удобное приложение.
+
+Участие в рейтинге необязательно. Онлайн-рейтинг и приглашения требуют подключения к интернету.
+
+НАСТРОЙ ИГРУ ПОД СЕБЯ
+• Пять тем стрелок: Эмаль, Рахат-лукум, Изразец, Медь, Ночник.
+• Цветные или одноцветные стрелки.
+• Светлое, тёмное или автоматическое оформление.
+• Режим высокой контрастности.
+• Масштабирование и подгонка поля под экран.
+• Опция «Сначала выбери, потом запусти».
+• Подсказки, когда они нужны.
+• Экспорт и импорт прогресса с помощью кода.
+
+РЕКЛАМА
+На игровом экране и в середине уровня реклама не показывается. В первые 12 уровней нет межуровневой рекламы. Затем межуровневая реклама появляется не чаще одного раза за три пройденных уровня и с интервалом не менее трёх минут.
+
+Баннерная реклама показывается только внизу экранов главного меню, карты и рейтинга.
+
+Разовая покупка навсегда отключает межуровневую и баннерную рекламу. Реклама с вознаграждением остаётся необязательной.
+
+В Arrowtile можно играть на восьми языках: турецком, английском, немецком, арабском, испанском, португальском, русском и индонезийском.
+
+Готов найти правильный порядок?
 
 Вопросы и предложения: destek@demirgamesstudio.com
 ```
@@ -282,34 +478,62 @@ Arrowtile — спокойная и хитрая головоломка со с�
 
 **Başlık (26/30):** Arrowtile: Teka-teki Panah
 
-**Kısa açıklama (77/80):** Tanpa timer & internet: 5.000 level sulit, bab tanpa akhir, teka-teki harian!
+**Kısa açıklama (72/80):** 5.000 teka-teki panah! Tanpa batas waktu, tanpa internet, ada peringkat.
 
-**Uzun açıklama (2534/4000):**
+**Uzun açıklama (2490/4000):**
 
 ```
-Arrowtile adalah teka-teki panah yang tenang dan cerdas. Ketuk sebuah panah di papan, dan panah itu meluncur ke arah yang ditunjuknya. Jika jalurnya kosong, panah keluar dari papan; jika ada panah lain di depannya, panah itu menabrak lalu kembali. Temukan urutan yang tepat dan kosongkan papan!
+Panah mana yang harus keluar lebih dulu? Temukan urutan yang tepat, bukakan jalur panah, dan kosongkan papan sepenuhnya!
 
-KENAPA ARROWTILE?
-• Tanpa batas waktu: tidak ada hitung mundur di level mana pun. Berpikirlah sepuasmu.
-• Bisa dimainkan tanpa internet: di pesawat, di kereta bawah tanah, di pegunungan… Semua teka-teki ada di perangkatmu.
-• Teka-teki yang benar-benar sulit: papan raksasa hingga 28x45, panah ular yang berkelok, ratusan panah ramping, dan teka-teki harian baru setiap hari. Setiap tabrakan mengurangi satu nyawa; jangan terburu-buru, berpikirlah.
+Arrowtile adalah teka-teki panah yang memungkinkanmu memakai logika, maju dengan kecepatanmu sendiri, dan memecahkan teka-teki baru setiap hari.
 
-ISI GAME
-• 5.000 level dalam 250 bab, lalu berlanjut tanpa akhir: setiap bab berisi 20 level; urutannya 5 Mudah, 5 Sedang, 5 Sulit, dan 5 Sangat sulit. Papan membesar dari bab ke bab; setelah mencapai yang terbesar, putaran baru dimulai lagi dengan papan kecil.
-• Label kesulitan yang jujur: Mudah, Sedang, Sulit, Sangat sulit. Tingkat setiap level diverifikasi dari kepadatan yang diukur oleh solver, rasio panah yang bisa keluar di awal, dan kedalaman; level Sangat sulit memberi lebih banyak koin.
-• Teka-teki harian: teka-teki baru setiap hari, penghitung rentetan, dan kalender trofi.
-• Hadiah harian: pada rentetan 7 hari, koin setiap hari dan petunjuk gratis di hari terakhir.
-• Petunjuk: menyorot panah yang bisa keluar. Beli dengan koin atau dapatkan dengan menonton iklan opsional.
-• Mode santai: tanpa nyawa, hanya teka-teki.
-• Opsi “Pilih dulu, baru luncurkan”: ketukan pertama menunjukkan panah dan jalurnya, ketukan kedua meluncurkannya. Salah ketuk panah di sebelahnya tinggal kenangan.
-• Perbesar dengan dua jari, geser papan dengan satu jari; satu ketukan memuat seluruh papan di layar.
-• Panah berwarna atau satu warna dan lima tema panah: Enamel, Lokum, Ubin, Tembaga, Lampu Malam.
-• Tampilan terang, gelap, atau otomatis; opsi kontras tinggi.
-• 8 bahasa: Turki, Inggris, Jerman, Arab (dukungan penuh kanan-ke-kiri), Spanyol, Portugis, Rusia, dan Indonesia.
-• Ekspor kemajuanmu sebagai kode, lalu impor di perangkat barumu.
+Ketuk sebuah panah, dan panah itu bergerak ke arah yang ditunjuknya. Jika jalurnya kosong, panah keluar dari papan. Jika ada panah lain di depannya, panah itu menabrak, kembali, dan kamu kehilangan satu nyawa. Pikirkan setiap langkah dan selesaikan teka-tekinya!
 
-BERMAIN ADIL
-Iklan di antara level muncul paling cepat setiap tiga level dan berjarak minimal tiga menit. 12 level pertama sepenuhnya bebas iklan; tidak pernah ada iklan di tengah level. Jika mau, kamu bisa menghapus iklan selamanya dengan sekali pembelian. Iklan berhadiah selalu opsional.
+MAIN SESUAI KECEPATANMU
+• Tanpa batas waktu. Berpikirlah dengan santai.
+• Selesaikan teka-teki tanpa internet. Di pesawat, di kereta bawah tanah, atau di rumah.
+• Di mode santai tidak ada nyawa; hanya teka-teki.
+• Maju dari level mudah hingga papan yang besar dan rumit.
+
+5.000 LEVEL DAN LEBIH
+• 5.000 teka-teki dalam 250 bab.
+• Empat tingkat kesulitan: Mudah, Sedang, Sulit, dan Sangat sulit.
+• Papan permainan besar hingga 28x45.
+• Panah berkelok dan teka-teki yang menantang.
+• Bab tanpa akhir setelah 5.000 level.
+• Teka-teki harian baru setiap hari.
+• Hadiah harian, piala, dan pelacakan rentetan.
+
+NAIK DI PERINGKAT
+Jika mau, ikuti peringkat lewat Google Play Games dan bandingkan performamu dengan pemain lain.
+• Peringkat mingguan.
+• Peringkat sepanjang masa.
+• Peringkat level tertinggi.
+
+Undang teman-temanmu ke Arrowtile lewat WhatsApp atau aplikasi pilihanmu.
+
+Keikutsertaan dalam peringkat bersifat opsional. Peringkat online dan undangan memerlukan koneksi internet.
+
+SESUAIKAN GAMEMU
+• Lima tema panah: Enamel, Lokum, Ubin, Tembaga, Lampu Malam.
+• Panah berwarna atau satu warna.
+• Tampilan terang, gelap, atau otomatis.
+• Opsi kontras tinggi.
+• Zoom dan pas-kan papan ke layar.
+• Opsi “Pilih dulu, baru luncurkan”.
+• Petunjuk saat kamu membutuhkannya.
+• Ekspor dan impor kemajuanmu dengan kode.
+
+PENGALAMAN IKLAN
+Tidak ada iklan di layar permainan maupun di tengah level. Tidak ada iklan sela (interstisial) pada 12 level pertama. Setelah itu, iklan sela muncul paling cepat sekali setiap tiga level yang diselesaikan dan berjarak minimal tiga menit.
+
+Iklan banner hanya muncul di bagian bawah layar menu utama, peta, dan peringkat.
+
+Sekali pembelian menghapus iklan sela dan iklan banner secara permanen. Iklan berhadiah tetap opsional.
+
+Arrowtile bisa dimainkan dalam delapan bahasa: Turki, Inggris, Jerman, Arab, Spanyol, Portugis, Rusia, dan Indonesia.
+
+Siap menemukan urutan yang tepat?
 
 Pertanyaan dan saran: destek@demirgamesstudio.com
 ```
