@@ -615,3 +615,4 @@ Açılış mesajı: "Arrowtile, docs/00-DURUM.md'yi oku ve devam et (en alttaki 
   - Bağımsız denetim: UYGUN, küçük düzeltmeler uygulandı (KVKK 5/1 rıza kolu, düğme adları tırnaklı, ru üslup, bilinen sınır notu).
   - **Code'a verilecek (1.4.1):** ARB privacyPGames 8 dil docs/41'e göre + oyun içi gizlilik tarihi (privacyUpdated) 1.4.1 tarihi. Görev metni sahibe verildi.
   - Sohbet'in yapamadığı: AdMob ve Play Console kontrolleri (CEO hesabı); adımlar docs/40 §2–3.
+- **13 Aralık 2026 (20:50) — ANA DALA ALINDI: `sohbet/siralama-otomatik-ek`** (CEO "ana dala birleştir"): docs/40, docs/41, web önizlemesi 3 metin. validate-i18n + check-arb GEÇTİ. Bekleyen: stüdyo sitesi `sohbet/arrowtile-gizlilik-1-4-1` (1.4.1 gönderiminden hemen önce), Code görevi `claude/gizlilik-oyun-ici-1-4-1` (görev metni sahibe verildi), CEO kontrolleri docs/40 §2–3 (1.4.1 öncesi).
