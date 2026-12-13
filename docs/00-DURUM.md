@@ -626,3 +626,4 @@ Açılış mesajı: "Arrowtile, docs/00-DURUM.md'yi oku ve devam et (en alttaki 
 - Oyun içi gizlilik metni (8 dil) + "Son güncelleme" 2026-12-13 + web önizlemesi artık ana dalda. Telefonda okunuşu denenmeli.
 - Not: sohbet/siralama-otomatik-ek dalı da game/js/i18n.js'e dokunuyor; birleşmeden önce çakışma kontrol edilmeli.
 - Sırada: 1.4.1 versionCode/sürüm işi (ayrı iş, CEO onayıyla).
+- **14 Aralık 2026 (01:12) — docs/40 §3 TAMAM:** CEO ekran görüntüsüyle doğrulandı — AdMob › Gizlilik ve mesajlaşma › Avrupa tüzükleri: "Arrowtile: Ok Bulmacası" mesajı **Yayınlandı** (son değişiklik 22 Kas 2026; en +2 dil). ABD eyalet mesajı yok (otomatik katılımı ABD'de kısan bir durum yok). Sırada §2 veri güvenliği formu kontrolü.
