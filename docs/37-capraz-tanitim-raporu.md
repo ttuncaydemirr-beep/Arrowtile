@@ -1,6 +1,6 @@
 # Arrowtile — Çapraz tanıtım yerleri raporu
 
-**Hazırlayan:** Sohbet (Claude GM) · **Tarih:** 13 Aralık 2026 · **Durum:** CEO onayına sunuldu (madde 3, hedef 17 Aralık)
+**Hazırlayan:** Sohbet (Claude GM) · **Tarih:** 13 Aralık 2026 · **Durum:** CEO kararları verildi (13 Aralık 04:23): A ve B şimdi yapılsın; uygulama içi tanıtımda **Zarfla P1** (ChatGPT önerisi kabul), LiD Koçu P2; mağaza denemeleri ertelendi (docs/38).
 **Girdiler:** GM-017 madde 3, GM-018 §4 (ChatGPT önceliği: Zarfla P1, LiD Koçu P2; Miyo ve Tidy Nook kapsam dışı), Arrowtile kodu (main, 1.4.0).
 
 ## 1. Bugünkü durum
