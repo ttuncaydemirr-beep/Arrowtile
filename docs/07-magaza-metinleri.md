@@ -6,18 +6,20 @@ Kaynak: tr/en/de/ar uzun metinler `game/js/i18n.js` (`store.*`) içinde de var; 
 
 Oyun terimleri: 1.3.0 oyun içi çevirilerinde bu metinlerdeki adlar kullanılacak (zorluk adları, tema adları, "Önce seç, sonra fırlat", ipucu, rahat mod) — gizlilik politikası çevirileriyle (stüdyo sitesi, dal `sohbet/arrowtile-gizlilik-8dil`) birlikte gözden geçirilir.
 
+**Anahtar kelime eklemesi (13 Aralık 2026, Sohbet):** GM-018 adayları + rakip başlık incelemesiyle her dilde uzun açıklamanın giriş cümlesine ve internetsiz maddesine doğal ifadeler eklendi (tr zekâ oyunu / mantık bulmacası / internetsiz oyun; en brain teasers / offline puzzle game; de Denkspiel / Logikrätsel; ar لعبة ذكاء / بدون نت; es rompecabezas de lógica / juego sin internet; pt jogo de setas / raciocínio / jogo offline; ru логическая игра / игра без интернета; id asah otak / game offline). Başlık ve kısa açıklama değişmedi. Arama hacmi doğrulanmadı.
+
 ## Özet
 
 | Dil | Başlık | Kısa açıklama | Uzun |
 |---|---|---|---|
-| tr | Arrowtile: Ok Bulmacası (23/30) | 5.000 ok bulmacası! Süre sınırı yok, internetsiz oyna, sıralamada yarış. (72/80) | 2425/4000 |
-| en | Arrowtile: Arrow Puzzle (23/30) | 5,000 arrow puzzles! No timers, play offline and climb the rankings. (68/80) | 2385/4000 |
-| de | Arrowtile: Pfeil-Rätsel (23/30) | 5.000 Rätsel! Kein Zeitlimit, ohne Internet spielbar und mit Rangliste. (71/80) | 2645/4000 |
-| ar | Arrowtile: لغز الأسهم (21/30) | 5000 لغز أسهم! بلا وقت محدد، بلا إنترنت، وتنافس في لوحة الترتيب. (64/80) | 2085/4000 |
-| es | Arrowtile: Puzle de flechas (27/30) | ¡5000 puzles de flechas! Sin límite de tiempo, sin internet y con clasificación. (80/80) | 2703/4000 |
-| pt | Arrowtile: Puzzle de Setas (26/30) | 5.000 quebra-cabeças! Sem limite de tempo, sem internet e com ranking. (70/80) | 2608/4000 |
-| ru | Arrowtile: Пазл со стрелками (28/30) | 5000 головоломок! Без таймера, без интернета и с рейтингом игроков. (67/80) | 2542/4000 |
-| id | Arrowtile: Teka-teki Panah (26/30) | 5.000 teka-teki panah! Tanpa batas waktu, tanpa internet, ada peringkat. (72/80) | 2578/4000 |
+| tr | Arrowtile: Ok Bulmacası (23/30) | 5.000 ok bulmacası! Süre sınırı yok, internetsiz oyna, sıralamada yarış. (72/80) | 2465/4000 |
+| en | Arrowtile: Arrow Puzzle (23/30) | 5,000 arrow puzzles! No timers, play offline and climb the rankings. (68/80) | 2415/4000 |
+| de | Arrowtile: Pfeil-Rätsel (23/30) | 5.000 Rätsel! Kein Zeitlimit, ohne Internet spielbar und mit Rangliste. (71/80) | 2664/4000 |
+| ar | Arrowtile: لغز الأسهم (21/30) | 5000 لغز أسهم! بلا وقت محدد، بلا إنترنت، وتنافس في لوحة الترتيب. (64/80) | 2101/4000 |
+| es | Arrowtile: Puzle de flechas (27/30) | ¡5000 puzles de flechas! Sin límite de tiempo, sin internet y con clasificación. (80/80) | 2711/4000 |
+| pt | Arrowtile: Puzzle de Setas (26/30) | 5.000 quebra-cabeças! Sem limite de tempo, sem internet e com ranking. (70/80) | 2628/4000 |
+| ru | Arrowtile: Пазл со стрелками (28/30) | 5000 головоломок! Без таймера, без интернета и с рейтингом игроков. (67/80) | 2565/4000 |
+| id | Arrowtile: Teka-teki Panah (26/30) | 5.000 teka-teki panah! Tanpa batas waktu, tanpa internet, ada peringkat. (72/80) | 2613/4000 |
 
 ## Play Console notları
 
@@ -32,18 +34,18 @@ Oyun terimleri: 1.3.0 oyun içi çevirilerinde bu metinlerdeki adlar kullanılac
 
 **Kısa açıklama (72/80):** 5.000 ok bulmacası! Süre sınırı yok, internetsiz oyna, sıralamada yarış.
 
-**Uzun açıklama (2425/4000):**
+**Uzun açıklama (2465/4000):**
 
 ```
 Hangi ok önce çıkmalı? Doğru sırayı bul, okların yolunu aç ve tahtayı tamamen boşalt!
 
-Arrowtile, mantığını kullanabileceğin, kendi hızında ilerleyebileceğin ve her gün yeni bulmacalar çözebileceğin bir ok bulmacası oyunudur.
+Arrowtile, kendi hızında ilerleyebileceğin ve her gün yeni bulmacalar çözebileceğin bir ok bulmacası ve zekâ oyunudur. Her seviye, mantığınla çözeceğin yeni bir mantık bulmacası.
 
 Bir oka dokun, baktığı yönde hareket etsin. Yolu açıksa tahtadan çıkar. Önünde başka bir ok varsa çarpar, geri döner ve bir can kaybedersin. Her hamleni düşün ve bulmacayı çöz!
 
 KENDİ HIZINDA OYNA
 • Süre sınırı yok. Acele etmeden düşün.
-• İnternetsiz bulmaca çöz. Uçakta, metroda veya evde oyna.
+• İnternetsiz oyun: uçakta, metroda veya evde bulmaca çöz.
 • Rahat modda can yok; yalnızca bulmacanın tadını çıkar.
 • Kolay seviyelerden büyük ve karmaşık tahtalara kadar ilerle.
 
@@ -96,18 +98,18 @@ Soruların ve önerilerin için: destek@demirgamesstudio.com
 
 **Kısa açıklama (68/80):** 5,000 arrow puzzles! No timers, play offline and climb the rankings.
 
-**Uzun açıklama (2385/4000):**
+**Uzun açıklama (2415/4000):**
 
 ```
 Which arrow should escape first? Find the right order, clear the paths and empty the board!
 
-Arrowtile is a relaxing logic puzzle game where you can challenge your mind, play at your own pace and discover new puzzles every day.
+Arrowtile is a relaxing logic puzzle game full of brain teasers: challenge your mind, play at your own pace and discover new arrow puzzles every day.
 
 Tap an arrow to move it in the direction it points. If its path is clear, it escapes the board. If another arrow blocks the way, it bumps into it, slides back and you lose a life. Think through each move and solve the puzzle!
 
 PLAY AT YOUR OWN PACE
 • No timers. Take all the time you need.
-• Solve puzzles offline, on a plane, on the subway or at home.
+• An offline puzzle game: solve puzzles on a plane, on the subway or at home.
 • Relaxed mode has no lives, just the puzzle.
 • Progress from easy puzzles to large, complex boards.
 
@@ -160,18 +162,18 @@ Questions or suggestions? destek@demirgamesstudio.com
 
 **Kısa açıklama (71/80):** 5.000 Rätsel! Kein Zeitlimit, ohne Internet spielbar und mit Rangliste.
 
-**Uzun açıklama (2645/4000):**
+**Uzun açıklama (2664/4000):**
 
 ```
 Welcher Pfeil soll zuerst raus? Finde die richtige Reihenfolge, mach die Wege frei und räume das Brett komplett leer!
 
-Arrowtile ist ein Pfeil-Rätsel, bei dem du deine Logik einsetzen, in deinem eigenen Tempo vorankommen und jeden Tag neue Rätsel lösen kannst.
+Arrowtile ist ein Pfeil-Rätsel und Denkspiel, bei dem du deine Logik einsetzen, in deinem eigenen Tempo vorankommen und jeden Tag neue Rätsel lösen kannst.
 
 Tippe auf einen Pfeil, und er bewegt sich in die Richtung, in die er zeigt. Ist sein Weg frei, verlässt er das Brett. Steht ein anderer Pfeil im Weg, stößt er an, gleitet zurück und du verlierst ein Leben. Überlege dir jeden Zug und löse das Rätsel!
 
 IN DEINEM EIGENEN TEMPO SPIELEN
 • Kein Zeitlimit. Denk in aller Ruhe nach.
-• Rätsel ohne Internet lösen. Im Flugzeug, in der U-Bahn oder zu Hause.
+• Logikrätsel ohne Internet lösen. Im Flugzeug, in der U-Bahn oder zu Hause.
 • Im Entspannten Modus gibt es keine Leben, nur das Rätsel.
 • Von leichten Leveln bis zu großen, komplexen Brettern.
 
@@ -224,18 +226,18 @@ Fragen oder Ideen? destek@demirgamesstudio.com
 
 **Kısa açıklama (64/80):** 5000 لغز أسهم! بلا وقت محدد، بلا إنترنت، وتنافس في لوحة الترتيب.
 
-**Uzun açıklama (2085/4000):**
+**Uzun açıklama (2101/4000):**
 
 ```
 أي سهم يجب أن يخرج أولًا؟ اعثر على الترتيب الصحيح، وافتح مسارات الأسهم، وأفرغ اللوحة تمامًا!
 
-Arrowtile لغز أسهم تستخدم فيه منطقك، وتتقدم بالسرعة التي تناسبك، وتحل ألغازًا جديدة كل يوم.
+Arrowtile لعبة ذكاء وألغاز أسهم تستخدم فيها منطقك، وتتقدم بالسرعة التي تناسبك، وتحل ألغازًا جديدة كل يوم.
 
 المس سهمًا ليتحرك في الاتجاه الذي يشير إليه. إذا كان طريقه مفتوحًا يخرج من اللوحة. وإذا اعترضه سهم آخر يصطدم به ويعود وتخسر روحًا. فكّر في كل حركة وحل اللغز!
 
 العب بالسرعة التي تناسبك
 • بلا وقت محدد. فكّر بلا استعجال.
-• حل الألغاز بلا إنترنت. في الطائرة أو المترو أو في البيت.
+• لعبة بدون نت: حل الألغاز في الطائرة أو المترو أو في البيت.
 • في الوضع المريح لا توجد أرواح، بل اللغز فقط.
 • تقدّم من المستويات السهلة إلى اللوحات الكبيرة والمعقدة.
 
@@ -288,18 +290,18 @@ Arrowtile لغز أسهم تستخدم فيه منطقك، وتتقدم بالس
 
 **Kısa açıklama (80/80):** ¡5000 puzles de flechas! Sin límite de tiempo, sin internet y con clasificación.
 
-**Uzun açıklama (2703/4000):**
+**Uzun açıklama (2711/4000):**
 
 ```
 ¿Qué flecha debe salir primero? ¡Encuentra el orden correcto, despeja el camino de las flechas y vacía el tablero por completo!
 
-Arrowtile es un puzle de flechas en el que puedes usar tu lógica, avanzar a tu propio ritmo y resolver puzles nuevos cada día.
+Arrowtile es un rompecabezas de lógica con flechas en el que puedes avanzar a tu propio ritmo y resolver puzles nuevos cada día.
 
 Toca una flecha y se moverá hacia donde apunta. Si su camino está libre, sale del tablero. Si delante tiene otra flecha, choca, vuelve atrás y pierdes una vida. ¡Piensa cada movimiento y resuelve el puzle!
 
 JUEGA A TU RITMO
 • Sin límite de tiempo. Piensa sin prisa.
-• Resuelve puzles sin internet. En el avión, en el metro o en casa.
+• Juego sin internet: resuelve puzles en el avión, en el metro o en casa.
 • En el modo relajado no hay vidas; solo el puzle.
 • Avanza desde niveles fáciles hasta tableros grandes y complejos.
 
@@ -352,18 +354,18 @@ Para preguntas y sugerencias: destek@demirgamesstudio.com
 
 **Kısa açıklama (70/80):** 5.000 quebra-cabeças! Sem limite de tempo, sem internet e com ranking.
 
-**Uzun açıklama (2608/4000):**
+**Uzun açıklama (2628/4000):**
 
 ```
 Qual seta deve sair primeiro? Descubra a ordem certa, abra o caminho das setas e esvazie o tabuleiro por completo!
 
-Arrowtile é um quebra-cabeça de setas em que você pode usar a lógica, avançar no seu próprio ritmo e resolver quebra-cabeças novos todo dia.
+Arrowtile é um jogo de setas e de raciocínio em que você pode usar a lógica, avançar no seu próprio ritmo e resolver quebra-cabeças novos todo dia.
 
 Toque em uma seta e ela se move na direção em que aponta. Se o caminho estiver livre, ela sai do tabuleiro. Se houver outra seta na frente, ela bate, volta e você perde uma vida. Pense em cada jogada e resolva o quebra-cabeça!
 
 JOGUE NO SEU RITMO
 • Sem limite de tempo. Pense sem pressa.
-• Resolva quebra-cabeças sem internet. No avião, no metrô ou em casa.
+• Jogo offline: resolva quebra-cabeças sem internet no avião, no metrô ou em casa.
 • No modo relaxado não há vidas; só o quebra-cabeça.
 • Avance de fases fáceis até tabuleiros grandes e complexos.
 
@@ -416,18 +418,18 @@ Dúvidas e sugestões: destek@demirgamesstudio.com
 
 **Kısa açıklama (67/80):** 5000 головоломок! Без таймера, без интернета и с рейтингом игроков.
 
-**Uzun açıklama (2542/4000):**
+**Uzun açıklama (2565/4000):**
 
 ```
 Какая стрелка должна выйти первой? Найди правильный порядок, освободи путь стрелкам и полностью очисти поле!
 
-Arrowtile — головоломка со стрелками, в которой можно использовать логику, двигаться в своём темпе и каждый день решать новые задачи.
+Arrowtile — логическая игра и головоломка со стрелками, в которой можно использовать логику, двигаться в своём темпе и каждый день решать новые задачи.
 
 Коснись стрелки, и она сдвинется туда, куда указывает. Если путь свободен, она покинет поле. Если впереди другая стрелка, она ударится, вернётся назад, и ты потеряешь жизнь. Обдумывай каждый ход и решай головоломку!
 
 ИГРАЙ В СВОЁМ ТЕМПЕ
 • Без ограничения по времени. Думай не торопясь.
-• Решай головоломки без интернета. В самолёте, в метро или дома.
+• Игра без интернета: решай головоломки в самолёте, в метро или дома.
 • В спокойном режиме жизней нет; только головоломка.
 • Двигайся от лёгких уровней к большим и сложным полям.
 
@@ -480,18 +482,18 @@ Arrowtile — головоломка со стрелками, в которой 
 
 **Kısa açıklama (72/80):** 5.000 teka-teki panah! Tanpa batas waktu, tanpa internet, ada peringkat.
 
-**Uzun açıklama (2578/4000):**
+**Uzun açıklama (2613/4000):**
 
 ```
 Panah mana yang harus keluar lebih dulu? Temukan urutan yang tepat, bukakan jalur panah, dan kosongkan papan sepenuhnya!
 
-Arrowtile adalah teka-teki panah yang memungkinkanmu memakai logika, maju dengan kecepatanmu sendiri, dan memecahkan teka-teki baru setiap hari.
+Arrowtile adalah game asah otak berupa teka-teki panah yang memungkinkanmu memakai logika, maju dengan kecepatanmu sendiri, dan memecahkan teka-teki baru setiap hari.
 
 Ketuk sebuah panah, dan panah itu bergerak ke arah yang ditunjuknya. Jika jalurnya kosong, panah keluar dari papan. Jika ada panah lain di depannya, panah itu menabrak, kembali, dan kamu kehilangan satu nyawa. Pikirkan setiap langkah dan selesaikan teka-tekinya!
 
 MAIN SESUAI KECEPATANMU
 • Tanpa batas waktu. Berpikirlah dengan santai.
-• Selesaikan teka-teki tanpa internet. Di pesawat, di kereta bawah tanah, atau di rumah.
+• Game offline: selesaikan teka-teki tanpa internet di pesawat, di kereta bawah tanah, atau di rumah.
 • Di mode santai tidak ada nyawa; hanya teka-teki.
 • Maju dari level mudah hingga papan yang besar dan rumit.
 
