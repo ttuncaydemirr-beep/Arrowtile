@@ -26,7 +26,7 @@ Uygulama: docs/07'de yalnız bu cümle değiştirilir, sonra `node tools/validat
 
 Google'ın tanımına göre (Play Console Yardım, "Data safety", 13 Aralık 2026'da okundu): oyuncu toplamayı seçebiliyorsa
 (katılma **veya ayrılma**) ve bu her bölgedeki her kullanıcı için geçerliyse veri "isteğe bağlı" işaretlenebilir. 1.4.1'de
-AB/AEA/İngiltere'de oyuncu katılmayı seçer, diğer bölgelerde ayrılmayı seçebilir → karar 14'teki yanıtlar geçerli kalır.
+AEA/İngiltere/İsviçre'de oyuncu katılmayı seçer, diğer bölgelerde ayrılmayı seçebilir → karar 14'teki yanıtlar geçerli kalır.
 
 CEO'nun Play Console'da yapacağı kontrol (1.4.1 incelemeye gönderilmeden önce, 2 dakika):
 1. Play Console › Arrowtile › Politika › Uygulama içeriği › Veri güvenliği › Yönet.
@@ -51,6 +51,10 @@ Arrowtile gizlilik sayfası (https://ttuncaydemirr-beep.github.io/privacy/arrowt
 sıralama satırı otomatik katılımı anlatacak şekilde güncellenir (8 dil; metinler docs/41). Stüdyo sitesinde ayrı dalda
 (`sohbet/arrowtile-gizlilik-1-4-1`) hazırlanır, **1.4.1 incelemeye gönderilmeden hemen önce** yayınlanır (CEO "birleştir");
 "Son güncelleme" tarihi yayın günü yazılır.
+
+**Bilinen sınır (metne yansıtılmadı, bilinçli):** "Ayrıldıktan sonra kendiliğinden yeniden eklenmezsiniz" cümlesi, 1.4.0'da ayrılmış
+birkaç oyuncu için ilk 1.4.1 açılışında geçerli değildir (1.4.0 kaydı ayrılanı ayırt edemiyor; docs/31 karar 15c). Bu oyuncular
+bildirimi görür ve yeniden ayrılabilir; 1.4.1'den sonra ayrılan hiçbir zaman yeniden eklenmez. CEO bilgisinde.
 
 **Oyun içi gizlilik ekranı da değişmeli (Code, 1.4.1 ile):** ARB `privacyPGames` içindeki aynı cümle 8 dilde docs/41
 `app_privacyPGames`'teki "yeni" metinle değişir; oyun içi "Son güncelleme" tarihi (`privacyUpdated {v}`) 1.4.1 tarihine çekilir
