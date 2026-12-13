@@ -29,8 +29,12 @@ const FZB = JSON.parse(fs.readFileSync(path.join(ROOT, 'docs', '31-fazb-cevirile
 // Faz B ek metinleri (lider tablosu önerileri, 6 Aralık 2026): 8 dilde docs/31-fazb-ek-metinler.json ile karşılaştırılır
 const EK = JSON.parse(fs.readFileSync(path.join(ROOT, 'docs', '31-fazb-ek-metinler.json'), 'utf8'));
 const q = v => String(v).replace(/'/g, '’');
+// 1.4.1 otomatik katılım (docs/31 karar 15): 3 anahtarın kaynağı docs/39-siralama-otomatik-metinleri.json (8 dil, web karşılıkları
+// lb.auto_title / lb.auto_text / lb.name_note); web önizlemesi güncellenene dek i18n.js yerine onunla karşılaştırılır.
+const AUTO = JSON.parse(fs.readFileSync(path.join(ROOT, 'docs', '39-siralama-otomatik-metinleri.json'), 'utf8'));
 for (const cam of ref) {
   const wk = map[cam];
+  if (cam in AUTO && !cam.startsWith('_')) { for (const l of LANGS) if (arb[l][cam] !== q(AUTO[cam][l])) errs.push(`${l}.${cam}: docs/39-siralama-otomatik-metinleri.json ile uyuşmuyor`); continue; }
   if (wk in EK.tr) { for (const l of LANGS) if (arb[l][cam] !== q(EK[l][wk])) errs.push(`${l}.${cam}: docs/31-fazb-ek-metinler.json ile uyuşmuyor`); continue; }
   if (wk in DEC.tr) { for (const l of LANGS) if (arb[l][cam] !== q(DEC[l][wk])) errs.push(`${l}.${cam}: docs/31-fazb-karar-metinleri.json ile uyuşmuyor`); continue; }
   for (const l of WEB_LANGS) { if (arb[l][cam] !== q(c.window.I18N[l][wk])) errs.push(`${l}.${cam}: i18n.js ile uyuşmuyor`); }

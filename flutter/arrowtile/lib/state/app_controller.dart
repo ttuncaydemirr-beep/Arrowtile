@@ -15,6 +15,7 @@ import '../core/banner_policy.dart';
 import '../core/consent_gate.dart' show TelemetryConsent;
 import '../core/daily.dart' as daily;
 import '../core/diag.dart';
+import '../core/leaderboard.dart' show LbPrivacy;
 import '../core/economy.dart' as eco;
 import '../core/levelgen.dart';
 import '../core/models.dart';
@@ -60,7 +61,8 @@ class AppController extends ChangeNotifier {
         billing: billing,
         onChanged: notifyListeners,
         inGame: () => _gameDepth > 0,
-        onConsentStatus: _onConsentStatus);
+        onConsentStatus: _onConsentStatus,
+        onPrivacyRequirement: (LbPrivacy p) => lb.onPrivacyRequirement(p));
     // adsPlatform: yalnızca testlerde sahte platform enjekte eder (docs/18); normalde gerçek FlutterAdsPlatform
     mon = Monetization(
         platform: adsPlatform ?? platform,

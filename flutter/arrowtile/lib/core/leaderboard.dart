@@ -104,6 +104,13 @@ WeekCountdown lbWeekCountdown(DateTime now) {
 /// Oyuncu kimliğinin kurulum tuzuyla tek yönlü özeti (karar 13). Kimliğin kendisi hiçbir yere yazılmaz.
 String lbAccountHash(String salt, String playerId) => sha256.convert(utf8.encode('arrowtile.lb|$salt|$playerId')).toString();
 
+// ---------------------------------------------------------------- bölge (UMP)
+
+/// 1.4.1 (docs/31 karar 15d): UMP `getPrivacyOptionsRequirementStatus()` üç değerli okunur. Otomatik katılım YALNIZ
+/// [notRequired] iken olur; [required] (AEA/İngiltere/İsviçre onay mesajı bölgeleri) ve [unknown] (bu açılışta onay bilgisi
+/// güncellemesi henüz bitmedi / hata) durumunda olmaz. UMP ülke vermez; dil, saat dilimi, SIM gibi tahminler kullanılmaz.
+enum LbPrivacy { unknown, required, notRequired }
+
 // ---------------------------------------------------------------- yerel durum
 
 final RegExp _keyRe = RegExp(r'^\d{4}-\d{2}-\d{2}$');
@@ -139,6 +146,18 @@ class LbState {
   bool dirty;
   String? dirtyWeek;
 
+  /// 1.4.1 (docs/31 karar 15c): oyuncu sıralamadan kendisi ayrıldı mı ("Sıralamadan ayrıl" ya da "Farklı bir Play Games
+  /// hesabı" → "Şimdi değil"). true iken otomatik katılım ASLA çalışmaz; yalnız elle katılım false yapar.
+  bool optedOut;
+
+  /// 1.4.1 (karar 15b): otomatik katılımdan sonraki tek seferlik ana menü penceresi gösterildi mi. Kayıtla yedeklenir;
+  /// geri yüklemede tekrar çıkmaz.
+  bool autoShown;
+
+  /// 1.4.1 (karar 15b): otomatik katılım oldu, tek seferlik pencere henüz gösterilmedi. Kayda yazılır: oyuncu menüye
+  /// dönmeden uygulamayı kapatsa da pencere sonraki açılışta ana menüde çıkar. Ayrılınca / gösterilince false.
+  bool autoPending;
+
   LbState({
     this.joined = false,
     required this.salt,
@@ -149,6 +168,9 @@ class LbState {
     this.total = 0,
     this.dirty = false,
     this.dirtyWeek,
+    this.optedOut = false,
+    this.autoShown = false,
+    this.autoPending = false,
   });
 
   Map<String, dynamic> toJson() => <String, dynamic>{
@@ -162,6 +184,9 @@ class LbState {
         'tot': total,
         'dirty': dirty,
         if (dirtyWeek != null) 'dwk': dirtyWeek,
+        'out': optedOut,
+        'autoShown': autoShown,
+        'autoPend': autoPending,
       };
 
   /// Bozuk/eksik alanlar tek tek onarılır (oyun hiçbir zaman çökmez). [newSalt]: tuz yoksa/bozuksa kullanılacak yeni tuz.
@@ -182,6 +207,10 @@ class LbState {
       total: _int(raw['tot'], kLbMaxTotal),
       dirty: raw['dirty'] == true,
       dirtyWeek: (dwk is String && _keyRe.hasMatch(dwk)) ? dwk : null,
+      // 1.4.1 geçişi: 1.4.0 kaydında bu alanlar yok → false (karar 15c)
+      optedOut: raw['out'] == true,
+      autoShown: raw['autoShown'] == true,
+      autoPending: raw['autoPend'] == true,
     );
     if (s.joined && s.acct == null) s.joined = false; // hesap özeti olmadan katılım geçersiz → yeniden sorulur
     return s;
