@@ -2,8 +2,8 @@
 """Play mağaza girişi GÖRSELLERİNİ ve (1.3.0) METİNLERİNİ (başlık, kısa ve uzun açıklama) Google Play Developer API ile yükler.
 
 Her dil (tr-TR, en-US, de-DE, ar; 1.3.0: es-419, es-ES, pt-BR, ru-RU, id) için: edit oluştur -> phoneScreenshots deleteall +
-6 görsel yükle, featureGraphic deleteall + 1 görsel yükle -> edit commit.
-Kaynak: store/screenshots/<klasör>/01..06-*.png (1080x1920) ve store/feature-graphic-<klasör>.png (1024x500).
+7 görsel yükle, featureGraphic deleteall + 1 görsel yükle -> edit commit.
+Kaynak: store/screenshots/<klasör>/01..07-*.png (1080x1920) ve store/feature-graphic-<klasör>.png (1024x500).
 1.3.0: metinler docs/07-magaza-metinleri.md'den okunur (her dilin "## ... (<Play dili>)" bölümü: **Başlık (..):**, **Kısa açıklama (..):**
 ve ``` içindeki uzun açıklama); listings.patch ile YALNIZ bu üç alan değişir (video vb. korunur), görsellerle AYNI edit'te.
 Sınırlar: başlık <= 30, kısa <= 80, uzun <= 4000 karakter; boş alan hata. es-419 ve es-ES aynı metni ve aynı klasörü (es) kullanır.
@@ -12,7 +12,7 @@ featureGraphic'e dokunulmaz (Play varsayılan dilinkini gösterir); tr/en/de/ar'
 
 env: PLAY_SA_JSON  (dry-run dışında zorunlu), DRY_RUN (varsayılan "true": yalnızca doğrular ve listeler, API'yi ÇAĞIRMAZ),
      HOLD (true = otomatik incelemeye gönderme isteği; Play izin vermezse yok sayılır, play_promote.py ile aynı kural).
-Doğrulama: PNG başlığı (saf Python), boyut, <= 8 MB, alfa kanalı yok (Play 24 bit PNG ister), adet (6 + 1).
+Doğrulama: PNG başlığı (saf Python), boyut, <= 8 MB, alfa kanalı yok (Play 24 bit PNG ister), adet (7 + 1).
 Servis hesabının Play Console'da ilgili uygulama için "Mağaza girişini yönet" (Manage store presence) izni olmalı.
 """
 import glob, json, os, re, struct, sys
@@ -23,7 +23,7 @@ STORE = os.path.join(ROOT, "store")
 LANGS = [("tr-TR", "tr"), ("en-US", "en"), ("de-DE", "de"), ("ar", "ar"),  # (Play dili, dosya klasörü/eki)
          ("es-419", "es"), ("es-ES", "es"), ("pt-BR", "pt"), ("ru-RU", "ru"), ("id", "id")]  # 1.3.0
 FEATURE_REQUIRED = {"tr", "en", "de", "ar"}  # öne çıkan görsel zorunlu klasörler (yeni dillerde yoksa dokunulmaz)
-SHOT_SIZE, FEATURE_SIZE, MAX_BYTES, N_SHOTS = (1080, 1920), (1024, 500), 8 * 1024 * 1024, 6
+SHOT_SIZE, FEATURE_SIZE, MAX_BYTES, N_SHOTS = (1080, 1920), (1024, 500), 8 * 1024 * 1024, 7
 TEXTS_MD = os.path.join(ROOT, "docs", "07-magaza-metinleri.md")
 LIMITS = {"title": 30, "shortDescription": 80, "fullDescription": 4000}
 
@@ -94,7 +94,7 @@ def collect():
     plan, errs, warns = {}, [], []
     all_texts = parse_texts()
     for lang, d in LANGS:
-        shots = sorted(glob.glob(os.path.join(STORE, "screenshots", d, "0[1-6]-*.png")))
+        shots = sorted(glob.glob(os.path.join(STORE, "screenshots", d, "0[1-7]-*.png")))
         feat = os.path.join(STORE, f"feature-graphic-{d}.png")
         if len(shots) != N_SHOTS:
             errs.append(f"{lang}: {len(shots)} ekran görüntüsü bulundu, beklenen {N_SHOTS}")
