@@ -530,3 +530,7 @@ Açılış mesajı: "Arrowtile, docs/00-DURUM.md'yi oku ve devam et (en alttaki 
 - 22 Aralık sonrası: 1.4.1 bakım sürümü (menü düzeltmesi + oyun içi `privacyUpdated` → 7 Aralık; docs/36 "başka hesap" cümlesi) — CEO kararı. Ocak: 4 Dependabot güncellemesi; Android vitals bellek P90 (son tarih 15 Şubat 2027).
 - ~45 eski birleşmiş dal temizliği: önce liste, silme sahip onayıyla.
 - Açık dal / onay bekleyen birleştirme: **yok**.
+
+### 13 Aralık 2026 (05:45) — Yeni sohbet (Sohbet)
+- **CI run 49054276110 kapandı: YEŞİL.** Başarısız iş "reklam donma testi, fill" Gradle'ın Maven'dan paket indirememesiyle (kotlin-gradle-plugins-bom 2.2.20, altyapı) düşmüştü; `--failed` ile yeniden koşuldu, tüm işler + 3 emülatör reklam donma testi geçti. Oyun koduna değişiklik yok.
+- Sıradaki tarihli iş: 17 Aralık ChatGPT ile mağaza paketi ortak son kontrol; 18 Aralık Play'e yükleme (CEO onayı).
