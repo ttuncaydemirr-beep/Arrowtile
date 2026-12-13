@@ -71,6 +71,9 @@ jobs:
           grep -a -q "arrowtile.save.v1" "$RUNNER_TEMP/libapp.so" || { echo "::error::Denetim metni bulunamadı (yöntem çalışmıyor)"; exit 1; }
           if grep -a -q "SHOTMODE-PRESOLVE" "$RUNNER_TEMP/libapp.so"; then echo "::error::SHOT_PRESOLVE kodu yayın derlemesinde duruyor"; exit 1; fi
           echo "GEÇTİ: SHOT_PRESOLVE kodu yayın derlemesinde yok"
+          # mağaza 7. kare: örnek sıralama verisi (SHOT_LB_DEMO, lib/config/shot_lb_demo.dart) da yayında olmamalı
+          if grep -a -q "SHOTMODE-LBDEMO" "$RUNNER_TEMP/libapp.so"; then echo "::error::SHOT_LB_DEMO kodu yayın derlemesinde duruyor"; exit 1; fi
+          echo "GEÇTİ: SHOT_LB_DEMO kodu yayın derlemesinde yok"
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         continue-on-error: true # 1.2.1: artifact depolama kotası dolunca yalnızca yükleme düşmesin (docs/27 §D)
         with:

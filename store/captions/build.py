@@ -1,6 +1,6 @@
 """Mağaza ekran görüntüleri (yazılı, 1080x1920). Ham ekranlar: store/screenshots-raw/<dil>/ (tools/android/make-store-assets.py).
 Başlıklar: captions.json. Çalıştırma: python3 store/captions/build.py <tr|en|de|ar|es|pt|ru|id>  (Playwright + Chrome; CHROME ortam değişkeni)
-Çıktı: store/screenshots/<dil>/01..06-*.png -> tools/play_listing.py bunları yükler. Renkler: simge mavisi + design/colors.json (vurgu kutusu accent #1E7A78; sahip kararı 29.11.2026, sarı yerine)."""
+Çıktı: store/screenshots/<dil>/01..07-*.png -> tools/play_listing.py bunları yükler. Renkler: simge mavisi + design/colors.json (vurgu kutusu accent #1E7A78; sahip kararı 29.11.2026, sarı yerine)."""
 import sys, os, json, pathlib, asyncio, tempfile
 from playwright.async_api import async_playwright
 REPO = pathlib.Path(__file__).resolve().parents[2]
@@ -11,7 +11,7 @@ CYR = REPO/'flutter/arrowtile/assets/fonts'  # Readex Pro'da Kiril yok; oyundaki
 lang = sys.argv[1] if len(sys.argv) > 1 else 'tr'
 slides = json.load(open(pathlib.Path(__file__).with_name('captions.json'), encoding='utf-8'))[lang]
 rtl = lang == 'ar'
-NAMES = ['01-asiri-zor-seviye','02-kolay-seviye','03-gunluk-tahta','04-harita','05-gunluk-bulmaca','06-menu']
+NAMES = ['01-asiri-zor-seviye','02-kolay-seviye','03-gunluk-tahta','04-harita','05-gunluk-bulmaca','06-menu','07-siralama']
 TPL = """<!doctype html><html dir="{dir}"><head><meta charset="utf-8"><style>
 @font-face{{font-family:Readex;src:url('file://{font}');font-weight:160 700}}
 @font-face{{font-family:Onest;src:url('file://{cyr}/OnestCyrillic-Regular.ttf');font-weight:400}}

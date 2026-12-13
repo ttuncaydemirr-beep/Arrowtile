@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 import 'app.dart';
+import 'config/shot_lb_demo.dart';
 import 'core/banner_policy.dart';
 import 'core/telemetry.dart';
 import 'services/firebase_telemetry.dart';
@@ -44,6 +45,9 @@ Future<void> main() async {
       remote = await FirebaseRemoteFlags.load();
     }
   } catch (_) {}
-  final AppController controller = await AppController.create(telemetry: telemetry, remote: remote);
+  // mağaza görüntüsü (7. kare): yalnız debug + SHOT_LB_DEMO (shot_lb_demo.dart); yayında kShotLbDemo sabit false, dal atılır
+  final ShotLbDemoApi? shotLb = kShotLbDemo ? ShotLbDemoApi() : null;
+  final AppController controller = await AppController.create(telemetry: telemetry, remote: remote, playGames: shotLb);
+  if (shotLb != null) shotLb.lang = () => controller.save.lang;
   runApp(ArrowtileApp(controller: controller));
 }
