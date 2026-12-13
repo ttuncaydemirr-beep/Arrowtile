@@ -66,12 +66,9 @@ class LeaderboardController extends ChangeNotifier {
   LbPrivacy privacy = LbPrivacy.unknown;
   bool _autoBusy = false;
 
-  /// Bu oturumda otomatik katılım oldu, tek seferlik pencere henüz gösterilmedi (karar 15b; yalnızca bellekte).
-  bool _autoPending = false;
-
   /// Ana menü tek seferlik "Sıralamadasın!" penceresini göstermeli mi (karar 15b): otomatik katılım oldu, oyuncu hâlâ katılmış
   /// ve pencere daha önce gösterilmedi. Oyuncu pencereyi görmeden ayrılırsa false olur.
-  bool get showAutoNotice => _autoPending && st.joined && !st.autoShown;
+  bool get showAutoNotice => st.autoPending && st.joined && !st.autoShown;
 
   bool get joined => st.joined;
   DateTime now() => _clock();
@@ -131,7 +128,7 @@ class LeaderboardController extends ChangeNotifier {
         ..dirty = true
         ..dirtyWeek = st.weekKey;
       playerName = p.name;
-      _autoPending = true;
+      st.autoPending = true; // kayda yazılır (karar 15b): menüye dönmeden kapatılsa da pencere sonra çıkar
       boards.clear();
       _persist();
       notifyListeners();
@@ -144,8 +141,9 @@ class LeaderboardController extends ChangeNotifier {
 
   /// Tek seferlik pencere gösterildi (karar 15b): bir daha gösterilmez (kayda yazılır).
   void markAutoShown() {
-    _autoPending = false;
-    st.autoShown = true;
+    st
+      ..autoPending = false
+      ..autoShown = true;
     _persist();
     notifyListeners();
   }
@@ -211,7 +209,7 @@ class LeaderboardController extends ChangeNotifier {
       ..joined = false
       ..optedOut = true // ayrılan yeniden otomatik eklenmez (karar 15c)
       ..acct = null;
-    _autoPending = false; // pencere görülmeden ayrıldıysa gösterilmez (karar 15b)
+    st.autoPending = false; // pencere görülmeden ayrıldıysa gösterilmez (karar 15b)
     playerName = null;
     changedName = null;
     _changedHash = null;
@@ -244,6 +242,7 @@ class LeaderboardController extends ChangeNotifier {
     st
       ..joined = false
       ..optedOut = true // karar 15c: "Şimdi değil" de ayrılmak sayılır
+      ..autoPending = false
       ..acct = null
       ..dirty = false
       ..dirtyWeek = null;

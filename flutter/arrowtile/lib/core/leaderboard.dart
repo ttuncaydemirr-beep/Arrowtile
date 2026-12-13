@@ -154,6 +154,10 @@ class LbState {
   /// geri yüklemede tekrar çıkmaz.
   bool autoShown;
 
+  /// 1.4.1 (karar 15b): otomatik katılım oldu, tek seferlik pencere henüz gösterilmedi. Kayda yazılır: oyuncu menüye
+  /// dönmeden uygulamayı kapatsa da pencere sonraki açılışta ana menüde çıkar. Ayrılınca / gösterilince false.
+  bool autoPending;
+
   LbState({
     this.joined = false,
     required this.salt,
@@ -166,6 +170,7 @@ class LbState {
     this.dirtyWeek,
     this.optedOut = false,
     this.autoShown = false,
+    this.autoPending = false,
   });
 
   Map<String, dynamic> toJson() => <String, dynamic>{
@@ -181,6 +186,7 @@ class LbState {
         if (dirtyWeek != null) 'dwk': dirtyWeek,
         'out': optedOut,
         'autoShown': autoShown,
+        'autoPend': autoPending,
       };
 
   /// Bozuk/eksik alanlar tek tek onarılır (oyun hiçbir zaman çökmez). [newSalt]: tuz yoksa/bozuksa kullanılacak yeni tuz.
@@ -204,6 +210,7 @@ class LbState {
       // 1.4.1 geçişi: 1.4.0 kaydında bu alanlar yok → false (karar 15c)
       optedOut: raw['out'] == true,
       autoShown: raw['autoShown'] == true,
+      autoPending: raw['autoPend'] == true,
     );
     if (s.joined && s.acct == null) s.joined = false; // hesap özeti olmadan katılım geçersiz → yeniden sorulur
     return s;

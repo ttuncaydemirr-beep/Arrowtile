@@ -83,6 +83,7 @@ void main() {
       final Map<String, dynamic> j = await _saved();
       expect(j['out'], false);
       expect(j['autoShown'], false);
+      expect(j['autoPend'], false);
       for (final String k in <String>['v', 'joined', 'salt', 'init', 'wk', 'wp', 'tot', 'dirty']) {
         expect(j[k], old[k], reason: '$k aynen kalmalı');
       }
@@ -107,6 +108,7 @@ void main() {
       final LbState r = LbState.fromJson(jsonDecode(jsonEncode(s.toJson())), () => 'ffffffffffffffff');
       expect(r.optedOut, isTrue);
       expect(r.autoShown, isTrue);
+      expect(LbState.fromJson(_lb140(), () => 'ffffffffffffffff').autoPending, isFalse, reason: '1.4.0 kaydında yok → false');
     });
   });
 
@@ -204,6 +206,21 @@ void main() {
       expect(lb.st.optedOut, isFalse);
       expect(lb.showAutoNotice, isFalse, reason: 'elle katılımda pencere yok');
       expect(api.signInCalls, 0, reason: 'oturum zaten açıktı');
+    });
+
+    test('pencere görülmeden uygulama kapanırsa: bekleyen pencere kayıtta kalır, sonraki açılışta çıkar', () async {
+      final FakePlayGames api = FakePlayGames();
+      final LeaderboardController lb = await _ctl(api);
+      await _eligible(lb, api);
+      expect(lb.showAutoNotice, isTrue);
+      expect((await _saved())['autoPend'], true);
+      final SaveStore store = await SaveStore.open(); // yeniden açılış (bellek sıfır)
+      final LeaderboardController lb2 =
+          LeaderboardController(store: store, api: api, stars: () => <int, int>{1: 3, 16: 3}, clock: () => _now);
+      expect(lb2.showAutoNotice, isTrue);
+      lb2.markAutoShown();
+      expect((await _saved())['autoPend'], false);
+      expect(lb2.showAutoNotice, isFalse);
     });
 
     test('pencere görülmeden ayrılırsa gösterilmez', () async {
