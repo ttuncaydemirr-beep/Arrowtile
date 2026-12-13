@@ -457,3 +457,28 @@ Açılış mesajı: "Arrowtile, docs/00-DURUM.md'yi oku ve devam et (en alttaki 
 - **13 Aralık 2026 — Code BİTTİ: `claude/magaza-siralama-karesi` (fbe64e1, sohbet/magaza-aso üzerine) — birleştirme bekliyor (sahip "birleştir").** 07-siralama ham + yazılı kare 8 dil (store/screenshots-raw/<dil>/, store/screenshots/<dil>/07-siralama.png; 1080x1920). Ham kareler eski 01–06 gibi gerçek uygulamadan emülatörde alındı (make-store-assets.py web önizlemesini çeker; önizlemede ek düğme çubuğu ve 4 dil var, kullanılmadı). Uydurma tablo yalnız debug + `SHOT_LB_DEMO` (lib/config/shot_lb_demo.dart); CI yayın libapp.so'da işaret yok denetimi GEÇTİ. build.py NAMES + play_listing 0[1-7] (DRY_RUN: 9 dilde 7 kare). 01–06 değişmedi; sarı yok. Geçici çekim iş akışı silindi. Bağımsız denetim UYGUN (notlarla), CI 49046356910 yeşil (ilk deneme CMake indirme hatası, tekrarında geçti). Play'e yükleme YOK — 18 Aralık CEO onayıyla metinle birlikte.
 - **13 Aralık 2026 — Code BİTTİ: `claude/menu-kelime-kirilmasi` (main üzerine) — birleştirme bekliyor.** Menü 2×2 düğmelerde harf arasından bölünme (büyük yazı boyutu). Kök neden: FitText shrink=false yolunda temasız ölçüm + minFont'ta sığmayınca Text(softWrap)'e düşme. Düzeltme: ölçüm tema yazı tipiyle; sığmayan her FitText FittedBox ile bütün küçülür. Yeni test menu_label_fit_test (8 dil × 320/360 × yazı 1.0/1.3/1.5/2.0, menü+mağaza+ayarlar): düzeltme öncesi 55/64 başarısız, sonrası 64/64; tüm testler 891 geçti. Bağımsız denetim UYGUN (notlarla), CI 49044900593 yeşil (ilk deneme Gradle ağ hatası). versionCode değişmedi; sonraki bakım sürümüyle çıkar. Telefonda "büyük/en büyük" yazıyla denenmeli. Not: iki kelimelik "Davet et" boşluktan iki satıra inebilir (harf arası değil).
 - **v1.4.0 etiketi:** tag.yml run 49040106424 hâlâ sahibin production onayını bekliyor (etiket henüz yok).
+
+## DEVİR NOTU — 13 Aralık 2026 (04:05), Sohbet → yeni sohbet
+
+**Sahip "yeni sayfaya geçelim" dedi.** Bu sohbet arşiv olarak kalır.
+
+**CEO kararı (13 Aralık, ekip yönetimi): Arrowtile büyütme birinci öncelik; 27 Ocak 60 gün değerlendirmesine kadar yeni özellik yok** (hata düzeltmeleri ve bakım serbest). Ücretli reklam testi yok, yalnız maliyet/getiri tahmini CEO onayına. **Plan ve iş paylaşımı CEO tarafından ONAYLANDI (04:00):**
+1. 8 dilde anahtar kelime (ASO) incelemesi: orta iş, 14–16 Aralık, 18 Aralık mağaza güncellemesine girer. ChatGPT'nin tr/en aday listesi temel; Sohbet 8 dile yerelleştirir + rakip metin kontrolü; 3–5 kelime `sohbet/magaza-aso` metnine. **Henüz başlanmadı** (yalnız onay alındı).
+2. Mağaza denemeleri planı: küçük iş, 18 Aralık + ~1 hafta sonra; denemeyi sahip Play Console'da açar; aylık ~70 ziyaretçi → sonuç yavaş, aynı anda tek deneme.
+3. Çapraz tanıtım yerleri: küçük iş, rapor 17 Aralık; çocuk uygulamaları (Miyo, Tidy Nook) hariç; şu an üretimde yalnız Arrowtile.
+4. Kalma oranı + oyuncu başı gelir: küçük-orta iş, ilk tablo 19 Aralık (Play Paneli + AdMob), sonra haftalık cumartesi raporu.
+5. Ücretli reklam maliyet/getiri tahmini: küçük-orta iş, ~22 Aralık, harcama yok.
+- ChatGPT GM'ye **GM-017** (iş paylaşımı önerisi) sahibe verildi; ChatGPT'nin GM-018 onayı bekleniyor.
+- Sahip kuralı: kuyruktaki işlerde her iş bitince sıradakine geçmeden onay iste (iş + boyut).
+
+**Onay bekleyen birleştirmeler (sahip "birleştir" demeli):**
+- `sohbet/magaza-aso` (Sohbet birleştirir): 8 dil yeni mağaza metni (docs/07) + captions.json 7. kare. Bağımsız denetim UYGUN.
+- `claude/magaza-siralama-karesi` (Code birleştirir; fbe64e1, sohbet/magaza-aso üzerine): 7. mağaza karesi, 8 dil. Denetim UYGUN, CI yeşil. Sohbet bu 8 kareyi gözden geçirmedi → yeni sohbette ilk kontrol.
+- `claude/menu-kelime-kirilmasi` (Code birleştirir; main üzerine): menü kelime kırılması düzeltmesi, 64/64 test. Telefonda büyük yazıyla denenmeli. 1.4.1 bakım sürümü adayı.
+- Play'e mağaza metni + görseller: **18 Aralık CEO onayıyla birlikte** (yükleme Code iş akışıyla).
+
+**ASO takvimi:** 14 metin (bitti) · 15 sekiz dil (bitti) + anahtar kelime · 16 görseller (Code bitti, Sohbet kontrolü) · 17 ChatGPT ile ortak son kontrol + çapraz tanıtım raporu · 18 CEO onayı → Play · 19 haftalık rapor + ilk ölçüm tablosu.
+
+**Açık işler (sonraya):** `v1.4.0` etiketi — tag.yml run 49040106424 sahibin production onayını bekliyor (https://github.com/ttuncaydemirr-beep/Arrowtile/actions/runs/49040106424). 1.4.1 zamanlaması (menü düzeltmesi) sahiple kararlaştırılacak. Sonraki sürüm: oyun içi `privacyUpdated` + web UPDATED → 7 Aralık 2026; docs/36 "başka hesap" cümlesi siteyle hizalanacak. Ocak bakım sürümü: 4 Dependabot güncellemesi (her biri ayrı test, play-services-games sonrası telefonda sıralama). Ocak başı: Android vitals bellek P90 (son tarih 15 Şubat 2027). ~45 eski birleşmiş dalın temizliği (silme sahip onayı ister).
+
+**Yeni sohbet ilk adım:** bu notu oku → GM-018 geldiyse uygula → 1. madde (anahtar kelime) başlat → 7. kare kontrolü.
