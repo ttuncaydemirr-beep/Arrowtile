@@ -506,3 +506,27 @@ Açılış mesajı: "Arrowtile, docs/00-DURUM.md'yi oku ve devam et (en alttaki 
 - **13 Aralık 2026 (04:55) — Sahip: kampanya 12 Aralık akşamı başladı.** 7 günlük test **18 Aralık'ta biter** (uzatma yok). Play karşılaştırma penceresi 12–18 Aralık; Play verisi ~2–3 gün gecikmeli → doğrulama ~21 Aralık, 22 Aralık ortak değerlendirmeye yetişir. Not: 18 Aralık mağaza güncellemesi testin son gününe denk geliyor; Play'e gönderim 18'inde yapılırsa yeni mağaza sayfası fiilen 19+ Aralık'ta görünür → reklam ve ASO etkisi büyük ölçüde ayrışır.
 - **13 Aralık 2026 (05:02) — Sahip:** `v1.4.0` etiketi ATILDI (tag.yml, production onaylı → 8648e89, versionCode 19). Play geliştirici profili GİRİLDİ (sahip). Stüdyo sitesi mesajı stüdyo sitesi sohbetine verildi. Sahip "tümünü birleştir" dedi → Sohbet `sohbet/capraz-tanitim` (d18e2db) ve `sohbet/magaza-denemeleri` (b5717cd) ana dala aldı (yalnız docs/37, docs/38). **Code'a:** `claude/magaza-siralama-karesi` ve `claude/menu-kelime-kirilmasi` birleştirmesi (sahip onayı var; kural 7 gereği dalı açan Code birleştirir). Menü düzeltmesi telefonda büyük yazıyla henüz denenmedi; ana dala almak yayın değildir, 1.4.1 ile çıkar (22 Aralık sonrası önerisi).
 - **13 Aralık 2026 — Birleştirme özeti (sahip "birleştir", 05:02; Code):** (1) `claude/menu-kelime-kirilmasi` → main **1edbcda**; o commit'te CI altyapı hatasıyla (Maven indirme + emülatör adb) kırmızı, aynı kodlu 8993275 CI **yeşil** (run 49050657659). versionCode değişmedi, yayın yok; 1.4.1 bakım sürümüne girer (22 Aralık sonrası); telefonda büyük yazıyla deneme bekliyor. (2) `claude/magaza-siralama-karesi` (fbe64e1) → main **cf3e040** (çakışma yok); 7e14b61 CI **yeşil** (run 49052496434). Play'e yükleme YOK (18 Aralık CEO onayı; play-listing.yml önce dry_run). Sonraki 91f6dae'de emülatör açılış zaman aşımı → tekrar **yeşil** (run 49052846894).
+
+## DEVİR NOTU — 13 Aralık 2026 (05:15), Sohbet → yeni sohbet
+
+**Sahip "yaz" dedi; bu sohbet arşiv olarak kalır.** Açılış mesajı: "Arrowtile, docs/00-DURUM.md'yi oku ve devam et."
+
+**Bu sohbette bitenler (13 Aralık):**
+- GM-018 (ChatGPT) alındı; büyütme planı 5 madde CEO onaylı.
+- Madde 1 anahtar kelime: 8 dil uzun açıklamaya eklendi → `sohbet/magaza-aso` **main'de** (47adbaf). 7. mağaza karesi (Code) **main'de** (cf3e040). Play'e yükleme YOK → 18 Aralık.
+- Madde 2 mağaza denemeleri planı (docs/38, main'de): CEO kararı **ertelendi** (tr+en aylık ~800 ziyaretçi eşiğine kadar).
+- Madde 3 çapraz tanıtım (docs/37, main'de): CEO kararı **Zarfla P1**, LiD Koçu P2; Play geliştirici profili **girildi** (sahip); stüdyo sitesi mesajı stüdyo sitesi sohbetine verildi (Arrowtile kartı üstte + UTM'li Play bağlantısı) → sonucu o sohbetten kontrol edilecek.
+- Madde 4 ölçüm tablosu ilk sürüm: https://claude.ai/artifact/17gLSBibnXHDuMH7QotBBg (kaynak play-paneli-veri; hesap betiği dosyanın meta'sında `hafta.py`). Haftalık yenileme Sohbet'te.
+- Sosyal medya pilotu: CEO **beklemede**.
+- `v1.4.0` etiketi atıldı (8648e89). Menü kelime kırılması düzeltmesi **main'de** (1edbcda), telefonda büyük yazıyla denenmedi; 1.4.1 ile çıkar.
+- **Ücretli reklam (CEO):** Google Ads "App-1", hedef yükleme, tüm ülkeler, €0,5/gün, 12 Aralık akşamı başladı, **18 Aralık'ta kendiliğinden durur**. İlk gün: €0,51, öngörülen 15 dönüşüm. Erişim BD/EG/IQ/PK; gelirimizin ~%98'i TR. GM-025: uzatma yok, TR P1/DE P2 fizibilite, yeni kampanya ancak ortak değerlendirme + CEO onayıyla.
+
+**Açık / sıradaki (tarihli):**
+- CI run 49054276110 (docs/37-38 birleştirmesi) sürüyordu; "reklam donma testi, fill" işi Maven indirme hatasıyla düştü (altyapı, oyun koduna değişiklik yok) → bitince `gh run rerun 49054276110 --failed`, sonucu buraya yaz.
+- 17 Aralık: ChatGPT ile mağaza paketi ortak son kontrol.
+- 18 Aralık: mağaza metni + 7 kare Play'e (CEO onayı; Code `play-listing.yml` önce dry_run). Yönetilen yayınlama açık → CEO "Yayınla" der.
+- 19 Aralık: haftalık rapor + ölçüm tablosu yenileme (Play Paneli verisi; Play ~2–3 gün gecikmeli).
+- ~21 Aralık: reklam doğrulaması — Play yükleme (12–18 Ara) vs Ads "öngörülen" 15+; 22 Aralık ortak maliyet/getiri (ChatGPT: TR/DE CPI, eCPM, ARPDAU; Claude: kendi gelir/kalma verimiz).
+- 22 Aralık sonrası: 1.4.1 bakım sürümü (menü düzeltmesi + oyun içi `privacyUpdated` → 7 Aralık; docs/36 "başka hesap" cümlesi) — CEO kararı. Ocak: 4 Dependabot güncellemesi; Android vitals bellek P90 (son tarih 15 Şubat 2027).
+- ~45 eski birleşmiş dal temizliği: önce liste, silme sahip onayıyla.
+- Açık dal / onay bekleyen birleştirme: **yok**.
