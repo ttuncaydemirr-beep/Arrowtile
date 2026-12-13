@@ -534,3 +534,62 @@ Açılış mesajı: "Arrowtile, docs/00-DURUM.md'yi oku ve devam et (en alttaki 
 ### 13 Aralık 2026 (05:45) — Yeni sohbet (Sohbet)
 - **CI run 49054276110 kapandı: YEŞİL.** Başarısız iş "reklam donma testi, fill" Gradle'ın Maven'dan paket indirememesiyle (kotlin-gradle-plugins-bom 2.2.20, altyapı) düşmüştü; `--failed` ile yeniden koşuldu, tüm işler + 3 emülatör reklam donma testi geçti. Oyun koduna değişiklik yok.
 - Sıradaki tarihli iş: 17 Aralık ChatGPT ile mağaza paketi ortak son kontrol; 18 Aralık Play'e yükleme (CEO onayı).
+- **13 Aralık 2026 (05:55) — Sohbet: eski dal listesi çıkarıldı (sahip: "çıkar, yapabiliyorsan sil").** Toplam 69 dal. **Silinebilir 55** (içeriği tamamen main'de, açık PR yok; silinirse iş kaybı olmaz). Sohbet silemedi: bu oturumun GitHub bağlantısı dal silmeye izin vermiyor (403) → silme sahipte. Liste (dal ve son commit):
+  ```
+  claude/banner-herkese 318f31a5a198852b709f9649481d8d4e5eb8fbb9
+  claude/banner-siralama 1b7f8127a4b3b1f26e196bd0359e2f8ded3728b3
+  claude/cikis-1-3-0 7d056431290fec003f7c34572e74c1854d3932ee
+  claude/claude-md-uiux 130e247135760170a719f15e1e276a033d583e37
+  claude/denetim-1-4-0-asama-2 b6ace66a73771221818bf5b8a7c594557b79e322
+  claude/denetim-1-4-0 0acdc9569690fe6329678f45b6ce039ee18d37f7
+  claude/design-system-extraction-s6ur94 193000df0d45b6dc693dfe6e5050bee10d2c5e6f
+  claude/destek-eposta 3f7be4a408137a82a8a817289e323e1af48a7152
+  claude/diller-1-3-0 e09ffbeb3502e3ef2a9752b46835ce8ea2faccc8
+  claude/faz-b 3bdc994a50f5a381828e80fac63cf37ce23ca561
+  claude/fazb-duzeltmeler 3bdc994a50f5a381828e80fac63cf37ce23ca561
+  claude/gizlilik-oyun-ici bba9aaa011db9d21b7ea0198e133b9448db7511a
+  claude/google-ads-skills 5d1e3014e670b6cc6b68d88a61796d7e8c993a93
+  claude/gorsel-duzeltmeler-1-3-0 3afe1a40a646b9c8d2fd14f3418c322bc79ad495
+  claude/magaza-05-06-tarih bf52cb60338ce80f46b51a41a06e7c7ee382af0f
+  claude/magaza-06-tr-en-id 1ba695dc99cfc5f62fecf40deeb37cab1776e469
+  claude/magaza-kareleri-1-3-0 27e933353ad316a77aed963e50aa74f70a4e5843
+  claude/magaza-metin-yukleme 71201a2db82d961b9ad1f7ffd140f515f1c5ea79
+  claude/magaza-siralama-karesi fbe64e10f6382642e8c3fa5f5c6a90a1189b32ba
+  claude/menu-kelime-kirilmasi 50a7acb61f6af1c61a6532ea4d6457f1fbffe151
+  claude/optimistic-rubin-vnm0ju dace23fc8151963de0e355e340b254c6b8ae636b
+  claude/simge-1-3-0 0942cbf0eb93d83d46e191d6dc69dd54e2f1dc06
+  claude/surum-1-3-0 d1b5d58b65456f1f48e2757857d949b05b8c1e38
+  claude/surum-1-4-0 4a1421dfaaa506570f9205da34a08a4207de3d3f
+  claude/surum-yazisi 1f9345a823d5becd999122fc05a85c0f3d964d7c
+  claude/tarih-bicimi cc832e8f93ac02d93e8b6c7cab1ecc6340598862
+  claude/ui-ux-pro-max fd4562d95ec79598282cf0440bd4d199ff7065f4
+  claude/upbeat-turing-najevq aea93be12ed5f1f2b09b9e44adadbf4a1ce31dcf
+  claude/upload-key-temizlik 67e6a045b54fdb44b547ac7be22ea7c87504ffa1
+  claude/ust-cubuk-tasma e5745be5ce32be90c4cd132a3701647920e3757d
+  docs/claude-md 099e04661622e01699a3fa5401b26932b71c6d0f
+  docs/durum-1-2-4-notu d7e39e42f63b406917e668a4a0ee2cd96b35e995
+  docs/ekip-yapisi-duzeltmeler 2322b7c80df3b5607ca4584fc5f3cd9680b0b964
+  docs/ekip-yapisi-kurallari 7838fbfa4aacac4085627a935f81299489a5b82a
+  docs/guvenlik-kurallari 0f76666569c4d7de0688c76dbfa04155676de0c8
+  docs/is-bolumu 38d3c94bd0342b236f6f3a89317b63781514b321
+  docs/kural-acik-depo 6f62ae95967a9f7a98492b52ef98975b8ea2c697
+  docs/surum-etiketi a8ccaf701919ed1cf0be5cccdb89c388c1fe35f2
+  sohbet/afis-4-dil 08afb4191d4f47e0cd1da68ad7790584d6eb5974
+  sohbet/banner-siralama-metin d1a5371eec018455ac7fa634ff6bd6c83225cd05
+  sohbet/birlestirme-kurali 9d25749d00d194c76517032d3bc1cb2b0a9720a3
+  sohbet/capraz-tanitim a330e2099703d9b1e4315771fb652daefbd34e72
+  sohbet/claude-md-devir-kurali d5df8308fc4dd680c5e618a64407c15f9230d879
+  sohbet/fazb-ceviriler 24aa9fff0b7ea2d5a2ebe6179ddce10ed3640697
+  sohbet/fazb-kararlar 547111ff48ca875299005c1cb251f548f42860e4
+  sohbet/gizlilik-oyun-ici-1-4-0 d164be311cca796c83615ea9effad62c1fdb4f55
+  sohbet/magaza-denemeleri 2715c4d5fea8bec0e7c0463a947bc50515a4fe32
+  sohbet/magaza-gorselleri-8dil a1c4a9d7fade0446c7278cc7c1ccf6993508d14d
+  sohbet/magaza-metni-1-3-0 7f87479db374dc5aa0082cc8437a6ab6ca66cc74
+  sohbet/play-games-kimlikler e9b99a653f7cf49a967685799d825a99315227f7
+  sohbet/play-games-rehberi bb5d2217697d6c4f415b015daf4c11de84a4ac63
+  sohbet/ru-devam-metni fa5b0af18902292495dc0ed5a21ba0ee2c6d03f5
+  sohbet/simge-maskot 0563235f5303618c55089af91fabc05c54a38c2b
+  sohbet/surum-notlari-1-3-0 ed2b8e36a5bc58d555f8cc07f321f4c29937fd20
+  sohbet/web-harf-donusumu a084e902be3a5c0e111021c4a8600d8747981f32
+  ```
+  **Kalacak:** main; 4 Dependabot dalı (açık PR #14–#17, Ocak bakımı); `v1.2`, `v1.2-web`, `v1.2.1` (eski sürüm işareti, main'de ama bilerek bırakıldı); ana dalda olmayan commit'i olan 6 dal: `docs/kural-uyumluluk-denetimi` (1), `sohbet/fazb-onizleme` (2), `sohbet/magaza-aso` (1), `sohbet/magaza-vurgu-turkuaz` (1), `sohbet/magaza-yazili-gorseller` (1), `sohbet/oyun-cevirileri-1-3-0` (3) — bunlar incelenmeden silinmez.
