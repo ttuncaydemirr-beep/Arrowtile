@@ -66,7 +66,7 @@ SIRALAMADA YERİNİ AL
 
 Arkadaşlarını WhatsApp veya dilediğin uygulamayla Arrowtile'a davet et.
 
-Sıralamaya katılım isteğe bağlıdır. Çevrimiçi sıralama ve davet özellikleri internet bağlantısı gerektirir.
+Sıralamaya katılım isteğe bağlıdır; istediğin zaman Ayarlar’dan ayrılabilirsin. Çevrimiçi sıralama ve davet özellikleri internet bağlantısı gerektirir.
 
 OYUNUNU KİŞİSELLEŞTİR
 • Beş ok teması: Emaye, Lokum, Çini, Bakır, Gece Lambası.
@@ -130,7 +130,7 @@ Join the optional Google Play Games rankings and compare your progress with othe
 
 Invite your friends to Arrowtile through WhatsApp or any app you like.
 
-Ranking participation is optional. Online rankings and invitations require an internet connection.
+Ranking participation is optional; you can leave anytime in Settings. Online rankings and invitations require an internet connection.
 
 MAKE IT YOUR OWN
 • Five arrow themes: Enamel, Delight, Tile, Copper, Night Light.
@@ -194,7 +194,7 @@ Wenn du möchtest, nimm über Google Play Games an der Rangliste teil und vergle
 
 Lade deine Freunde über WhatsApp oder eine App deiner Wahl zu Arrowtile ein.
 
-Die Teilnahme an der Rangliste ist freiwillig. Die Online-Rangliste und Einladungen benötigen eine Internetverbindung.
+Die Teilnahme an der Rangliste ist freiwillig; du kannst sie jederzeit in den Einstellungen verlassen. Die Online-Rangliste und Einladungen benötigen eine Internetverbindung.
 
 GESTALTE DEIN SPIEL
 • Fünf Pfeil-Designs: Emaille, Lokum, Fliese, Kupfer, Nachtlicht.
@@ -258,7 +258,7 @@ Arrowtile لعبة ذكاء وألغاز أسهم تستخدم فيها منطق
 
 ادعُ أصدقاءك إلى Arrowtile عبر WhatsApp أو أي تطبيق تفضّله.
 
-المشاركة في الترتيب اختيارية. الترتيب عبر الإنترنت والدعوات يتطلبان اتصالًا بالإنترنت.
+المشاركة في الترتيب اختيارية، ويمكنك المغادرة في أي وقت من الإعدادات. الترتيب عبر الإنترنت والدعوات يتطلبان اتصالًا بالإنترنت.
 
 خصّص لعبتك
 • خمسة أشكال للأسهم: مينا، راحة الحلقوم، قيشاني، نحاس، ضوء الليل.
@@ -322,7 +322,7 @@ Si quieres, únete a la clasificación de Google Play Games y compara tu rendimi
 
 Invita a tus amigos a Arrowtile por WhatsApp o con la aplicación que prefieras.
 
-La participación en la clasificación es opcional. La clasificación en línea y las invitaciones requieren conexión a internet.
+La participación en la clasificación es opcional; puedes salir en cualquier momento desde Ajustes. La clasificación en línea y las invitaciones requieren conexión a internet.
 
 PERSONALIZA TU JUEGO
 • Cinco temas de flechas: Esmalte, Delicia, Azulejo, Cobre, Luz nocturna.
@@ -386,7 +386,7 @@ Se quiser, participe do ranking pelo Google Play Games e compare seu desempenho 
 
 Convide seus amigos para o Arrowtile pelo WhatsApp ou pelo aplicativo que preferir.
 
-A participação no ranking é opcional. O ranking on-line e os convites exigem conexão com a internet.
+A participação no ranking é opcional; você pode sair a qualquer momento nos Ajustes. O ranking on-line e os convites exigem conexão com a internet.
 
 PERSONALIZE SEU JOGO
 • Cinco temas de setas: Esmalte, Delícia, Azulejo, Cobre, Luz de Cabeceira.
@@ -450,7 +450,7 @@ Arrowtile — логическая игра и головоломка со ст�
 
 Приглашай друзей в Arrowtile через WhatsApp или любое удобное приложение.
 
-Участие в рейтинге необязательно. Онлайн-рейтинг и приглашения требуют подключения к интернету.
+Участие в рейтинге необязательно: выйти можно в любой момент в настройках. Онлайн-рейтинг и приглашения требуют подключения к интернету.
 
 НАСТРОЙ ИГРУ ПОД СЕБЯ
 • Пять тем стрелок: Эмаль, Рахат-лукум, Изразец, Медь, Ночник.
@@ -514,7 +514,7 @@ Jika mau, ikuti peringkat lewat Google Play Games dan bandingkan performamu deng
 
 Undang teman-temanmu ke Arrowtile lewat WhatsApp atau aplikasi pilihanmu.
 
-Keikutsertaan dalam peringkat bersifat opsional. Peringkat online dan undangan memerlukan koneksi internet.
+Keikutsertaan dalam peringkat bersifat opsional; kamu bisa keluar kapan saja di Pengaturan. Peringkat online dan undangan memerlukan koneksi internet.
 
 SESUAIKAN GAMEMU
 • Lima tema panah: Enamel, Lokum, Ubin, Tembaga, Lampu Malam.
