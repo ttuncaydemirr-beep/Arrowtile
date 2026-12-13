@@ -54,6 +54,7 @@ class MenuScreen extends StatelessWidget {
                 onTap: () => Navigator.of(context).push(fadeRoute<void>(const SettingsScreen())),
               ),
               const Spacer(),
+              const LbAutoNotice(),
               const CoinPill(),
             ]),
           ),
@@ -147,5 +148,72 @@ class MenuScreen extends StatelessWidget {
         ]),
       ),
     );
+  }
+}
+
+/// 1.4.1 (docs/31 karar 15b): otomatik katılımdan sonra YALNIZ ana menüde, menü en üstteyken bir kez çıkan bilgi penceresi.
+/// Seviye içinde asla (menü rotası en üstte değilken beklemede kalır). Oyuncu pencereyi görmeden ayrıldıysa gösterilmez.
+class LbAutoNotice extends StatefulWidget {
+  const LbAutoNotice({super.key});
+
+  @override
+  State<LbAutoNotice> createState() => _LbAutoNoticeState();
+}
+
+class _LbAutoNoticeState extends State<LbAutoNotice> {
+  bool _scheduled = false;
+
+  @override
+  Widget build(BuildContext context) {
+    final AppController app = AppScope.of(context);
+    final bool current = ModalRoute.of(context)?.isCurrent ?? true; // rota değişince yeniden kurulur
+    return ListenableBuilder(
+      listenable: app.lb,
+      builder: (BuildContext context, _) {
+        if (current && !_scheduled && app.lb.showAutoNotice) {
+          _scheduled = true;
+          WidgetsBinding.instance.addPostFrameCallback((_) {
+            _scheduled = false;
+            if (mounted) unawaited(_show());
+          });
+        }
+        return const SizedBox.shrink();
+      },
+    );
+  }
+
+  Future<void> _show() async {
+    final AppController app = AppScope.read(context);
+    if (!app.lb.showAutoNotice || !(ModalRoute.of(context)?.isCurrent ?? true)) return;
+    final AppLocalizations loc = locOf(context);
+    final String name = app.lb.playerName ?? '';
+    app.lb.markAutoShown(); // bir kez: pencere açıldığı anda kayda yazılır
+    final NavigatorState nav = Navigator.of(context);
+    await showSheet<void>(context, builder: (BuildContext ctx) {
+      return Column(
+        key: const ValueKey<String>('lb-auto-notice'),
+        mainAxisSize: MainAxisSize.min,
+        children: <Widget>[
+          sheetTitle(ctx, loc.lbAutoTitle),
+          sheetText(ctx, loc.lbAutoText(name)),
+          actionsColumn(<Widget>[
+            AppButton(
+              loc.commonOk,
+              key: const ValueKey<String>('lb-auto-ok'),
+              kind: BtnKind.primary,
+              onTap: () => Navigator.of(ctx).pop(),
+            ),
+            AppButton(
+              loc.menuSettings,
+              key: const ValueKey<String>('lb-auto-settings'),
+              onTap: () {
+                Navigator.of(ctx).pop();
+                nav.push(fadeRoute<void>(const SettingsScreen()));
+              },
+            ),
+          ]),
+        ],
+      );
+    });
   }
 }

@@ -6,6 +6,9 @@
 //  - "Sıralamaya katıl": gerekirse giriş penceresi → oyuncu okunur → kimliğin tuzlu özeti saklanır → puanlar gönderilir.
 //  - Daha önce katılmış oyuncu: açılışta kimlik yalnızca özet karşılaştırması için okunur. Farklı hesap → gönderim durur,
 //    oyuncuya sorulur ("Farklı bir Play Games hesabı").
+//  - 1.4.1 otomatik katılım (karar 15): Play Games sessiz girişi başarılı (ready) + bu açılışta UMP bilgisi güncellendi ve
+//    gizlilik seçenekleri durumu == notRequired + oyuncu kendisi ayrılmamış (optedOut=false) ise kendiliğinden katılır.
+//    Otomatik yol signIn() ÇAĞIRMAZ (giriş penceresi açılmaz). Ardından ana menüde bir kez bilgi penceresi.
 import 'dart:async';
 
 import 'package:flutter/foundation.dart';
@@ -59,6 +62,17 @@ class LeaderboardController extends ChangeNotifier {
   int _awardGen = 0; // her yeni puanda artar: gönderim sürerken gelen puan kaybolmasın
   bool _started = false;
 
+  /// 1.4.1 (karar 15d): bu açılıştaki UMP gizlilik seçenekleri durumu. Onay bilgisi güncellemesi bitene dek [LbPrivacy.unknown].
+  LbPrivacy privacy = LbPrivacy.unknown;
+  bool _autoBusy = false;
+
+  /// Bu oturumda otomatik katılım oldu, tek seferlik pencere henüz gösterilmedi (karar 15b; yalnızca bellekte).
+  bool _autoPending = false;
+
+  /// Ana menü tek seferlik "Sıralamadasın!" penceresini göstermeli mi (karar 15b): otomatik katılım oldu, oyuncu hâlâ katılmış
+  /// ve pencere daha önce gösterilmedi. Oyuncu pencereyi görmeden ayrılırsa false olur.
+  bool get showAutoNotice => _autoPending && st.joined && !st.autoShown;
+
   bool get joined => st.joined;
   DateTime now() => _clock();
 
@@ -88,7 +102,52 @@ class LeaderboardController extends ChangeNotifier {
     // katılmış oyuncuda her dönüşte hesap yeniden doğrulanır: arka planda Play Games hesabı değiştiyse kuyruk yeni hesaba gitmesin (karar 13)
     if (st.joined && ready && changedName == null) await _verifyAccount();
     notifyListeners();
+    await tryAutoJoin();
     await flush();
+  }
+
+  /// UMP onay bilgisi bu açılışta güncellendi (FlutterAdsPlatform): durumu kaydeder, uygunsa otomatik katılımı dener.
+  void onPrivacyRequirement(LbPrivacy p) {
+    privacy = p;
+    unawaited(tryAutoJoin());
+  }
+
+  /// 1.4.1 otomatik katılım (karar 15a). Yalnız: sessiz giriş başarılı ([ready]) + [privacy] == notRequired + katılmamış +
+  /// kendisi ayrılmamış (optedOut=false) + bekleyen hesap sorusu yok. signIn() ÇAĞRILMAZ; `join` ile aynı kayıt yolu
+  /// (hesap özeti `acct`, `dirty` ile mevcut toplam + en yüksek seviye gönderilir). optedOut'a dokunmaz. Katıldıysa true.
+  Future<bool> tryAutoJoin() async {
+    bool eligible() =>
+        ready && privacy == LbPrivacy.notRequired && !st.joined && !st.optedOut && changedName == null && !busy;
+    if (_autoBusy || !eligible()) return false;
+    _autoBusy = true;
+    try {
+      final PgPlayer? p = await api.player();
+      if (p == null || !eligible()) return false; // okunamadı ya da bu sırada durum değişti (elle katıldı / ayrıldı)
+      final String h = lbAccountHash(st.salt, p.id);
+      if (st.acct != null && st.acct != h) return false; // başka hesapla eski kayıt: sessizce geçilmez (karar 13)
+      st
+        ..acct = h
+        ..joined = true
+        ..dirty = true
+        ..dirtyWeek = st.weekKey;
+      playerName = p.name;
+      _autoPending = true;
+      boards.clear();
+      _persist();
+      notifyListeners();
+      unawaited(flush());
+      return true;
+    } finally {
+      _autoBusy = false;
+    }
+  }
+
+  /// Tek seferlik pencere gösterildi (karar 15b): bir daha gösterilmez (kayda yazılır).
+  void markAutoShown() {
+    _autoPending = false;
+    st.autoShown = true;
+    _persist();
+    notifyListeners();
   }
 
   Future<void> _verifyAccount() async {
@@ -130,6 +189,7 @@ class LeaderboardController extends ChangeNotifier {
       st
         ..acct = h
         ..joined = true
+        ..optedOut = false // elle katılım (karar 15c)
         ..dirty = true
         ..dirtyWeek = st.weekKey;
       playerName = p.name;
@@ -149,7 +209,9 @@ class LeaderboardController extends ChangeNotifier {
   void leave() {
     st
       ..joined = false
+      ..optedOut = true // ayrılan yeniden otomatik eklenmez (karar 15c)
       ..acct = null;
+    _autoPending = false; // pencere görülmeden ayrıldıysa gösterilmez (karar 15b)
     playerName = null;
     changedName = null;
     _changedHash = null;
@@ -165,6 +227,7 @@ class LeaderboardController extends ChangeNotifier {
     st
       ..acct = h
       ..joined = true
+      ..optedOut = false // "Evet, katıl" = elle katılım (karar 15c)
       ..dirty = true
       ..dirtyWeek = st.weekKey;
     playerName = changedName;
@@ -180,6 +243,7 @@ class LeaderboardController extends ChangeNotifier {
   void declineChangedAccount() {
     st
       ..joined = false
+      ..optedOut = true // karar 15c: "Şimdi değil" de ayrılmak sayılır
       ..acct = null
       ..dirty = false
       ..dirtyWeek = null;

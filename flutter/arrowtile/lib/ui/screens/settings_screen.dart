@@ -375,6 +375,13 @@ class _SocialGroup extends StatelessWidget {
                             : loc.commonLoading,
                 key: const ValueKey<String>('set-lb-status'), style: TextStyle(color: pal.inkSoftC, fontSize: 17)),
           ),
+          // 1.4.1 (docs/31 karar 15f): katılmış oyuncuya sıralamada hangi adın göründüğü ve nereden değiştirileceği
+          if (joined && lb.changedName == null)
+            Padding(
+              padding: const EdgeInsets.only(bottom: 8),
+              child: Text(loc.lbNameNote,
+                  key: const ValueKey<String>('set-lb-namenote'), style: TextStyle(color: pal.inkSoftC, fontSize: 14)),
+            ),
           if (!joined)
             AppButton(lb.ready ? loc.lbJoinBtnReady : loc.lbSignIn,
                 key: const ValueKey<String>('set-lb-join'),

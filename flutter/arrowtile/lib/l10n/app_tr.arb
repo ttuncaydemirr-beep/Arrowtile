@@ -1419,6 +1419,23 @@
   "@lbManageNote": {
     "description": "lb.manage_note"
   },
+  "lbAutoTitle": "Sıralamadasın!",
+  "@lbAutoTitle": {
+    "description": "lb.auto_title"
+  },
+  "lbAutoText": "Puanların Google Play Games adınla ({name}) dünya sıralamasına gönderiliyor. İstemezsen Ayarlar’dan ayrılabilirsin.",
+  "@lbAutoText": {
+    "description": "lb.auto_text",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "lbNameNote": "Sıralamada Google Play Games adın görünür. Adını Play Games profil ayarlarından değiştirebilirsin.",
+  "@lbNameNote": {
+    "description": "lb.name_note"
+  },
   "lbAccountChangedTitle": "Farklı bir Play Games hesabı",
   "@lbAccountChangedTitle": {
     "description": "lb.account_changed_title"
