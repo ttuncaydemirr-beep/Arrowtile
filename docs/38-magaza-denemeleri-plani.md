@@ -12,26 +12,28 @@
 
 ## 2. Neden şimdi değil (hesap)
 
-Varsayım: bugünkü dönüşüm ~%30 (varsayılan giriş %30,4), aranan iyileşme %20 göreli (%30 → %36), güven %90, güç %80 (standart iki oran testi; Play'in kendi hesabı değil, tahmin).
+Varsayım: bugünkü dönüşüm ~%30 (varsayılan giriş %30,4). Dönüşüm %30'dan %36'ya çıkarsa bunu fark edebilmek istiyoruz; %90 emin, %80 yakalama şansıyla bakıyoruz (standart iki oran testi; Play'in kendi hesabı değil, tahmin).
 
 | Kurulum | Gereken toplam ziyaretçi | ~70 ziyaretçi/ay ile süre |
 |---|---|---|
 | 1 varyant, kitle %100 (yarı yarıya bölünür) | ~1.520 | ~94 hafta (~1,8 yıl) |
-| 2 varyant, kitle %50 | ~3.040 | ~188 hafta (~3,6 yıl) |
+| 1 varyant, kitle %50 | ~3.040 | ~188 hafta (~3,6 yıl) |
+| 2 varyant, kitle %100 | ~2.280 | ~141 hafta (~2,7 yıl) |
+| 2 varyant, kitle %50 | ~4.550 | ~283 hafta (~5,4 yıl) |
 
 Play denemeleri **6 ayda kendiliğinden durur**. Yani bugünkü trafikle sonuç büyük olasılıkla "daha fazla veri gerekli" ya da "berabere" kalır. GM-018'deki gibi erken bitirip kazanan ilan etmek de yanlış olur (her iki GM bu görüşte).
 
-**Ne zaman anlamlı olur:** 1 varyant / %100 kitle ile ~8 haftada bitmesi için ayda ~800 ziyaretçi gerekir. Bu eşik haftalık rapordaki "Mağaza girişleri › ziyaretçi" satırından izlenir.
+**Ne zaman anlamlı olur:** 1 varyant / %100 kitle ile ~8 haftada bitmesi için ayda ~800 ziyaretçi gerekir. Bu eşik haftalık rapordaki "Mağaza girişleri › ziyaretçi" satırından izlenir. Deneme yalnız tr + en'de açılacağı için eşik **bu iki dilin ziyaretçisi** için ayrıca izlenir (toplamdan az olur).
 
 ## 3. Play kuralları (doğrulananlar)
 
 - Aynı anda **1 varsayılan grafik denemesi** ya da **en fazla 5 yerelleştirilmiş deneme**.
 - Varsayılan grafik denemesi: simge, özellik grafiği, ekran görüntüleri (varsayılan dilde; kendi yerel grafiği olan dillerin kullanıcıları dışarıda kalır). Yerelleştirilmiş deneme: bunlara ek olarak açıklamalar.
 - Mevcut girişe karşı **en fazla 2 varyant**; kitle yüzdesi varyantlar arasında eşit bölünür.
-- Hedef metrik: benzersiz kullanıcı yükleme tıklaması (ya da açma / ön kayıt). Kazanan için en küçük fark (MDE) seçilir; daha küçük fark "berabere" sayılır.
+- Hedef metrik: benzersiz kullanıcı yükleme tıklaması (ya da açma / ön kayıt). Denemenin yakalayabileceği en küçük fark (MDE) seçilir; daha küçük fark "berabere" sayılır.
 - Kazanan uygulanınca değişiklik normal inceleme adımından geçer (bizde **yönetilen yayınlama açık** → CEO "Yayınla" demeden yayına girmez).
 - Deneme 6 ay sonra otomatik durur.
-- **Doğrulanamayanlar** (deneme oluşturma ekranında CEO ile birlikte bakılacak): güven düzeyi seçenekleri, "elde tutulan ilk kez yükleyenler" metriğinin hâlâ olup olmadığı, deneme sürerken mağaza girişi değişirse denemenin durup durmadığı, varyantların ayrıca politika incelemesine girip girmediği.
+- **Doğrulanamayanlar** (deneme oluşturma ekranında CEO ile birlikte bakılacak): "1 varsayılan grafik ya da 5 yerelleştirilmiş" sınırının ve 6 ay otomatik durmanın ekrandaki hali, güven düzeyi seçenekleri, "elde tutulan ilk kez yükleyenler" metriğinin hâlâ olup olmadığı, deneme sürerken mağaza girişi değişirse denemenin durup durmadığı, varyantların ayrıca politika incelemesine girip girmediği.
 
 ## 4. Deneme sırası (GM-018 §3, korunur)
 
