@@ -5,6 +5,8 @@
 
 ## 1. Bugünkü durum
 
+Öncelik: P1 = birinci, P2 = ikinci öncelik.
+
 | Uygulama | Play durumu (13 Aralık) | Kitle | Arrowtile'a uyum |
 |---|---|---|---|
 | Arrowtile | Üretimde (1.4.0, 8 dil) | 13+, bulmaca oyuncusu | — |
@@ -29,8 +31,8 @@ Ortak kurallar (GM-018 §4 ile aynı): zorunlu açılır pencere yok, bildirim y
 
 | # | Nereden → nereye | Yer | Öncelik | Ne zaman |
 |---|---|---|---|---|
-| C | Arrowtile → stüdyonun diğer uygulamaları | **Ayarlar** ekranında "Destek / Gizlilik / Lisanslar" grubunun yanına tek satır: "Diğer uygulamalarımız" → Play geliştirici sayfası. (Ayarlar'da zaten bağlantı açan satırlar var: destek e-postası, gizlilik; `url_launcher` paketi mevcut, yeni paket/izin gerekmez.) | P2 | 27 Ocak'tan sonra (yeni özellik yasağı) ya da CEO onaylarsa Ocak bakım sürümüyle. Play'de en az bir uygulama daha yayında olmadan anlamsız. |
-| D | LiD Koçu → Arrowtile | Ayarlar veya "Hakkında"da "Demir Games Studio'nun bulmaca oyunu: Arrowtile" kartı; isteğe bağlı olarak deneme sınavı sonucu ekranının altında küçük, kapatılabilir bir öneri (yalnız sınav bittikten sonra, reklamın olmadığı anlarda). | **P1** | LiD Koçu üretim onayından sonraki ilk sürüm (1.2) |
+| C | Arrowtile → stüdyonun diğer uygulamaları | **Ayarlar** ekranında "Destek / Gizlilik / Lisanslar" grubunun yanına tek satır: "Diğer uygulamalarımız" → Play geliştirici sayfası. (Ayarlar'da destek e-postası (mailto), uygulama içi Gizlilik ekranı ve Lisanslar var; `url_launcher` zaten kullanılıyor, yeni paket/izin gerekmez.) | P2 | 27 Ocak'tan sonra (yeni özellik yasağı) ya da CEO onaylarsa Ocak bakım sürümüyle (4 Dependabot güncellemesinden ayrı dalda ve ayrı testle). Play'de en az bir uygulama daha yayında olmadan anlamsız. |
+| D | LiD Koçu → Arrowtile | Yalnızca Ayarlar veya "Hakkında"da "Demir Games Studio'nun bulmaca oyunu: Arrowtile" kartı. Sınav sonucu ekranında, sınav akışında veya reklamların yakınında hiçbir öneri gösterilmez. | **P1** | LiD Koçu üretim onayından sonraki ilk sürüm (1.2) |
 | E | Zarfla → Arrowtile | Ayarlar / Hakkında'da "Diğer uygulamalarımız" satırı. Davetiye oluşturma akışında ve davetli sayfasında **yok**. | P2 | Zarfla üretim onayından sonra |
 | F | Arrowtile → LiD Koçu | Gerek yok: Arrowtile oyuncusunun vatandaşlık sınavı ihtiyacı çok dar. C satırı yeterli. | — | — |
 
@@ -38,13 +40,15 @@ Ortak kurallar (GM-018 §4 ile aynı): zorunlu açılır pencere yok, bildirim y
 
 ## 4. Ölçüm
 
-- Her bağlantıya Play kaynak etiketi: `https://play.google.com/store/apps/details?id=com.arrowtile.puzzle&referrer=utm_source=<kaynak>%26utm_medium=<yer>` (ör. `utm_source=lidkocu&utm_medium=ayarlar`, `utm_source=studyo-sitesi&utm_medium=anasayfa`).
+- Her bağlantıya Play kaynak etiketi (UTM = hangi bağlantıdan gelindiğini gösteren ek; kişisel veri taşımaz): `https://play.google.com/store/apps/details?id=com.arrowtile.puzzle&referrer=utm_source=<kaynak>%26utm_medium=<yer>` (ör. `utm_source=lidkocu&utm_medium=ayarlar`, `utm_source=studyo-sitesi&utm_medium=anasayfa`).
 - Play Console › Kullanıcı edinme raporlarında UTM ile izlenen kaynaklar ayrı görünür (Play'in bu raporu eşik altı sayıları gizleyebilir; bizim sayılarla uzun süre "veri yok" görülebilir — doğrulanmadı, ilk yayından sonra kontrol edilecek).
 - Haftalık rapora "çapraz tanıtım edinimi" satırı eklenir; veri yoksa BİLİNMİYOR.
 
 ## 5. Politika ve risk kontrolü
 
 - Aynı geliştiricinin kendi uygulamalarına bağlantı vermesi reklam sayılmaz; reklam SDK'sı eklenmez → Play veri güvenliği formu ve gizlilik politikası **değişmez** (yeni veri toplanmıyor). UTM etiketi kişisel veri taşımaz.
+- Bağlantılardan önce Play Console'da Arrowtile'ın hedef kitle ayarında 13 yaş altının seçili olmadığı bir kez kontrol edilir (bugünkü kayıt: 13+).
+- A satırındaki geliştirici profili şartları ve görsel ölçüleri CEO Play Console'da girerken ekranda teyit edilir.
 - Çocuk uygulamalarından (Miyo, Tidy Nook) Arrowtile'a ya da tersi yönde bağlantı **yok**.
 - Arrowtile'daki C satırı yeni bir özellik sayılır → 27 Ocak kuralı geçerli; erken yapılacaksa CEO onayı gerekir.
 - Kodla ilgili kısımlar (C, D, E) Code'un işidir; bu rapor yalnız yer ve kural önerir.
