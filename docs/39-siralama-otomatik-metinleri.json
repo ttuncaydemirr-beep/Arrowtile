@@ -1,0 +1,36 @@
+{
+  "_aciklama": "Sıralamaya otomatik katılım (CEO onayı 13 Aralık 2026, 1.4.1). Kurallar docs/31 karar 15. Yeni 3 anahtar; web önizlemede karşılıkları lb.auto_title, lb.auto_text, lb.name_note. Tek seferlik pencere düğmeleri yeni metin istemez: 'Tamam' = commonOk, 'Ayarlar' = menuSettings (mevcut anahtarlar). 'Sıralama' kelimesi lbTitle ile aynı: tr Sıralama, en rankings, de Rangliste, ar الترتيب, es clasificación, pt ranking, ru рейтинг, id peringkat. {name} = Play Games oyuncu adı (lbSignedAs ile aynı yer tutucu). AB/AEA/İngiltere'de bu pencere çıkmaz (eski katılma kartı kalır). ARB'ye taşırken kesme işareti olarak ’ (U+2019) kullanılır, düz kesme kullanılmaz (ICU alıntı karakteri); sonra gen-l10n. Rusçada hitap ты (mevcut ru metinleriyle aynı).",
+  "lbAutoTitle": {
+    "_yer": "Tek seferlik pencere başlığı; otomatik katılımdan sonra ana menüde bir kez, seviye içinde asla",
+    "tr": "Sıralamadasın!",
+    "en": "You’re in the rankings!",
+    "de": "Du bist in der Rangliste!",
+    "ar": "أنت الآن في الترتيب!",
+    "es": "¡Ya estás en la clasificación!",
+    "pt": "Você está no ranking!",
+    "ru": "Ты в рейтинге!",
+    "id": "Kamu sudah masuk peringkat!"
+  },
+  "lbAutoText": {
+    "_yer": "Tek seferlik pencere metni",
+    "tr": "Puanların Google Play Games adınla ({name}) dünya sıralamasına gönderiliyor. İstemezsen Ayarlar’dan ayrılabilirsin.",
+    "en": "Your points are sent to the world rankings under your Google Play Games name ({name}). If you don’t want this, you can leave in Settings.",
+    "de": "Deine Punkte werden unter deinem Google Play Games-Namen ({name}) an die weltweite Rangliste gesendet. Wenn du das nicht möchtest, kannst du die Rangliste in den Einstellungen verlassen.",
+    "ar": "تُرسَل نقاطك إلى الترتيب العالمي باسمك في Google Play Games ‏({name}). إن لم ترغب في ذلك، يمكنك المغادرة من الإعدادات.",
+    "es": "Tus puntos se envían a la clasificación mundial con tu nombre de Google Play Games ({name}). Si no quieres, puedes salir desde Ajustes.",
+    "pt": "Seus pontos são enviados ao ranking mundial com seu nome do Google Play Games ({name}). Se não quiser, você pode sair nos Ajustes.",
+    "ru": "Твои очки отправляются в мировой рейтинг под твоим именем в Google Play Games ({name}). Если не хочешь, можешь выйти в настройках.",
+    "id": "Poinmu dikirim ke peringkat dunia dengan nama Google Play Games-mu ({name}). Kalau tidak mau, kamu bisa keluar di Pengaturan."
+  },
+  "lbNameNote": {
+    "_yer": "Ayarlar › Sıralama ve davet bölümü, katılmış oyuncuda lbSignedAs satırının altında",
+    "tr": "Sıralamada Google Play Games adın görünür. Adını Play Games profil ayarlarından değiştirebilirsin.",
+    "en": "Your Google Play Games name is shown in the rankings. You can change it in your Play Games profile settings.",
+    "de": "In der Rangliste wird dein Google Play Games-Name angezeigt. Du kannst ihn in deinen Play Games-Profileinstellungen ändern.",
+    "ar": "يظهر اسمك على Google Play Games في الترتيب. يمكنك تغييره من إعدادات ملفك الشخصي في Play Games.",
+    "es": "En la clasificación se muestra tu nombre de Google Play Games. Puedes cambiarlo en los ajustes de tu perfil de Play Games.",
+    "pt": "No ranking aparece seu nome do Google Play Games. Você pode alterá-lo nas configurações do seu perfil do Play Games.",
+    "ru": "В рейтинге отображается твоё имя в Google Play Games. Изменить его можно в настройках профиля Play Games.",
+    "id": "Nama Google Play Games-mu ditampilkan di peringkat. Kamu bisa mengubahnya di pengaturan profil Play Games."
+  }
+}
