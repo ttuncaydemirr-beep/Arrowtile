@@ -111,3 +111,4 @@ adb shell am broadcast -a com.android.systemui.demo -e command exit >/dev/null
 for L in tr en de ar es pt ru id; do for f in "$OUT/$L"/07-*.png; do [ -s "$f" ] || continue; n=$(basename "$f")
   echo "RAWPNG-BEGIN $L/$n $(sha256sum "$f" | cut -c1-64)"; base64 -w 100 "$f"; echo "RAWPNG-END $L/$n"; done; done
 log "bitti; hata=$FAILS"; [ "$FAILS" = "0" ]
+# ad düzeltmesi (pt/ru kısaltıldı) sonrası yeniden çekim
