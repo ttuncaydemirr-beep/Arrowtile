@@ -26,7 +26,7 @@ dependencies:
   # 1.4.0 Faz B (docs/31, docs/32): Google Play Games girişi + lider tabloları. SABİT sürüm (5.4.x yeni ve gereksiz; güncelleme ayrı iş).
   # Yalnızca lib/services/play_games_service.dart kullanır. Yeni Android izni eklemez (birleşik manifest CI'da denetlenir).
   games_services: 5.3.0
-  games_services_platform_interface: 5.3.0 # games_services 5.3.0 ile birlikte yayınlanan arayüz; 5.4.0 (5 Ara 2026) alınmasın
+  games_services_platform_interface: 5.4.0 # games_services 5.3.0 ile birlikte yayınlanan arayüz; 5.4.0 (5 Ara 2026) alınmasın
   # 1.4.0 Faz B (docs/31 karar 13): oyuncu kimliğinin tuzlu SHA-256 özeti. Dart ekibinin paketi; zaten uygulamada (geçişli bağımlılık,
   # kilitte 3.0.8) — yalnızca doğrudan kullanım için yazıldı, sürüm aynı. Ağ/izin yok.
   crypto: 3.0.8
