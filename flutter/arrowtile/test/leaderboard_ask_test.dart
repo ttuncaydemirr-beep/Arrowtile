@@ -88,8 +88,12 @@ void main() {
       await lb.loadBoard(LbKind.week);
       await lb.loadFriends(LbKind.week, ask: true);
       await lb.loadFriends(LbKind.all);
+      lb.onBackupImported();
+      lb.onProgressReset();
+      lb.award(19, 0, 3, false);
       lb.markAsked(); // soru göründü, oyuncu kapattı
       await lb.refresh();
+      await Future<void>.delayed(const Duration(milliseconds: 10));
       expect(_lbCalls(api), 0);
       expect(lb.joined, isFalse);
       expect(lb.playerName, isNull);
@@ -168,9 +172,10 @@ void main() {
       expect(lb.joined, isFalse);
       expect(lb.st.optedOut, isFalse);
       expect(lb.shouldAsk, isFalse);
-      api.signInOk = true; // sonra Ayarlar'dan
+      lb.declineAsk(); // (başka bir yol) ret kaydı, sonra Ayarlar'dan katılım
+      api.signInOk = true;
       expect(await lb.join(), isTrue);
-      expect(lb.joined, isTrue);
+      expect((lb.joined, lb.st.optedOut, lb.st.outAt, lb.st.outVer), (true, false, null, null), reason: 'tercih kaydı tek: katılım');
     });
 
     test('çevrimdışıyken katıl → puanlar bekler; bağlantı gelince gönderilir', () async {
@@ -198,13 +203,14 @@ void main() {
       await lb.start();
       expect(await lb.join(), isTrue); // gönderim başladı, ilk istekte bekliyor
       await Future<void>.delayed(Duration.zero);
+      expect(lbPlan(lb.st, lb.best, _now).length, greaterThanOrEqualTo(2), reason: 'planda birden çok gönderim var');
       lb.leave();
       api.submitGate!.complete();
       await Future<void>.delayed(const Duration(milliseconds: 10));
-      expect(api.submitted.length, lessThanOrEqualTo(1), reason: 'yolda olan dışında hiçbir şey gönderilmez');
+      expect(api.submitted.length, 1, reason: 'yalnız yolda olan gider; kalanlar kesilir');
       lb.award(17, 0, 3, false);
       await lb.flush();
-      expect(api.submitted.length, lessThanOrEqualTo(1));
+      expect(api.submitted.length, 1);
       final Map<String, dynamic> s = await _saved();
       expect((s['joined'], s['out'], s['outAt'], s['dirty']), (false, true, '2026-12-15', false));
       expect(lb.shouldAsk, isFalse);
@@ -448,6 +454,45 @@ void main() {
       await playLevel(t, app);
       expect(k('lb-ask'), findsNothing);
       expect(_lbCalls(pg), 0);
+      await end(t);
+    });
+
+    testWidgets('reklam ekrandayken soru açılmaz; reklam kapanınca açılır', (WidgetTester t) async {
+      t.view.physicalSize = const Size(390, 844);
+      t.view.devicePixelRatio = 1.0;
+      addTearDown(t.view.reset);
+      SharedPreferences.setMockInitialValues(<String, Object>{});
+      final FakePlatform ads = FakePlatform();
+      final AppController app = (await t.runAsync(() => AppController.create(adsPlatform: ads, playGames: FakePlayGames())))!;
+      app.save.lang = 'tr';
+      ads.onScreen = true;
+      ads.onScreenChanged!(true); // geçiş reklamı ekranda (menüye geçilmişken geç belirdi)
+      expect(app.mon.adOnScreen, isTrue);
+      app.save.stars[1] = 3;
+      await t.pumpWidget(AppScope(
+        controller: app,
+        child: MaterialApp(
+          navigatorKey: app.navKey,
+          locale: const Locale('tr'),
+          supportedLocales: AppLocalizations.supportedLocales,
+          localizationsDelegates: const <LocalizationsDelegate<dynamic>>[
+            AppLocalizations.delegate,
+            GlobalMaterialLocalizations.delegate,
+            GlobalWidgetsLocalizations.delegate,
+            GlobalCupertinoLocalizations.delegate,
+          ],
+          home: const MenuScreen(),
+        ),
+      ));
+      await t.pump(const Duration(seconds: 2));
+      expect(k('lb-ask'), findsNothing);
+      expect(app.lb.st.asked, isFalse, reason: 'görmeden "soruldu" kaydedilmez');
+      ads.onScreen = false;
+      ads.onScreenChanged!(false);
+      await t.pump(const Duration(milliseconds: 400));
+      await t.pump(const Duration(milliseconds: 400));
+      expect(k('lb-ask'), findsOneWidget);
+      expect(app.lb.st.asked, isTrue);
       await end(t);
     });
 

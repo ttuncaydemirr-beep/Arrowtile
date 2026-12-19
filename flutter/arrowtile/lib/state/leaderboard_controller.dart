@@ -226,6 +226,8 @@ class LeaderboardController extends ChangeNotifier {
     st
       ..joined = true
       ..optedOut = false
+      ..outAt = null // eski ret kaydı katılımla geçersiz (karar 17c: tercih kaydı tek)
+      ..outVer = null
       ..joinedAt = lbDay(_clock())
       ..joinedVer = AppInfo.version;
   }

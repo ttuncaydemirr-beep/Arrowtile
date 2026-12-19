@@ -187,6 +187,16 @@ class _LbAskPromptState extends State<LbAskPrompt> {
 
   Future<void> _show() async {
     final AppController app = AppScope.read(context);
+    // reklam veya onay formu (UMP) sürerken soru açılmaz (karar 17b): bitmesi beklenir, sonra koşullar yeniden denetlenir
+    while (true) {
+      while (mounted && _adBusy(app)) {
+        await Future<void>.delayed(const Duration(milliseconds: 300));
+      }
+      if (!mounted) return;
+      await app.waitConsentIdle();
+      if (!mounted) return;
+      if (!_adBusy(app)) break;
+    }
     if (!app.lb.shouldAsk || !(ModalRoute.of(context)?.isCurrent ?? true)) return;
     final AppLocalizations loc = locOf(context);
     final NavigatorState nav = Navigator.of(context);
@@ -223,6 +233,9 @@ class _LbAskPromptState extends State<LbAskPrompt> {
     }
     // null (geri tuşu / dışarı dokunma): onay da ret de sayılmaz; soru bir daha sorulmaz
   }
+
+  /// Tam ekran reklam gösterimi bekleniyor / ekranda / geç belirme penceresi açık.
+  static bool _adBusy(AppController app) => app.mon.adHoldActive || app.mon.adOnScreen || app.mon.lateWindowOpen;
 
   /// İki düğme her dilde ve yazı boyutunda AYNI boyutta (karar 17b): görünmez kopyalar en uzun etiketin yüksekliğini verir.
   static Widget _equal(Widget button, List<String> labels) => Stack(children: <Widget>[
