@@ -313,5 +313,14 @@
  "lbAccountChangedYes": "lb.account_changed_yes",
  "lbOfflineCached": "lb.offline_cached",
  "lbRowA11y": "lb.row_a11y",
- "lbJoinFailed": "lb.join_failed"
+ "lbJoinFailed": "lb.join_failed",
+ "lbScopeAll": "lb.scope_all",
+ "lbScopeFriends": "lb.scope_friends",
+ "lbFriendsAskText": "lb.friends_ask_text",
+ "lbFriendsAskBtn": "lb.friends_ask_btn",
+ "lbFriendsDenied": "lb.friends_denied",
+ "lbFriendsEmpty": "lb.friends_empty",
+ "lbFriendsNote": "lb.friends_note",
+ "lbNameChange": "lb.name_change",
+ "lbNameChangeText": "lb.name_change_text"
 }
