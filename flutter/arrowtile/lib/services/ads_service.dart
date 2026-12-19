@@ -153,6 +153,9 @@ class FlutterAdsPlatform implements AdsPlatform {
   }
 
   /// Onay akışı sürerken (bilgi güncellemesi / form) en çok [timeout] bekler; oyun formun altında başlamasın diye.
+  /// Onay formu (UMP) şu an açık / açılmak üzere mi (sıralama sorusu bunu bekler, karar 17b).
+  bool get consentBusy => _gate.active;
+
   Future<void> waitConsentIdle({Duration timeout = const Duration(seconds: 8)}) async {
     final Stopwatch sw = Stopwatch()..start();
     while (_gate.active && !_disposed && sw.elapsed < timeout) {

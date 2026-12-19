@@ -234,8 +234,9 @@ class _LbAskPromptState extends State<LbAskPrompt> {
     // null (geri tuşu / dışarı dokunma): onay da ret de sayılmaz; soru bir daha sorulmaz
   }
 
-  /// Tam ekran reklam gösterimi bekleniyor / ekranda / geç belirme penceresi açık.
-  static bool _adBusy(AppController app) => app.mon.adHoldActive || app.mon.adOnScreen || app.mon.lateWindowOpen;
+  /// Tam ekran reklam gösterimi bekleniyor / ekranda / geç belirme penceresi açık ya da onay formu (UMP) açık.
+  static bool _adBusy(AppController app) =>
+      app.mon.adHoldActive || app.mon.adOnScreen || app.mon.lateWindowOpen || app.consentBusy;
 
   /// İki düğme her dilde ve yazı boyutunda AYNI boyutta (karar 17b): görünmez kopyalar en uzun etiketin yüksekliğini verir.
   static Widget _equal(Widget button, List<String> labels) => Stack(children: <Widget>[

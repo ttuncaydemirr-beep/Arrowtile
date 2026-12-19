@@ -215,6 +215,7 @@ class AppController extends ChangeNotifier {
 
   /// Oyun başlatmadan önce çağrılır: onay akışı (bilgi güncellemesi / form) sürüyorsa en çok 8 sn bekler.
   Future<void> waitConsentIdle() => platform.waitConsentIdle();
+  bool get consentBusy => platform.consentBusy;
 
   @override
   void dispose() {
