@@ -17,6 +17,7 @@ import '../widgets.dart';
 import 'daily_dialogs.dart';
 import 'leaderboard_screen.dart';
 import 'map_screen.dart';
+import 'privacy_screen.dart';
 import 'settings_screen.dart';
 import 'shop_screen.dart';
 
@@ -54,7 +55,7 @@ class MenuScreen extends StatelessWidget {
                 onTap: () => Navigator.of(context).push(fadeRoute<void>(const SettingsScreen())),
               ),
               const Spacer(),
-              const LbAutoNotice(),
+              const LbAskPrompt(),
               const CoinPill(),
             ]),
           ),
@@ -151,16 +152,18 @@ class MenuScreen extends StatelessWidget {
   }
 }
 
-/// 1.4.1 (docs/31 karar 15b): otomatik katılımdan sonra YALNIZ ana menüde, menü en üstteyken bir kez çıkan bilgi penceresi.
-/// Seviye içinde asla (menü rotası en üstte değilken beklemede kalır). Oyuncu pencereyi görmeden ayrıldıysa gösterilmez.
-class LbAutoNotice extends StatefulWidget {
-  const LbAutoNotice({super.key});
+/// 1.4.1 (docs/43 karar 17b): sıralamaya katılım sorusu. Oyuncu en az bir seviye bitirdikten sonra YALNIZ ana menüde, menü en
+/// üstteyken (seviye içinde, başka pencere ya da reklam açıkken değil) bir kez. Göründüğü anda "soruldu" kaydedilir; geri tuşu /
+/// dışarı dokunma / uygulamanın kapanması onay sayılmaz. İki düğme eşit (aynı tür, aynı genişlik). Ayarlar'dan ve Sıralama
+/// kartından katılım her zaman açık kalır.
+class LbAskPrompt extends StatefulWidget {
+  const LbAskPrompt({super.key});
 
   @override
-  State<LbAutoNotice> createState() => _LbAutoNoticeState();
+  State<LbAskPrompt> createState() => _LbAskPromptState();
 }
 
-class _LbAutoNoticeState extends State<LbAutoNotice> {
+class _LbAskPromptState extends State<LbAskPrompt> {
   bool _scheduled = false;
 
   @override
@@ -170,7 +173,7 @@ class _LbAutoNoticeState extends State<LbAutoNotice> {
     return ListenableBuilder(
       listenable: app.lb,
       builder: (BuildContext context, _) {
-        if (current && !_scheduled && app.lb.showAutoNotice) {
+        if (current && !_scheduled && app.lb.shouldAsk) {
           _scheduled = true;
           WidgetsBinding.instance.addPostFrameCallback((_) {
             _scheduled = false;
@@ -184,36 +187,61 @@ class _LbAutoNoticeState extends State<LbAutoNotice> {
 
   Future<void> _show() async {
     final AppController app = AppScope.read(context);
-    if (!app.lb.showAutoNotice || !(ModalRoute.of(context)?.isCurrent ?? true)) return;
+    // reklam veya onay formu (UMP) sürerken soru açılmaz (karar 17b): bitmesi beklenir, sonra koşullar yeniden denetlenir
+    while (true) {
+      while (mounted && _adBusy(app)) {
+        await Future<void>.delayed(const Duration(milliseconds: 300));
+      }
+      if (!mounted) return;
+      await app.waitConsentIdle();
+      if (!mounted) return;
+      if (!_adBusy(app)) break;
+    }
+    if (!app.lb.shouldAsk || !(ModalRoute.of(context)?.isCurrent ?? true)) return;
     final AppLocalizations loc = locOf(context);
-    final String name = app.lb.playerName ?? '';
-    app.lb.markAutoShown(); // bir kez: pencere açıldığı anda kayda yazılır
     final NavigatorState nav = Navigator.of(context);
-    await showSheet<void>(context, builder: (BuildContext ctx) {
+    app.lb.markAsked(); // bir kez: pencere göründüğü anda kayda yazılır
+    final bool? join = await showSheet<bool>(context, builder: (BuildContext ctx) {
       return Column(
-        key: const ValueKey<String>('lb-auto-notice'),
+        key: const ValueKey<String>('lb-ask'),
         mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.stretch,
         children: <Widget>[
-          sheetTitle(ctx, loc.lbAutoTitle),
-          sheetText(ctx, loc.lbAutoText(name)),
+          sheetTitle(ctx, loc.lbAskTitle),
+          sheetText(ctx, loc.lbAskText),
           actionsColumn(<Widget>[
-            AppButton(
-              loc.commonOk,
-              key: const ValueKey<String>('lb-auto-ok'),
-              kind: BtnKind.primary,
-              onTap: () => Navigator.of(ctx).pop(),
-            ),
-            AppButton(
-              loc.menuSettings,
-              key: const ValueKey<String>('lb-auto-settings'),
-              onTap: () {
-                Navigator.of(ctx).pop();
-                nav.push(fadeRoute<void>(const SettingsScreen()));
-              },
-            ),
+            _equal(AppButton(loc.lbAskYes, key: const ValueKey<String>('lb-ask-yes'), onTap: () => Navigator.of(ctx).pop(true)),
+                <String>[loc.lbAskYes, loc.lbAskNo]),
+            _equal(AppButton(loc.lbAskNo, key: const ValueKey<String>('lb-ask-no'), onTap: () => Navigator.of(ctx).pop(false)),
+                <String>[loc.lbAskYes, loc.lbAskNo]),
           ]),
+          Padding(
+            padding: const EdgeInsets.only(top: 6),
+            child: AppButton(loc.privacyTitle,
+                key: const ValueKey<String>('lb-ask-privacy'),
+                kind: BtnKind.ghost,
+                onTap: () => nav.push(fadeRoute<void>(const PrivacyScreen()))),
+          ),
         ],
       );
     });
+    if (!mounted) return;
+    if (join == true) {
+      await joinLeaderboard(context); // hesap hazırsa doğrudan, değilse Play Games girişi; başarısızlıkta lbJoinFailed
+    } else if (join == false) {
+      app.lb.declineAsk();
+    }
+    // null (geri tuşu / dışarı dokunma): onay da ret de sayılmaz; soru bir daha sorulmaz
   }
+
+  /// Tam ekran reklam gösterimi bekleniyor / ekranda / geç belirme penceresi açık ya da onay formu (UMP) açık.
+  static bool _adBusy(AppController app) =>
+      app.mon.adHoldActive || app.mon.adOnScreen || app.mon.lateWindowOpen || app.consentBusy;
+
+  /// İki düğme her dilde ve yazı boyutunda AYNI boyutta (karar 17b): görünmez kopyalar en uzun etiketin yüksekliğini verir.
+  static Widget _equal(Widget button, List<String> labels) => Stack(children: <Widget>[
+        for (final String l in labels)
+          ExcludeSemantics(child: IgnorePointer(child: Opacity(opacity: 0, child: AppButton(l, onTap: () {})))),
+        Positioned.fill(child: button),
+      ]);
 }

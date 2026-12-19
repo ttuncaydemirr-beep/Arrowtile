@@ -74,7 +74,7 @@ class AppInfo {
   /// kısmıyla aynı olmalı; test/app_version_test.dart farklıysa testi düşürür (1.2.5 ve 1.3.0'da "1.2.4"te kalmıştı).
   static const String version = '1.4.0';
   static const String supportEmail = 'destek@demirgamesstudio.com';
-  static const String privacyUpdated = '2026-12-13'; // game/js/privacy.js UPDATED ile aynı
+  static const String privacyUpdated = '2026-12-19'; // game/js/privacy.js UPDATED ile aynı
   /// 1.2.1: geliştirici / stüdyo adı (Play Console geliştirici adı, gizlilik politikası, lisans sayfası). "Demir Games" Play'de alınmış.
   static const String developerName = 'Demir Games Studio';
   // Herkese açık gizlilik politikası adresi (Play Console'a girilen adresle aynı). Demir Games Studio sitesi (docs/29)

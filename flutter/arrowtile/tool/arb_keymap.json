@@ -305,8 +305,6 @@
  "lbLeaveConfirm": "lb.leave_confirm",
  "lbLeftToast": "lb.left_toast",
  "lbManageNote": "lb.manage_note",
- "lbAutoTitle": "lb.auto_title",
- "lbAutoText": "lb.auto_text",
  "lbNameNote": "lb.name_note",
  "lbAccountChangedTitle": "lb.account_changed_title",
  "lbAccountChangedText": "lb.account_changed_text",
@@ -322,5 +320,9 @@
  "lbFriendsEmpty": "lb.friends_empty",
  "lbFriendsNote": "lb.friends_note",
  "lbNameChange": "lb.name_change",
- "lbNameChangeText": "lb.name_change_text"
+ "lbNameChangeText": "lb.name_change_text",
+ "lbAskTitle": "lb.ask_title",
+ "lbAskText": "lb.ask_text",
+ "lbAskYes": "lb.ask_yes",
+ "lbAskNo": "lb.ask_no"
 }

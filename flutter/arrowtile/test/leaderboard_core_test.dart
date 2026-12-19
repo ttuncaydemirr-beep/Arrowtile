@@ -126,17 +126,22 @@ void main() {
     });
 
     test('ilk geçiş bir kez: toplam = yıldızların tam puanı; sonra tekrar hesaplanmaz', () {
-      final LbState s = LbState(salt: _salt);
+      final LbState s = LbState(salt: _salt, joined: true);
       s.ensureInit(<int, int>{1: 3, 16: 3});
       expect(s.total, 1200);
       expect(s.dirty, isTrue);
+      // karar 17a: katılmamış oyuncuda yerel puan hesaplanır ama gönderim kuyruğu oluşmaz
+      final LbState u = LbState(salt: _salt)..ensureInit(<int, int>{1: 3});
+      expect((u.total, u.dirty), (300, false));
       s.total = 5;
       s.ensureInit(<int, int>{1: 3, 16: 3, 17: 3});
       expect(s.total, 5);
     });
 
     test('award haftalık + toplamı artırır, hafta değişince haftalık sıfırlanır, toplam kalır', () {
-      final LbState s = LbState(salt: _salt, init: true);
+      final LbState u = LbState(salt: _salt, init: true)..award(300, DateTime.utc(2026, 12, 6, 8));
+      expect((u.total, u.dirty, u.dirtyWeek), (300, false, null), reason: 'katılmamış: kuyruk yok (karar 17a)');
+      final LbState s = LbState(salt: _salt, init: true, joined: true);
       s.award(300, DateTime.utc(2026, 12, 6, 8));
       s.award(150, DateTime.utc(2026, 12, 7));
       expect((s.weekKey, s.weekPts, s.total), ('2026-12-06', 450, 450));

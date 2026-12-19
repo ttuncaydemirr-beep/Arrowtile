@@ -5,7 +5,7 @@
 (function () {
   'use strict';
   var EMAIL = 'destek@demirgamesstudio.com';
-  var UPDATED = '2026-12-13'; // 1.4.1: sıralamaya otomatik katılım cümlesi (docs/41) (1.2.4: onay/reklam cümlesi netleştirildi)
+  var UPDATED = '2026-12-19'; // 1.4.1: sıralamaya açık katılım (docs/41, karar 17) (1.2.4: onay/reklam cümlesi netleştirildi)
   var SECTIONS = [['privacy.h_data', 'privacy.p_data'], ['privacy.h_ads', 'privacy.p_ads'], ['privacy.h_analytics', 'privacy.p_analytics'], ['privacy.h_games', 'privacy.p_games'], ['privacy.h_invite', 'privacy.p_invite'],
                   ['privacy.h_buy', 'privacy.p_buy'],
                   ['privacy.h_delete', 'privacy.p_delete'], ['privacy.h_contact', 'privacy.p_contact']];

@@ -82,13 +82,12 @@ void main() {
       expect(api.friendsTopCalls, isEmpty, reason: 'grup seçimi yükleme başlatmaz');
     });
 
-    test('Arkadaşlar hatırlanmışken açılış, ekrana giriş ve otomatik katılım onay penceresini açmaz', () async {
+    test('Arkadaşlar hatırlanmışken açılış, ekrana giriş ve katılım onay penceresini açmaz', () async {
       final FakePlayGames api = FakePlayGames()..authenticated = true;
       final LeaderboardController lb = await _ctl(api);
       lb.setGroup(LbGroup.friends);
       await lb.start();
-      lb.onPrivacyRequirement(LbPrivacy.notRequired); // otomatik katılım
-      await Future<void>.delayed(Duration.zero);
+      expect(await lb.join(), isTrue); // katılım (soru penceresindeki "Katıl" ile aynı yol)
       expect(lb.joined, isTrue);
       await lb.loadFriends(LbKind.week); // ekrana giriş / sekme: ask yok
       await lb.loadFriends(LbKind.level);
@@ -241,7 +240,7 @@ void main() {
       final Map<String, dynamic> saved =
           jsonDecode((await SharedPreferences.getInstance()).getString(SaveStore.lbKey)!) as Map<String, dynamic>;
       expect(saved.values, isNot(contains(7777123)));
-      expect(saved.keys.toSet().difference(<String>{'v', 'joined', 'salt', 'acct', 'init', 'wk', 'wp', 'tot', 'dirty', 'dwk', 'out', 'autoShown', 'autoPend', 'fr'}),
+      expect(saved.keys.toSet().difference(<String>{'v', 'joined', 'salt', 'acct', 'init', 'wk', 'wp', 'tot', 'dirty', 'dwk', 'out', 'outAt', 'outVer', 'asked', 'joinedAt', 'joinedVer', 'fr'}),
           isEmpty);
       lb.clearFriends();
       expect(lb.friendBoards, isEmpty);
@@ -420,11 +419,10 @@ void main() {
       await end(t);
     });
 
-    testWidgets('AB/AEA (gizlilik durumu required): otomatik katılım yok → Arkadaşlar\'da katılma kartı, pencere yok', (WidgetTester t) async {
+    testWidgets('sessiz Google oturumu katılım sayılmaz → Arkadaşlar\'da katılma kartı, pencere yok', (WidgetTester t) async {
       final (AppController app, FakePlayGames pg) = await boot(t, api: FakePlayGames()..authenticated = true);
       await t.runAsync(() async {
         await app.lb.start();
-        app.lb.onPrivacyRequirement(LbPrivacy.required);
         await Future<void>.delayed(const Duration(milliseconds: 10));
       });
       app.lb.setGroup(LbGroup.friends);
