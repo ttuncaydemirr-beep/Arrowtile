@@ -57,4 +57,37 @@ class FakePlayGames implements PlayGamesApi {
 
   @override
   Future<LbMine?> mine(String board, LbSpan span) async => online ? myRank : null;
+
+  // 1.4.1 karar 16: arkadaş tablosu. Gerçek paket gibi: izin yoksa çağrı Google onay penceresini AÇAR ([consentDialogs]),
+  // oyuncunun yanıtı [acceptConsent]; ret → denied.
+  bool friendsGranted = false;
+  bool acceptConsent = true;
+  List<LbRow> friendRows = const <LbRow>[LbRow(1, 'Arkadaş Bir', 7000), LbRow(2, 'Oyuncu A', 5000)];
+  LbMine? friendsMyRank = const LbMine(2, 5000);
+  /// doluysa friendsTop() bu tamamlanana kadar bekler (onay penceresi açıkken / yükleme sürerken)
+  Completer<void>? friendsGate;
+  int consentDialogs = 0;
+  final List<String> friendsTopCalls = <String>[];
+  int friendsMineCalls = 0;
+
+  @override
+  Future<LbFriendsResult> friendsTop(String board, LbSpan span, int max) async {
+    friendsTopCalls.add(board);
+    if (!online) return const LbFriendsResult(LbFriendsStatus.failed);
+    if (!friendsGranted) {
+      consentDialogs++;
+      if (friendsGate != null) await friendsGate!.future;
+      if (!acceptConsent) return const LbFriendsResult(LbFriendsStatus.denied);
+      friendsGranted = true;
+    } else if (friendsGate != null) {
+      await friendsGate!.future;
+    }
+    return LbFriendsResult(LbFriendsStatus.ok, friendRows);
+  }
+
+  @override
+  Future<LbMine?> friendsMine(String board, LbSpan span) async {
+    friendsMineCalls++;
+    return online && friendsGranted ? friendsMyRank : null;
+  }
 }

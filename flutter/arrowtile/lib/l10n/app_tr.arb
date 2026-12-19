@@ -1436,6 +1436,42 @@
   "@lbNameNote": {
     "description": "lb.name_note"
   },
+  "lbScopeAll": "Herkes",
+  "@lbScopeAll": {
+    "description": "lb.scope_all"
+  },
+  "lbScopeFriends": "Arkadaşlar",
+  "@lbScopeFriends": {
+    "description": "lb.scope_friends"
+  },
+  "lbFriendsAskText": "Play Games arkadaşlarının puanlarını görmek için Google, arkadaş listene erişim izni ister. Liste yalnızca bu ekranda gösterilir, saklanmaz.",
+  "@lbFriendsAskText": {
+    "description": "lb.friends_ask_text"
+  },
+  "lbFriendsAskBtn": "Arkadaşlarımı göster",
+  "@lbFriendsAskBtn": {
+    "description": "lb.friends_ask_btn"
+  },
+  "lbFriendsDenied": "Arkadaş listene erişim izni verilmedi. İstediğin zaman yeniden deneyebilirsin.",
+  "@lbFriendsDenied": {
+    "description": "lb.friends_denied"
+  },
+  "lbFriendsEmpty": "Play Games arkadaşlarından henüz kimse burada yok. Arkadaşlarını davet et!",
+  "@lbFriendsEmpty": {
+    "description": "lb.friends_empty"
+  },
+  "lbFriendsNote": "Yalnızca Google Play Games arkadaşların görünür.",
+  "@lbFriendsNote": {
+    "description": "lb.friends_note"
+  },
+  "lbNameChange": "Sıralamadaki adını değiştir",
+  "@lbNameChange": {
+    "description": "lb.name_change"
+  },
+  "lbNameChangeText": "Sıralamada Google Play Games oyun adın görünür. Gerçek adın olması gerekmez; istediğin bir takma ad seçebilirsin. Değiştirmek için Play Store’da sağ üstteki profil resmine dokun, Ayarlar > Genel > Play Games profili’ne gir ve adına dokunup düzenle.",
+  "@lbNameChangeText": {
+    "description": "lb.name_change_text"
+  },
   "lbAccountChangedTitle": "Farklı bir Play Games hesabı",
   "@lbAccountChangedTitle": {
     "description": "lb.account_changed_title"

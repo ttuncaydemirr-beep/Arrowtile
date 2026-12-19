@@ -96,4 +96,11 @@ class ShotLbDemoApi implements PlayGamesApi {
     final List<int> v = kShotLbValues[board] ?? kShotLbValues[kLbWeekly]!;
     return LbMine(kShotLbMyRank, v[kShotLbMyRank - 1]);
   }
+
+  // mağaza görüntüsü yalnız Herkes tablosunu gösterir; Arkadaşlar örnek verisi yok
+  @override
+  Future<LbFriendsResult> friendsTop(String board, LbSpan span, int max) async => const LbFriendsResult(LbFriendsStatus.failed);
+
+  @override
+  Future<LbMine?> friendsMine(String board, LbSpan span) async => null;
 }

@@ -345,6 +345,25 @@ class _CodeBox extends StatelessWidget {
   }
 }
 
+/// 1.4.1 karar 16d: "Sıralamadaki adını değiştir" penceresi (başlık lbNameChange, metin lbNameChangeText, düğme Tamam).
+Future<void> openNameChange(BuildContext context) {
+  final AppLocalizations loc = locOf(context);
+  return showSheet<void>(
+    context,
+    builder: (BuildContext ctx) => Column(
+      key: const ValueKey<String>('lb-name-sheet'),
+      mainAxisSize: MainAxisSize.min,
+      children: <Widget>[
+        sheetTitle(ctx, loc.lbNameChange),
+        sheetText(ctx, loc.lbNameChangeText),
+        actionsColumn(<Widget>[
+          AppButton(loc.commonOk, key: const ValueKey<String>('lb-name-ok'), kind: BtnKind.primary, onTap: () => Navigator.of(ctx).pop()),
+        ]),
+      ],
+    ),
+  );
+}
+
 /// 1.4.0 Faz B (docs/31 karar 12): "Sıralama ve davet" bölümü. Durum satırı; katılmamışsa "Sıralamaya katıl", katılmışsa
 /// "Sıralamadan ayrıl" (onay penceresi) + hesap yönetimi notu; "Arkadaşını davet et". "Çıkış yap" yok.
 class _SocialGroup extends StatelessWidget {
@@ -396,6 +415,15 @@ class _SocialGroup extends StatelessWidget {
                   key: const ValueKey<String>('set-lb-manage'), style: TextStyle(color: pal.inkSoftC, fontSize: 14)),
             ),
           ],
+          // 1.4.1 karar 16d (A yolu): sıralamadaki ad = Play Games oyun adı; oyun adı değiştirmez, yalnız yolu anlatır.
+          // Play Games profilini açan resmî çağrı games_services 5.3.0'da yok → pencerede yalnız metin. Giriş yapılmamışsa da görünür.
+          Padding(
+            padding: const EdgeInsets.only(top: 10),
+            child: AppButton(loc.lbNameChange,
+                key: const ValueKey<String>('set-lb-name'),
+                icon: Icons.badge_outlined,
+                onTap: () => unawaited(openNameChange(context))),
+          ),
           Padding(
             padding: const EdgeInsets.only(top: 10, bottom: 12),
             child: AppButton(loc.invBtn,

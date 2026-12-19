@@ -27,6 +27,21 @@ class LbMine {
   const LbMine(this.rank, this.value);
 }
 
+/// 1.4.1 karar 16: arkadaş tablosu yüklemesinin sonucu. [denied]: oyuncu Google'ın arkadaş listesi onay penceresinde izin vermedi.
+enum LbFriendsStatus { ok, denied, failed }
+
+class LbFriendsResult {
+  final LbFriendsStatus status;
+  final List<LbRow> rows;
+  const LbFriendsResult(this.status, [this.rows = const <LbRow>[]]);
+}
+
+/// Google'ın arkadaş listesi onay isteği hatası mı (games_services 5.3.0: onay penceresinde ret → paket özgün
+/// `FriendsResolutionRequiredException` iletisini `failed_to_load_leaderboard_scores` koduyla döndürür; durum kodu 26703
+/// = CONSENT_REQUIRED). Başka her hata (ağ yok vb.) ret sayılmaz.
+bool lbIsFriendsConsentError(String code, String? message) =>
+    code == 'failed_to_load_leaderboard_scores' && (message ?? '').contains('26703');
+
 /// Oturum açmış oyuncu (yalnızca bellekte).
 class PgPlayer {
   final String id;
@@ -52,6 +67,15 @@ abstract class PlayGamesApi {
 
   /// Oyuncunun kendi sırası. Tabloda yoksa veya hata → null.
   Future<LbMine?> mine(String board, LbSpan span);
+
+  /// 1.4.1 karar 16: Play Games arkadaşları tablosu (ilk [max] satır). Google arkadaş listesi iznini henüz almadıysa
+  /// games_services KENDİ onay penceresini açar ve izin verilirse yüklemeyi kendisi yeniden dener. Bu yüzden YALNIZCA
+  /// oyuncu "Arkadaşlarımı göster"e (ya da yeniden dene) bastığında veya bu oturumda izin zaten verilmişse çağrılır.
+  /// Sonuç kayda/önbelleğe/loga yazılmaz.
+  Future<LbFriendsResult> friendsTop(String board, LbSpan span, int max);
+
+  /// Oyuncunun arkadaşlar arasındaki sırası. Yalnızca [friendsTop] başarılı olduktan sonra çağrılır. Yoksa / hata → null.
+  Future<LbMine?> friendsMine(String board, LbSpan span);
 }
 
 /// Gerçek uygulama: games_services 5.3.0 + MainActivity "com.arrowtile.puzzle/pg" kanalı.
@@ -120,6 +144,37 @@ class GamesServicesApi implements PlayGamesApi {
     try {
       final gs.LeaderboardScoreData? d = await gs.Leaderboards.getPlayerScoreObject(
               androidLeaderboardID: board, scope: gs.PlayerScope.global, timeScope: _scope(span))
+          .timeout(_timeout);
+      if (d == null || d.rank <= 0 || d.rawScore <= 0) return null;
+      return LbMine(d.rank, d.rawScore);
+    } catch (_) {
+      return null;
+    }
+  }
+
+  @override
+  Future<LbFriendsResult> friendsTop(String board, LbSpan span, int max) async {
+    try {
+      // onay penceresi açık kalabilir: kısa zaman aşımı oyuncu okurken yüklemeyi düşürürdü
+      final List<gs.LeaderboardScoreData>? r = await gs.Leaderboards.loadLeaderboardScores(
+              androidLeaderboardID: board, scope: gs.PlayerScope.friendsOnly, timeScope: _scope(span), maxResults: max, forceRefresh: true)
+          .timeout(const Duration(minutes: 3));
+      if (r == null) return const LbFriendsResult(LbFriendsStatus.failed);
+      return LbFriendsResult(
+          LbFriendsStatus.ok, <LbRow>[for (final gs.LeaderboardScoreData d in r) LbRow(d.rank, d.scoreHolder.displayName, d.rawScore)]);
+    } on PlatformException catch (e) {
+      // iletide arkadaş adı yok; yine de hiçbir yere yazılmaz
+      return LbFriendsResult(lbIsFriendsConsentError(e.code, e.message) ? LbFriendsStatus.denied : LbFriendsStatus.failed);
+    } catch (_) {
+      return const LbFriendsResult(LbFriendsStatus.failed);
+    }
+  }
+
+  @override
+  Future<LbMine?> friendsMine(String board, LbSpan span) async {
+    try {
+      final gs.LeaderboardScoreData? d = await gs.Leaderboards.getPlayerScoreObject(
+              androidLeaderboardID: board, scope: gs.PlayerScope.friendsOnly, timeScope: _scope(span))
           .timeout(_timeout);
       if (d == null || d.rank <= 0 || d.rawScore <= 0) return null;
       return LbMine(d.rank, d.rawScore);

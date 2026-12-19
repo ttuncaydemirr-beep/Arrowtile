@@ -1,6 +1,9 @@
 // Arrowtile — leaderboard_screen.dart: Faz B (1.4.0) Sıralama ekranı (docs/31 §3, kararlar 3, 10–13).
 // Hâller: katılmamış (katılma kartı; sessiz giriş varsa "Sıralamaya katıl", yoksa "Google Play Games ile giriş yap") · internet yok
 // (yerel puanlar + Yeniden dene) · tablo (Puan: Bu hafta / Tüm zamanlar; En yüksek seviye). Banner YOK (reklam kuralları değişmez).
+// 1.4.1 karar 16 (docs/42): en üstte Herkes / Arkadaşlar seçici. Arkadaşlar: izin bilinmiyorsa bizim kart (Google onay penceresi
+// YALNIZCA "Arkadaşlarımı göster"e basınca), ret → yeniden dene, boş → davet, çevrimdışı → çevrimdışı kartı (arkadaş tablosu
+// önbelleğe alınmaz). Arkadaş verisi yalnız bu ekran açıkken bellekte durur; ekrandan çıkınca silinir.
 import 'dart:async';
 
 import 'package:flutter/material.dart';
@@ -179,6 +182,7 @@ class _LeaderboardScreenState extends State<LeaderboardScreen> {
   String _tab = 'points'; // points | level
   String _span = 'week'; // week | all
   Timer? _tick;
+  LeaderboardController? _lb; // dispose'da arkadaş tablolarını silmek için
 
   LbKind get _kind => _tab == 'level' ? LbKind.level : (_span == 'week' ? LbKind.week : LbKind.all);
 
@@ -193,9 +197,42 @@ class _LeaderboardScreenState extends State<LeaderboardScreen> {
   }
 
   @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    _lb = AppScope.read(context).lb;
+  }
+
+  @override
   void dispose() {
     _tick?.cancel();
+    _lb?.clearFriends(); // karar 16c: arkadaş listesi ekran dışında tutulmaz
     super.dispose();
+  }
+
+  /// Seçili grupta görünümü yükler. Arkadaşlar'da onay penceresi açmaz (yalnız bu açılışta izin verildiyse yükler).
+  void _loadCurrent(LeaderboardController lb) {
+    if (lb.group == LbGroup.friends) {
+      if (lb.friendBoards[_kind] == null) unawaited(lb.loadFriends(_kind));
+    } else {
+      unawaited(lb.loadBoard(_kind));
+    }
+  }
+
+  /// "Arkadaşlarımı göster" / ret ve çevrimdışı kartlarındaki "Yeniden dene": oyuncunun bastığı düğme → onay penceresi açılabilir.
+  Future<void> _askFriends() async {
+    final AppController app = AppScope.read(context);
+    app.sfx.button();
+    final LeaderboardController lb = app.lb;
+    if (!lb.ready) await lb.refresh();
+    if (mounted) await lb.loadFriends(_kind, ask: true);
+  }
+
+  void _pickGroup(LbGroup g) {
+    final AppController app = AppScope.read(context);
+    app.sfx.button();
+    app.lb.setGroup(g);
+    if (g == LbGroup.everyone && app.lb.boards[_kind] != null) return;
+    _loadCurrent(app.lb);
   }
 
   Future<void> _enter() async {
@@ -205,17 +242,18 @@ class _LeaderboardScreenState extends State<LeaderboardScreen> {
     if (!mounted) return;
     if (lb.changedName != null) await askChangedAccount(context);
     if (!mounted) return;
-    unawaited(lb.loadBoard(_kind));
+    _loadCurrent(lb);
   }
 
   Future<void> _join() async {
     final AppController app = AppScope.read(context);
     await joinLeaderboard(context);
-    if (mounted) unawaited(app.lb.loadBoard(_kind));
+    if (mounted) _loadCurrent(app.lb);
   }
 
   Future<void> _retry() async {
     final LeaderboardController lb = AppScope.read(context).lb;
+    if (lb.group == LbGroup.friends) return _askFriends();
     await lb.refresh();
     if (mounted) unawaited(lb.loadBoard(_kind));
   }
@@ -227,7 +265,11 @@ class _LeaderboardScreenState extends State<LeaderboardScreen> {
       if (tab != null) _tab = tab;
       if (span != null) _span = span;
     });
-    if (app.lb.boards[_kind] == null) unawaited(app.lb.loadBoard(_kind));
+    if (app.lb.group == LbGroup.friends) {
+      _loadCurrent(app.lb);
+    } else if (app.lb.boards[_kind] == null) {
+      unawaited(app.lb.loadBoard(_kind));
+    }
   }
 
   @override
@@ -254,9 +296,104 @@ class _LeaderboardScreenState extends State<LeaderboardScreen> {
 
   List<Widget> _body(BuildContext context, AppController app, AppLocalizations loc) {
     final LeaderboardController lb = app.lb;
-    if (!lb.joined || !lb.ready) return <Widget>[_joinCard(context, lb, loc), ..._footer(context, loc)];
-    if (lb.offline && lb.boards[_kind] == null) return <Widget>[_offlineCard(context, lb, loc), ..._footer(context, loc)];
-    return <Widget>[..._tabs(context, loc), ..._board(context, app, lb, loc), ..._footer(context, loc)];
+    final Widget group = _groupSeg(context, lb, loc);
+    // katılmamış / ayrılmış oyuncu iki grupta da bugünkü katılma kartını görür (karar 16a)
+    if (!lb.joined || !lb.ready) return <Widget>[group, _joinCard(context, lb, loc), ..._footer(context, loc)];
+    if (lb.group == LbGroup.friends) return <Widget>[group, ..._friendsBody(context, app, lb, loc)];
+    if (lb.offline && lb.boards[_kind] == null) return <Widget>[group, _offlineCard(context, lb, loc), ..._footer(context, loc)];
+    return <Widget>[group, ..._tabs(context, loc), ..._board(context, app, lb, loc, lb.boards[_kind]), ..._footer(context, loc)];
+  }
+
+  Widget _groupSeg(BuildContext context, LeaderboardController lb, AppLocalizations loc) => _seg(
+    Palette.of(context),
+    <(String, String, Key)>[
+      ('everyone', loc.lbScopeAll, const ValueKey<String>('lbg-all')),
+      ('friends', loc.lbScopeFriends, const ValueKey<String>('lbg-friends')),
+    ],
+    lb.group == LbGroup.friends ? 'friends' : 'everyone',
+    (String g) => _pickGroup(g == 'friends' ? LbGroup.friends : LbGroup.everyone),
+  );
+
+  /// Arkadaşlar grubu (karar 16b): izin kartı / ret / çevrimdışı / yükleniyor / tablo (+ boşsa davet) + alt not.
+  List<Widget> _friendsBody(BuildContext context, AppController app, LeaderboardController lb, AppLocalizations loc) {
+    final LbBoard? b = lb.friendBoards[_kind];
+    if (b == null) {
+      if (lb.friendsAccess != LbFriendsAccess.granted) {
+        // izin bilinmiyor / reddedildi: önce bizim kart; Google penceresi yalnız bu düğmeyle (yükleme sürerken düğme bekler)
+        if (lb.friendsOffline && !lb.friendsBusy) return <Widget>[_offlineCard(context, lb, loc), ..._footer(context, loc)];
+        final bool denied = lb.friendsAccess == LbFriendsAccess.denied;
+        return <Widget>[_friendsCard(context, lb, loc, denied), ..._footer(context, loc)];
+      }
+      if (lb.friendsOffline && !lb.friendsBusy) return <Widget>[_offlineCard(context, lb, loc), ..._footer(context, loc)];
+    }
+    final List<Widget> board = _board(context, app, lb, loc, b, friends: true);
+    final bool empty = b != null && !b.rows.any((LbRow r) => !_isMe(r, b.mine, friendsName: lb.playerName));
+    return <Widget>[
+      ..._tabs(context, loc),
+      ...board,
+      if (empty) _friendsEmptyCard(context, loc),
+      if (b != null)
+        Padding(
+          padding: const EdgeInsets.only(top: 4, bottom: 4),
+          child: Text(
+            loc.lbFriendsNote,
+            key: const ValueKey<String>('lb-friends-note'),
+            textAlign: TextAlign.center,
+            style: TextStyle(color: Palette.of(context).inkSoftC, fontSize: 14),
+          ),
+        ),
+      ..._footer(context, loc, invite: !empty),
+    ];
+  }
+
+  /// Kendi satırın: sıra + değer eşleşmesi. Arkadaşlar'da kendi sıra sorgusu düştüyse (mine yok) Play Games adıyla tanınır,
+  /// böylece oyuncu kendini arkadaş gibi görmez.
+  static bool _isMe(LbRow r, LbMine? mine, {String? friendsName}) =>
+      mine != null ? r.rank == mine.rank && r.value == mine.value : friendsName != null && r.name == friendsName;
+
+  Widget _friendsCard(BuildContext context, LeaderboardController lb, AppLocalizations loc, bool denied) {
+    final Palette pal = Palette.of(context);
+    return _card(
+      context,
+      key: ValueKey<String>(denied ? 'lb-friends-denied' : 'lb-friends-ask'),
+      children: <Widget>[
+        Text(
+          denied ? loc.lbFriendsDenied : loc.lbFriendsAskText,
+          textAlign: TextAlign.center,
+          style: TextStyle(color: pal.inkC, fontSize: 16),
+        ),
+        const SizedBox(height: 14),
+        AppButton(
+          denied ? loc.lbRetry : loc.lbFriendsAskBtn,
+          key: ValueKey<String>(denied ? 'lb-friends-retry' : 'lb-friends-ask-btn'),
+          kind: BtnKind.primary,
+          leading: lb.friendsBusy ? busySpinner(pal.accentInkC) : null,
+          onTap: lb.friendsBusy ? null : () => unawaited(_askFriends()),
+        ),
+      ],
+    );
+  }
+
+  Widget _friendsEmptyCard(BuildContext context, AppLocalizations loc) {
+    final Palette pal = Palette.of(context);
+    return _card(
+      context,
+      key: const ValueKey<String>('lb-friends-empty'),
+      children: <Widget>[
+        Text(
+          loc.lbFriendsEmpty,
+          textAlign: TextAlign.center,
+          style: TextStyle(color: pal.inkC, fontSize: 16),
+        ),
+        const SizedBox(height: 14),
+        AppButton(
+          loc.invBtn,
+          key: const ValueKey<String>('lb-friends-invite'),
+          icon: Icons.person_add_alt,
+          onTap: () => unawaited(openInvite(context)),
+        ),
+      ],
+    );
   }
 
   Widget _card(BuildContext context, {required Key key, required List<Widget> children}) {
@@ -352,21 +489,23 @@ class _LeaderboardScreenState extends State<LeaderboardScreen> {
     );
   }
 
+  Widget _seg(Palette pal, List<(String, String, Key)> items, String current, void Function(String) onPick) => Container(
+    padding: const EdgeInsets.all(4),
+    margin: const EdgeInsets.only(bottom: 10),
+    decoration: BoxDecoration(color: pal.cellC, border: pal.hcBorder, borderRadius: BorderRadius.circular(16)),
+    child: Row(
+      children: <Widget>[
+        for (int i = 0; i < items.length; i++) ...<Widget>[
+          if (i > 0) const SizedBox(width: 6),
+          Expanded(child: _segBtn(pal, items[i].$2, items[i].$1 == current, () => onPick(items[i].$1), items[i].$3)),
+        ],
+      ],
+    ),
+  );
+
   List<Widget> _tabs(BuildContext context, AppLocalizations loc) {
     final Palette pal = Palette.of(context);
-    Widget seg(List<(String, String, Key)> items, String current, void Function(String) onPick) => Container(
-      padding: const EdgeInsets.all(4),
-      margin: const EdgeInsets.only(bottom: 10),
-      decoration: BoxDecoration(color: pal.cellC, border: pal.hcBorder, borderRadius: BorderRadius.circular(16)),
-      child: Row(
-        children: <Widget>[
-          for (int i = 0; i < items.length; i++) ...<Widget>[
-            if (i > 0) const SizedBox(width: 6),
-            Expanded(child: _segBtn(pal, items[i].$2, items[i].$1 == current, () => onPick(items[i].$1), items[i].$3)),
-          ],
-        ],
-      ),
-    );
+    Widget seg(List<(String, String, Key)> items, String current, void Function(String) onPick) => _seg(pal, items, current, onPick);
     return <Widget>[
       seg(
         <(String, String, Key)>[
@@ -418,7 +557,14 @@ class _LeaderboardScreenState extends State<LeaderboardScreen> {
     );
   }
 
-  List<Widget> _board(BuildContext context, AppController app, LeaderboardController lb, AppLocalizations loc) {
+  List<Widget> _board(
+    BuildContext context,
+    AppController app,
+    LeaderboardController lb,
+    AppLocalizations loc,
+    LbBoard? b, {
+    bool friends = false,
+  }) {
     final Palette pal = Palette.of(context);
     final LbKind k = _kind;
     final String lang = loc.localeName;
@@ -428,14 +574,13 @@ class _LeaderboardScreenState extends State<LeaderboardScreen> {
       LbKind.all => loc.lbAllNote,
       LbKind.level => loc.lbLevelNote,
     };
-    final LbBoard? b = lb.boards[k];
     final LbMine? mine = b?.mine;
     final int local = lb.localValue(k);
     final int myVal = mine?.value ?? local;
     final String you = lb.playerName == null ? loc.lbYou : '${loc.lbYou} (${lb.playerName})';
     final List<Widget> out = <Widget>[
       // bağlantı yokken önbellekteki tablo gösteriliyorsa bunu açıkça söyle
-      if (lb.offline && b != null)
+      if (!friends && lb.offline && b != null)
         Padding(
           padding: const EdgeInsets.only(bottom: 8),
           child: Row(
@@ -528,7 +673,7 @@ class _LeaderboardScreenState extends State<LeaderboardScreen> {
     bool placed = false;
     for (final LbRow r in b.rows) {
       // eşit sırada iki oyuncu olabilir: sıra ile birlikte değer de tutmalı
-      final bool me = mine != null && r.rank == mine.rank && r.value == mine.value;
+      final bool me = _isMe(r, mine, friendsName: friends ? lb.playerName : null);
       if (me) placed = true;
       out.add(_row(pal, loc, r.rank, me ? you : r.name, label(r.value), me, lang));
     }
@@ -615,11 +760,12 @@ class _LeaderboardScreenState extends State<LeaderboardScreen> {
     );
   }
 
-  List<Widget> _footer(BuildContext context, AppLocalizations loc) {
+  List<Widget> _footer(BuildContext context, AppLocalizations loc, {bool invite = true}) {
     final Palette pal = Palette.of(context);
     return <Widget>[
       const SizedBox(height: 8),
-      AppButton(loc.invBtn, key: const ValueKey<String>('lb-invite'), icon: Icons.person_add_alt, onTap: () => unawaited(openInvite(context))),
+      if (invite)
+        AppButton(loc.invBtn, key: const ValueKey<String>('lb-invite'), icon: Icons.person_add_alt, onTap: () => unawaited(openInvite(context))),
       Center(
         child: TextButton(
           key: const ValueKey<String>('lb-how'),

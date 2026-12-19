@@ -20,6 +20,13 @@ import '../services/save_store.dart';
 /// Sıralama ekranındaki görünüm.
 enum LbKind { week, all, level }
 
+/// 1.4.1 karar 16a: Sıralama ekranının üst seçicisi.
+enum LbGroup { everyone, friends }
+
+/// 1.4.1 karar 16b: Google arkadaş listesi izni (YALNIZCA bellekte; bu açılışta öğrenilen). Pencere açmadan izin durumunu
+/// öğrenen çağrı games_services 5.3.0'da yok → her açılışta [unknown] başlar ve önce bizim kart gösterilir.
+enum LbFriendsAccess { unknown, granted, denied }
+
 class LbBoard {
   final List<LbRow> rows;
   final LbMine? mine;
@@ -69,6 +76,96 @@ class LeaderboardController extends ChangeNotifier {
   /// Ana menü tek seferlik "Sıralamadasın!" penceresini göstermeli mi (karar 15b): otomatik katılım oldu, oyuncu hâlâ katılmış
   /// ve pencere daha önce gösterilmedi. Oyuncu pencereyi görmeden ayrılırsa false olur.
   bool get showAutoNotice => st.autoPending && st.joined && !st.autoShown;
+
+  /// 1.4.1 karar 16: Arkadaşlar grubu. Tablolar YALNIZCA bellekte ve yalnız Sıralama ekranı açıkken tutulur ([clearFriends]);
+  /// kayda, önbelleğe, loglara, Crashlytics'e/Analytics'e yazılmaz. Çevrimdışıysa son bilinen arkadaş tablosu GÖSTERİLMEZ.
+  LbFriendsAccess friendsAccess = LbFriendsAccess.unknown;
+  bool friendsBusy = false;
+  bool friendsOffline = false;
+  final Map<LbKind, LbBoard> friendBoards = <LbKind, LbBoard>{};
+  int _friendsGen = 0; // clearFriends'te artar: ekrandan çıkarken süren yüklemenin sonucu bellekte kalmasın
+  LbKind? _friendsNext; // yükleme sürerken istenen görünüm: bittiğinde sırayla yüklenir (aynı anda iki onay isteği olmasın)
+
+  LbGroup get group => st.friendsTab ? LbGroup.friends : LbGroup.everyone;
+
+  /// Üst seçici (karar 16a): son seçilen grup cihazda hatırlanır (yalnız görünüm ayarı). Arkadaş yüklemesi BAŞLATMAZ.
+  void setGroup(LbGroup g) {
+    final bool f = g == LbGroup.friends;
+    if (st.friendsTab == f) return;
+    st.friendsTab = f;
+    _persist();
+    notifyListeners();
+  }
+
+  /// Arkadaş tablosu (karar 16b). [ask]: oyuncu "Arkadaşlarımı göster" / "Yeniden dene"ye bastı → gerekirse Google'ın onay
+  /// penceresi açılabilir. [ask] olmadan yalnızca bu açılışta izin zaten verilmişse yüklenir (sekme değişimi, ekrana giriş):
+  /// sekmeye dokunmak, açılış ya da otomatik katılım onay penceresini AÇMAZ.
+  Future<void> loadFriends(LbKind k, {bool ask = false}) async {
+    if (!st.joined || !ready || changedName != null) return;
+    if (friendsBusy) {
+      // sürmekte olan yükleme (onay penceresi dahil) bitince sırayla; izin yoksa o zaman da yüklenmez (pencere açılmaz)
+      _friendsNext = k;
+      return;
+    }
+    if (!ask && friendsAccess != LbFriendsAccess.granted) return;
+    final int gen = _friendsGen;
+    friendsBusy = true;
+    friendsOffline = false;
+    notifyListeners();
+    try {
+      final String board = _boardOf(k);
+      final LbSpan span = _spanOf(k);
+      final LbFriendsResult r = await api.friendsTop(board, span, 20);
+      if (!st.joined || changedName != null) return; // bu sırada ayrıldı / hesap değişti
+      if (gen != _friendsGen) {
+        // ekrandan çıkıldı: tablo bellekte tutulmaz; yalnız izin sonucu (kişisel veri değil) bu açılış için not edilir
+        if (r.status == LbFriendsStatus.ok) friendsAccess = LbFriendsAccess.granted;
+        if (r.status == LbFriendsStatus.denied) friendsAccess = LbFriendsAccess.denied;
+        return;
+      }
+      switch (r.status) {
+        case LbFriendsStatus.denied:
+          // ret kaydedilmez (bellekte); oyuncu rahatsız edilmez, seçici Herkes'e kendiliğinden dönmez
+          friendsAccess = LbFriendsAccess.denied;
+          friendBoards.clear();
+          _friendsNext = null;
+          return;
+        case LbFriendsStatus.failed:
+          friendsOffline = true;
+          friendBoards.clear(); // arkadaş tablosu önbelleğe alınmaz: çevrimdışı kartı gösterilir
+          _friendsNext = null;
+          return;
+        case LbFriendsStatus.ok:
+          friendsAccess = LbFriendsAccess.granted;
+      }
+      final LbMine? mine = await api.friendsMine(board, span);
+      if (!st.joined || changedName != null || gen != _friendsGen) return;
+      friendBoards[k] = LbBoard(r.rows, mine);
+    } finally {
+      friendsBusy = false;
+      notifyListeners();
+      // her çıkış yolunda (ekrandan çıkılıp yeniden girildiyse de) sıradaki görünüm yüklenir; izin yoksa pencere açılmaz
+      final LbKind? next = _friendsNext;
+      _friendsNext = null;
+      if (next != null && friendBoards[next] == null) await loadFriends(next);
+    }
+  }
+
+  /// Sıralama ekranından çıkınca / hesap değişince: arkadaş tabloları bellekten silinir.
+  void clearFriends() {
+    _friendsGen++;
+    friendBoards.clear();
+    friendsOffline = false;
+    _friendsNext = null;
+  }
+
+  void _resetFriends() {
+    clearFriends();
+    friendsAccess = LbFriendsAccess.unknown; // başka hesap / yeniden katılım: izin yeniden sorulur
+  }
+
+  static String _boardOf(LbKind k) => switch (k) { LbKind.week => kLbWeekly, LbKind.all => kLbTotal, LbKind.level => kLbBest };
+  static LbSpan _spanOf(LbKind k) => k == LbKind.week ? LbSpan.week : LbSpan.allTime;
 
   bool get joined => st.joined;
   DateTime now() => _clock();
@@ -162,6 +259,7 @@ class LeaderboardController extends ChangeNotifier {
       playerName = null;
       changedName = p.name;
       _changedHash = h;
+      _resetFriends();
     }
   }
 
@@ -194,6 +292,7 @@ class LeaderboardController extends ChangeNotifier {
       changedName = null;
       _changedHash = null;
       boards.clear();
+      _resetFriends();
       _persist();
       unawaited(flush());
       return true;
@@ -214,6 +313,7 @@ class LeaderboardController extends ChangeNotifier {
     changedName = null;
     _changedHash = null;
     boards.clear();
+    _resetFriends();
     _persist();
     notifyListeners();
   }
@@ -232,6 +332,7 @@ class LeaderboardController extends ChangeNotifier {
     changedName = null;
     _changedHash = null;
     boards.clear();
+    _resetFriends();
     _persist();
     notifyListeners();
     unawaited(flush());
@@ -249,6 +350,7 @@ class LeaderboardController extends ChangeNotifier {
     changedName = null;
     _changedHash = null;
     boards.clear();
+    _resetFriends();
     _persist();
     notifyListeners();
   }
@@ -261,6 +363,7 @@ class LeaderboardController extends ChangeNotifier {
     _persist();
     if (pts > 0) {
       boards.clear();
+      friendBoards.clear();
       unawaited(flush());
     }
     return pts;
@@ -300,8 +403,8 @@ class LeaderboardController extends ChangeNotifier {
   /// Tablo verisini yükler (ilk 20 + kendi sıran). Katılmamış / oturum yoksa bir şey yapmaz.
   Future<void> loadBoard(LbKind k) async {
     if (!st.joined || !ready || changedName != null) return;
-    final String board = switch (k) { LbKind.week => kLbWeekly, LbKind.all => kLbTotal, LbKind.level => kLbBest };
-    final LbSpan span = k == LbKind.week ? LbSpan.week : LbSpan.allTime;
+    final String board = _boardOf(k);
+    final LbSpan span = _spanOf(k);
     final List<LbRow>? rows = await api.top(board, span, 20);
     if (rows == null) {
       offline = true;

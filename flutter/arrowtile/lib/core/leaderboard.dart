@@ -158,6 +158,10 @@ class LbState {
   /// dönmeden uygulamayı kapatsa da pencere sonraki açılışta ana menüde çıkar. Ayrılınca / gösterilince false.
   bool autoPending;
 
+  /// 1.4.1 (karar 16a): Sıralama ekranında son seçilen grup Arkadaşlar mı (yalnız bir görünüm ayarı; arkadaş verisi DEĞİL).
+  /// Eski kayıtta yok → false (Herkes).
+  bool friendsTab;
+
   LbState({
     this.joined = false,
     required this.salt,
@@ -171,6 +175,7 @@ class LbState {
     this.optedOut = false,
     this.autoShown = false,
     this.autoPending = false,
+    this.friendsTab = false,
   });
 
   Map<String, dynamic> toJson() => <String, dynamic>{
@@ -187,6 +192,7 @@ class LbState {
         'out': optedOut,
         'autoShown': autoShown,
         'autoPend': autoPending,
+        'fr': friendsTab,
       };
 
   /// Bozuk/eksik alanlar tek tek onarılır (oyun hiçbir zaman çökmez). [newSalt]: tuz yoksa/bozuksa kullanılacak yeni tuz.
@@ -211,6 +217,7 @@ class LbState {
       optedOut: raw['out'] == true,
       autoShown: raw['autoShown'] == true,
       autoPending: raw['autoPend'] == true,
+      friendsTab: raw['fr'] == true, // 1.4.1 karar 16a; eski kayıtta yok → Herkes
     );
     if (s.joined && s.acct == null) s.joined = false; // hesap özeti olmadan katılım geçersiz → yeniden sorulur
     return s;
