@@ -317,7 +317,7 @@
   "lbFriendsEmpty": "Belum ada teman Play Games-mu di sini. Undang teman-temanmu!",
   "lbFriendsNote": "Hanya teman Google Play Games-mu yang ditampilkan.",
   "lbNameChange": "Ubah namamu di peringkat",
-  "lbNameChangeText": "Di peringkat ditampilkan nama pemainmu di Google Play Games. Tidak harus nama aslimu — kamu bisa memilih nama panggilan apa pun. Untuk mengubahnya, buka profil Google Play Games-mu dan edit nama pemainmu.",
+  "lbNameChangeText": "Di peringkat ditampilkan nama pemainmu di Google Play Games. Tidak harus nama aslimu — kamu bisa memilih nama panggilan apa pun. Untuk mengubahnya, buka Play Store, ketuk foto profilmu di kanan atas, buka Setelan > Umum > Profil Play Games, lalu ketuk namamu untuk mengeditnya.",
   "lbAccountChangedTitle": "Akun Play Games lain",
   "lbAccountChangedText": "Ada akun Play Games lain yang aktif di ponsel ini: {name}. Kirim poinmu ke peringkat dengan akun ini?",
   "lbAccountChangedYes": "Ya, ikut",

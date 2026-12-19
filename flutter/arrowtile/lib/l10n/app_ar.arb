@@ -317,7 +317,7 @@
   "lbFriendsEmpty": "لا يوجد أي من أصدقائك في Play Games هنا بعد. ادعُ أصدقاءك!",
   "lbFriendsNote": "يظهر أصدقاؤك في Google Play Games فقط.",
   "lbNameChange": "تغيير اسمك في الترتيب",
-  "lbNameChangeText": "يظهر اسم اللاعب الخاص بك في Google Play Games في الترتيب. لا يلزم أن يكون اسمك الحقيقي، ويمكنك اختيار أي اسم مستعار. لتغييره، افتح ملفك الشخصي في Google Play Games وعدّل اسم اللاعب.",
+  "lbNameChangeText": "يظهر اسم اللاعب الخاص بك في Google Play Games في الترتيب. لا يلزم أن يكون اسمك الحقيقي، ويمكنك اختيار أي اسم مستعار. لتغييره، افتح متجر Play، واضغط على صورة ملفك الشخصي في الأعلى، ثم انتقل إلى الإعدادات > عام > ملف Play Games الشخصي، واضغط على اسمك لتعديله.",
   "lbAccountChangedTitle": "حساب Play Games مختلف",
   "lbAccountChangedText": "يوجد حساب Play Games آخر نشط على هذا الهاتف: {name}. هل تريد إرسال نقاطك إلى الترتيب بهذا الحساب؟",
   "lbAccountChangedYes": "نعم، انضم",

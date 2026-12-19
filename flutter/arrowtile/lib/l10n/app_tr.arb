@@ -1468,7 +1468,7 @@
   "@lbNameChange": {
     "description": "lb.name_change"
   },
-  "lbNameChangeText": "Sıralamada Google Play Games oyun adın görünür. Gerçek adın olması gerekmez; istediğin bir takma ad seçebilirsin. Değiştirmek için Google Play Games profilini aç ve oyun adını düzenle.",
+  "lbNameChangeText": "Sıralamada Google Play Games oyun adın görünür. Gerçek adın olması gerekmez; istediğin bir takma ad seçebilirsin. Değiştirmek için Play Store’da sağ üstteki profil resmine dokun, Ayarlar > Genel > Play Games profili’ne gir ve adına dokunup düzenle.",
   "@lbNameChangeText": {
     "description": "lb.name_change_text"
   },

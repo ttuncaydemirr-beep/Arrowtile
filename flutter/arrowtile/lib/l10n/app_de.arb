@@ -317,7 +317,7 @@
   "lbFriendsEmpty": "Noch keiner deiner Play Games-Freunde ist hier. Lade deine Freunde ein!",
   "lbFriendsNote": "Es werden nur deine Google Play Games-Freunde angezeigt.",
   "lbNameChange": "Namen in der Rangliste ändern",
-  "lbNameChangeText": "In der Rangliste wird dein Google Play Games-Spielername angezeigt. Er muss nicht dein echter Name sein – du kannst einen beliebigen Spitznamen wählen. Öffne zum Ändern dein Google Play Games-Profil und bearbeite deinen Spielernamen.",
+  "lbNameChangeText": "In der Rangliste wird dein Google Play Games-Spielername angezeigt. Er muss nicht dein echter Name sein – du kannst einen beliebigen Spitznamen wählen. Öffne zum Ändern den Play Store, tippe oben rechts auf dein Profilbild, gehe zu Einstellungen > Allgemein > Play Games-Profil und tippe auf deinen Namen.",
   "lbAccountChangedTitle": "Anderes Play Games-Konto",
   "lbAccountChangedText": "Auf diesem Handy ist ein anderes Play Games-Konto aktiv: {name}. Sollen deine Punkte mit diesem Konto an die Rangliste gesendet werden?",
   "lbAccountChangedYes": "Ja, beitreten",

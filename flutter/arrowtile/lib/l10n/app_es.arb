@@ -317,7 +317,7 @@
   "lbFriendsEmpty": "Ninguno de tus amigos de Play Games está aquí todavía. ¡Invita a tus amigos!",
   "lbFriendsNote": "Solo se muestran tus amigos de Google Play Games.",
   "lbNameChange": "Cambiar tu nombre en la clasificación",
-  "lbNameChangeText": "En la clasificación se muestra tu nombre de jugador de Google Play Games. No tiene que ser tu nombre real: puedes elegir cualquier apodo. Para cambiarlo, abre tu perfil de Google Play Games y edita tu nombre de jugador.",
+  "lbNameChangeText": "En la clasificación se muestra tu nombre de jugador de Google Play Games. No tiene que ser tu nombre real: puedes elegir cualquier apodo. Para cambiarlo, abre Play Store, toca tu foto de perfil arriba a la derecha, ve a Ajustes > General > Perfil de Play Games y toca tu nombre para editarlo.",
   "lbAccountChangedTitle": "Otra cuenta de Play Games",
   "lbAccountChangedText": "Hay otra cuenta de Play Games activa en este teléfono: {name}. ¿Enviar tus puntos a la clasificación con esta cuenta?",
   "lbAccountChangedYes": "Sí, unirme",
