@@ -1,5 +1,7 @@
 # 1.4.1 — Sıralamaya otomatik katılım: yayın öncesi Sohbet işleri
 
+> **19 Aralık 2026 — karar 17 (docs/43) ile güncellendi:** otomatik katılım kaldırıldı, herkese açık soru. §1 mağaza cümlesi aynen geçerli (açık katılımla da doğru). §2 veri güvenliği: "kullanıcılar seçebilir" yanıtı geçerli; arkadaş tablosu için fark kontrolü eklenir. §3 AdMob AB mesajı artık katılım için kapı değil (bölge ayrımı yok), yalnız reklam onayı için geçerli. Gizlilik metinleri: docs/41 (karar 17 sürümü).
+
 Kaynak: docs/31 karar 15 (CEO onayı 13 Aralık 2026). Kod `claude/siralama-otomatik` ile main'de (1969b83).
 Bu belgedeki değişiklikler **1.4.1 incelemeye gönderilmeden hemen önce** uygulanır; 18 Aralık mağaza yüklemesine (docs/07) dokunulmaz.
 
