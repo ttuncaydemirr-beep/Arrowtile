@@ -90,13 +90,13 @@
   },
   "lbNameChangeText": {
     "_yer": "Ad değiştirme penceresinin metni; düğme commonOk",
-    "tr": "Sıralamada Google Play Games oyun adın görünür. Gerçek adın olması gerekmez; istediğin bir takma ad seçebilirsin. Değiştirmek için Google Play Games profilini aç ve oyun adını düzenle.",
-    "en": "Your Google Play Games gamer name is shown in the rankings. It doesn’t have to be your real name — you can pick any nickname. To change it, open your Google Play Games profile and edit your gamer name.",
-    "de": "In der Rangliste wird dein Google Play Games-Spielername angezeigt. Er muss nicht dein echter Name sein – du kannst einen beliebigen Spitznamen wählen. Öffne zum Ändern dein Google Play Games-Profil und bearbeite deinen Spielernamen.",
-    "ar": "يظهر اسم اللاعب الخاص بك في Google Play Games في الترتيب. لا يلزم أن يكون اسمك الحقيقي، ويمكنك اختيار أي اسم مستعار. لتغييره، افتح ملفك الشخصي في Google Play Games وعدّل اسم اللاعب.",
-    "es": "En la clasificación se muestra tu nombre de jugador de Google Play Games. No tiene que ser tu nombre real: puedes elegir cualquier apodo. Para cambiarlo, abre tu perfil de Google Play Games y edita tu nombre de jugador.",
-    "pt": "No ranking aparece seu nome de jogador do Google Play Games. Ele não precisa ser seu nome real: você pode escolher qualquer apelido. Para mudar, abra seu perfil do Google Play Games e edite seu nome de jogador.",
-    "ru": "В рейтинге показывается твоё имя игрока в Google Play Games. Это не обязательно настоящее имя — можно выбрать любой ник. Чтобы изменить его, открой профиль Google Play Games и измени имя игрока.",
-    "id": "Di peringkat ditampilkan nama pemainmu di Google Play Games. Tidak harus nama aslimu — kamu bisa memilih nama panggilan apa pun. Untuk mengubahnya, buka profil Google Play Games-mu dan edit nama pemainmu."
+    "tr": "Sıralamada Google Play Games oyun adın görünür. Gerçek adın olması gerekmez; istediğin bir takma ad seçebilirsin. Değiştirmek için Play Store’da sağ üstteki profil resmine dokun, Ayarlar > Genel > Play Games profili’ne gir ve adına dokunup düzenle.",
+    "en": "Your Google Play Games gamer name is shown in the rankings. It doesn’t have to be your real name — you can pick any nickname. To change it, open the Play Store, tap your profile picture at the top right, go to Settings > General > Play Games profile, then tap your name to edit it.",
+    "de": "In der Rangliste wird dein Google Play Games-Spielername angezeigt. Er muss nicht dein echter Name sein – du kannst einen beliebigen Spitznamen wählen. Öffne zum Ändern den Play Store, tippe oben rechts auf dein Profilbild, gehe zu Einstellungen > Allgemein > Play Games-Profil und tippe auf deinen Namen.",
+    "ar": "يظهر اسم اللاعب الخاص بك في Google Play Games في الترتيب. لا يلزم أن يكون اسمك الحقيقي، ويمكنك اختيار أي اسم مستعار. لتغييره، افتح متجر Play، واضغط على صورة ملفك الشخصي في الأعلى، ثم انتقل إلى الإعدادات > عام > ملف Play Games الشخصي، واضغط على اسمك لتعديله.",
+    "es": "En la clasificación se muestra tu nombre de jugador de Google Play Games. No tiene que ser tu nombre real: puedes elegir cualquier apodo. Para cambiarlo, abre Play Store, toca tu foto de perfil arriba a la derecha, ve a Ajustes > General > Perfil de Play Games y toca tu nombre para editarlo.",
+    "pt": "No ranking aparece seu nome de jogador do Google Play Games. Ele não precisa ser seu nome real: você pode escolher qualquer apelido. Para mudar, abra a Play Store, toque na sua foto de perfil no canto superior direito, vá em Configurações > Geral > Perfil do Play Games e toque no seu nome para editar.",
+    "ru": "В рейтинге показывается твоё имя игрока в Google Play Games. Это не обязательно настоящее имя — можно выбрать любой ник. Чтобы изменить его, открой Play Маркет, нажми на фото профиля вверху справа, перейди в Настройки > Общие > Профиль Play Games и нажми на своё имя.",
+    "id": "Di peringkat ditampilkan nama pemainmu di Google Play Games. Tidak harus nama aslimu — kamu bisa memilih nama panggilan apa pun. Untuk mengubahnya, buka Play Store, ketuk foto profilmu di kanan atas, buka Setelan > Umum > Profil Play Games, lalu ketuk namamu untuk mengeditnya."
   }
 }
