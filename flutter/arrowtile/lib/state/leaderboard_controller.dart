@@ -83,6 +83,7 @@ class LeaderboardController extends ChangeNotifier {
   bool friendsBusy = false;
   bool friendsOffline = false;
   final Map<LbKind, LbBoard> friendBoards = <LbKind, LbBoard>{};
+  int _friendsGen = 0; // clearFriends'te artar: ekrandan çıkarken süren yüklemenin sonucu bellekte kalmasın
   LbKind? _friendsNext; // yükleme sürerken istenen görünüm: bittiğinde sırayla yüklenir (aynı anda iki onay isteği olmasın)
 
   LbGroup get group => st.friendsTab ? LbGroup.friends : LbGroup.everyone;
@@ -101,11 +102,13 @@ class LeaderboardController extends ChangeNotifier {
   /// sekmeye dokunmak, açılış ya da otomatik katılım onay penceresini AÇMAZ.
   Future<void> loadFriends(LbKind k, {bool ask = false}) async {
     if (!st.joined || !ready || changedName != null) return;
-    if (!ask && friendsAccess != LbFriendsAccess.granted) return;
     if (friendsBusy) {
+      // sürmekte olan yükleme (onay penceresi dahil) bitince sırayla; izin yoksa o zaman da yüklenmez (pencere açılmaz)
       _friendsNext = k;
       return;
     }
+    if (!ask && friendsAccess != LbFriendsAccess.granted) return;
+    final int gen = _friendsGen;
     friendsBusy = true;
     friendsOffline = false;
     notifyListeners();
@@ -114,6 +117,12 @@ class LeaderboardController extends ChangeNotifier {
       final LbSpan span = _spanOf(k);
       final LbFriendsResult r = await api.friendsTop(board, span, 20);
       if (!st.joined || changedName != null) return; // bu sırada ayrıldı / hesap değişti
+      if (gen != _friendsGen) {
+        // ekrandan çıkıldı: tablo bellekte tutulmaz; yalnız izin sonucu (kişisel veri değil) bu açılış için not edilir
+        if (r.status == LbFriendsStatus.ok) friendsAccess = LbFriendsAccess.granted;
+        if (r.status == LbFriendsStatus.denied) friendsAccess = LbFriendsAccess.denied;
+        return;
+      }
       switch (r.status) {
         case LbFriendsStatus.denied:
           // ret kaydedilmez (bellekte); oyuncu rahatsız edilmez, seçici Herkes'e kendiliğinden dönmez
@@ -130,7 +139,7 @@ class LeaderboardController extends ChangeNotifier {
           friendsAccess = LbFriendsAccess.granted;
       }
       final LbMine? mine = await api.friendsMine(board, span);
-      if (!st.joined || changedName != null) return;
+      if (!st.joined || changedName != null || gen != _friendsGen) return;
       friendBoards[k] = LbBoard(r.rows, mine);
     } finally {
       friendsBusy = false;
@@ -143,6 +152,7 @@ class LeaderboardController extends ChangeNotifier {
 
   /// Sıralama ekranından çıkınca / hesap değişince: arkadaş tabloları bellekten silinir.
   void clearFriends() {
+    _friendsGen++;
     friendBoards.clear();
     friendsOffline = false;
     _friendsNext = null;

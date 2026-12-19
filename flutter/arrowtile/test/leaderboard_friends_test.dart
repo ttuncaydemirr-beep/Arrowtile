@@ -172,8 +172,49 @@ void main() {
       expect(lb.friendBoards.keys, containsAll(<LbKind>[LbKind.week, LbKind.level]));
     });
 
+    test('ekrandan çıkarken süren yükleme bitince tablo bellekte KALMAZ (izin sonucu bu açılış için not edilir)', () async {
+      final FakePlayGames api = FakePlayGames()..friendsGate = Completer<void>();
+      final LeaderboardController lb = await _joined(api);
+      final Future<void> f = lb.loadFriends(LbKind.week, ask: true);
+      await Future<void>.delayed(Duration.zero);
+      lb.clearFriends(); // ekran kapandı
+      api.friendsGate!.complete();
+      await f;
+      expect(lb.friendBoards, isEmpty);
+      expect(lb.friendsAccess, LbFriendsAccess.granted);
+      api.online = false;
+      await lb.loadFriends(LbKind.week); // çevrimdışı dönüş: eski tablo yok, çevrimdışı durumu
+      expect(lb.friendBoards, isEmpty);
+      expect(lb.friendsOffline, isTrue);
+    });
+
+    test('izin beklenirken başka sekme seçilirse izin gelince o da yüklenir; retten sonra yüklenmez (pencere yok)', () async {
+      final FakePlayGames api = FakePlayGames()..friendsGate = Completer<void>();
+      final LeaderboardController lb = await _joined(api);
+      final Future<void> f = lb.loadFriends(LbKind.week, ask: true);
+      await Future<void>.delayed(Duration.zero);
+      await lb.loadFriends(LbKind.all); // ask yok, izin henüz bilinmiyor
+      api.friendsGate!.complete();
+      await f;
+      expect(lb.friendBoards.keys, containsAll(<LbKind>[LbKind.week, LbKind.all]));
+      expect(api.consentDialogs, 1);
+
+      final FakePlayGames api2 = FakePlayGames()
+        ..acceptConsent = false
+        ..friendsGate = Completer<void>();
+      final LeaderboardController lb2 = await _joined(api2);
+      final Future<void> g = lb2.loadFriends(LbKind.week, ask: true);
+      await Future<void>.delayed(Duration.zero);
+      await lb2.loadFriends(LbKind.all);
+      api2.friendsGate!.complete();
+      await g;
+      expect(api2.friendsTopCalls, hasLength(1));
+      expect(lb2.friendsAccess, LbFriendsAccess.denied);
+    });
+
     test('arkadaş verisi hiçbir kayda yazılmaz; clearFriends bellekten siler; puan gelince tablo eskir', () async {
-      final FakePlayGames api = FakePlayGames();
+      // ayırt edici değerler: rastgele hesap özetinde (hex) rastlantıyla geçmesinler diye sayı JSON değeri olarak aranır
+      final FakePlayGames api = FakePlayGames()..friendRows = const <LbRow>[LbRow(1, _friendName, 7777123), LbRow(2, 'Oyuncu A', 5000)];
       final LeaderboardController lb = await _joined(api);
       await lb.loadFriends(LbKind.week, ask: true);
       lb.setGroup(LbGroup.friends);
@@ -183,9 +224,9 @@ void main() {
       expect(lb.friendBoards, isNotEmpty);
       final String all = await _allPrefs();
       expect(all, isNot(contains(_friendName)));
-      expect(all, isNot(contains('7000')));
       final Map<String, dynamic> saved =
           jsonDecode((await SharedPreferences.getInstance()).getString(SaveStore.lbKey)!) as Map<String, dynamic>;
+      expect(saved.values, isNot(contains(7777123)));
       expect(saved.keys.toSet().difference(<String>{'v', 'joined', 'salt', 'acct', 'init', 'wk', 'wp', 'tot', 'dirty', 'dwk', 'out', 'autoShown', 'autoPend', 'fr'}),
           isEmpty);
       lb.clearFriends();
@@ -299,6 +340,20 @@ void main() {
       pg.acceptConsent = true;
       await tapRun(t, k('lb-friends-retry'));
       expect(find.text(_friendName), findsOneWidget);
+      await end(t);
+    });
+
+    testWidgets('kendi sıra sorgusu düşerse kendi satırın Play Games adıyla tanınır; yalnız sen varsan boş kart', (WidgetTester t) async {
+      final (AppController app, FakePlayGames pg) = await boot(t,
+          api: FakePlayGames()
+            ..friendRows = const <LbRow>[LbRow(1, 'Oyuncu A', 5000)]
+            ..friendsMyRank = null);
+      await join(t, app, pg);
+      await openLb(t, app);
+      await tapRun(t, k('lbg-friends'));
+      await tapRun(t, k('lb-friends-ask-btn'));
+      expect(k('lb-row-me'), findsOneWidget);
+      expect(k('lb-friends-empty'), findsOneWidget);
       await end(t);
     });
 

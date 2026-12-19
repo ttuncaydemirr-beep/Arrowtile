@@ -327,7 +327,7 @@ class _LeaderboardScreenState extends State<LeaderboardScreen> {
       if (lb.friendsOffline && !lb.friendsBusy) return <Widget>[_offlineCard(context, lb, loc), ..._footer(context, loc)];
     }
     final List<Widget> board = _board(context, app, lb, loc, b, friends: true);
-    final bool empty = b != null && !b.rows.any((LbRow r) => !_isMe(r, b.mine));
+    final bool empty = b != null && !b.rows.any((LbRow r) => !_isMe(r, b.mine, friendsName: lb.playerName));
     return <Widget>[
       ..._tabs(context, loc),
       ...board,
@@ -346,7 +346,10 @@ class _LeaderboardScreenState extends State<LeaderboardScreen> {
     ];
   }
 
-  static bool _isMe(LbRow r, LbMine? mine) => mine != null && r.rank == mine.rank && r.value == mine.value;
+  /// Kendi satırın: sıra + değer eşleşmesi. Arkadaşlar'da kendi sıra sorgusu düştüyse (mine yok) Play Games adıyla tanınır,
+  /// böylece oyuncu kendini arkadaş gibi görmez.
+  static bool _isMe(LbRow r, LbMine? mine, {String? friendsName}) =>
+      mine != null ? r.rank == mine.rank && r.value == mine.value : friendsName != null && r.name == friendsName;
 
   Widget _friendsCard(BuildContext context, LeaderboardController lb, AppLocalizations loc, bool denied) {
     final Palette pal = Palette.of(context);
@@ -670,7 +673,7 @@ class _LeaderboardScreenState extends State<LeaderboardScreen> {
     bool placed = false;
     for (final LbRow r in b.rows) {
       // eşit sırada iki oyuncu olabilir: sıra ile birlikte değer de tutmalı
-      final bool me = _isMe(r, mine);
+      final bool me = _isMe(r, mine, friendsName: friends ? lb.playerName : null);
       if (me) placed = true;
       out.add(_row(pal, loc, r.rank, me ? you : r.name, label(r.value), me, lang));
     }
