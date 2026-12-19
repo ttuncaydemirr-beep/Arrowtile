@@ -1,0 +1,102 @@
+{
+  "_aciklama": "Sıralamada Herkes / Arkadaşlar grupları + sıralama adını değiştirme yönlendirmesi (CEO kararı 19 Aralık 2026, 1.4.1). Kurallar docs/42-siralama-arkadaslar-ve-ad.md (karar 16). 9 yeni anahtar. Mevcut anahtarlar yeniden kullanılır: yeniden dene = lbRetry, davet = invBtn, pencere kapatma = commonOk, ad değiştirme penceresinin başlığı = lbNameChange. 'Sıralama' kelimesi lbTitle ile aynı. 'Google Play Games' / 'Play Games' çevrilmez. ARB'ye taşırken kesme işareti olarak ’ (U+2019) kullanılır, düz kesme kullanılmaz; sonra gen-l10n. Rusçada hitap ты (mevcut ru metinleriyle aynı).",
+  "lbScopeAll": {
+    "_yer": "Sıralama ekranı üst seçici, sol: tüm oyuncular (varsayılan)",
+    "tr": "Herkes",
+    "en": "Everyone",
+    "de": "Alle",
+    "ar": "الجميع",
+    "es": "Todos",
+    "pt": "Todos",
+    "ru": "Все",
+    "id": "Semua"
+  },
+  "lbScopeFriends": {
+    "_yer": "Sıralama ekranı üst seçici, sağ: yalnız Play Games arkadaşları",
+    "tr": "Arkadaşlar",
+    "en": "Friends",
+    "de": "Freunde",
+    "ar": "الأصدقاء",
+    "es": "Amigos",
+    "pt": "Amigos",
+    "ru": "Друзья",
+    "id": "Teman"
+  },
+  "lbFriendsAskText": {
+    "_yer": "Arkadaşlar grubu, izin henüz verilmemişken gösterilen kart metni (Google onay penceresinden ÖNCE)",
+    "tr": "Play Games arkadaşlarının puanlarını görmek için Google, arkadaş listene erişim izni ister. Liste yalnızca bu ekranda gösterilir, saklanmaz.",
+    "en": "To see your Play Games friends’ scores, Google will ask for access to your friends list. The list is only shown on this screen and is not stored.",
+    "de": "Um die Punkte deiner Play-Games-Freunde zu sehen, fragt Google nach Zugriff auf deine Freundesliste. Die Liste wird nur auf diesem Bildschirm angezeigt und nicht gespeichert.",
+    "ar": "لعرض نقاط أصدقائك في Play Games، ستطلب Google إذنًا بالوصول إلى قائمة أصدقائك. تُعرض القائمة في هذه الشاشة فقط ولا يتم حفظها.",
+    "es": "Para ver los puntos de tus amigos de Play Games, Google te pedirá acceso a tu lista de amigos. La lista solo se muestra en esta pantalla y no se guarda.",
+    "pt": "Para ver os pontos dos seus amigos do Play Games, o Google vai pedir acesso à sua lista de amigos. A lista só aparece nesta tela e não é salva.",
+    "ru": "Чтобы видеть очки друзей в Play Games, Google попросит доступ к списку друзей. Список показывается только на этом экране и не сохраняется.",
+    "id": "Untuk melihat poin teman Play Games-mu, Google akan meminta akses ke daftar temanmu. Daftar hanya ditampilkan di layar ini dan tidak disimpan."
+  },
+  "lbFriendsAskBtn": {
+    "_yer": "Aynı kartın düğmesi; basınca Google'ın kendi onay penceresi açılır",
+    "tr": "Arkadaşlarımı göster",
+    "en": "Show my friends",
+    "de": "Meine Freunde zeigen",
+    "ar": "عرض أصدقائي",
+    "es": "Mostrar mis amigos",
+    "pt": "Mostrar meus amigos",
+    "ru": "Показать друзей",
+    "id": "Tampilkan temanku"
+  },
+  "lbFriendsDenied": {
+    "_yer": "Oyuncu Google onay penceresinde izin vermediyse; altında lbRetry düğmesi",
+    "tr": "Arkadaş listene erişim izni verilmedi. İstediğin zaman yeniden deneyebilirsin.",
+    "en": "Access to your friends list wasn’t granted. You can try again anytime.",
+    "de": "Der Zugriff auf deine Freundesliste wurde nicht erlaubt. Du kannst es jederzeit erneut versuchen.",
+    "ar": "لم يتم منح إذن الوصول إلى قائمة أصدقائك. يمكنك المحاولة مرة أخرى في أي وقت.",
+    "es": "No se concedió acceso a tu lista de amigos. Puedes volver a intentarlo cuando quieras.",
+    "pt": "O acesso à sua lista de amigos não foi permitido. Você pode tentar de novo quando quiser.",
+    "ru": "Доступ к списку друзей не предоставлен. Можно попробовать снова в любой момент.",
+    "id": "Akses ke daftar temanmu tidak diberikan. Kamu bisa mencoba lagi kapan saja."
+  },
+  "lbFriendsEmpty": {
+    "_yer": "İzin var ama tabloda hiç arkadaş yoksa; altında invBtn (mevcut davet akışı)",
+    "tr": "Play Games arkadaşlarından henüz kimse burada yok. Arkadaşlarını davet et!",
+    "en": "None of your Play Games friends are here yet. Invite your friends!",
+    "de": "Noch keiner deiner Play-Games-Freunde ist hier. Lade deine Freunde ein!",
+    "ar": "لا يوجد أي من أصدقائك في Play Games هنا بعد. ادعُ أصدقاءك!",
+    "es": "Ninguno de tus amigos de Play Games está aquí todavía. ¡Invita a tus amigos!",
+    "pt": "Nenhum dos seus amigos do Play Games está aqui ainda. Convide seus amigos!",
+    "ru": "Никого из твоих друзей в Play Games здесь пока нет. Пригласи друзей!",
+    "id": "Belum ada teman Play Games-mu di sini. Undang teman-temanmu!"
+  },
+  "lbFriendsNote": {
+    "_yer": "Arkadaşlar tablosunun altındaki küçük not",
+    "tr": "Yalnızca Google Play Games arkadaşların görünür.",
+    "en": "Only your Google Play Games friends are shown.",
+    "de": "Es werden nur deine Google-Play-Games-Freunde angezeigt.",
+    "ar": "يظهر أصدقاؤك في Google Play Games فقط.",
+    "es": "Solo se muestran tus amigos de Google Play Games.",
+    "pt": "Só aparecem seus amigos do Google Play Games.",
+    "ru": "Показаны только твои друзья в Google Play Games.",
+    "id": "Hanya teman Google Play Games-mu yang ditampilkan."
+  },
+  "lbNameChange": {
+    "_yer": "Ayarlar'da sıralama bölümündeki satır + açılan pencerenin başlığı",
+    "tr": "Sıralamadaki adını değiştir",
+    "en": "Change your ranking name",
+    "de": "Namen in der Rangliste ändern",
+    "ar": "تغيير اسمك في الترتيب",
+    "es": "Cambiar tu nombre en la clasificación",
+    "pt": "Mudar seu nome no ranking",
+    "ru": "Изменить имя в рейтинге",
+    "id": "Ubah namamu di peringkat"
+  },
+  "lbNameChangeText": {
+    "_yer": "Ad değiştirme penceresinin metni; düğme commonOk",
+    "tr": "Sıralamada Google Play Games oyun adın görünür. Gerçek adın olması gerekmez; istediğin bir takma ad seçebilirsin. Değiştirmek için Google Play Games profilini aç ve oyun adını düzenle.",
+    "en": "Your Google Play Games gamer name is shown in the rankings. It doesn’t have to be your real name — you can pick any nickname. To change it, open your Google Play Games profile and edit your gamer name.",
+    "de": "In der Rangliste wird dein Google-Play-Games-Spielername angezeigt. Er muss nicht dein echter Name sein – du kannst einen beliebigen Spitznamen wählen. Öffne zum Ändern dein Google-Play-Games-Profil und bearbeite deinen Spielernamen.",
+    "ar": "يظهر اسم اللاعب الخاص بك في Google Play Games في الترتيب. لا يلزم أن يكون اسمك الحقيقي، ويمكنك اختيار أي اسم مستعار. لتغييره، افتح ملفك الشخصي في Google Play Games وعدّل اسم اللاعب.",
+    "es": "En la clasificación se muestra tu nombre de jugador de Google Play Games. No tiene que ser tu nombre real: puedes elegir cualquier apodo. Para cambiarlo, abre tu perfil de Google Play Games y edita tu nombre de jugador.",
+    "pt": "No ranking aparece seu nome de jogador do Google Play Games. Ele não precisa ser seu nome real: você pode escolher qualquer apelido. Para mudar, abra seu perfil do Google Play Games e edite seu nome de jogador.",
+    "ru": "В рейтинге показывается твоё имя игрока в Google Play Games. Это не обязательно настоящее имя — можно выбрать любой ник. Чтобы изменить его, открой профиль Google Play Games и измени имя игрока.",
+    "id": "Di peringkat ditampilkan nama pemainmu di Google Play Games. Tidak harus nama aslimu — kamu bisa memilih nama panggilan apa pun. Untuk mengubahnya, buka profil Google Play Games-mu dan edit nama pemainmu."
+  }
+}
