@@ -104,17 +104,17 @@ WeekCountdown lbWeekCountdown(DateTime now) {
 /// Oyuncu kimliğinin kurulum tuzuyla tek yönlü özeti (karar 13). Kimliğin kendisi hiçbir yere yazılmaz.
 String lbAccountHash(String salt, String playerId) => sha256.convert(utf8.encode('arrowtile.lb|$salt|$playerId')).toString();
 
-// ---------------------------------------------------------------- bölge (UMP)
-
-/// 1.4.1 (docs/31 karar 15d): UMP `getPrivacyOptionsRequirementStatus()` üç değerli okunur. Otomatik katılım YALNIZ
-/// [notRequired] iken olur; [required] (AEA/İngiltere/İsviçre onay mesajı bölgeleri) ve [unknown] (bu açılışta onay bilgisi
-/// güncellemesi henüz bitmedi / hata) durumunda olmaz. UMP ülke vermez; dil, saat dilimi, SIM gibi tahminler kullanılmaz.
-enum LbPrivacy { unknown, required, notRequired }
-
 // ---------------------------------------------------------------- yerel durum
 
 final RegExp _keyRe = RegExp(r'^\d{4}-\d{2}-\d{2}$');
 final RegExp _hexRe = RegExp(r'^[0-9a-f]{16,128}$');
+final RegExp _verRe = RegExp(r'^\d{1,3}\.\d{1,3}\.\d{1,3}$');
+
+/// Kayıttaki gün etiketi (yerel takvim, "yyyy-aa-gg"): katılım / ret günü (karar 17c). Saat yazılmaz.
+String lbDay(DateTime t) {
+  String two(int v) => v < 10 ? '0$v' : '$v';
+  return '${t.year.toString().padLeft(4, '0')}-${two(t.month)}-${two(t.day)}';
+}
 
 int _int(dynamic v, int max) {
   if (v is int) return v < 0 ? 0 : (v > max ? max : v);
@@ -146,17 +146,18 @@ class LbState {
   bool dirty;
   String? dirtyWeek;
 
-  /// 1.4.1 (docs/31 karar 15c): oyuncu sıralamadan kendisi ayrıldı mı ("Sıralamadan ayrıl" ya da "Farklı bir Play Games
-  /// hesabı" → "Şimdi değil"). true iken otomatik katılım ASLA çalışmaz; yalnız elle katılım false yapar.
+  /// 1.4.1 (docs/43 karar 17): oyuncu sorudaki "Hayır, teşekkürler"i seçti, "Sıralamadan ayrıl" dedi ya da "Farklı bir Play
+  /// Games hesabı" → "Şimdi değil" dedi. Yalnız elle katılım false yapar. [outAt]/[outVer]: o seçimin günü ve uygulama sürümü.
   bool optedOut;
+  String? outAt;
+  String? outVer;
 
-  /// 1.4.1 (karar 15b): otomatik katılımdan sonraki tek seferlik ana menü penceresi gösterildi mi. Kayıtla yedeklenir;
-  /// geri yüklemede tekrar çıkmaz.
-  bool autoShown;
+  /// 1.4.1 (karar 17b): tek seferlik katılım sorusu ekranda göründü mü (göründüğü anda kaydedilir; kapatmak onay sayılmaz).
+  bool asked;
 
-  /// 1.4.1 (karar 15b): otomatik katılım oldu, tek seferlik pencere henüz gösterilmedi. Kayda yazılır: oyuncu menüye
-  /// dönmeden uygulamayı kapatsa da pencere sonraki açılışta ana menüde çıkar. Ayrılınca / gösterilince false.
-  bool autoPending;
+  /// 1.4.1 (karar 17c): son katılımın günü ve uygulama sürümü (katılım kaydı). 1.4.0'da katılmış oyuncuda yok.
+  String? joinedAt;
+  String? joinedVer;
 
   /// 1.4.1 (karar 16a): Sıralama ekranında son seçilen grup Arkadaşlar mı (yalnız bir görünüm ayarı; arkadaş verisi DEĞİL).
   /// Eski kayıtta yok → false (Herkes).
@@ -173,8 +174,11 @@ class LbState {
     this.dirty = false,
     this.dirtyWeek,
     this.optedOut = false,
-    this.autoShown = false,
-    this.autoPending = false,
+    this.outAt,
+    this.outVer,
+    this.asked = false,
+    this.joinedAt,
+    this.joinedVer,
     this.friendsTab = false,
   });
 
@@ -190,8 +194,11 @@ class LbState {
         'dirty': dirty,
         if (dirtyWeek != null) 'dwk': dirtyWeek,
         'out': optedOut,
-        'autoShown': autoShown,
-        'autoPend': autoPending,
+        if (outAt != null) 'outAt': outAt,
+        if (outVer != null) 'outVer': outVer,
+        'asked': asked,
+        if (joinedAt != null) 'joinedAt': joinedAt,
+        if (joinedVer != null) 'joinedVer': joinedVer,
         'fr': friendsTab,
       };
 
@@ -203,6 +210,8 @@ class LbState {
     final dynamic wk = raw['wk'];
     final dynamic dwk = raw['dwk'];
     final bool validSalt = salt is String && _hexRe.hasMatch(salt);
+    String? day(dynamic v) => (v is String && _keyRe.hasMatch(v)) ? v : null;
+    String? ver(dynamic v) => (v is String && _verRe.hasMatch(v)) ? v : null;
     final LbState s = LbState(
       salt: validSalt ? salt : newSalt(),
       joined: raw['joined'] == true,
@@ -213,10 +222,14 @@ class LbState {
       total: _int(raw['tot'], kLbMaxTotal),
       dirty: raw['dirty'] == true,
       dirtyWeek: (dwk is String && _keyRe.hasMatch(dwk)) ? dwk : null,
-      // 1.4.1 geçişi: 1.4.0 kaydında bu alanlar yok → false (karar 15c)
+      // 1.4.1 geçişi (karar 17c): 1.4.0 kaydında bu alanlar yok → ret kaydı yok, soru sorulmadı. Geliştirme dalındaki
+      // autoShown/autoPend (karar 15, yayınlanmadı) okunursa yok sayılır ve bir sonraki kayıtta silinir.
       optedOut: raw['out'] == true,
-      autoShown: raw['autoShown'] == true,
-      autoPending: raw['autoPend'] == true,
+      outAt: day(raw['outAt']),
+      outVer: ver(raw['outVer']),
+      asked: raw['asked'] == true,
+      joinedAt: day(raw['joinedAt']),
+      joinedVer: ver(raw['joinedVer']),
       friendsTab: raw['fr'] == true, // 1.4.1 karar 16a; eski kayıtta yok → Herkes
     );
     if (s.joined && s.acct == null) s.joined = false; // hesap özeti olmadan katılım geçersiz → yeniden sorulur
@@ -237,7 +250,7 @@ class LbState {
     if (init) return;
     total = lbHistoricalTotal(stars).clamp(0, kLbMaxTotal);
     init = true;
-    dirty = true;
+    dirty = joined; // katılmamışsa gönderim kuyruğu oluşmaz (karar 17a); katılımda zaten işaretlenir
   }
 
   /// Seviye sonunda kazanılan [pts] puanı işler.
@@ -246,6 +259,7 @@ class LbState {
     if (pts <= 0) return;
     weekPts = (weekPts + pts).clamp(0, kLbMaxWeekly);
     total = (total + pts).clamp(0, kLbMaxTotal);
+    if (!joined) return; // yerel puan sürer, gönderim kuyruğu oluşmaz (karar 17a)
     dirty = true;
     dirtyWeek = weekKey;
   }
@@ -265,7 +279,7 @@ class LbState {
   void onBackupImported(Map<int, int> stars) {
     total = lbHistoricalTotal(stars).clamp(0, kLbMaxTotal);
     init = true;
-    dirty = true;
+    dirty = joined;
   }
 }
 

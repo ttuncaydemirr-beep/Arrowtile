@@ -56,7 +56,12 @@ class FakePlayGames implements PlayGamesApi {
   }
 
   @override
-  Future<LbMine?> mine(String board, LbSpan span) async => online ? myRank : null;
+  Future<LbMine?> mine(String board, LbSpan span) async {
+    mineCalls++;
+    return online ? myRank : null;
+  }
+
+  int mineCalls = 0;
 
   // 1.4.1 karar 16: arkadaş tablosu. Gerçek paket gibi: izin yoksa çağrı Google onay penceresini AÇAR ([consentDialogs]),
   // oyuncunun yanıtı [acceptConsent]; ret → denied.

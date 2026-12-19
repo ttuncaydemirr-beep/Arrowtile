@@ -29,9 +29,17 @@ const FZB = JSON.parse(fs.readFileSync(path.join(ROOT, 'docs', '31-fazb-cevirile
 // Faz B ek metinleri (lider tablosu önerileri, 6 Aralık 2026): 8 dilde docs/31-fazb-ek-metinler.json ile karşılaştırılır
 const EK = JSON.parse(fs.readFileSync(path.join(ROOT, 'docs', '31-fazb-ek-metinler.json'), 'utf8'));
 const q = v => String(v).replace(/'/g, '’');
-// 1.4.1 otomatik katılım (docs/31 karar 15): 3 anahtarın kaynağı docs/39-siralama-otomatik-metinleri.json (8 dil, web karşılıkları
-// lb.auto_title / lb.auto_text / lb.name_note); web önizlemesi güncellenene dek i18n.js yerine onunla karşılaştırılır.
-const AUTO = JSON.parse(fs.readFileSync(path.join(ROOT, 'docs', '39-siralama-otomatik-metinleri.json'), 'utf8'));
+// 1.4.1 karar 17 (açık katılım sorusu): 4 anahtarın kaynağı docs/43-siralama-acik-katilim-metinleri.json (8 dil; `_` alanları atlanır).
+// Otomatik katılım (karar 15, docs/39) kaldırıldı: lbAutoTitle/lbAutoText ARB'de olmamalı.
+const ASK = JSON.parse(fs.readFileSync(path.join(ROOT, 'docs', '43-siralama-acik-katilim-metinleri.json'), 'utf8'));
+for (const k of Object.keys(ASK)) if (!k.startsWith('_') && !(k in arb.tr)) errs.push(`tr: eksik ${k} (docs/43)`);
+for (const k of ['lbAutoTitle', 'lbAutoText']) for (const l of LANGS) if (k in arb[l]) errs.push(`${l}.${k}: kaldırılan otomatik katılım metni ARB'de (karar 17)`);
+// 1.4.1 oyun içi gizlilik (docs/41, karar 17): privacyPGames 8 dilde 'yeni' cümleyi içermeli, 'eski' cümleyi içermemeli.
+const GZ = JSON.parse(fs.readFileSync(path.join(ROOT, 'docs', '41-gizlilik-1-4-1.json'), 'utf8')).app_privacyPGames;
+for (const l of LANGS) {
+  if (!String(arb[l].privacyPGames).includes(q(GZ[l].yeni))) errs.push(`${l}.privacyPGames: docs/41 'yeni' cümlesi yok`);
+  if (String(arb[l].privacyPGames).includes(q(GZ[l].eski))) errs.push(`${l}.privacyPGames: docs/41 'eski' cümlesi hâlâ var`);
+}
 // 1.4.1 karar 16 (Herkes/Arkadaşlar + sıralama adı): 9 anahtarın kaynağı docs/42-siralama-arkadaslar-metinleri.json (8 dil; `_` alanları atlanır).
 // Web önizlemesinde karşılığı yok; i18n.js yerine onunla karşılaştırılır.
 const FRD = JSON.parse(fs.readFileSync(path.join(ROOT, 'docs', '42-siralama-arkadaslar-metinleri.json'), 'utf8'));
@@ -39,7 +47,7 @@ for (const k of Object.keys(FRD)) if (!k.startsWith('_') && !(k in arb.tr)) errs
 for (const cam of ref) {
   const wk = map[cam];
   if (cam in FRD && !cam.startsWith('_')) { for (const l of LANGS) if (arb[l][cam] !== q(FRD[cam][l])) errs.push(`${l}.${cam}: docs/42-siralama-arkadaslar-metinleri.json ile uyuşmuyor`); continue; }
-  if (cam in AUTO && !cam.startsWith('_')) { for (const l of LANGS) if (arb[l][cam] !== q(AUTO[cam][l])) errs.push(`${l}.${cam}: docs/39-siralama-otomatik-metinleri.json ile uyuşmuyor`); continue; }
+  if (cam in ASK && !cam.startsWith('_')) { for (const l of LANGS) if (arb[l][cam] !== q(ASK[cam][l])) errs.push(`${l}.${cam}: docs/43-siralama-acik-katilim-metinleri.json ile uyuşmuyor`); continue; }
   if (wk in EK.tr) { for (const l of LANGS) if (arb[l][cam] !== q(EK[l][wk])) errs.push(`${l}.${cam}: docs/31-fazb-ek-metinler.json ile uyuşmuyor`); continue; }
   if (wk in DEC.tr) { for (const l of LANGS) if (arb[l][cam] !== q(DEC[l][wk])) errs.push(`${l}.${cam}: docs/31-fazb-karar-metinleri.json ile uyuşmuyor`); continue; }
   for (const l of WEB_LANGS) { if (arb[l][cam] !== q(c.window.I18N[l][wk])) errs.push(`${l}.${cam}: i18n.js ile uyuşmuyor`); }

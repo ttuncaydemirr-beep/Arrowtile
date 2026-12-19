@@ -24,11 +24,10 @@ import '../config/ads_config.dart';
 import '../core/ads_rules.dart';
 import '../core/consent_gate.dart';
 import '../core/diag.dart';
-import '../core/leaderboard.dart' show LbPrivacy;
 import 'billing_service.dart';
 
 class FlutterAdsPlatform implements AdsPlatform {
-  FlutterAdsPlatform({required this.billing, this.onChanged, this.inGame, this.onConsentStatus, this.onPrivacyRequirement});
+  FlutterAdsPlatform({required this.billing, this.onChanged, this.inGame, this.onConsentStatus});
 
   final BillingService billing;
 
@@ -43,11 +42,6 @@ class FlutterAdsPlatform implements AdsPlatform {
   /// Geri çağrı reklam akışını ASLA bekletmez ve hata fırlatsa bile yutulur.
   final void Function(String umpStatus)? onConsentStatus;
 
-  /// 1.4.1 (docs/31 karar 15d): gizlilik seçenekleri durumu üç değerli (required / notRequired / unknown). YALNIZ bu açılışta
-  /// `requestConsentInfoUpdate` başarıyla bittikten sonra çağrılır (güncelleme bitmeden karar verilmez); güncelleme hatasında
-  /// hiç çağrılmaz, sıralama tarafı `unknown` kalır. Okuma hatası → unknown. Reklam akışını değiştirmez.
-  final void Function(LbPrivacy privacy)? onPrivacyRequirement;
-
   static const int _maxAgeMs = 55 * 60 * 1000;
   static const int _retryMinMs = 15000;
   static const int _retryMaxMs = 10 * 60 * 1000;
@@ -58,7 +52,6 @@ class FlutterAdsPlatform implements AdsPlatform {
   bool _sdkReady = false;
   bool _online = true;
   bool _privacyRequired = false;
-  bool _infoUpdated = false; // bu açılışta onay bilgisi güncellemesi başarıyla bitti mi (karar 15d)
   bool _showing = false;
   bool _disposed = false;
   final ConsentFormGate _gate = ConsentFormGate(); // form ne zaman gösterilebilir (core/consent_gate.dart)
@@ -120,8 +113,6 @@ class FlutterAdsPlatform implements AdsPlatform {
         params,
         () {
           _log('UMP: onay bilgisi güncellendi');
-          _infoUpdated = true;
-          unawaited(_reportPrivacyRequirement());
           _showConsentFormIfForeground();
         },
         (FormError error) {
@@ -193,33 +184,11 @@ class FlutterAdsPlatform implements AdsPlatform {
         onChanged?.call();
       }
       unawaited(_reportConsentStatus()); // Firebase onay sinyalleri; reklam başlatmayı beklemez
-      if (_infoUpdated) unawaited(_reportPrivacyRequirement()); // form / gizlilik seçenekleri sonrası güncel durum
       final bool can = await ConsentInformation.instance.canRequestAds();
       diag('ad', 'consent', <String, Object?>{'canRequestAds': can, 'privacyRequired': req});
       if (can) await _initSdk();
     } catch (e) {
       _log('afterConsentUpdate: $e');
-    }
-  }
-
-  /// Sıralama otomatik katılımı için üç değerli gizlilik durumu (karar 15d). Yalnız [_infoUpdated] iken çağrılır.
-  Future<void> _reportPrivacyRequirement() async {
-    if (_disposed || onPrivacyRequirement == null) return;
-    LbPrivacy p;
-    try {
-      p = switch (await ConsentInformation.instance.getPrivacyOptionsRequirementStatus()) {
-        PrivacyOptionsRequirementStatus.notRequired => LbPrivacy.notRequired,
-        PrivacyOptionsRequirementStatus.required => LbPrivacy.required,
-        _ => LbPrivacy.unknown,
-      };
-    } catch (e) {
-      _log('privacy status: $e');
-      p = LbPrivacy.unknown;
-    }
-    try {
-      onPrivacyRequirement?.call(p);
-    } catch (e) {
-      _log('privacy callback: $e');
     }
   }
 

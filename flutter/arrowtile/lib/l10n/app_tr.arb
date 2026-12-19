@@ -711,7 +711,7 @@
   "@privacyHGames": {
     "description": "privacy.h_games"
   },
-  "privacyPGames": "Sıralama isteğe bağlıdır; katılmasan da oyun internetsiz ve eksiksiz oynanır. Telefonunda Google Play Games varsa, Google’ın standart davranışı olarak oyun açılırken Play Games hesabına sessizce bağlanabilir. Hesabın bu şekilde bağlandıysa ve Avrupa Ekonomik Alanı, Birleşik Krallık veya İsviçre’de değilsen, oyun seni sıralamaya kendiliğinden ekler ve bunu ana menüde bir kez gösterilen bir bildirimle söyler; “Sıralamadan ayrıl” dersen kendiliğinden yeniden eklenmezsin. Avrupa Ekonomik Alanı, Birleşik Krallık veya İsviçre’deysen (bölge, Google’ın onay aracının bilgisine göre belirlenir; belirlenemezse de böyle kabul edilir) ya da hesabın bağlı değilse, sen “Sıralamaya katıl” demedikçe oyun oyuncu adını göstermez, oyuncu kimliğini okumaz ve puan göndermez. Katıldığında oyun Google Play Games’e üç değer gönderir: bu haftaki puanın, tüm zamanlardaki puanın ve bitirdiğin en yüksek seviye (ilk katılımda bu değerler daha önce kazandığın yıldızlardan hesaplanır). Tabloları göstermek için en iyi oyuncular ve senin sıran Google’dan alınır. Oyuncu adın, avatarın ve puanların tablolarda diğer oyunculara görünür; Google bu verileri kendi koşullarına göre işler. İnternet yokken puanlar cihazında bekler, bağlantı gelince gönderilir. Günlük bulmaca puan vermez. Farklı bir hesap fark edilebilsin diye cihazında oyuncu kimliğinin yalnızca geri çevrilemez bir özeti tutulur; bu özet hiçbir yere gönderilmez. Telefon yedeğinden geri yüklediğinde katılım tercihin devam eder; başka bir Play Games hesabıyla girersen katılım sıfırlanır ve sana yeniden sorulur. Ayarlar > Sıralama ve davet > Sıralamadan ayrıl ile puan göndermeyi istediğin zaman durdurabilirsin; daha önce gönderilen puanlar Play Games’te kalır. Play Games profilini ve verilerini Google Play Games ayarlarından yönetebilir veya silebilirsin. Bu verileri kendi sunucularımızda almayız ve saklamayız.",
+  "privacyPGames": "Sıralama isteğe bağlıdır; katılmasan da oyun internetsiz ve eksiksiz oynanır. Telefonunda Google Play Games varsa, Google’ın standart davranışı olarak oyun açılırken Play Games hesabına sessizce bağlanabilir; bu bağlantı sıralamaya katılım sayılmaz. Oyun, en az bir seviye bitirdikten sonra ana menüde sana sıralamaya katılmak isteyip istemediğini sorar. Sen “Katıl” veya “Sıralamaya katıl” demedikçe oyun oyuncu adını göstermez, oyuncu kimliğini okumaz ve puan göndermez. Katılırsan oyun adın ve puanların Google Play Games sıralamasına gönderilir ve diğer oyuncular bunları görebilir; bu veriler Google tarafından işlenir ve bulunduğun ülke dışındaki sunucularda saklanabilir. “Arkadaşlar” tablosu için Google’ın izniyle Play Games arkadaşların yalnızca ekranda gösterilir; oyun bu listeyi saklamaz ve bize göndermez. “Sıralamadan ayrıl” dersen yeni puan gönderilmez; daha önce gönderilenler Google’da kalır. Katıldığında oyun Google Play Games’e üç değer gönderir: bu haftaki puanın, tüm zamanlardaki puanın ve bitirdiğin en yüksek seviye (ilk katılımda bu değerler daha önce kazandığın yıldızlardan hesaplanır). Tabloları göstermek için en iyi oyuncular ve senin sıran Google’dan alınır. Oyuncu adın, avatarın ve puanların tablolarda diğer oyunculara görünür; Google bu verileri kendi koşullarına göre işler. İnternet yokken puanlar cihazında bekler, bağlantı gelince gönderilir. Günlük bulmaca puan vermez. Farklı bir hesap fark edilebilsin diye cihazında oyuncu kimliğinin yalnızca geri çevrilemez bir özeti tutulur; bu özet hiçbir yere gönderilmez. Telefon yedeğinden geri yüklediğinde katılım tercihin devam eder; başka bir Play Games hesabıyla girersen katılım sıfırlanır ve sana yeniden sorulur. Ayarlar > Sıralama ve davet > Sıralamadan ayrıl ile puan göndermeyi istediğin zaman durdurabilirsin; daha önce gönderilen puanlar Play Games’te kalır. Play Games profilini ve verilerini Google Play Games ayarlarından yönetebilir veya silebilirsin. Bu verileri kendi sunucularımızda almayız ve saklamayız.",
   "@privacyPGames": {
     "description": "privacy.p_games"
   },
@@ -1419,19 +1419,6 @@
   "@lbManageNote": {
     "description": "lb.manage_note"
   },
-  "lbAutoTitle": "Sıralamadasın!",
-  "@lbAutoTitle": {
-    "description": "lb.auto_title"
-  },
-  "lbAutoText": "Puanların Google Play Games adınla ({name}) dünya sıralamasına gönderiliyor. İstemezsen Ayarlar’dan ayrılabilirsin.",
-  "@lbAutoText": {
-    "description": "lb.auto_text",
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    }
-  },
   "lbNameNote": "Sıralamada Google Play Games adın görünür. Adını Play Games profil ayarlarından değiştirebilirsin.",
   "@lbNameNote": {
     "description": "lb.name_note"
@@ -1471,6 +1458,22 @@
   "lbNameChangeText": "Sıralamada Google Play Games oyun adın görünür. Gerçek adın olması gerekmez; istediğin bir takma ad seçebilirsin. Değiştirmek için Play Store’da sağ üstteki profil resmine dokun, Ayarlar > Genel > Play Games profili’ne gir ve adına dokunup düzenle.",
   "@lbNameChangeText": {
     "description": "lb.name_change_text"
+  },
+  "lbAskTitle": "Dünya sıralamasına katılmak ister misin?",
+  "@lbAskTitle": {
+    "description": "lb.ask_title"
+  },
+  "lbAskText": "Katılırsan Google Play Games oyun adın ve puanların (haftalık, toplam ve en yüksek seviye) Google Play Games sıralamasına gönderilir; diğer oyuncular bunları görebilir (Play Games profil ayarlarına göre). Şimdiye kadar topladığın puanlar da eklenir. Bu veriler Google tarafından işlenir ve bulunduğun ülke dışındaki sunucularda saklanabilir. İstediğin zaman Ayarlar’dan ayrılabilirsin; daha önce gönderilen puanlar Google’da kalır. Katılmasan da oyun eksiksiz oynanır.",
+  "@lbAskText": {
+    "description": "lb.ask_text"
+  },
+  "lbAskYes": "Katıl",
+  "@lbAskYes": {
+    "description": "lb.ask_yes"
+  },
+  "lbAskNo": "Hayır, teşekkürler",
+  "@lbAskNo": {
+    "description": "lb.ask_no"
   },
   "lbAccountChangedTitle": "Farklı bir Play Games hesabı",
   "@lbAccountChangedTitle": {
