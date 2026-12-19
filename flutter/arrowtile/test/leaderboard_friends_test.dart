@@ -188,6 +188,20 @@ void main() {
       expect(lb.friendsOffline, isTrue);
     });
 
+    test('izin beklenirken ekrandan çıkıp yeniden girilirse izin gelince yeni ekranın tablosu yüklenir (takılı kalmaz)', () async {
+      final FakePlayGames api = FakePlayGames()..friendsGate = Completer<void>();
+      final LeaderboardController lb = await _joined(api);
+      final Future<void> f = lb.loadFriends(LbKind.week, ask: true);
+      await Future<void>.delayed(Duration.zero);
+      lb.clearFriends(); // ekran kapandı
+      await lb.loadFriends(LbKind.week); // ekran yeniden açıldı: sıraya alınır
+      api.friendsGate!.complete();
+      await f;
+      expect(lb.friendsBusy, isFalse);
+      expect(lb.friendBoards[LbKind.week], isNotNull);
+      expect(api.consentDialogs, 1);
+    });
+
     test('izin beklenirken başka sekme seçilirse izin gelince o da yüklenir; retten sonra yüklenmez (pencere yok)', () async {
       final FakePlayGames api = FakePlayGames()..friendsGate = Completer<void>();
       final LeaderboardController lb = await _joined(api);

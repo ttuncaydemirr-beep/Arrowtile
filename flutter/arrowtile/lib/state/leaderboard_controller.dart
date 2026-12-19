@@ -144,10 +144,11 @@ class LeaderboardController extends ChangeNotifier {
     } finally {
       friendsBusy = false;
       notifyListeners();
+      // her çıkış yolunda (ekrandan çıkılıp yeniden girildiyse de) sıradaki görünüm yüklenir; izin yoksa pencere açılmaz
+      final LbKind? next = _friendsNext;
+      _friendsNext = null;
+      if (next != null && friendBoards[next] == null) await loadFriends(next);
     }
-    final LbKind? next = _friendsNext;
-    _friendsNext = null;
-    if (next != null && friendBoards[next] == null) await loadFriends(next);
   }
 
   /// Sıralama ekranından çıkınca / hesap değişince: arkadaş tabloları bellekten silinir.
