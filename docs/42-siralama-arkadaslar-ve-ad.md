@@ -33,7 +33,7 @@ Metinler (8 dil, 9 anahtar): `docs/42-siralama-arkadaslar-metinleri.json`.
 - Ayarlar'da sıralama bölümüne `lbNameChange` satırı. Dokununca pencere: başlık `lbNameChange`, metin `lbNameChangeText`, düğme `commonOk`. Mevcut `lbNameNote` notu kalır.
 - Play Games profilini doğrudan açan **resmî** bir yol (paketteki çağrı veya Google'ın belgelenmiş Intent'i) varsa pencereye ikinci düğme olarak eklenebilir; yoksa yalnız metin. Belgelenmemiş Intent kullanılmaz. Ek düğme gerekirse metni Sohbet verir (yeni anahtar).
 - Satır, oyuncu Play Games'e girmemişse de görünür (bilgi amaçlı).
-- `lbNameChangeText`'teki yol ("Play Games profilini aç, oyun adını düzenle") CEO'nun Android telefonunda doğrulanmadan yayına girmez; yol farklıysa Sohbet 8 dilde metni günceller.
+- Ad değiştirme yolu (19 Aralık 2026, CEO Android'de doğruladı ve adını değiştirdi; Google yardım sayfası 2954594 ile aynı): Play Store → sağ üst profil resmi → Ayarlar > Genel > Play Games profili → ada dokun → Kaydet. Play Games profili Eylül 2025'ten beri Play Store'un içinde; ayrı Play Games uygulaması olmayabilir. tr dışındaki dillerde menü adları cihazda doğrulanmadı (Google'ın kendi çevirileri biraz farklı olabilir). Web yolu: play.google.com/games/profile.
 
 ## 16e. Testler (Code)
 
