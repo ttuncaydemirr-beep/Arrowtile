@@ -1,6 +1,6 @@
-Versión 1.4.0
-- Nuevo: ¡Clasificación! Mira tu puesto en las tablas semanales y de todos los tiempos con Google Play Games. Unirte es opcional; el juego sigue funcionando completo sin conexión.
-- Nuevo: «Invita a un amigo» para compartir el juego por WhatsApp o la app que quieras.
-- El aviso de privacidad ahora incluye la clasificación y las invitaciones.
-- Pequeñas correcciones y mejoras.
+Versión 1.4.1
+- Unirte a la clasificación ahora es tu decisión: tras tu primer nivel, el menú principal te lo pregunta una sola vez con «Unirme» o «No, gracias». No se envía nada hasta que elijas.
+- Nuevo: pestañas «Todos» y «Amigos» en la clasificación.
+- Ajustes ahora explica cómo cambiar tu nombre en la clasificación.
+- Menú corregido con texto grande; aviso de privacidad actualizado.
 - Tu progreso y tus compras se mantienen igual.

@@ -1,6 +1,6 @@
-Versão 1.4.0
-- Novo: Ranking! Veja sua posição nas tabelas semanais e de todos os tempos com o Google Play Games. Participar é opcional; o jogo continua completo sem internet.
-- Novo: "Convide um amigo" para compartilhar o jogo pelo WhatsApp ou pelo app que quiser.
-- O aviso de privacidade agora explica o ranking e os convites.
-- Pequenas correções e melhorias.
+Versão 1.4.1
+- Entrar no ranking agora é escolha sua: depois do seu primeiro nível, o menu principal pergunta uma única vez com "Entrar" ou "Não, obrigado". Nada é enviado até você escolher.
+- Novo: abas "Todos" e "Amigos" no ranking.
+- As Configurações agora explicam como mudar seu nome no ranking.
+- Menu corrigido com texto grande; aviso de privacidade atualizado.
 - Seu progresso e suas compras continuam iguais.

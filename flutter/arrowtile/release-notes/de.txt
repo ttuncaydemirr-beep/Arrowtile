@@ -1,6 +1,6 @@
-Version 1.4.0
-- Neu: Rangliste! Sieh mit Google Play Games, wo du in der Wochen- und Gesamtwertung stehst. Mitmachen ist freiwillig; das Spiel läuft weiterhin komplett offline.
-- Neu: Mit „Freund einladen“ teilst du das Spiel über WhatsApp oder eine andere App.
-- Der Datenschutzhinweis beschreibt jetzt Rangliste und Einladungen.
-- Kleine Korrekturen und Verbesserungen.
+Version 1.4.1
+- Ob du an der Rangliste teilnimmst, entscheidest jetzt du: Nach deinem ersten Level fragt dich das Hauptmenü einmal mit „Beitreten“ oder „Nein, danke“. Bis du wählst, wird nichts gesendet.
+- Neu: Die Tabs „Alle“ und „Freunde“ in der Rangliste.
+- In den Einstellungen steht jetzt, wie du deinen Namen in der Rangliste änderst.
+- Menü bei großer Schrift korrigiert; Datenschutzhinweis aktualisiert.
 - Dein Fortschritt und deine Käufe bleiben unverändert.
