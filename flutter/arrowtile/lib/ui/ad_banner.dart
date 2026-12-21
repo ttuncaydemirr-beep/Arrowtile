@@ -24,6 +24,7 @@ import '../core/ads_rules.dart';
 import '../core/diag.dart';
 import '../state/app_controller.dart';
 import '../state/app_scope.dart';
+import '../services/ad_personalization.dart';
 
 /// 1.2.1: banner yuvasının sabit yüksekliği (dp). Küçük banner (320x50 ya da standart uyarlanabilir ≤ 56) buna sığar.
 const double kBannerSlotHeight = 56;
@@ -75,7 +76,7 @@ void googleBannerLoader(
     ad = BannerAd(
       adUnitId: AdsConfig.bannerId,
       size: size,
-      request: const AdRequest(),
+      request: AdPersonalization.request(),
       listener: BannerAdListener(
         onAdLoaded: (Ad a) {
           onLoaded(BannerHandle(AdWidget(ad: ad), Size(ad.size.width.toDouble(), ad.size.height.toDouble()), () => a.dispose()));

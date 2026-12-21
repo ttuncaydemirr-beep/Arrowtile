@@ -25,6 +25,7 @@ import '../core/ads_rules.dart';
 import '../core/consent_gate.dart';
 import '../core/diag.dart';
 import 'billing_service.dart';
+import 'ad_personalization.dart';
 
 class FlutterAdsPlatform implements AdsPlatform {
   FlutterAdsPlatform({required this.billing, this.onChanged, this.inGame, this.onConsentStatus});
@@ -184,6 +185,7 @@ class FlutterAdsPlatform implements AdsPlatform {
         onChanged?.call();
       }
       unawaited(_reportConsentStatus()); // Firebase onay sinyalleri; reklam başlatmayı beklemez
+      await AdPersonalization.refresh(); // reklam isteğinden önce
       final bool can = await ConsentInformation.instance.canRequestAds();
       diag('ad', 'consent', <String, Object?>{'canRequestAds': can, 'privacyRequired': req});
       if (can) await _initSdk();
@@ -648,7 +650,7 @@ class FlutterAdsPlatform implements AdsPlatform {
     try {
       InterstitialAd.load(
         adUnitId: AdsConfig.interstitialId,
-        request: const AdRequest(),
+        request: AdPersonalization.request(),
         adLoadCallback: InterstitialAdLoadCallback(
           onAdLoaded: (InterstitialAd ad) {
             if (gen == _genI) _loadingI = false;
@@ -705,7 +707,7 @@ class FlutterAdsPlatform implements AdsPlatform {
     try {
       RewardedAd.load(
         adUnitId: AdsConfig.rewardedId,
-        request: const AdRequest(),
+        request: AdPersonalization.request(),
         rewardedAdLoadCallback: RewardedAdLoadCallback(
           onAdLoaded: (RewardedAd ad) {
             if (gen == _genR) _loadingR = false;
