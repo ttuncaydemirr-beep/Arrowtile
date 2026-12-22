@@ -1,6 +1,3 @@
-Versi 1.4.0
-- Baru: Peringkat! Lihat posisimu di papan mingguan dan sepanjang masa dengan Google Play Games. Ikut serta bersifat opsional; game tetap bisa dimainkan penuh tanpa internet.
-- Baru: "Undang teman" untuk membagikan game lewat WhatsApp atau aplikasi pilihanmu.
-- Teks privasi kini menjelaskan peringkat dan undangan.
-- Perbaikan dan peningkatan kecil.
+Versi 1.4.1
+- Di negara yang tidak menampilkan formulir persetujuan iklan, iklan tidak lagi dipersonalisasi.
 - Progres dan pembelianmu tetap aman seperti semula.

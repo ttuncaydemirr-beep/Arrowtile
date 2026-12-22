@@ -1,6 +1,3 @@
-Sürüm 1.4.0
-- Yeni: Sıralama! Google Play Games ile haftalık ve tüm zamanlar tablolarında yerini gör. Katılmak isteğe bağlı; oyun internetsiz ve eksiksiz oynanmaya devam eder.
-- Yeni: "Arkadaşını davet et" ile oyunu WhatsApp'tan ya da dilediğin uygulamadan paylaş.
-- Gizlilik metni sıralama ve davet bilgileriyle güncellendi.
-- Küçük düzeltmeler ve iyileştirmeler.
+Sürüm 1.4.1
+- Reklam izin formu gösterilmeyen ülkelerde reklamlar artık kişiselleştirilmiyor.
 - İlerlemen ve satın almaların aynen korunuyor.

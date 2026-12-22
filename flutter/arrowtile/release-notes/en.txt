@@ -1,6 +1,3 @@
-Version 1.4.0
-- New: Rankings! See where you stand on weekly and all-time leaderboards with Google Play Games. Joining is optional; the game still plays fully offline.
-- New: "Invite a friend" lets you share the game on WhatsApp or any app you like.
-- The privacy notice now covers rankings and invites.
-- Small fixes and improvements.
-- Your progress and purchases stay exactly the same.
+Version 1.4.1
+- In countries where the ad consent form is not shown, ads are no longer personalized.
+- Your progress and purchases stay exactly as they are.
