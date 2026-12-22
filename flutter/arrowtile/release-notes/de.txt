@@ -1,5 +1,5 @@
 Version 1.4.1
-- Ob du an der Rangliste teilnimmst, entscheidest jetzt du: Nach deinem ersten Level fragt dich das Hauptmenü einmal mit „Beitreten“ oder „Nein, danke“. Bis du wählst, wird nichts gesendet.
+- Ob du an der Rangliste teilnimmst, entscheidest jetzt du: Nach deinem ersten Level fragt dich das Hauptmenü einmal mit „Beitreten“ oder „Nein, danke“. Bis du wählst, wird nichts an die Rangliste gesendet.
 - Neu: Die Tabs „Alle“ und „Freunde“ in der Rangliste.
 - In den Einstellungen steht jetzt, wie du deinen Namen in der Rangliste änderst.
 - Menü bei großer Schrift korrigiert; Datenschutzhinweis aktualisiert.

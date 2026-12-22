@@ -1,5 +1,5 @@
 Versi 1.4.1
-- Ikut peringkat kini pilihanmu: setelah level pertama, menu utama menanyakannya sekali dengan "Ikut" atau "Tidak, terima kasih". Tidak ada data yang dikirim sebelum kamu memilih.
+- Ikut peringkat kini pilihanmu: setelah level pertama, menu utama menanyakannya sekali dengan "Ikut" atau "Tidak, terima kasih". Tidak ada data yang dikirim ke peringkat sebelum kamu memilih.
 - Baru: tab "Semua" dan "Teman" di peringkat.
 - Pengaturan kini menjelaskan cara mengganti namamu di peringkat.
 - Menu diperbaiki untuk ukuran teks besar; teks privasi diperbarui.
