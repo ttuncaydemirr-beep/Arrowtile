@@ -3,6 +3,8 @@
 > **Yeni sohbet için:** Bu dosyayı baştan sona oku, sonra "Sıradaki işler" listesindeki ilk açık maddeden devam et.
 > Her büyük adımdan sonra bu dosyayı güncelle (tarih + ne değişti). Son güncelleme: **28 Kasım 2026** (1.2.4 kod tarafı bitti).
 
+> **22 Aralık 2026 akşam (Genel Müdür):** 1.4.1 (20) `claude/npa-1-4-0` dalından iç ve kapalı teste yüklendi (CEO "Birleştir ve yükle" 18:38; bağımsız denetim temiz; https://github.com/ttuncaydemirr-beep/Arrowtile/actions/runs/51099330535). İçerik: yalnız 1.4.0 kodu + kişiselleştirilmemiş reklam düzeltmesi. `production` ortamına bu dal için izin eklendi (Tuncay onay kapısı duruyor). Dal main'e alınmadı. Yönetilen yayınlama açık: inceleme bitince kapalı test için Play'de "Yayınla" gerekir. Telefonda denenmeli; üretim ayrı onay ister (ilk aşama en çok %20). Sürüm 20 kullanıldığı için `claude/surum-1-4-1` artık **1.4.2 (21)** olmalı.
+
 ## 1. Özet
 
 | | |
