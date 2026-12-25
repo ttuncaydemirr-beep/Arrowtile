@@ -1,4 +1,4 @@
-Versão 1.4.1
+Versão 1.4.2
 - Entrar no ranking agora é escolha sua: depois do seu primeiro nível, o menu principal pergunta uma única vez com "Entrar" ou "Não, obrigado". Nada é enviado ao ranking até você escolher.
 - Novo: abas "Todos" e "Amigos" no ranking.
 - As Configurações agora explicam como mudar seu nome no ranking.

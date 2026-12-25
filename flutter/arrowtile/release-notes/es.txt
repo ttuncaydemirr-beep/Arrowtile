@@ -1,4 +1,4 @@
-Versión 1.4.1
+Versión 1.4.2
 - Unirte a la clasificación ahora es tu decisión: tras tu primer nivel, el menú principal te lo pregunta una sola vez con «Unirme» o «No, gracias». No se envía nada a la clasificación hasta que elijas.
 - Nuevo: pestañas «Todos» y «Amigos» en la clasificación.
 - Ajustes ahora explica cómo cambiar tu nombre en la clasificación.

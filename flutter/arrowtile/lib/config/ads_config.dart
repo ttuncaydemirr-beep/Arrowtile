@@ -72,9 +72,9 @@ class AppInfo {
   AppInfo._();
   /// Ayarlar, destek e-postası ve tanılama ekranında gösterilen sürüm. pubspec.yaml `version:` satırının "+"dan önceki
   /// kısmıyla aynı olmalı; test/app_version_test.dart farklıysa testi düşürür (1.2.5 ve 1.3.0'da "1.2.4"te kalmıştı).
-  static const String version = '1.4.1';
+  static const String version = '1.4.2';
   static const String supportEmail = 'destek@demirgamesstudio.com';
-  static const String privacyUpdated = '2026-12-19'; // game/js/privacy.js UPDATED ile aynı
+  static const String privacyUpdated = '2026-12-25'; // game/js/privacy.js UPDATED ile aynı
   /// 1.2.1: geliştirici / stüdyo adı (Play Console geliştirici adı, gizlilik politikası, lisans sayfası). "Demir Games" Play'de alınmış.
   static const String developerName = 'Demir Games Studio';
   // Herkese açık gizlilik politikası adresi (Play Console'a girilen adresle aynı). Demir Games Studio sitesi (docs/29)

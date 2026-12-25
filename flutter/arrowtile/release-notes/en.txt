@@ -1,4 +1,4 @@
-Version 1.4.1
+Version 1.4.2
 - Joining the rankings is now your choice: after your first level, the main menu asks you once with "Join" or "No, thanks". Nothing is sent to the rankings until you choose.
 - New: "Everyone" and "Friends" tabs in the rankings.
 - Settings now explains how to change your name in the rankings.
