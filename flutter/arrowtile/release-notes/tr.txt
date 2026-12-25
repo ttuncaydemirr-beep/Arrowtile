@@ -1,6 +1,6 @@
-Sürüm 1.4.0
-- Yeni: Sıralama! Google Play Games ile haftalık ve tüm zamanlar tablolarında yerini gör. Katılmak isteğe bağlı; oyun internetsiz ve eksiksiz oynanmaya devam eder.
-- Yeni: "Arkadaşını davet et" ile oyunu WhatsApp'tan ya da dilediğin uygulamadan paylaş.
-- Gizlilik metni sıralama ve davet bilgileriyle güncellendi.
-- Küçük düzeltmeler ve iyileştirmeler.
+Sürüm 1.4.2
+- Sıralamaya katılmak artık senin seçimin: ilk seviyeni bitirince ana menüde bir kez "Katıl" ya da "Hayır, teşekkürler" diye sorulur. Sen seçmeden sıralamaya hiçbir bilgi gönderilmez.
+- Yeni: Sıralamada "Herkes" ve "Arkadaşlar" sekmeleri.
+- Ayarlar'da sıralamadaki adını nasıl değiştireceğin anlatılıyor.
+- Büyük yazı boyutunda menü düzeltildi; gizlilik metni güncellendi.
 - İlerlemen ve satın almaların aynen korunuyor.
