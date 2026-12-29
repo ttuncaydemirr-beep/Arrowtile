@@ -1458,5 +1458,25 @@
   "lbJoinFailed": "Şu an giriş yapılamadı. Daha sonra tekrar dene.",
   "@lbJoinFailed": {
     "description": "Sıralamaya katılırken Play Games girişi olmazsa kısa bilgi (iptal, hizmet yok, bağlantı yok)"
+  },
+  "lbNotSentText": "Puanın henüz Play Games’e ulaşmadı.",
+  "@lbNotSentText": {
+    "description": "Sıralama kartı (1.4.3): Play kendi puanını vermedi, gönderim bekliyor ya da başarısız; altında Yeniden dene"
+  },
+  "lbHiddenText": "Puanın gönderildi, ama Play Games profilin herkese açık değilse genel listede görünmezsin.",
+  "@lbHiddenText": {
+    "description": "Sıralama kartı (1.4.3): gönderim başarılı ama Play sıra vermiyor (profil gizli olabilir); altında Nasıl açılır? bağlantısı"
+  },
+  "lbVisibleHow": "Nasıl açılır?",
+  "@lbVisibleHow": {
+    "description": "Sıralama kartı (1.4.3): profil görünürlüğü yol tarifi penceresini açan bağlantı"
+  },
+  "lbVisibleTitle": "Play Games profilini herkese aç",
+  "@lbVisibleTitle": {
+    "description": "Profil görünürlüğü penceresi başlığı (1.4.3)"
+  },
+  "lbVisibleText": "Play Store’u aç → sağ üstteki profil resmine dokun → Ayarlar → Genel → Play Games profili. Profilini herkese açık yap, sonra Sıralama’ya geri dön. Bu ayar Google’da; Arrowtile değiştiremez.",
+  "@lbVisibleText": {
+    "description": "Profil görünürlüğü penceresi: Play Store menü yolu (1.4.3; menü adları Play Store'daki gibi)"
   }
 }

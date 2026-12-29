@@ -1,3 +1,4 @@
-Versão 1.4.1
-- Nos países em que o formulário de consentimento de anúncios não é exibido, os anúncios não são mais personalizados.
-- Seu progresso e suas compras continuam exatamente como estão.
+Versão 1.4.3
+- Corrigido: seus pontos não apareciam no ranking ou apareciam dois valores diferentes.
+- Se seus pontos não chegaram ao ranking ou seu perfil do Play Games está oculto, a tela do ranking agora avisa.
+- Seu progresso e suas compras continuam iguais.

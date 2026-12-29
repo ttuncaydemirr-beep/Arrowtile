@@ -20,7 +20,49 @@ enum LbKind { week, all, level }
 class LbBoard {
   final List<LbRow> rows;
   final LbMine? mine;
-  const LbBoard(this.rows, this.mine);
+
+  /// [rows] içinde oyuncunun kendi satırı (yoksa null). Vurgu ve "⋯ + kendi satırın" bu indeksle seçilir (1.4.3: çift satır olmasın).
+  final int? meIndex;
+  const LbBoard(this.rows, this.mine, [this.meIndex]);
+}
+
+/// "Senin sıran" kartında Play kendi puanını vermediğinde (mine == null) gösterilecek açıklama (1.4.3).
+enum LbMissing {
+  /// açıklama gerekmez (Play sırayı verdi ya da henüz puan yok)
+  none,
+
+  /// puan Play Games'e henüz ulaşmadı: gönderim bekliyor ya da son gönderim başarısız → "Tekrar dene"
+  notSent,
+
+  /// gönderim başarılı ama Play sıra vermiyor: büyük olasılıkla Play Games profili herkese açık değil → "Nasıl açılır?"
+  hidden,
+}
+
+/// 1.4.3: Play'in "kendi puanın" yanıtı ([mine], getPlayerScoreObject) önbellekten eski gelebilir; tablo satırları ise zorla
+/// yenilenir. Oyuncu listede varsa kart değeri listedeki satırdan alınır (ikisi farklıysa büyük olan) ve satır bir kez gösterilir.
+/// Eşleşme: ad = Play Games adı ([playerName]); aynı adda birden çok satır varsa [mine] ile aynı sıradaki seçilir.
+LbBoard lbResolveBoard(List<LbRow> rows, LbMine? mine, String? playerName) {
+  int? idx;
+  if (playerName != null && playerName.isNotEmpty) {
+    final List<int> named = <int>[
+      for (int i = 0; i < rows.length; i++)
+        if (rows[i].name == playerName) i,
+    ];
+    if (mine != null) {
+      for (final int i in named) {
+        if (rows[i].rank == mine.rank) {
+          idx = i;
+          break;
+        }
+      }
+    }
+    // adla tek eşleşme: önbellekteki eski sıra/değer listedekinden farklı olsa da oyuncunun kendisidir
+    if (idx == null && named.length == 1) idx = named.first;
+  }
+  if (idx == null) return LbBoard(rows, mine);
+  final LbRow r = rows[idx];
+  final int value = mine != null && mine.value > r.value ? mine.value : r.value;
+  return LbBoard(rows, LbMine(r.rank, value), idx);
 }
 
 class LeaderboardController extends ChangeNotifier {
@@ -53,9 +95,15 @@ class LeaderboardController extends ChangeNotifier {
 
   /// Son gönderim / tablo yüklemesi başarısız oldu (internet yok vb.).
   bool offline = false;
+
+  /// Son puan gönderimi başarısız oldu (1.4.3: kartta gösterilir; tablo yüklemesi başarılı olsa da silinmez).
+  bool sendFailed = false;
   bool busy = false;
   final Map<LbKind, LbBoard> boards = <LbKind, LbBoard>{};
-  bool _flushing = false;
+  Future<void>? _flushRun; // süren gönderim: tablo yüklemesi bunun bitmesini bekler (1.4.3 yarış düzeltmesi)
+  /// Ekranın açık sekmesi: gönderim bitince bu tablo yeniden yüklenir (1.4.3).
+  LbKind? viewKind;
+  final Map<LbKind, Future<void>> _loading = <LbKind, Future<void>>{}; // süren tablo yüklemeleri (aynı sekme iki kez yüklenmez)
   int _awardGen = 0; // her yeni puanda artar: gönderim sürerken gelen puan kaybolmasın
   bool _started = false;
 
@@ -137,7 +185,7 @@ class LeaderboardController extends ChangeNotifier {
       _changedHash = null;
       boards.clear();
       _persist();
-      unawaited(flush());
+      unawaited(_flushThenReload());
       return true;
     } finally {
       busy = false;
@@ -173,7 +221,26 @@ class LeaderboardController extends ChangeNotifier {
     boards.clear();
     _persist();
     notifyListeners();
-    unawaited(flush());
+    unawaited(_flushThenReload());
+  }
+
+  /// 1.4.3 yarış düzeltmesi: katılınca / hesap kabul edilince puanlar gönderilir; gönderim başarılıysa tablolar temizlenip açık
+  /// sekme yeniden yüklenir (eskiden liste gönderimden önce yüklenip önbelleğe alınıyor, oyuncu listede görünmüyordu).
+  Future<void> _flushThenReload() async {
+    await flush();
+    if (sendFailed || !st.joined) return;
+    boards.clear();
+    notifyListeners();
+    final LbKind? k = viewKind;
+    if (k != null) await loadBoard(k);
+  }
+
+  /// Kart açıklaması (1.4.3): Play kendi puanını vermediyse ve yerelde puan varsa neden görünmediği.
+  LbMissing missingReason(LbKind k) {
+    final LbBoard? b = boards[k];
+    if (b == null || b.mine != null || localValue(k) <= 0) return LbMissing.none;
+    if (sendFailed || lbPlan(st, best, _clock()).isNotEmpty) return LbMissing.notSent;
+    return LbMissing.hidden;
   }
 
   /// "Farklı bir Play Games hesabı" → "Şimdi değil": seçim sıfırlanır, kuyruk o hesaba gönderilmez (karar 13).
@@ -204,39 +271,63 @@ class LeaderboardController extends ChangeNotifier {
   }
 
   /// Bekleyen puanları gönderir (katılmış + oturum açık + hesap doğru ise). İnternet yoksa sonra yeniden denenir.
-  Future<void> flush() async {
+  /// Gönderim sürüyorsa aynı gönderimin bitmesi beklenir.
+  Future<void> flush() {
+    final Future<void>? running = _flushRun;
+    if (running != null) return running;
+    final Future<void> f = _flush();
+    _flushRun = f;
+    return f.whenComplete(() {
+      if (identical(_flushRun, f)) _flushRun = null;
+    });
+  }
+
+  Future<void> _flush() async {
     // hesap bu oturumda doğrulanmadan (playerName) hiçbir şey gönderilmez: yedekten dönüşte başka hesaba gitmesin (karar 13)
-    if (_flushing || !st.joined || !ready || changedName != null || playerName == null) return;
+    if (!st.joined || !ready || changedName != null || playerName == null) return;
     final List<LbSubmission> plan = lbPlan(st, best, _clock());
     if (plan.isEmpty) return;
-    _flushing = true;
     final int gen = _awardGen;
     bool ok = true;
-    try {
-      for (final LbSubmission s in plan) {
-        if (!await api.submit(s.board, s.value)) {
-          ok = false;
-          break;
-        }
+    for (final LbSubmission s in plan) {
+      if (!await api.submit(s.board, s.value)) {
+        ok = false;
+        break;
       }
-      // gönderim sürerken yeni puan geldiyse bekleyen işaret kalır, aşağıda yeniden gönderilir
-      if (ok && st.joined && gen == _awardGen) {
-        st
-          ..dirty = false
-          ..dirtyWeek = null;
-      }
-      offline = !ok;
-      _persist();
-      notifyListeners();
-    } finally {
-      _flushing = false;
     }
-    if (ok && gen != _awardGen) await flush();
+    // gönderim sürerken yeni puan geldiyse bekleyen işaret kalır, aşağıda yeniden gönderilir
+    if (ok && st.joined && gen == _awardGen) {
+      st
+        ..dirty = false
+        ..dirtyWeek = null;
+    }
+    offline = !ok;
+    sendFailed = !ok;
+    _persist();
+    notifyListeners();
+    if (ok && gen != _awardGen) await _flush();
   }
 
   /// Tablo verisini yükler (ilk 20 + kendi sıran). Katılmamış / oturum yoksa bir şey yapmaz.
   Future<void> loadBoard(LbKind k) async {
+    viewKind = k;
     if (!st.joined || !ready || changedName != null) return;
+    // gönderim sürüyorsa önce bitsin: yoksa liste oyuncunun yeni puanı olmadan yüklenip önbelleğe alınır (1.4.3)
+    final Future<void>? running = _flushRun;
+    if (running != null) await running;
+    if (!st.joined || !ready || changedName != null) return;
+    final Future<void>? same = _loading[k];
+    if (same != null) return same;
+    final Future<void> f = _loadBoard(k);
+    _loading[k] = f;
+    try {
+      await f;
+    } finally {
+      if (identical(_loading[k], f)) _loading.remove(k);
+    }
+  }
+
+  Future<void> _loadBoard(LbKind k) async {
     final String board = switch (k) { LbKind.week => kLbWeekly, LbKind.all => kLbTotal, LbKind.level => kLbBest };
     final LbSpan span = k == LbKind.week ? LbSpan.week : LbSpan.allTime;
     final List<LbRow>? rows = await api.top(board, span, 20);
@@ -247,7 +338,7 @@ class LeaderboardController extends ChangeNotifier {
     }
     final LbMine? mine = await api.mine(board, span);
     offline = false;
-    boards[k] = LbBoard(rows, mine);
+    boards[k] = lbResolveBoard(rows, mine, playerName);
     notifyListeners();
   }
 

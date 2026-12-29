@@ -1,3 +1,4 @@
-Sürüm 1.4.1
-- Reklam izin formu gösterilmeyen ülkelerde reklamlar artık kişiselleştirilmiyor.
+Sürüm 1.4.3
+- Sıralamada puanının görünmemesi ve iki puanın farklı görünmesi düzeltildi.
+- Puanın sıralamaya ulaşmadıysa ya da Play Games profilin gizliyse, Sıralama ekranı artık bunu söylüyor.
 - İlerlemen ve satın almaların aynen korunuyor.

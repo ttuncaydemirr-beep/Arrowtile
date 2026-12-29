@@ -311,5 +311,10 @@
   "lbAccountChangedYes": "Sí, unirme",
   "lbOfflineCached": "Sin conexión: última clasificación conocida",
   "lbRowA11y": "Puesto {rank}, {name}, {value}",
-  "lbJoinFailed": "No se pudo iniciar sesión ahora. Inténtalo más tarde."
+  "lbJoinFailed": "No se pudo iniciar sesión ahora. Inténtalo más tarde.",
+  "lbNotSentText": "Tus puntos todavía no han llegado a Play Games.",
+  "lbHiddenText": "Tus puntos se enviaron, pero si tu perfil de Play Games no es público, no aparecerás en la clasificación pública.",
+  "lbVisibleHow": "¿Cómo hacerlo público?",
+  "lbVisibleTitle": "Haz público tu perfil de Play Games",
+  "lbVisibleText": "Abre Play Store → toca tu foto de perfil (arriba a la derecha) → Ajustes → General → Perfil de Play Games. Pon tu perfil como público y vuelve a la clasificación. Es un ajuste de Google; Arrowtile no puede cambiarlo."
 }

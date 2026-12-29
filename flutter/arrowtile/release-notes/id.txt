@@ -1,3 +1,4 @@
-Versi 1.4.1
-- Di negara yang tidak menampilkan formulir persetujuan iklan, iklan tidak lagi dipersonalisasi.
+Versi 1.4.3
+- Diperbaiki: poinmu tidak muncul di peringkat atau tampil dua nilai berbeda.
+- Jika poinmu belum sampai ke peringkat atau profil Play Games-mu tersembunyi, layar Peringkat kini memberitahumu.
 - Progres dan pembelianmu tetap aman seperti semula.

@@ -310,5 +310,10 @@
  "lbAccountChangedYes": "lb.account_changed_yes",
  "lbOfflineCached": "lb.offline_cached",
  "lbRowA11y": "lb.row_a11y",
- "lbJoinFailed": "lb.join_failed"
+ "lbJoinFailed": "lb.join_failed",
+ "lbNotSentText": "lb.not_sent",
+ "lbHiddenText": "lb.hidden",
+ "lbVisibleHow": "lb.visible_how",
+ "lbVisibleTitle": "lb.visible_title",
+ "lbVisibleText": "lb.visible_text"
 }

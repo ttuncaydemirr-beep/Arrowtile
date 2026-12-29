@@ -1,3 +1,4 @@
-Version 1.4.1
-- In Ländern, in denen das Formular zur Werbeeinwilligung nicht angezeigt wird, ist Werbung nicht mehr personalisiert.
-- Dein Fortschritt und deine Käufe bleiben unverändert erhalten.
+Version 1.4.3
+- Behoben: Deine Punkte fehlten in der Rangliste oder es wurden zwei verschiedene Werte angezeigt.
+- Wenn deine Punkte die Rangliste noch nicht erreicht haben oder dein Play Games-Profil verborgen ist, sagt dir das jetzt der Ranglisten-Bildschirm.
+- Dein Fortschritt und deine Käufe bleiben unverändert.

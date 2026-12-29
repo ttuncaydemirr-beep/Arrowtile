@@ -1,43 +1,83 @@
 {
-  "_aciklama": "Faz B ek metinleri (6 Aralık 2026). Lider tablosu kontrol listesi önerileri için sahip kararıyla eklendi (çevrimdışı notu, ekran okuyucu satır okunuşu). Çeviriler Code taslağıdır; yayından önce Sohbet kontrol etmeli. check-arb.js bu dosyayla 8 dilde karşılaştırır. 7 Aralık 2026: lb.offline_cached ve lb.row_a11y Sohbet kontrolünden geçti (UYGUN). lb.join_failed (Aşama 2 düzeltmesi, giriş başarısızsa mesaj) Code taslağıdır; Sohbet kontrol etmeli.",
+  "_aciklama": "Faz B ek metinleri (6 Aralık 2026). Lider tablosu kontrol listesi önerileri için sahip kararıyla eklendi (çevrimdışı notu, ekran okuyucu satır okunuşu). Çeviriler Code taslağıdır; yayından önce Sohbet kontrol etmeli. check-arb.js bu dosyayla 8 dilde karşılaştırır. 7 Aralık 2026: lb.offline_cached ve lb.row_a11y Sohbet kontrolünden geçti (UYGUN). lb.join_failed (Aşama 2 düzeltmesi, giriş başarısızsa mesaj) Code taslağıdır; Sohbet kontrol etmeli. 1.4.3 (29 Aralık 2026): lb.not_sent, lb.hidden, lb.visible_* — Sıralama kartı açıklamaları (taslak, Sohbet kontrol edecek).",
   "tr": {
     "lb.offline_cached": "Çevrimdışı, son bilinen tablo",
     "lb.row_a11y": "{rank}. sıra, {name}, {value}",
-    "lb.join_failed": "Şu an giriş yapılamadı. Daha sonra tekrar dene."
+    "lb.join_failed": "Şu an giriş yapılamadı. Daha sonra tekrar dene.",
+    "lb.not_sent": "Puanın henüz Play Games’e ulaşmadı.",
+    "lb.hidden": "Puanın gönderildi, ama Play Games profilin herkese açık değilse genel listede görünmezsin.",
+    "lb.visible_how": "Nasıl açılır?",
+    "lb.visible_title": "Play Games profilini herkese aç",
+    "lb.visible_text": "Play Store’u aç → sağ üstteki profil resmine dokun → Ayarlar → Genel → Play Games profili. Profilini herkese açık yap, sonra Sıralama’ya geri dön. Bu ayar Google’da; Arrowtile değiştiremez."
   },
   "en": {
     "lb.offline_cached": "Offline – last known rankings",
     "lb.row_a11y": "Rank {rank}, {name}, {value}",
-    "lb.join_failed": "Couldn’t sign in right now. Please try again later."
+    "lb.join_failed": "Couldn’t sign in right now. Please try again later.",
+    "lb.not_sent": "Your points haven’t reached Play Games yet.",
+    "lb.hidden": "Your points were sent, but if your Play Games profile isn’t public, you won’t appear in the public rankings.",
+    "lb.visible_how": "How to make it public?",
+    "lb.visible_title": "Make your Play Games profile public",
+    "lb.visible_text": "Open the Play Store → tap your profile picture (top right) → Settings → General → Play Games profile. Set your profile to public, then come back to the rankings. This is a Google setting; Arrowtile can’t change it."
   },
   "de": {
     "lb.offline_cached": "Offline – zuletzt bekannte Rangliste",
     "lb.row_a11y": "Platz {rank}, {name}, {value}",
-    "lb.join_failed": "Anmeldung gerade nicht möglich. Versuche es später noch einmal."
+    "lb.join_failed": "Anmeldung gerade nicht möglich. Versuche es später noch einmal.",
+    "lb.not_sent": "Deine Punkte sind noch nicht bei Play Games angekommen.",
+    "lb.hidden": "Deine Punkte wurden gesendet. Wenn dein Play Games-Profil nicht öffentlich ist, erscheinst du aber nicht in der öffentlichen Rangliste.",
+    "lb.visible_how": "Wie mache ich es öffentlich?",
+    "lb.visible_title": "Play Games-Profil öffentlich machen",
+    "lb.visible_text": "Öffne den Play Store → tippe oben rechts auf dein Profilbild → Einstellungen → Allgemein → Play Games-Profil. Stelle dein Profil auf öffentlich und kehre dann zur Rangliste zurück. Das ist eine Google-Einstellung; Arrowtile kann sie nicht ändern."
   },
   "ar": {
     "lb.offline_cached": "غير متصل – آخر ترتيب معروف",
     "lb.row_a11y": "المرتبة {rank}، {name}، {value}",
-    "lb.join_failed": "تعذّر تسجيل الدخول الآن. حاول مرة أخرى لاحقًا."
+    "lb.join_failed": "تعذّر تسجيل الدخول الآن. حاول مرة أخرى لاحقًا.",
+    "lb.not_sent": "لم تصل نقاطك إلى Play Games بعد.",
+    "lb.hidden": "أُرسلت نقاطك، لكن إذا لم يكن ملفك في Play Games عامًا فلن تظهر في الترتيب العام.",
+    "lb.visible_how": "كيف أجعله عامًا؟",
+    "lb.visible_title": "اجعل ملفك في Play Games عامًا",
+    "lb.visible_text": "افتح متجر Play ← اضغط على صورة ملفك (أعلى الشاشة) ← الإعدادات ← عام ← ملف Play Games. اجعل ملفك عامًا ثم عُد إلى الترتيب. هذا إعداد من Google ولا يستطيع Arrowtile تغييره."
   },
   "es": {
     "lb.offline_cached": "Sin conexión: última clasificación conocida",
     "lb.row_a11y": "Puesto {rank}, {name}, {value}",
-    "lb.join_failed": "No se pudo iniciar sesión ahora. Inténtalo más tarde."
+    "lb.join_failed": "No se pudo iniciar sesión ahora. Inténtalo más tarde.",
+    "lb.not_sent": "Tus puntos todavía no han llegado a Play Games.",
+    "lb.hidden": "Tus puntos se enviaron, pero si tu perfil de Play Games no es público, no aparecerás en la clasificación pública.",
+    "lb.visible_how": "¿Cómo hacerlo público?",
+    "lb.visible_title": "Haz público tu perfil de Play Games",
+    "lb.visible_text": "Abre Play Store → toca tu foto de perfil (arriba a la derecha) → Ajustes → General → Perfil de Play Games. Pon tu perfil como público y vuelve a la clasificación. Es un ajuste de Google; Arrowtile no puede cambiarlo."
   },
   "pt": {
     "lb.offline_cached": "Offline – última classificação conhecida",
     "lb.row_a11y": "Posição {rank}, {name}, {value}",
-    "lb.join_failed": "Não foi possível entrar agora. Tente novamente mais tarde."
+    "lb.join_failed": "Não foi possível entrar agora. Tente novamente mais tarde.",
+    "lb.not_sent": "Seus pontos ainda não chegaram ao Play Games.",
+    "lb.hidden": "Seus pontos foram enviados, mas se o seu perfil do Play Games não for público, você não aparece no ranking público.",
+    "lb.visible_how": "Como deixar público?",
+    "lb.visible_title": "Deixe seu perfil do Play Games público",
+    "lb.visible_text": "Abra a Play Store → toque na sua foto de perfil (canto superior direito) → Configurações → Geral → Perfil do Play Games. Deixe o perfil público e volte ao ranking. Essa é uma configuração do Google; o Arrowtile não pode mudá-la."
   },
   "ru": {
     "lb.offline_cached": "Нет сети — последняя известная таблица",
     "lb.row_a11y": "Место {rank}, {name}, {value}",
-    "lb.join_failed": "Сейчас не удалось войти. Попробуй позже."
+    "lb.join_failed": "Сейчас не удалось войти. Попробуй позже.",
+    "lb.not_sent": "Твои очки ещё не дошли до Play Игр.",
+    "lb.hidden": "Очки отправлены, но если твой профиль Play Игр не открыт для всех, тебя не видно в общем рейтинге.",
+    "lb.visible_how": "Как открыть профиль?",
+    "lb.visible_title": "Открой профиль Play Игр для всех",
+    "lb.visible_text": "Открой Play Маркет → нажми на фото профиля (вверху справа) → Настройки → Общие → Профиль Play Игр. Сделай профиль общедоступным и вернись в рейтинг. Это настройка Google, Arrowtile не может её изменить."
   },
   "id": {
     "lb.offline_cached": "Offline – peringkat terakhir yang diketahui",
     "lb.row_a11y": "Peringkat {rank}, {name}, {value}",
-    "lb.join_failed": "Belum bisa masuk sekarang. Coba lagi nanti."
+    "lb.join_failed": "Belum bisa masuk sekarang. Coba lagi nanti.",
+    "lb.not_sent": "Poinmu belum sampai ke Play Games.",
+    "lb.hidden": "Poinmu sudah dikirim, tapi jika profil Play Games-mu tidak publik, kamu tidak akan muncul di peringkat umum.",
+    "lb.visible_how": "Cara menjadikannya publik?",
+    "lb.visible_title": "Jadikan profil Play Games-mu publik",
+    "lb.visible_text": "Buka Play Store → ketuk foto profilmu (kanan atas) → Setelan → Umum → Profil Play Games. Jadikan profilmu publik, lalu kembali ke peringkat. Ini setelan Google; Arrowtile tidak bisa mengubahnya."
   }
 }

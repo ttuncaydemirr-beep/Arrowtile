@@ -120,6 +120,25 @@ Future<void> confirmLeave(BuildContext context) {
   );
 }
 
+/// 1.4.3: "Play Games profilini herkese aç" penceresi (kartta "Nasıl açılır?"). Yalnızca yol tarifi; uygulama ayar değiştirmez.
+Future<void> openHowVisible(BuildContext context) {
+  final AppLocalizations loc = locOf(context);
+  return showSheet<void>(
+    context,
+    builder: (BuildContext ctx) {
+      return Column(
+        key: const ValueKey<String>('lb-visible-sheet'),
+        mainAxisSize: MainAxisSize.min,
+        children: <Widget>[
+          sheetTitle(ctx, loc.lbVisibleTitle),
+          sheetText(ctx, loc.lbVisibleText),
+          actionsColumn(<Widget>[AppButton(loc.commonClose, onTap: () => Navigator.of(ctx).pop())]),
+        ],
+      );
+    },
+  );
+}
+
 /// "Puan nasıl hesaplanır?" penceresi.
 Future<void> openHowPoints(BuildContext context) {
   final AppLocalizations loc = locOf(context);
@@ -227,6 +246,7 @@ class _LeaderboardScreenState extends State<LeaderboardScreen> {
       if (tab != null) _tab = tab;
       if (span != null) _span = span;
     });
+    app.lb.viewKind = _kind;
     if (app.lb.boards[_kind] == null) unawaited(app.lb.loadBoard(_kind));
   }
 
@@ -502,6 +522,7 @@ class _LeaderboardScreenState extends State<LeaderboardScreen> {
           ],
         ),
       ),
+      ..._missing(context, lb, loc, lb.missingReason(k)),
       if (myVal <= 0)
         Padding(
           padding: const EdgeInsets.only(bottom: 10),
@@ -525,14 +546,13 @@ class _LeaderboardScreenState extends State<LeaderboardScreen> {
       );
       return out;
     }
-    bool placed = false;
-    for (final LbRow r in b.rows) {
-      // eşit sırada iki oyuncu olabilir: sıra ile birlikte değer de tutmalı
-      final bool me = mine != null && r.rank == mine.rank && r.value == mine.value;
-      if (me) placed = true;
-      out.add(_row(pal, loc, r.rank, me ? you : r.name, label(r.value), me, lang));
+    // 1.4.3: kendi satırın denetleyicide bir kez belirlenir (ad + sıra); değer farkı yüzünden iki kez görünmez
+    for (int i = 0; i < b.rows.length; i++) {
+      final LbRow r = b.rows[i];
+      final bool me = i == b.meIndex;
+      out.add(_row(pal, loc, r.rank, me ? you : r.name, label(me && mine != null ? mine.value : r.value), me, lang));
     }
-    if (mine != null && !placed) {
+    if (mine != null && b.meIndex == null) {
       out.add(
         Padding(
           key: const ValueKey<String>('lb-gap'),
@@ -550,6 +570,36 @@ class _LeaderboardScreenState extends State<LeaderboardScreen> {
       out.add(_row(pal, loc, mine.rank, you, label(mine.value), true, lang));
     }
     return out;
+  }
+
+  /// 1.4.3: Play kendi puanını vermediğinde kartın altındaki açıklama: henüz gönderilmedi (Yeniden dene) ya da profil gizli (Nasıl açılır?).
+  List<Widget> _missing(BuildContext context, LeaderboardController lb, AppLocalizations loc, LbMissing why) {
+    if (why == LbMissing.none) return const <Widget>[];
+    final Palette pal = Palette.of(context);
+    final bool notSent = why == LbMissing.notSent;
+    return <Widget>[
+      Padding(
+        padding: const EdgeInsets.only(bottom: 4),
+        child: Text(
+          notSent ? loc.lbNotSentText : loc.lbHiddenText,
+          key: ValueKey<String>(notSent ? 'lb-why-notsent' : 'lb-why-hidden'),
+          textAlign: TextAlign.center,
+          style: TextStyle(color: pal.inkC, fontSize: 15),
+        ),
+      ),
+      Center(
+        child: TextButton(
+          key: ValueKey<String>(notSent ? 'lb-why-retry' : 'lb-why-how'),
+          onPressed: notSent ? () => unawaited(_retry()) : () => unawaited(openHowVisible(context)),
+          // bağlantı: koyu mürekkep + alt çizgi (Puan nasıl hesaplanır? ile aynı)
+          child: Text(
+            notSent ? loc.lbRetry : loc.lbVisibleHow,
+            style: TextStyle(color: pal.inkC, fontSize: 15, fontWeight: FontWeight.w700, decoration: TextDecoration.underline, decorationColor: pal.inkC),
+          ),
+        ),
+      ),
+      const SizedBox(height: 6),
+    ];
   }
 
   Widget _row(Palette pal, AppLocalizations loc, int rank, String name, String value, bool me, String lang) {

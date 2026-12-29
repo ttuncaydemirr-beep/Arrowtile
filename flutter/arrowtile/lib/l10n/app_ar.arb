@@ -311,5 +311,10 @@
   "lbAccountChangedYes": "نعم، انضم",
   "lbOfflineCached": "غير متصل – آخر ترتيب معروف",
   "lbRowA11y": "المرتبة {rank}، {name}، {value}",
-  "lbJoinFailed": "تعذّر تسجيل الدخول الآن. حاول مرة أخرى لاحقًا."
+  "lbJoinFailed": "تعذّر تسجيل الدخول الآن. حاول مرة أخرى لاحقًا.",
+  "lbNotSentText": "لم تصل نقاطك إلى Play Games بعد.",
+  "lbHiddenText": "أُرسلت نقاطك، لكن إذا لم يكن ملفك في Play Games عامًا فلن تظهر في الترتيب العام.",
+  "lbVisibleHow": "كيف أجعله عامًا؟",
+  "lbVisibleTitle": "اجعل ملفك في Play Games عامًا",
+  "lbVisibleText": "افتح متجر Play ← اضغط على صورة ملفك (أعلى الشاشة) ← الإعدادات ← عام ← ملف Play Games. اجعل ملفك عامًا ثم عُد إلى الترتيب. هذا إعداد من Google ولا يستطيع Arrowtile تغييره."
 }
