@@ -520,10 +520,10 @@ void main() {
       await t.pump();
       await t.pump(const Duration(milliseconds: 500));
       expect(k('lb-offline-note'), findsNothing);
-      expect(find.bySemanticsLabel('1. sıra, Birinci, 9.000 puan'), findsOneWidget);
+      expect(find.bySemanticsLabel('1. sıra, Birinci, 9.000 Puan'), findsOneWidget);
       expect(find.bySemanticsLabel('⋯'), findsNothing);
       expect(k('lb-gap'), findsOneWidget);
-      final double small = t.getSize(find.descendant(of: find.bySemanticsLabel('1. sıra, Birinci, 9.000 puan'), matching: k('lb-rank'))).width;
+      final double small = t.getSize(find.descendant(of: find.bySemanticsLabel('1. sıra, Birinci, 9.000 Puan'), matching: k('lb-rank'))).width;
       final double big = t.getSize(find.descendant(of: k('lb-row-me'), matching: k('lb-rank'))).width;
       expect(small, 34);
       expect(big, greaterThan(34));
