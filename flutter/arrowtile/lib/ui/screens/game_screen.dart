@@ -109,7 +109,7 @@ class _GameScreenState extends State<GameScreen> with TickerProviderStateMixin, 
   int session = 0;
   bool winDone = false;
   double hintUntil = 0;
-  int _paidHint = -1; // 1.4.6: ücreti ödenmiş ipucu oku; ok tahtada kaldıkça yeniden göstermek ücretsiz
+  final Set<int> _paidHints = <int>{}; // 1.4.6: bu seviyede ücreti ödenmiş ipucu okları; yeniden göstermek (yeniden başlatınca da) ücretsiz
   double flashT0 = 0;
   _Tut? tut;
   bool curveTip = false;
@@ -1041,7 +1041,6 @@ class _GameScreenState extends State<GameScreen> with TickerProviderStateMixin, 
   }
 
   void _restartLevel() {
-    _paidHint = -1;
     g.reset();
     model.anims.clear();
     model.shake = null;
@@ -1094,7 +1093,7 @@ class _GameScreenState extends State<GameScreen> with TickerProviderStateMixin, 
     final AppLocalizations loc = AppLocalizations.of(context);
     final int i = g.hint();
     if (i < 0) return;
-    if (i == _paidHint || i == model.hintIdx) {
+    if (_paidHints.contains(i) || i == model.hintIdx) {
       // 1.4.6: aynı ok için ikinci kez ücret alınmaz (ne jeton ne ücretsiz hak); yalnız yeniden gösterilir
       app.sfx.hint();
       app.buzz('button');
@@ -1119,7 +1118,7 @@ class _GameScreenState extends State<GameScreen> with TickerProviderStateMixin, 
     if (!daily) app.telemetry.hintUsed(level: lv.id);
     app.sfx.hint();
     app.buzz('button');
-    _paidHint = i;
+    _paidHints.add(i);
     app.commit();
     _showHint(i);
   }

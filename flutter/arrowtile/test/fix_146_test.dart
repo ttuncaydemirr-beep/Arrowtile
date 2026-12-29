@@ -4,6 +4,8 @@
 //  3. "Seviye hazırlanıyor" kapatılırsa bitmiş oyun ekranında kilitlenmez, haritaya dönülür
 //  4. Can için reklam açılırken "Tekrar Dene" / "Harita" kapalı; jeton reklamı açılırken pencere kapatılamaz
 //  6. "Baştan Başla" tahtadan ok çıkmışsa önce sorar
+import 'dart:io';
+
 import 'package:arrowtile/core/engine.dart';
 import 'package:arrowtile/core/levelgen.dart';
 import 'package:arrowtile/core/models.dart';
@@ -14,8 +16,10 @@ import 'package:arrowtile/ui/board_painter.dart';
 import 'package:arrowtile/ui/flow.dart';
 import 'package:arrowtile/ui/screens/game_screen.dart';
 import 'package:arrowtile/ui/screens/map_screen.dart';
+import 'package:arrowtile/ui/tokens.dart' show kAppFont, kAppFontFallback;
 import 'package:arrowtile/ui/widgets.dart' show AppButton;
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -24,10 +28,20 @@ import 'fake_ads_platform.dart';
 
 final AppLocalizations _en = lookupAppLocalizations(const Locale('en'));
 
+/// Gerçek yazı tipi: test yazı tipinin kare harfleri haritadaki bölüm başlığını yapay olarak taşırır.
+Future<void> _fonts() async {
+  final FontLoader l = FontLoader(kAppFont);
+  for (final String f in <String>['Regular', 'Medium', 'SemiBold', 'Bold']) {
+    l.addFont(Future<ByteData>.value(ByteData.sublistView(File('assets/fonts/ReadexPro-$f.ttf').readAsBytesSync())));
+  }
+  await l.load();
+}
+
 Future<AppController> _open(WidgetTester t, Level lv, {FakePlatform? ads}) async {
   t.view.physicalSize = const Size(412, 915);
   t.view.devicePixelRatio = 1;
   addTearDown(t.view.reset);
+  await t.runAsync(_fonts);
   SharedPreferences.setMockInitialValues(<String, Object>{});
   BoardModel.testClock = () => t.binding.clock.now().microsecondsSinceEpoch / 1000.0;
   final AppController app = (await t.runAsync(() => AppController.create(adsPlatform: ads ?? FakePlatform())))!;
@@ -40,6 +54,7 @@ Future<AppController> _open(WidgetTester t, Level lv, {FakePlatform? ads}) async
     controller: app,
     child: MaterialApp(
       navigatorKey: app.navKey,
+      theme: ThemeData(fontFamily: kAppFont, fontFamilyFallback: kAppFontFallback),
       locale: const Locale('en'),
       supportedLocales: AppLocalizations.supportedLocales,
       localizationsDelegates: const <LocalizationsDelegate<dynamic>>[
@@ -110,6 +125,13 @@ void main() {
     expect(_st(t).debugRemaining, before - 1);
     await hint();
     expect(app.save.coins, 200, reason: 'yeni ok = yeni ipucu');
+    // yeniden başlatınca ilk ok (ödenmişti) yine ücretsiz gösterilir
+    await t.tap(find.text(_en.gameRestart));
+    await _settle(t);
+    await t.tap(find.byKey(const ValueKey<String>('restart-yes')));
+    await _settle(t);
+    await hint();
+    expect(app.save.coins, 200, reason: 'aynı ok için ikinci kez ücret yok');
     await _end(t);
   });
 
@@ -146,10 +168,15 @@ void main() {
     await t.tapAt(const Offset(5, 5)); // pencerenin dışına dokun
     await _settle(t);
     expect(find.text(_en.gamePreparing), findsNothing);
-    for (int k = 0; k < 40 && find.byType(MapScreen).evaluate().isEmpty; k++) {
+    expect(find.byType(MapScreen), findsOneWidget, reason: 'üretim bitmeden de haritaya dönülür');
+    expect(find.byType(GameScreen), findsNothing);
+    // üretim arkada bitince oyun ekranı kendiliğinden açılmaz, harita kapanmaz
+    for (int k = 0; k < 40 && app.getLevel(300) == null; k++) {
       await t.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 250)));
       await _settle(t, 300);
     }
+    expect(app.getLevel(300), isNotNull);
+    await _settle(t);
     expect(find.byType(MapScreen), findsOneWidget);
     expect(find.byType(GameScreen), findsNothing);
     await _end(t);
