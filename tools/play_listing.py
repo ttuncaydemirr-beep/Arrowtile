@@ -168,7 +168,15 @@ def main():
                 ok(r)
                 print(f"yüklendi {lang} {kind} {os.path.basename(f)}")
     hold = (os.environ.get("HOLD") or "").lower() == "true"
-    r = requests.post(f"{base}/{eid}:commit", headers=h, params={"changesNotSentForReview": "true"} if hold else {})
+    # Play varsayılanı, süren incelemeyi İPTAL EDİP her şeyi yeniden gönderir (ör. incelemedeki sürüm). ERROR_IF_IN_REVIEW: inceleme
+    # sürüyorsa hiçbir şey kaydedilmez, iş hata verir (30 Aralık 2026; Android Publisher API edits.commit).
+    params = {"changesInReviewBehavior": "ERROR_IF_IN_REVIEW", **({"changesNotSentForReview": "true"} if hold else {})}
+    r = requests.post(f"{base}/{eid}:commit", headers=h, params=params)
+    if r.status_code == 400 and "CHANGES_ALREADY_IN_REVIEW" in r.text:
+        requests.delete(f"{base}/{eid}", headers=h)
+        print("::error title=İnceleme sürüyor::Play'de incelenen değişiklik var; bozulmasın diye hiçbir şey kaydedilmedi. "
+              "İnceleme bitince yeniden çalıştırın.")
+        sys.exit(1)
     auto = False
     if r.status_code == 400 and "must not be set" in r.text:
         # 1.3.0 (sahip kararı): mağaza metni/görselleri 1.3.0 üretim yükseltmesiyle BİRLİKTE incelemeye gidecek. Play
