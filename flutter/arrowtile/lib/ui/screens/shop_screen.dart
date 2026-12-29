@@ -166,7 +166,7 @@ class _ShopScreenState extends State<ShopScreen> {
       _ItemCard(
         leading: Icon(Icons.lightbulb, size: 48, color: pal.starInkC),
         title: loc.gameHint,
-        desc: free > 0 ? '${loc.shopHintDesc} ${loc.shopHintOwned(free)}' : loc.shopHintDesc,
+        desc: free > 0 ? '${loc.shopHintDesc}\n${loc.shopHintOwned(free)}' : loc.shopHintDesc,
         priceWidget: Row(mainAxisSize: MainAxisSize.min, children: <Widget>[
           Icon(Icons.monetization_on, size: 20, color: pal.coinInkC),
           const SizedBox(width: 4),

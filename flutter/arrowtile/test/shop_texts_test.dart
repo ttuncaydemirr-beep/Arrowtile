@@ -111,14 +111,15 @@ void main() {
     await _end(t);
   });
 
-  test('gizlilik seçenekleri: form kapanınca eski reklam atılır, sonra izin okunur, sonra yeniden yüklenir', () {
+  test('gizlilik seçenekleri: form kapanınca izin okunur, eski reklam atılır, sonra yeniden yüklenir; form açılamazsa atılmaz', () {
     final String src = File('lib/services/ads_service.dart').readAsStringSync();
     final String body = src.substring(src.indexOf('Future<void> showPrivacyOptions()'), src.indexOf('void _dropPreloaded()'));
     final int form = body.indexOf('await c.future'), drop = body.indexOf('_dropPreloaded()'), upd = body.indexOf('await _afterConsentUpdate()'), load = body.indexOf('_loadInterstitial()');
     expect(form, greaterThan(0));
-    expect(drop, greaterThan(form));
-    expect(upd, greaterThan(drop));
-    expect(load, greaterThan(upd));
+    expect(upd, greaterThan(form));
+    expect(body.indexOf('if (!shown) return'), greaterThan(upd));
+    expect(drop, greaterThan(body.indexOf('if (!shown) return')));
+    expect(load, greaterThan(drop));
     expect(RegExp(r'epoch != _consentEpoch').allMatches(src).length, 2); // yoldaki geçiş + ödüllü yükleme de kullanılmaz
   });
 }

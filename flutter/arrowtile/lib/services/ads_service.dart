@@ -629,14 +629,18 @@ class FlutterAdsPlatform implements AdsPlatform {
 
   @override
   Future<void> showPrivacyOptions() async {
+    bool shown = false;
     final Completer<void> c = Completer<void>();
     ConsentForm.showPrivacyOptionsForm((FormError? e) {
+      shown = e == null;
       if (e != null && kDebugMode) debugPrint('privacy options: ${e.message}');
       if (!c.isCompleted) c.complete();
     });
     await c.future;
-    _dropPreloaded(); // eski izinle yüklenmiş reklam gösterilmez (1.4.4)
-    if (await _afterConsentUpdate() && _sdkReady) {
+    final bool can = await _afterConsentUpdate();
+    if (!shown) return; // form açılamadı → seçim değişmedi, hazır reklam kalır
+    _dropPreloaded(); // eski izinle yüklenmiş reklam gösterilmez (1.4.4); yeni izin okunduktan SONRA ki arada başlayan yükleme de düşsün
+    if (can && _sdkReady) {
       _loadInterstitial();
       _loadRewarded(force: true);
     }
