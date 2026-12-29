@@ -14,6 +14,7 @@ import 'package:arrowtile/state/leaderboard_controller.dart';
 import 'package:arrowtile/ui/screens/leaderboard_screen.dart';
 import 'package:arrowtile/ui/screens/menu_screen.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart' show PlatformException;
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -187,6 +188,45 @@ void main() {
   });
 
   group('denetçi bulguları', () {
+    test('eklentinin "puan yok" hatası null sayılır; zaman aşımı / başka hata gerçek hata', () {
+      expect(pgIsNoScore(PlatformException(code: 'failed_to_get_score', message: 'Failed to get the score')), isTrue);
+      expect(pgIsNoScore(PlatformException(code: 'failed_to_get_score', message: 'Network error')), isFalse);
+      expect(pgIsNoScore(PlatformException(code: 'other', message: 'Failed to get the score')), isFalse);
+      expect(pgIsNoScore(TimeoutException('t')), isFalse);
+    });
+
+    test('gönderim başarısızsa Play eski bir puan gösterse de kart "henüz ulaşmadı" der; kendi puanım hatası bunu bastırmaz', () async {
+      final _Pg api = _Pg()
+        ..authenticated = true
+        ..submitFails = true
+        ..myRank = const LbMine(9, 100);
+      final LeaderboardController lb = await _ctl(api);
+      await lb.join();
+      await lb.loadBoard(LbKind.all);
+      expect(lb.missingReason(LbKind.all), LbMissing.notSent);
+      api
+        ..myRank = null
+        ..mineThrows = true;
+      await lb.loadBoard(LbKind.level); // haftalık puan 0 olduğundan en yüksek seviye görünümü
+      expect(lb.boards[LbKind.level]!.mineFailed, isTrue);
+      expect(lb.missingReason(LbKind.level), LbMissing.notSent);
+    });
+
+    test('ekran kapanınca (viewKind = null) başarılı gönderim sonrası tablo istenmez', () async {
+      final _Pg api = _Pg()..authenticated = true;
+      final LeaderboardController lb = await _ctl(api);
+      await lb.join();
+      await lb.loadBoard(LbKind.all);
+      lb.viewKind = null;
+      final int tops = api.log.where((String e) => e.startsWith('top')).length;
+      lb.award(17, 0, 3, false);
+      await lb.flush();
+      for (int i = 0; i < 5; i++) {
+        await Future<void>.delayed(Duration.zero);
+      }
+      expect(api.log.where((String e) => e.startsWith('top')).length, tops);
+    });
+
     test('Yeniden dene / uygulamaya dönüş: başarılı gönderimden sonra açık sekme de yenilenir (yalnız katılmada değil)', () async {
       final _Pg api = _Pg()
         ..authenticated = true

@@ -264,12 +264,15 @@ class LeaderboardController extends ChangeNotifier {
     if (k != null) unawaited(loadBoard(k));
   }
 
-  /// Kart açıklaması (1.4.3): Play kendi puanını vermediyse ve yerelde puan varsa neden görünmediği.
+  /// Kart açıklaması (1.4.3): son gönderim başarısızsa her zaman "henüz ulaşmadı" (Play eski bir puan gösterse de); Play kendi
+  /// puanını vermediyse ve yerelde puan varsa neden görünmediği. "Profil gizli" yalnızca Play'in yanıtı hatasızsa.
   LbMissing missingReason(LbKind k) {
     final LbBoard? b = boards[k];
-    if (b == null || b.mine != null || b.mineFailed || localValue(k) <= 0) return LbMissing.none;
-    if (sendFailed || lbPlan(st, best, _clock()).isNotEmpty) return LbMissing.notSent;
-    return LbMissing.hidden;
+    if (b == null || localValue(k) <= 0) return LbMissing.none;
+    if (sendFailed) return LbMissing.notSent;
+    if (b.mine != null) return LbMissing.none;
+    if (lbPlan(st, best, _clock()).isNotEmpty) return LbMissing.notSent;
+    return b.mineFailed ? LbMissing.none : LbMissing.hidden;
   }
 
   /// "Farklı bir Play Games hesabı" → "Şimdi değil": seçim sıfırlanır, kuyruk o hesaba gönderilmez (karar 13).

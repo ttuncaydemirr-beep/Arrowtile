@@ -211,9 +211,19 @@ class _LeaderboardScreenState extends State<LeaderboardScreen> {
     WidgetsBinding.instance.addPostFrameCallback((_) => unawaited(_enter()));
   }
 
+  LeaderboardController? _lb;
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    _lb = AppScope.read(context).lb;
+  }
+
   @override
   void dispose() {
     _tick?.cancel();
+    // 1.4.3: ekran kapalıyken başarılı gönderim sonrası tablo yeniden istenmesin
+    _lb?.viewKind = null;
     super.dispose();
   }
 

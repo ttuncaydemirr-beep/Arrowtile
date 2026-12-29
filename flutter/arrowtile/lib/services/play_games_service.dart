@@ -30,6 +30,11 @@ class LbMine {
   const LbMine(this.rank, this.value);
 }
 
+/// 1.4.3: games_services 5.3.0, Play oyuncunun puanını vermediğinde (puan yok / gizli profil) null yerine bu hatayı döndürür
+/// (Leaderboards.kt getPlayerScoreObject: data == null → "failed_to_get_score" / "Failed to get the score"). Bu "puan yok" sayılır;
+/// zaman aşımı ve diğer hatalar gerçek hatadır.
+bool pgIsNoScore(Object e) => e is PlatformException && e.code == 'failed_to_get_score' && e.message == 'Failed to get the score';
+
 /// Oturum açmış oyuncu (yalnızca bellekte).
 class PgPlayer {
   final String id;
@@ -120,9 +125,14 @@ class GamesServicesApi implements PlayGamesApi {
 
   @override
   Future<LbMine?> mine(String board, LbSpan span) async {
-    final gs.LeaderboardScoreData? d = await gs.Leaderboards.getPlayerScoreObject(
-            androidLeaderboardID: board, scope: gs.PlayerScope.global, timeScope: _scope(span))
-        .timeout(_timeout);
+    final gs.LeaderboardScoreData? d;
+    try {
+      d = await gs.Leaderboards.getPlayerScoreObject(androidLeaderboardID: board, scope: gs.PlayerScope.global, timeScope: _scope(span))
+          .timeout(_timeout);
+    } catch (e) {
+      if (pgIsNoScore(e)) return null; // Play'de puan/sıra yok
+      rethrow;
+    }
     if (d == null || d.rank <= 0 || d.rawScore <= 0) return null;
     return LbMine(d.rank, d.rawScore);
   }
