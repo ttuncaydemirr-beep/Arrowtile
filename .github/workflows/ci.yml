@@ -13,25 +13,18 @@ jobs:
         working-directory: flutter/arrowtile
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - run: sudo apt-get update && sudo apt-get install -y ninja-build clang cmake pkg-config libgtk-3-dev liblzma-dev libgstreamer1.0-dev libgstreamer-plugins-base1.0-dev
       - uses: subosito/flutter-action@1a449444c387b1966244ae4d4f8c696479add0b2 # v2.23.0
         with:
           channel: stable
           flutter-version: "3.50.1"
           cache: true
-      - run: flutter config --enable-linux-desktop
-      - run: flutter create --platforms=linux --project-name arrowtile --org com.arrowtile .
-      - run: git checkout -- lib test pubspec.yaml analysis_options.yaml || true
-      - run: |
-          F=$(ls linux/runner/my_application.cc linux/my_application.cc 2>/dev/null | head -1); echo "$F"
-          sed -i 's/1280, 720/412, 915/; s/gboolean use_header_bar = TRUE/gboolean use_header_bar = FALSE/; s/gtk_window_set_title(window, "arrowtile");/gtk_window_set_title(window, "arrowtile"); gtk_window_set_decorated(window, FALSE);/' "$F"
-          grep -n "412\|header_bar\|decorated" "$F"
-      - run: flutter pub get
-      - run: flutter gen-l10n
-      - run: flutter build linux --release -t lib/lab/lab_main.dart
-      - run: tar czf lab.tgz -C build/linux/x64/release bundle
-      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        with:
-          name: arrowtile-lab-linux
-          path: flutter/arrowtile/lab.tgz
-          retention-days: 3
+      - run: sudo apt-get update && sudo apt-get install -y imagemagick webp
+      - run: flutter pub get --enforce-lockfile && flutter gen-l10n
+      - run: FLUTTER_ROOT="$(dirname "$(dirname "$(readlink -f "$(which flutter)")")")" flutter test test/zz_lab_shots_test.dart || true
+      - name: GORUNTULER
+        run: |
+          cd build/lab
+          for d in */; do d=${d%/}; ls "$d"
+            montage -label '%t' "$d"/*.png -tile 4x2 -geometry '>+8+8' -background '#888888' "sheet-$d-%d.png"
+          done
+          for f in sheet-*.png; do cwebp -quiet -q 72 "$f" -o "${f%.png}.webp"; echo "@@BASLA ${f%.png}.webp"; base64 -w 3000 "${f%.png}.webp"; echo "@@BITTI"; done
