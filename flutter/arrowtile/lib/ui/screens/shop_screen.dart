@@ -49,6 +49,9 @@ class _ShopScreenState extends State<ShopScreen> {
                   Expanded(child: _tabBtn(pal, 'boosters', loc.shopBoosters, app)),
                 ]),
               ),
+              // 1.4.4: öğelerin ne işe yaradığı (oyuncu geri bildirimi)
+              _note(pal, _tab == 'themes' ? loc.shopThemesDesc : loc.shopBoostersDesc),
+              if (_tab == 'themes' && app.save.arrowColor == 'mono') _note(pal, loc.shopThemesMono(loc.settingsAcMono), strong: true),
               if (_tab == 'themes') ..._themeItems(context, app, loc, pal) else ..._boosterItems(context, app, loc, pal),
               const AdsCard(where: 'shop'),
               Padding(
@@ -62,6 +65,12 @@ class _ShopScreenState extends State<ShopScreen> {
       ]),
     );
   }
+
+  Widget _note(Palette pal, String t, {bool strong = false}) => Padding(
+        padding: const EdgeInsets.fromLTRB(4, 0, 4, 12),
+        child: Text(t,
+            style: TextStyle(color: strong ? pal.inkC : pal.inkSoftC, fontSize: 14, fontWeight: strong ? FontWeight.w700 : FontWeight.w500)),
+      );
 
   Widget _tabBtn(Palette pal, String id, String label, AppController app) {
     final bool on = _tab == id;
@@ -97,6 +106,7 @@ class _ShopScreenState extends State<ShopScreen> {
         _ItemCard(
           leading: ThemePreview(theme: th),
           title: themeName(loc, th.id),
+          desc: themeDesc(loc, th.id),
           priceWidget: _themePrice(th, app, loc, pal),
           action: _themeAction(context, th, app, loc),
         ),
@@ -134,10 +144,10 @@ class _ShopScreenState extends State<ShopScreen> {
       if (app.save.coins < th.price) {
         app.sfx.error();
         app.buzz('error');
-        app.toast(loc.gameNotEnoughCoins);
+        app.toast(loc.shopNeedCoins(th.price - app.save.coins));
         return;
       }
-      confirmBox(context, loc.shopConfirm(th.price), () {
+      confirmBox(context, loc.shopConfirmTheme(themeName(loc, th.id), th.price), () {
         if (app.save.coins < th.price) return;
         app.save.coins -= th.price;
         app.save.themesOwned.add(th.id);
@@ -156,11 +166,11 @@ class _ShopScreenState extends State<ShopScreen> {
       _ItemCard(
         leading: Icon(Icons.lightbulb, size: 48, color: pal.starInkC),
         title: loc.gameHint,
-        desc: loc.shopHintDesc,
+        desc: free > 0 ? '${loc.shopHintDesc} ${loc.shopHintOwned(free)}' : loc.shopHintDesc,
         priceWidget: Row(mainAxisSize: MainAxisSize.min, children: <Widget>[
           Icon(Icons.monetization_on, size: 20, color: pal.coinInkC),
           const SizedBox(width: 4),
-          Flexible(child: _priceText(pal, loc.shopPrice(eco.kHintPrice) + (free > 0 ? ' · ${loc.gameFreeLeft(free)}' : ''))),
+          Flexible(child: _priceText(pal, loc.shopHintUse(eco.kHintPrice))),
         ]),
         action: app.mon.rewardedOffered()
             ? AppButton(loc.adsWatchHint, fontSize: 16, onTap: () => unawaited(watchForHint(context))) // ödüllü +1 ipucu
@@ -175,8 +185,8 @@ class _ShopScreenState extends State<ShopScreen> {
     final int left = eco.coinAdsLeft(app.save, app.today());
     return _ItemCard(
       leading: Icon(Icons.monetization_on, size: 48, color: pal.coinInkC),
-      title: loc.adsWatchCoins(eco.kAdCoins),
-      desc: loc.adsCoinsDesc(eco.kMaxCoinAdsPerDay),
+      title: loc.shopCoinsTitle,
+      desc: loc.shopCoinsUse,
       priceWidget: _priceText(pal, left > 0 ? loc.adsCoinsLeft(left, eco.kMaxCoinAdsPerDay) : loc.adsCoinsLimit),
       action: (left > 0 && app.mon.rewardedOffered())
           ? AppButton(loc.adsWatchCoins(eco.kAdCoins), fontSize: 16, onTap: () => unawaited(watchForCoins(context)))
@@ -364,6 +374,8 @@ class _AdsCardState extends State<AdsCard> {
             if (!adFree) ...<Widget>[
               const SizedBox(height: 6),
               Text(loc.adsRemoveDesc, style: TextStyle(color: pal.inkSoftC, fontSize: 14)),
+              const SizedBox(height: 4),
+              Text(loc.adsRemoveKeeps, style: TextStyle(color: pal.inkSoftC, fontSize: 14)),
             ],
             if (app.mon.isTestMode) ...<Widget>[
               const SizedBox(height: 6),

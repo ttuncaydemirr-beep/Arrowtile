@@ -28,13 +28,17 @@ const DEC = JSON.parse(fs.readFileSync(path.join(ROOT, 'docs', '31-fazb-karar-me
 const FZB = JSON.parse(fs.readFileSync(path.join(ROOT, 'docs', '31-fazb-ceviriler.json'), 'utf8'));
 // Faz B ek metinleri (lider tablosu önerileri, 6 Aralık 2026): 8 dilde docs/31-fazb-ek-metinler.json ile karşılaştırılır
 const EK = JSON.parse(fs.readFileSync(path.join(ROOT, 'docs', '31-fazb-ek-metinler.json'), 'utf8'));
+// 1.4.4 (docs/45): mağaza açıklamaları ve başlık yazımı; bu dosyada olan anahtar+dil için tek kaynak odur
+const YZM = JSON.parse(fs.readFileSync(path.join(ROOT, 'docs', '45-magaza-yazim-metinleri.json'), 'utf8'));
 const q = v => String(v).replace(/'/g, '’');
 for (const cam of ref) {
   const wk = map[cam];
-  if (wk in EK.tr) { for (const l of LANGS) if (arb[l][cam] !== q(EK[l][wk])) errs.push(`${l}.${cam}: docs/31-fazb-ek-metinler.json ile uyuşmuyor`); continue; }
-  if (wk in DEC.tr) { for (const l of LANGS) if (arb[l][cam] !== q(DEC[l][wk])) errs.push(`${l}.${cam}: docs/31-fazb-karar-metinleri.json ile uyuşmuyor`); continue; }
-  for (const l of WEB_LANGS) { if (arb[l][cam] !== q(c.window.I18N[l][wk])) errs.push(`${l}.${cam}: i18n.js ile uyuşmuyor`); }
-  if (wk in FZB.es) for (const l of ['es', 'pt', 'ru', 'id']) if (arb[l][cam] !== q(FZB[l][wk])) errs.push(`${l}.${cam}: docs/31-fazb-ceviriler.json ile uyuşmuyor`);
+  const own = l => wk in YZM[l];
+  for (const l of LANGS) if (own(l) && arb[l][cam] !== q(YZM[l][wk])) errs.push(`${l}.${cam}: docs/45-magaza-yazim-metinleri.json ile uyuşmuyor`);
+  if (wk in EK.tr) { for (const l of LANGS) if (!own(l) && arb[l][cam] !== q(EK[l][wk])) errs.push(`${l}.${cam}: docs/31-fazb-ek-metinler.json ile uyuşmuyor`); continue; }
+  if (wk in DEC.tr) { for (const l of LANGS) if (!own(l) && arb[l][cam] !== q(DEC[l][wk])) errs.push(`${l}.${cam}: docs/31-fazb-karar-metinleri.json ile uyuşmuyor`); continue; }
+  for (const l of WEB_LANGS) { if (!own(l) && arb[l][cam] !== q(c.window.I18N[l][wk])) errs.push(`${l}.${cam}: i18n.js ile uyuşmuyor`); }
+  if (wk in FZB.es) for (const l of ['es', 'pt', 'ru', 'id']) if (!own(l) && arb[l][cam] !== q(FZB[l][wk])) errs.push(`${l}.${cam}: docs/31-fazb-ceviriler.json ile uyuşmuyor`);
 }
 // kaldırılan Faz B anahtarları (lb.week_note, lb.sign_out, lb.signed_in_toast) ARB'ye girmemeli
 for (const wk of DEC.kaldirilan) if (Object.values(map).includes(wk) && ref.some(cam => map[cam] === wk)) errs.push(`kaldırılan anahtar ARB'de: ${wk}`);

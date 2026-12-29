@@ -93,7 +93,7 @@
   "@menuSettings": {
     "description": "menu.settings"
   },
-  "menuDaily": "Günlük ödül",
+  "menuDaily": "Günlük Ödül",
   "@menuDaily": {
     "description": "menu.daily"
   },
@@ -146,7 +146,7 @@
       }
     }
   },
-  "mapChapterBonus": "Bölüm bonusu: +{n} jeton",
+  "mapChapterBonus": "Bölüm Bonusu: +{n} Jeton",
   "@mapChapterBonus": {
     "description": "map.chapter_bonus",
     "placeholders": {
@@ -168,7 +168,7 @@
   "@gameLives": {
     "description": "game.lives"
   },
-  "gameArrowsLeft": "Kalan ok: {n}",
+  "gameArrowsLeft": "Kalan Ok: {n}",
   "@gameArrowsLeft": {
     "description": "game.arrows_left",
     "placeholders": {
@@ -181,7 +181,7 @@
   "@gameHint": {
     "description": "game.hint"
   },
-  "gameRestart": "Baştan başla",
+  "gameRestart": "Baştan Başla",
   "@gameRestart": {
     "description": "game.restart"
   },
@@ -193,11 +193,11 @@
   "@gamePaused": {
     "description": "game.paused"
   },
-  "gameResume": "Devam et",
+  "gameResume": "Devam Et",
   "@gameResume": {
     "description": "game.resume"
   },
-  "gameToMap": "Haritaya dön",
+  "gameToMap": "Haritaya Dön",
   "@gameToMap": {
     "description": "game.to_map"
   },
@@ -209,7 +209,7 @@
   "@gameNotEnoughCoins": {
     "description": "game.not_enough_coins"
   },
-  "gameBuyHint": "İpucu al: {n} jeton",
+  "gameBuyHint": "İpucu Al: {n} Jeton",
   "@gameBuyHint": {
     "description": "game.buy_hint",
     "placeholders": {
@@ -218,7 +218,7 @@
       }
     }
   },
-  "gameFreeLeft": "{n} ücretsiz",
+  "gameFreeLeft": "{n} Ücretsiz",
   "@gameFreeLeft": {
     "description": "game.free_left",
     "placeholders": {
@@ -227,7 +227,7 @@
       }
     }
   },
-  "gameOutOfLivesTitle": "Canın bitti!",
+  "gameOutOfLivesTitle": "Canın Bitti!",
   "@gameOutOfLivesTitle": {
     "description": "game.out_of_lives_title"
   },
@@ -235,7 +235,7 @@
   "@gameOutOfLivesText": {
     "description": "game.out_of_lives_text"
   },
-  "gameRetry": "Tekrar dene",
+  "gameRetry": "Tekrar Dene",
   "@gameRetry": {
     "description": "game.retry"
   },
@@ -259,7 +259,7 @@
   "@tutSkip": {
     "description": "tut.skip"
   },
-  "endTitle": "Seviye tamam!",
+  "endTitle": "Seviye Tamam!",
   "@endTitle": {
     "description": "end.title"
   },
@@ -276,7 +276,7 @@
       }
     }
   },
-  "endReward": "+{n} jeton",
+  "endReward": "+{n} Jeton",
   "@endReward": {
     "description": "end.reward",
     "placeholders": {
@@ -285,15 +285,15 @@
       }
     }
   },
-  "endNewBest": "Yeni rekor!",
+  "endNewBest": "Yeni Rekor!",
   "@endNewBest": {
     "description": "end.new_best"
   },
-  "endNext": "Sonraki seviye",
+  "endNext": "Sonraki Seviye",
   "@endNext": {
     "description": "end.next"
   },
-  "endReplay": "Tekrar oyna",
+  "endReplay": "Tekrar Oyna",
   "@endReplay": {
     "description": "end.replay"
   },
@@ -301,7 +301,7 @@
   "@endMap": {
     "description": "end.map"
   },
-  "endChapterDone": "Bölüm tamamlandı!",
+  "endChapterDone": "Bölüm Tamamlandı!",
   "@endChapterDone": {
     "description": "end.chapter_done"
   },
@@ -313,7 +313,7 @@
   "@shopTitle": {
     "description": "shop.title"
   },
-  "shopThemes": "Ok temaları",
+  "shopThemes": "Ok Temaları",
   "@shopThemes": {
     "description": "shop.themes"
   },
@@ -330,11 +330,11 @@
       }
     }
   },
-  "shopBuy": "Satın al",
+  "shopBuy": "Satın Al",
   "@shopBuy": {
     "description": "shop.buy"
   },
-  "shopOwned": "Sende var",
+  "shopOwned": "Sende Var",
   "@shopOwned": {
     "description": "shop.owned"
   },
@@ -350,7 +350,7 @@
   "@shopFree": {
     "description": "shop.free"
   },
-  "shopPrice": "{n} jeton",
+  "shopPrice": "{n} Jeton",
   "@shopPrice": {
     "description": "shop.price",
     "placeholders": {
@@ -404,7 +404,7 @@
   "@dailyTitle": {
     "description": "daily.title"
   },
-  "dailyDay": "{n}. gün",
+  "dailyDay": "{n}. Gün",
   "@dailyDay": {
     "description": "daily.day",
     "placeholders": {
@@ -429,7 +429,7 @@
   "@dailyStreakLost": {
     "description": "daily.streak_lost"
   },
-  "dailyBonusHint": "+1 ipucu",
+  "dailyBonusHint": "+1 İpucu",
   "@dailyBonusHint": {
     "description": "daily.bonus_hint"
   },
@@ -457,7 +457,7 @@
   "@settingsOff": {
     "description": "settings.off"
   },
-  "settingsReset": "İlerlemeyi sıfırla",
+  "settingsReset": "İlerlemeyi Sıfırla",
   "@settingsReset": {
     "description": "settings.reset"
   },
@@ -498,7 +498,7 @@
   "@adsSection": {
     "description": "ads.section"
   },
-  "adsRemoveTitle": "Reklamları kaldır",
+  "adsRemoveTitle": "Reklamları Kaldır",
   "@adsRemoveTitle": {
     "description": "ads.remove_title"
   },
@@ -506,11 +506,11 @@
   "@adsRemoveDesc": {
     "description": "ads.remove_desc"
   },
-  "adsRestore": "Satın alımları geri yükle",
+  "adsRestore": "Satın Alımları Geri Yükle",
   "@adsRestore": {
     "description": "ads.restore"
   },
-  "adsAdFree": "Reklamsız sürüm etkin",
+  "adsAdFree": "Reklamsız Sürüm Etkin",
   "@adsAdFree": {
     "description": "ads.ad_free"
   },
@@ -542,11 +542,11 @@
   "@adsTestMode": {
     "description": "ads.test_mode"
   },
-  "adsWatchLife": "Reklam izle: +1 can",
+  "adsWatchLife": "Reklam İzle: +1 Can",
   "@adsWatchLife": {
     "description": "ads.watch_life"
   },
-  "adsWatchHint": "Reklam izle: +1 ipucu",
+  "adsWatchHint": "Reklam İzle: +1 İpucu",
   "@adsWatchHint": {
     "description": "ads.watch_hint"
   },
@@ -562,7 +562,7 @@
   "@adsNoReward": {
     "description": "ads.no_reward"
   },
-  "adsOptional": "İsteğe bağlı",
+  "adsOptional": "İsteğe Bağlı",
   "@adsOptional": {
     "description": "ads.optional"
   },
@@ -598,7 +598,7 @@
   "@diagHint": {
     "description": "diag.hint"
   },
-  "adsBannerPlaceholder": "Reklam alanı",
+  "adsBannerPlaceholder": "Reklam Alanı",
   "@adsBannerPlaceholder": {
     "description": "ads.banner_placeholder"
   },
@@ -606,7 +606,7 @@
   "@adsUnavailable": {
     "description": "ads.unavailable"
   },
-  "adsWatchCoins": "Reklam izle: +{n} jeton",
+  "adsWatchCoins": "Reklam İzle: +{n} Jeton",
   "@adsWatchCoins": {
     "description": "ads.watch_coins",
     "placeholders": {
@@ -615,7 +615,7 @@
       }
     }
   },
-  "adsRewardCoins": "+{n} jeton",
+  "adsRewardCoins": "+{n} Jeton",
   "@adsRewardCoins": {
     "description": "ads.reward_coins",
     "placeholders": {
@@ -624,7 +624,7 @@
       }
     }
   },
-  "adsCoinsLeft": "Bugün kalan hak: {n}/{max}",
+  "adsCoinsLeft": "Bugün Kalan Hak: {n}/{max}",
   "@adsCoinsLeft": {
     "description": "ads.coins_left",
     "placeholders": {
@@ -649,7 +649,7 @@
   "@adsCoinsLimit": {
     "description": "ads.coins_limit"
   },
-  "gameLowCoinsTitle": "Jetonun yetmiyor",
+  "gameLowCoinsTitle": "Jetonun Yetmiyor",
   "@gameLowCoinsTitle": {
     "description": "game.low_coins_title"
   },
@@ -662,7 +662,7 @@
       }
     }
   },
-  "adsPrivacyOptions": "Gizlilik seçenekleri",
+  "adsPrivacyOptions": "Gizlilik Seçenekleri",
   "@adsPrivacyOptions": {
     "description": "ads.privacy_options"
   },
@@ -670,11 +670,11 @@
   "@adsPending": {
     "description": "ads.pending"
   },
-  "privacyTitle": "Gizlilik politikası",
+  "privacyTitle": "Gizlilik Politikası",
   "@privacyTitle": {
     "description": "privacy.title"
   },
-  "privacyUpdated": "Son güncelleme: {v}",
+  "privacyUpdated": "Son Güncelleme: {v}",
   "@privacyUpdated": {
     "description": "privacy.updated",
     "placeholders": {
@@ -683,7 +683,7 @@
       }
     }
   },
-  "privacyHData": "Oyun verilerin",
+  "privacyHData": "Oyun Verilerin",
   "@privacyHData": {
     "description": "privacy.h_data"
   },
@@ -699,7 +699,7 @@
   "@privacyPAds": {
     "description": "privacy.p_ads"
   },
-  "privacyHAnalytics": "Analiz ve çökme raporları",
+  "privacyHAnalytics": "Analiz ve Çökme Raporları",
   "@privacyHAnalytics": {
     "description": "privacy.h_analytics"
   },
@@ -711,31 +711,31 @@
   "@privacyHGames": {
     "description": "privacy.h_games"
   },
-  "privacyPGames": "Sıralama isteğe bağlıdır; katılmasan da oyun internetsiz ve eksiksiz oynanır. Telefonunda Google Play Games varsa, Google’ın standart davranışı olarak oyun açılırken Play Games hesabına sessizce bağlanabilir; ancak sen “Sıralamaya katıl” demedikçe oyun oyuncu adını göstermez, oyuncu kimliğini okumaz ve puan göndermez. Katıldığında oyun Google Play Games’e üç değer gönderir: bu haftaki puanın, tüm zamanlardaki puanın ve bitirdiğin en yüksek seviye (ilk katılımda bu değerler daha önce kazandığın yıldızlardan hesaplanır). Tabloları göstermek için en iyi oyuncular ve senin sıran Google’dan alınır. Oyuncu adın, avatarın ve puanların tablolarda diğer oyunculara görünür; Google bu verileri kendi koşullarına göre işler. İnternet yokken puanlar cihazında bekler, bağlantı gelince gönderilir. Günlük bulmaca puan vermez. Farklı bir hesap fark edilebilsin diye cihazında oyuncu kimliğinin yalnızca geri çevrilemez bir özeti tutulur; bu özet hiçbir yere gönderilmez. Telefon yedeğinden geri yüklediğinde katılım tercihin devam eder; başka bir Play Games hesabıyla girersen katılım sıfırlanır ve sana yeniden sorulur. Ayarlar > Sıralama ve davet > Sıralamadan ayrıl ile puan göndermeyi istediğin zaman durdurabilirsin; daha önce gönderilen puanlar Play Games’te kalır. Play Games profilini ve verilerini Google Play Games ayarlarından yönetebilir veya silebilirsin. Bu verileri kendi sunucularımızda almayız ve saklamayız.",
+  "privacyPGames": "Sıralama isteğe bağlıdır; katılmasan da oyun internetsiz ve eksiksiz oynanır. Telefonunda Google Play Games varsa, Google’ın standart davranışı olarak oyun açılırken Play Games hesabına sessizce bağlanabilir; ancak sen “Sıralamaya Katıl” demedikçe oyun oyuncu adını göstermez, oyuncu kimliğini okumaz ve puan göndermez. Katıldığında oyun Google Play Games’e üç değer gönderir: bu haftaki puanın, tüm zamanlardaki puanın ve bitirdiğin en yüksek seviye (ilk katılımda bu değerler daha önce kazandığın yıldızlardan hesaplanır). Tabloları göstermek için en iyi oyuncular ve senin sıran Google’dan alınır. Oyuncu adın, avatarın ve puanların tablolarda diğer oyunculara görünür; Google bu verileri kendi koşullarına göre işler. İnternet yokken puanlar cihazında bekler, bağlantı gelince gönderilir. Günlük bulmaca puan vermez. Farklı bir hesap fark edilebilsin diye cihazında oyuncu kimliğinin yalnızca geri çevrilemez bir özeti tutulur; bu özet hiçbir yere gönderilmez. Telefon yedeğinden geri yüklediğinde katılım tercihin devam eder; başka bir Play Games hesabıyla girersen katılım sıfırlanır ve sana yeniden sorulur. Ayarlar > Sıralama ve davet > Sıralamadan ayrıl ile puan göndermeyi istediğin zaman durdurabilirsin; daha önce gönderilen puanlar Play Games’te kalır. Play Games profilini ve verilerini Google Play Games ayarlarından yönetebilir veya silebilirsin. Bu verileri kendi sunucularımızda almayız ve saklamayız.",
   "@privacyPGames": {
     "description": "privacy.p_games"
   },
-  "privacyHInvite": "Arkadaş daveti",
+  "privacyHInvite": "Arkadaş Daveti",
   "@privacyHInvite": {
     "description": "privacy.h_invite"
   },
-  "privacyPInvite": "“Arkadaşını davet et” WhatsApp’ı (yüklü değilse telefonunun paylaşım ekranını) hazır bir mesajla açar. Mesajda oyunun Google Play bağlantısı ve, bir seviye bitirdiysen, şu anki seviyen yer alır. Mesajı kime göndereceğini sen seçersin; oyun kendiliğinden mesaj göndermez, rehberine erişmez ve kime ne gönderdiğini öğrenmez. Davet için ödül verilmez ve ek izin istenmez.",
+  "privacyPInvite": "“Arkadaşını Davet Et” WhatsApp’ı (yüklü değilse telefonunun paylaşım ekranını) hazır bir mesajla açar. Mesajda oyunun Google Play bağlantısı ve, bir seviye bitirdiysen, şu anki seviyen yer alır. Mesajı kime göndereceğini sen seçersin; oyun kendiliğinden mesaj göndermez, rehberine erişmez ve kime ne gönderdiğini öğrenmez. Davet için ödül verilmez ve ek izin istenmez.",
   "@privacyPInvite": {
     "description": "privacy.p_invite"
   },
-  "privacyHBuy": "Satın alımlar",
+  "privacyHBuy": "Satın Alımlar",
   "@privacyHBuy": {
     "description": "privacy.h_buy"
   },
-  "privacyPBuy": "“Reklamları kaldır” satın alımı Google Play üzerinden yapılır. Ödeme bilgilerin bize ulaşmaz; oyun yalnızca satın alımın geçerli olup olmadığını öğrenir.",
+  "privacyPBuy": "“Reklamları Kaldır” satın alımı Google Play üzerinden yapılır. Ödeme bilgilerin bize ulaşmaz; oyun yalnızca satın alımın geçerli olup olmadığını öğrenir.",
   "@privacyPBuy": {
     "description": "privacy.p_buy"
   },
-  "privacyHDelete": "Verilerini silme",
+  "privacyHDelete": "Verilerini Silme",
   "@privacyHDelete": {
     "description": "privacy.h_delete"
   },
-  "privacyPDelete": "İlerlemeni Ayarlar > İlerlemeyi sıfırla ile silebilirsin. Google bulut yedeği açıksa uygulamayı kaldırıp yeniden kurduğunda ilerleme geri gelebilir; bunu istemezsen yedeği cihazının Google yedekleme ayarlarından silebilirsin.",
+  "privacyPDelete": "İlerlemeni Ayarlar > İlerlemeyi Sıfırla ile silebilirsin. Google bulut yedeği açıksa uygulamayı kaldırıp yeniden kurduğunda ilerleme geri gelebilir; bunu istemezsen yedeği cihazının Google yedekleme ayarlarından silebilirsin.",
   "@privacyPDelete": {
     "description": "privacy.p_delete"
   },
@@ -747,7 +747,7 @@
   "@privacyPContact": {
     "description": "privacy.p_contact"
   },
-  "settingsAim": "Önce seç, sonra fırlat",
+  "settingsAim": "Önce Seç, Sonra Fırlat",
   "@settingsAim": {
     "description": "settings.aim"
   },
@@ -755,7 +755,7 @@
   "@settingsAimDesc": {
     "description": "settings.aim_desc"
   },
-  "settingsHighContrast": "Yüksek kontrast",
+  "settingsHighContrast": "Yüksek Kontrast",
   "@settingsHighContrast": {
     "description": "settings.high_contrast"
   },
@@ -771,7 +771,7 @@
   "@gameAmbiguous": {
     "description": "game.ambiguous"
   },
-  "gameAimSuggest": "Hücreler küçük. İki parmakla yakınlaştırabilirsin. “Önce seç, sonra fırlat” da açılsın mı?",
+  "gameAimSuggest": "Hücreler küçük. İki parmakla yakınlaştırabilirsin. “Önce Seç, Sonra Fırlat” da açılsın mı?",
   "@gameAimSuggest": {
     "description": "game.aim_suggest"
   },
@@ -783,7 +783,7 @@
   "@gameZoomTip": {
     "description": "game.zoom_tip"
   },
-  "settingsRelaxed": "Rahat mod",
+  "settingsRelaxed": "Rahat Mod",
   "@settingsRelaxed": {
     "description": "settings.relaxed"
   },
@@ -831,7 +831,7 @@
   "@settingsImport": {
     "description": "settings.import"
   },
-  "backupExportText": "Bu kodu kopyalayıp güvenli bir yere kaydet. Yeni cihazda “İçe aktar” ile geri yükleyebilirsin.",
+  "backupExportText": "Bu kodu kopyalayıp güvenli bir yere kaydet. Yeni cihazda “İçe Aktar” ile geri yükleyebilirsin.",
   "@backupExportText": {
     "description": "backup.export_text"
   },
@@ -948,11 +948,11 @@
   "@diffHard": {
     "description": "diff.hard"
   },
-  "diffExtreme": "Aşırı zor",
+  "diffExtreme": "Aşırı Zor",
   "@diffExtreme": {
     "description": "diff.extreme"
   },
-  "settingsArrowColor": "Ok rengi",
+  "settingsArrowColor": "Ok Rengi",
   "@settingsArrowColor": {
     "description": "settings.arrow_color"
   },
@@ -960,7 +960,7 @@
   "@settingsAcColor": {
     "description": "settings.ac_color"
   },
-  "settingsAcMono": "Tek renk",
+  "settingsAcMono": "Tek Renk",
   "@settingsAcMono": {
     "description": "settings.ac_mono"
   },
@@ -968,7 +968,7 @@
   "@settingsArrowColorDesc": {
     "description": "settings.arrow_color_desc"
   },
-  "settingsLicenses": "Açık kaynak lisansları",
+  "settingsLicenses": "Açık Kaynak Lisansları",
   "@settingsLicenses": {
     "description": "settings.licenses"
   },
@@ -1028,7 +1028,7 @@
   "@celHardAd": {
     "description": "cel.hard.ad"
   },
-  "celExtremeFlawless": "Harikasın..!|Efsane! Tek çizik yok!|Buna ustalık denir!",
+  "celExtremeFlawless": "Harikasın!|Efsane! Tek çizik yok!|Buna ustalık denir!",
   "@celExtremeFlawless": {
     "description": "cel.extreme.flawless"
   },
@@ -1052,11 +1052,11 @@
   "@dpTitle": {
     "description": "dp.title"
   },
-  "dpMenu": "Günlük bulmaca",
+  "dpMenu": "Günlük Bulmaca",
   "@dpMenu": {
     "description": "dp.menu"
   },
-  "dpPlay": "Bugünün bulmacası",
+  "dpPlay": "Bugünün Bulmacası",
   "@dpPlay": {
     "description": "dp.play"
   },
@@ -1068,7 +1068,7 @@
   "@dpComeBack": {
     "description": "dp.come_back"
   },
-  "dpStreak": "Seri: {n} gün",
+  "dpStreak": "Seri: {n} Gün",
   "@dpStreak": {
     "description": "dp.streak",
     "placeholders": {
@@ -1077,7 +1077,7 @@
       }
     }
   },
-  "dpBest": "En iyi: {n}",
+  "dpBest": "En İyi: {n}",
   "@dpBest": {
     "description": "dp.best",
     "placeholders": {
@@ -1132,7 +1132,7 @@
   "@calMonthsDate": {
     "description": "cal.monthsDate"
   },
-  "settingsExit": "Oyundan çık",
+  "settingsExit": "Oyundan Çık",
   "@settingsExit": {
     "description": "settings.exit"
   },
@@ -1164,15 +1164,15 @@
   "@lbTabPoints": {
     "description": "lb.tab_points"
   },
-  "lbTabLevel": "En yüksek seviye",
+  "lbTabLevel": "En Yüksek Seviye",
   "@lbTabLevel": {
     "description": "lb.tab_level"
   },
-  "lbWeek": "Bu hafta",
+  "lbWeek": "Bu Hafta",
   "@lbWeek": {
     "description": "lb.week"
   },
-  "lbAll": "Tüm zamanlar",
+  "lbAll": "Tüm Zamanlar",
   "@lbAll": {
     "description": "lb.all"
   },
@@ -1188,11 +1188,11 @@
   "@lbYou": {
     "description": "lb.you"
   },
-  "lbYourRank": "Senin sıran",
+  "lbYourRank": "Senin Sıran",
   "@lbYourRank": {
     "description": "lb.your_rank"
   },
-  "lbUnranked": "Sıralamada değil",
+  "lbUnranked": "Sıralamada Değil",
   "@lbUnranked": {
     "description": "lb.unranked"
   },
@@ -1200,7 +1200,7 @@
   "@lbFirstHint": {
     "description": "lb.first_hint"
   },
-  "lbPts": "{n} puan",
+  "lbPts": "{n} Puan",
   "@lbPts": {
     "description": "lb.pts",
     "placeholders": {
@@ -1218,11 +1218,11 @@
       }
     }
   },
-  "lbHow": "Puan nasıl hesaplanır?",
+  "lbHow": "Puan Nasıl Hesaplanır?",
   "@lbHow": {
     "description": "lb.how"
   },
-  "lbHowTitle": "Puan nasıl hesaplanır?",
+  "lbHowTitle": "Puan Nasıl Hesaplanır?",
   "@lbHowTitle": {
     "description": "lb.how_title"
   },
@@ -1251,7 +1251,7 @@
       }
     }
   },
-  "lbJoinTitle": "Sıralamaya katıl",
+  "lbJoinTitle": "Sıralamaya Katıl",
   "@lbJoinTitle": {
     "description": "lb.join_title"
   },
@@ -1259,11 +1259,11 @@
   "@lbJoinText": {
     "description": "lb.join_text"
   },
-  "lbJoinBtn": "Google Play Games ile giriş yap",
+  "lbJoinBtn": "Google Play Games ile Giriş Yap",
   "@lbJoinBtn": {
     "description": "lb.join_btn"
   },
-  "lbJoinLater": "Şimdi değil",
+  "lbJoinLater": "Şimdi Değil",
   "@lbJoinLater": {
     "description": "lb.join_later"
   },
@@ -1271,7 +1271,7 @@
   "@lbJoinNote": {
     "description": "lb.join_note"
   },
-  "lbOfflineTitle": "İnternet bağlantısı yok",
+  "lbOfflineTitle": "İnternet Bağlantısı Yok",
   "@lbOfflineTitle": {
     "description": "lb.offline_title"
   },
@@ -1279,7 +1279,7 @@
   "@lbOfflineText": {
     "description": "lb.offline_text"
   },
-  "lbRetry": "Yeniden dene",
+  "lbRetry": "Yeniden Dene",
   "@lbRetry": {
     "description": "lb.retry"
   },
@@ -1292,15 +1292,15 @@
       }
     }
   },
-  "lbSignedOut": "Google Play Games: giriş yapılmadı",
+  "lbSignedOut": "Google Play Games: Giriş Yapılmadı",
   "@lbSignedOut": {
     "description": "lb.signed_out"
   },
-  "lbSignIn": "Giriş yap",
+  "lbSignIn": "Giriş Yap",
   "@lbSignIn": {
     "description": "lb.sign_in"
   },
-  "lbEndPts": "+{n} puan",
+  "lbEndPts": "+{n} Puan",
   "@lbEndPts": {
     "description": "lb.end_pts",
     "placeholders": {
@@ -1309,15 +1309,15 @@
       }
     }
   },
-  "invMenu": "Davet et",
+  "invMenu": "Davet Et",
   "@invMenu": {
     "description": "inv.menu"
   },
-  "invBtn": "Arkadaşını davet et",
+  "invBtn": "Arkadaşını Davet Et",
   "@invBtn": {
     "description": "inv.btn"
   },
-  "invTitle": "Arkadaşını davet et",
+  "invTitle": "Arkadaşını Davet Et",
   "@invTitle": {
     "description": "inv.title"
   },
@@ -1338,19 +1338,19 @@
   "@invMessageNew": {
     "description": "inv.message_new"
   },
-  "invWhatsapp": "WhatsApp ile gönder",
+  "invWhatsapp": "WhatsApp ile Gönder",
   "@invWhatsapp": {
     "description": "inv.whatsapp"
   },
-  "invOther": "Başka uygulamayla paylaş",
+  "invOther": "Başka Uygulamayla Paylaş",
   "@invOther": {
     "description": "inv.other"
   },
-  "settingsSocial": "Sıralama ve davet",
+  "settingsSocial": "Sıralama ve Davet",
   "@settingsSocial": {
     "description": "settings.social"
   },
-  "lbWeekReset": "Yeni haftaya {d} g {h} sa",
+  "lbWeekReset": "Yeni Haftaya {d} g {h} sa",
   "@lbWeekReset": {
     "description": "lb.week_reset",
     "placeholders": {
@@ -1362,7 +1362,7 @@
       }
     }
   },
-  "lbWeekResetSoon": "Yeni haftaya {h} sa {m} dk",
+  "lbWeekResetSoon": "Yeni Haftaya {h} sa {m} dk",
   "@lbWeekResetSoon": {
     "description": "lb.week_reset_soon",
     "placeholders": {
@@ -1374,7 +1374,7 @@
       }
     }
   },
-  "lbWeekResetMin": "Yeni haftaya {m} dk",
+  "lbWeekResetMin": "Yeni Haftaya {m} dk",
   "@lbWeekResetMin": {
     "description": "lb.week_reset_min",
     "placeholders": {
@@ -1383,7 +1383,7 @@
       }
     }
   },
-  "lbJoinBtnReady": "Sıralamaya katıl",
+  "lbJoinBtnReady": "Sıralamaya Katıl",
   "@lbJoinBtnReady": {
     "description": "lb.join_btn_ready"
   },
@@ -1395,7 +1395,7 @@
   "@lbJoinedToast": {
     "description": "lb.joined_toast"
   },
-  "lbLeave": "Sıralamadan ayrıl",
+  "lbLeave": "Sıralamadan Ayrıl",
   "@lbLeave": {
     "description": "lb.leave"
   },
@@ -1419,7 +1419,7 @@
   "@lbManageNote": {
     "description": "lb.manage_note"
   },
-  "lbAccountChangedTitle": "Farklı bir Play Games hesabı",
+  "lbAccountChangedTitle": "Farklı Bir Play Games Hesabı",
   "@lbAccountChangedTitle": {
     "description": "lb.account_changed_title"
   },
@@ -1432,7 +1432,7 @@
       }
     }
   },
-  "lbAccountChangedYes": "Evet, katıl",
+  "lbAccountChangedYes": "Evet, Katıl",
   "@lbAccountChangedYes": {
     "description": "lb.account_changed_yes"
   },
@@ -1478,5 +1478,93 @@
   "lbVisibleText": "Play Store’u aç → sağ üstteki profil resmine dokun → Ayarlar → Genel → Play Games profili. Profilini herkese açık yap, sonra Sıralama’ya geri dön. Bu ayar Google’da; Arrowtile değiştiremez.",
   "@lbVisibleText": {
     "description": "Profil görünürlüğü penceresi: Play Store menü yolu (1.4.3; menü adları Play Store'daki gibi)"
+  },
+  "shopThemesDesc": "Temalar yalnız ok renklerini değiştirir, avantaj vermez.",
+  "@shopThemesDesc": {
+    "description": "Mağaza: temalar sekmesinin altı"
+  },
+  "shopThemesMono": "Ayarlarda ok rengi “{mode}” iken tema renkleri görünmez.",
+  "@shopThemesMono": {
+    "description": "Mağaza: tek renk uyarısı; {mode} = settingsAcMono",
+    "placeholders": {
+      "mode": {
+        "type": "String"
+      }
+    }
+  },
+  "themeEmayeDesc": "Turkuaz, kiremit, hardal, çivit ve erik renkli oklar",
+  "@themeEmayeDesc": {
+    "description": "Tema açıklaması"
+  },
+  "themeLokumDesc": "Pembe, turuncu, yeşil, leylak ve hardal renkli oklar",
+  "@themeLokumDesc": {
+    "description": "Tema açıklaması"
+  },
+  "themeCiniDesc": "Mavi tonları, turkuaz, kırmızı ve yeşil oklar",
+  "@themeCiniDesc": {
+    "description": "Tema açıklaması"
+  },
+  "themeBakirDesc": "Bakır tonları; okların renkleri birbirine yakındır",
+  "@themeBakirDesc": {
+    "description": "Tema açıklaması"
+  },
+  "themeGeceDesc": "Canlı renkli oklar. Ekranın görünümünü değiştirmez.",
+  "@themeGeceDesc": {
+    "description": "Tema açıklaması"
+  },
+  "shopBoostersDesc": "İpucu burada satılmaz; oyunda kullanınca ödenir.",
+  "@shopBoostersDesc": {
+    "description": "Mağaza: yardımcılar sekmesinin altı"
+  },
+  "shopHintUse": "Oyunda her kullanım: {n} jeton",
+  "@shopHintUse": {
+    "description": "Mağaza: ipucunun oyundaki bedeli",
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "shopHintOwned": "Elinde {n} ücretsiz ipucu var; önce onlar harcanır.",
+  "@shopHintOwned": {
+    "description": "Mağaza: eldeki ücretsiz ipucu",
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "shopCoinsTitle": "Jeton Kazan",
+  "@shopCoinsTitle": {
+    "description": "Mağaza: jeton kartı başlığı"
+  },
+  "shopCoinsUse": "Jetonla ok teması alır, oyunda ipucu kullanırsın.",
+  "@shopCoinsUse": {
+    "description": "Mağaza: jeton ne işe yarar"
+  },
+  "shopConfirmTheme": "“{name}” ok teması {n} jeton. Alınca hemen kullanılır.",
+  "@shopConfirmTheme": {
+    "description": "Mağaza: tema satın alma onayı",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "shopNeedCoins": "{n} jeton daha gerekiyor",
+  "@shopNeedCoins": {
+    "description": "Mağaza: jeton yetmiyor",
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "adsRemoveKeeps": "İsteğe bağlı ödüllü reklamlar kalır.",
+  "@adsRemoveKeeps": {
+    "description": "Reklamları kaldır kartı: ödüllü reklamlar kalır"
   }
 }
