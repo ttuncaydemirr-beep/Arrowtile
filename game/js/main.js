@@ -718,8 +718,17 @@
     // G3 rahat mod + G1 önce seç, sonra fırlat
     var gp = group('settings.gameplay');
     gp.appendChild(switchRow('settings.relaxed', 'settings.relaxed_desc', S.relaxed, function (v) { S.relaxed = v; Store.save(); }, 'sw-relaxed'));
-    gp.appendChild(switchRow('settings.aim', 'path.aim_desc', S.aim, function (v) { S.aim = v; aimSel = -1; Store.save(); }, 'sw-aim'));
-    gp.appendChild(aimPathItem(function () { renderers.settings(); fitAll(body); }, 'set-path'));
+    gp.appendChild(switchRow('path.name', 'path.aim_desc', S.aim, function (v) {
+      var again = function () { renderers.settings(); fitAll(body); };
+      if (v && !S.aimPath && !aimTrialLeft()) { again(); buyAimPath(again); return; }
+      S.aim = v; aimSel = -1; Store.save();
+      if (v && !S.aimPath) toast(t('path.trial_on', { n: aimTrialLeft() }), 2600);
+    }, 'sw-aim'));
+    if (!S.aimPath) {
+      var pb = el('div', 'path-buy'), ps = el('div', 'item-price'); ps.innerHTML = aimPathStatus(); pb.appendChild(ps);
+      pb.appendChild(btn(t('shop.buy'), 'primary', function () { buyAimPath(function () { renderers.settings(); fitAll(body); }); }, 'set-path'));
+      gp.appendChild(pb);
+    }
     body.appendChild(gp);
 
     // G7 görünüm: Otomatik / Açık / Koyu
@@ -972,30 +981,34 @@
   function startDaily() { var lv = dailyLevel(Store.ymd()); if (lv) playLevel(lv); }
   function isDaily() { return !!(LV && LV.daily); }
   var revivedFor = null; // ödüllü +1 can kullanılan seviye (baştan başlayınca sıfırlanmaz)
-  // Yol Göstergesi (önizleme): seçip onaylama bedava; okun yolunu ve ilk engeli göstermek 600 jeton (bir kez), önce 3 seviye deneme.
+  // Yol Göstergesi (önizleme; CEO 29 Aralık 2026): "önce seç, sonra fırlat" ayarının TAMAMI 600 jeton, bir kez; önce 3 seviye bedava.
   var AIM_PATH_PRICE = 600, AIM_TRIAL = 3;
-  function aimPathOn() { return S.aimPath || !!tut || S.aimTrial.indexOf(levelKey()) >= 0; }
-  function aimTrialStep() { // oyuncu bu seviyede ilk kez ok seçti
-    if (aimPathOn()) return false;
-    if (S.aimTrial.length < AIM_TRIAL) {
-      S.aimTrial.push(levelKey()); Store.save();
-      var left = AIM_TRIAL - S.aimTrial.length; toast(left ? t('path.trial', { n: left }) : t('path.trial_last'), 2600); return true;
-    }
-    if (!hasTip('path_end')) { markTip('path_end'); toast(t('path.trial_end'), 3200); return true; }
-    return false;
+  function aimTrialLeft() { return Math.max(0, AIM_TRIAL - S.aimTrial.length); }
+  function aimTrialStep() { // sahip olmayan oyuncu bu seviyede ilk kez ok seçti → bir deneme hakkı gider (öğretici sayılmaz)
+    if (S.aimPath || tut || S.aimTrial.indexOf(levelKey()) >= 0 || !aimTrialLeft()) return false;
+    S.aimTrial.push(levelKey()); Store.save();
+    var left = aimTrialLeft(); toast(left ? t('path.trial', { n: left }) : t('path.trial_last'), 2600);
+    return true;
   }
-  function buyAimPath(after) {
+  // Deneme bitmişse ayar yeni seviye AÇILIRKEN kapanır ve söylenir: seviye ortasında dokunma biçimi değişmez.
+  function aimTrialCheck() {
+    if (!S.aim || S.aimPath || tut || aimTrialLeft() || S.aimTrial.indexOf(levelKey()) >= 0) return;
+    S.aim = false; Store.save();
+    confirmBox(t('path.trial_end', { n: AIM_PATH_PRICE }), function () { payAimPath(function () {}); }, t('shop.buy'));
+  }
+  function payAimPath(after) {
     if (S.aimPath) return;
     if (S.coins < AIM_PATH_PRICE) { SFX.error(); buzz('error'); toast(t('path.need', { n: AIM_PATH_PRICE - S.coins })); return; }
-    confirmBox(t('path.confirm', { n: AIM_PATH_PRICE }), function () {
-      if (S.aimPath || S.coins < AIM_PATH_PRICE) return;
-      S.coins -= AIM_PATH_PRICE; S.aimPath = true; S.aim = true; Store.save();
-      SFX.coin(); toast(t('shop.bought')); updateCoins(); after();
-    }, t('shop.buy'));
+    S.coins -= AIM_PATH_PRICE; S.aimPath = true; S.aim = true; Store.save();
+    SFX.coin(); toast(t('shop.bought')); updateCoins(); after();
+  }
+  function buyAimPath(after) {
+    if (S.aimPath || S.coins < AIM_PATH_PRICE) { payAimPath(after); return; }
+    confirmBox(t('path.confirm', { n: AIM_PATH_PRICE }), function () { payAimPath(after); }, t('shop.buy'));
   }
   function aimPathStatus() {
     return S.aimPath ? esc(t('shop.owned')) : icon('coin') + '<span>' + esc(t('shop.price', { n: AIM_PATH_PRICE }) +
-      (S.aimTrial.length < AIM_TRIAL ? ' · ' + t('path.trial_left', { n: AIM_TRIAL - S.aimTrial.length }) : '')) + '</span>';
+      (aimTrialLeft() ? ' · ' + t('path.trial_left', { n: aimTrialLeft() }) : '')) + '</span>';
   }
   function aimPathItem(after, id) {
     var it = el('div', 'item'); it.innerHTML = icon('bulb', 'big').replace(/<svg[\s\S]*<\/svg>/, '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M3 12h3"/><path d="M10 12h.01M14 12h.01"/><circle cx="19" cy="12" r="3"/></svg>');
@@ -1029,6 +1042,7 @@
     }
     draw();
     oneTimeTips();
+    aimTrialCheck();
   }
   function hasTip(k) { return S.tips.indexOf(k) >= 0; }
   function markTip(k) { if (!hasTip(k)) { S.tips.push(k); Store.save(); } }
@@ -1278,19 +1292,21 @@
       for (var e = 0; e < exits.length; e++) one(exits[e], anims[exits[e]]);
       ctx.restore();
     }
-    if (aimSel >= 0 && G.alive[aimSel] && !anims[aimSel] && aimPathOn()) drawAimPath(aimSel, c);
+    if (aimSel >= 0 && G.alive[aimSel] && !anims[aimSel]) drawAimPath(aimSel, c);
     if (pannable() && !winDone) drawMinimap(th, mono, pal);
   }
   // G1: seçili okun yolu (engel ya da tahta kenarına kadar) noktalarla gösterilir
   function drawAimPath(i, c) {
     var a = LV.arrows[i], p = E.pathOf(a, LV.w, LV.h), g = G.grid(), pal = T.palette();
-    ctx.save();
-    for (var k = 0; k < p.length; k++) {
-      var occ = g[p[k][1] * LV.w + p[k][0]] !== -1;
-      var cx = lay.ox + (p[k][0] + 0.5) * c, cy = lay.oy + (p[k][1] + 0.5) * c;
-      ctx.beginPath();
-      if (occ) { ctx.lineWidth = c * 0.08; ctx.strokeStyle = pal.danger; ctx.arc(cx, cy, c * 0.36, 0, Math.PI * 2); ctx.stroke(); break; }
-      ctx.fillStyle = pal.highlightRing; ctx.arc(cx, cy, c * 0.09, 0, Math.PI * 2); ctx.fill();
+    var n = 0; while (n < p.length && g[p[n][1] * LV.w + p[n][0]] === -1) n++;
+    var blocked = n < p.length, col = blocked ? pal.danger : pal.success || pal.accent;
+    function at(k) { return [lay.ox + (p[k][0] + 0.5) * c, lay.oy + (p[k][1] + 0.5) * c]; }
+    ctx.save(); ctx.lineCap = 'round';
+    for (var k = 0; k < n; k++) { var q = at(k); ctx.beginPath(); ctx.fillStyle = col; ctx.arc(q[0], q[1], c * 0.11, 0, Math.PI * 2); ctx.fill(); }
+    if (blocked) {
+      var b = at(n), d = c * 0.15; ctx.lineWidth = c * 0.09; ctx.strokeStyle = col;
+      ctx.beginPath(); ctx.fillStyle = pal.board; ctx.arc(b[0], b[1], c * 0.36, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(b[0] - d, b[1] - d); ctx.lineTo(b[0] + d, b[1] + d); ctx.moveTo(b[0] + d, b[1] - d); ctx.lineTo(b[0] - d, b[1] + d); ctx.stroke();
     }
     ctx.restore();
   }
