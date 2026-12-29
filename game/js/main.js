@@ -571,6 +571,7 @@
         }
         list.appendChild(it);
       });
+      list.appendChild(aimPathItem(function () { renderers.shop(); fitAll(list); }, 'shop-path'));
       list.appendChild(buildCoinAdItem());
     }
     var ra = $('shop-ads'); ra.innerHTML = ''; buildAdsCard(ra, 'shop');
@@ -717,7 +718,8 @@
     // G3 rahat mod + G1 önce seç, sonra fırlat
     var gp = group('settings.gameplay');
     gp.appendChild(switchRow('settings.relaxed', 'settings.relaxed_desc', S.relaxed, function (v) { S.relaxed = v; Store.save(); }, 'sw-relaxed'));
-    gp.appendChild(switchRow('settings.aim', 'settings.aim_desc', S.aim, function (v) { S.aim = v; aimSel = -1; Store.save(); }, 'sw-aim'));
+    gp.appendChild(switchRow('settings.aim', 'path.aim_desc', S.aim, function (v) { S.aim = v; aimSel = -1; Store.save(); }, 'sw-aim'));
+    gp.appendChild(aimPathItem(function () { renderers.settings(); fitAll(body); }, 'set-path'));
     body.appendChild(gp);
 
     // G7 görünüm: Otomatik / Açık / Koyu
@@ -970,6 +972,41 @@
   function startDaily() { var lv = dailyLevel(Store.ymd()); if (lv) playLevel(lv); }
   function isDaily() { return !!(LV && LV.daily); }
   var revivedFor = null; // ödüllü +1 can kullanılan seviye (baştan başlayınca sıfırlanmaz)
+  // Yol Göstergesi (önizleme): seçip onaylama bedava; okun yolunu ve ilk engeli göstermek 600 jeton (bir kez), önce 3 seviye deneme.
+  var AIM_PATH_PRICE = 600, AIM_TRIAL = 3;
+  function aimPathOn() { return S.aimPath || !!tut || S.aimTrial.indexOf(levelKey()) >= 0; }
+  function aimTrialStep() { // oyuncu bu seviyede ilk kez ok seçti
+    if (aimPathOn()) return false;
+    if (S.aimTrial.length < AIM_TRIAL) {
+      S.aimTrial.push(levelKey()); Store.save();
+      var left = AIM_TRIAL - S.aimTrial.length; toast(left ? t('path.trial', { n: left }) : t('path.trial_last'), 2600); return true;
+    }
+    if (!hasTip('path_end')) { markTip('path_end'); toast(t('path.trial_end'), 3200); return true; }
+    return false;
+  }
+  function buyAimPath(after) {
+    if (S.aimPath) return;
+    if (S.coins < AIM_PATH_PRICE) { SFX.error(); buzz('error'); toast(t('path.need', { n: AIM_PATH_PRICE - S.coins })); return; }
+    confirmBox(t('path.confirm', { n: AIM_PATH_PRICE }), function () {
+      if (S.aimPath || S.coins < AIM_PATH_PRICE) return;
+      S.coins -= AIM_PATH_PRICE; S.aimPath = true; S.aim = true; Store.save();
+      SFX.coin(); toast(t('shop.bought')); updateCoins(); after();
+    }, t('shop.buy'));
+  }
+  function aimPathStatus() {
+    return S.aimPath ? esc(t('shop.owned')) : icon('coin') + '<span>' + esc(t('shop.price', { n: AIM_PATH_PRICE }) +
+      (S.aimTrial.length < AIM_TRIAL ? ' · ' + t('path.trial_left', { n: AIM_TRIAL - S.aimTrial.length }) : '')) + '</span>';
+  }
+  function aimPathItem(after, id) {
+    var it = el('div', 'item'); it.innerHTML = icon('bulb', 'big').replace(/<svg[\s\S]*<\/svg>/, '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M3 12h3"/><path d="M10 12h.01M14 12h.01"/><circle cx="19" cy="12" r="3"/></svg>');
+    var main = el('div', 'item-main');
+    main.appendChild(el('div', 'item-name')).textContent = t('path.name');
+    main.appendChild(el('div', 'item-desc')).textContent = t('path.desc');
+    var pr = el('div', 'item-price'); pr.innerHTML = aimPathStatus(); main.appendChild(pr);
+    it.appendChild(main);
+    if (!S.aimPath) it.appendChild(btn(t('shop.buy'), 'primary', function () { buyAimPath(after); }, id));
+    return it;
+  }
   function levelKey() { return LV ? (LV.daily || String(LV.id)) : null; }
   function playLevel(lv) {
     if (!LV || (lv.daily || String(lv.id)) !== levelKey()) revivedFor = null;
@@ -1241,7 +1278,7 @@
       for (var e = 0; e < exits.length; e++) one(exits[e], anims[exits[e]]);
       ctx.restore();
     }
-    if (aimSel >= 0 && G.alive[aimSel] && !anims[aimSel]) drawAimPath(aimSel, c);
+    if (aimSel >= 0 && G.alive[aimSel] && !anims[aimSel] && aimPathOn()) drawAimPath(aimSel, c);
     if (pannable() && !winDone) drawMinimap(th, mono, pal);
   }
   // G1: seçili okun yolu (engel ya da tahta kenarına kadar) noktalarla gösterilir
@@ -1315,7 +1352,9 @@
     }
     if (h.i < 0) { if (aimSel >= 0) { aimSel = -1; draw(); } return; }
     if (S.aim && aimSel !== h.i) { // G1: önce seç
-      aimSel = h.i; SFX.tap(); buzz('tap'); draw();
+      aimSel = h.i; SFX.tap(); buzz('tap');
+      var told = aimTrialStep(); draw();
+      if (told) return;
       if (!tipShown.aim) { tipShown.aim = 1; toast(t('game.tap_again')); }
       return;
     }
