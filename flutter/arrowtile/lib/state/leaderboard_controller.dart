@@ -42,6 +42,9 @@ enum LbMissing {
 
   /// 1.4.5: Play Games hesabı bu oturumda doğrulanamadı (kimlik okunamadı): puan gönderilmez, kendi satırın bulunamaz → "Yeniden dene"
   unverified,
+
+  /// 1.4.5: Play Games'te farklı bir hesap açık, oyuncuya sorulması bekleniyor → düğme soruyu açar
+  changed,
 }
 
 /// 1.4.3: Play'in "kendi puanın" yanıtı ([mine], getPlayerScoreObject) önbellekten eski gelebilir; tablo satırları ise zorla
@@ -130,8 +133,27 @@ class LeaderboardController extends ChangeNotifier {
   int _session = 0;
   int _flushSession = 0;
 
-  /// Hesap şu an doğrulanıyor (kart bu sırada "doğrulanamadı" demesin).
-  bool verifying = false;
+  /// Hesap şu an doğrulanıyor (kart bu sırada "doğrulanamadı" demez, puan gönderilmez).
+  bool get verifying => _verifyRun != null;
+  Future<void>? _verifyRun; // süren doğrulama: üst üste gelen refresh() çağrıları aynı yanıtı bekler
+
+  void _newSession() {
+    _session++;
+    _verifyRun = null;
+    _boardGen++; // önceki hesap için süren tablo yüklemesinin sonucu atılır
+    _loading.clear();
+  }
+
+  Future<void> _verify() {
+    final Future<void>? running = _verifyRun;
+    if (running != null) return running;
+    late final Future<void> run;
+    run = _verifyAccount().whenComplete(() {
+      if (identical(_verifyRun, run)) _verifyRun = null;
+    });
+    _verifyRun = run;
+    return run;
+  }
 
   bool get joined => st.joined;
   DateTime now() => _clock();
@@ -162,12 +184,9 @@ class LeaderboardController extends ChangeNotifier {
     // katılmış oyuncuda her dönüşte hesap yeniden doğrulanır: arka planda Play Games hesabı değiştiyse kuyruk yeni hesaba gitmesin (karar 13)
     if (st.joined && ready && changedName == null) {
       final bool known = _playerId != null;
-      verifying = true;
-      try {
-        await _verifyAccount();
-      } finally {
-        verifying = false;
-      }
+      final Future<void> run = _verify();
+      notifyListeners(); // "Yeniden Dene" basılınca kart hemen "Yükleniyor…" göstersin
+      await run;
       // 1.4.5: hesap yeni doğrulandıysa, kimlik bilinmeden yüklenen tablolar atılır (kendi satırın işaretlenmemiş olabilir)
       if (!known && _playerId != null) {
         _boardGen++;
@@ -226,7 +245,7 @@ class LeaderboardController extends ChangeNotifier {
         _changedId = p.id;
         return false;
       }
-      _session++;
+      _newSession();
       st
         ..acct = h
         ..joined = true
@@ -250,7 +269,7 @@ class LeaderboardController extends ChangeNotifier {
   /// "Sıralamadan ayrıl" (karar 12): gönderim durur; daha önce gönderilenler Play Games'te kalır. Yerel puanlar korunur.
   /// 1.4.5: hesap özeti (acct) kalır; sonra başka bir hesapla katılınırsa puanlar sessizce ona gitmesin, join() sorsun.
   void leave() {
-    _session++;
+    _newSession();
     st.joined = false;
     playerName = null;
     _playerId = null;
@@ -267,7 +286,7 @@ class LeaderboardController extends ChangeNotifier {
   void acceptChangedAccount() {
     final String? h = _changedHash;
     if (h == null) return;
-    _session++;
+    _newSession();
     st
       ..acct = h
       ..joined = true
@@ -302,6 +321,7 @@ class LeaderboardController extends ChangeNotifier {
   LbMissing missingReason(LbKind k) {
     final LbBoard? b = boards[k];
     if (b == null || localValue(k) <= 0) return LbMissing.none;
+    if (changedName != null) return LbMissing.changed;
     if (_playerId == null) return verifying ? LbMissing.none : LbMissing.unverified;
     if (sendFailed) return LbMissing.notSent;
     if (b.mine?.ranked ?? false) return LbMissing.none;
@@ -309,12 +329,12 @@ class LeaderboardController extends ChangeNotifier {
     return b.mineFailed ? LbMissing.none : LbMissing.hidden;
   }
 
-  /// "Farklı bir Play Games hesabı" → "Şimdi değil": seçim sıfırlanır, kuyruk o hesaba gönderilmez (karar 13).
+  /// "Farklı bir Play Games hesabı" → "Şimdi değil": katılım sıfırlanır, kuyruk o hesaba gönderilmez (karar 13).
+  /// 1.4.5: önceki hesabın özeti kalır; aynı farklı hesapla yeniden "Katıl"a basılırsa yine sorulur.
   void declineChangedAccount() {
-    _session++;
+    _newSession();
     st
       ..joined = false
-      ..acct = null
       ..dirty = false
       ..dirtyWeek = null;
     changedName = null;
@@ -367,7 +387,7 @@ class LeaderboardController extends ChangeNotifier {
   /// Bir şey gönderildiyse ve hepsi başarılıysa true.
   Future<bool> _flush() async {
     // hesap bu oturumda doğrulanmadan (playerName) hiçbir şey gönderilmez: yedekten dönüşte başka hesaba gitmesin (karar 13)
-    if (!st.joined || !ready || changedName != null || playerName == null) return false;
+    if (!st.joined || !ready || changedName != null || playerName == null || verifying) return false;
     final List<LbSubmission> plan = lbPlan(st, best, _clock());
     if (plan.isEmpty) {
       // gönderilecek bir şey kalmadı: eski başarısızlık artık geçerli değil

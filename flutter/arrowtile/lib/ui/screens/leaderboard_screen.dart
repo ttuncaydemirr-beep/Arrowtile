@@ -246,6 +246,8 @@ class _LeaderboardScreenState extends State<LeaderboardScreen> {
   Future<void> _retry() async {
     final LeaderboardController lb = AppScope.read(context).lb;
     await lb.refresh();
+    if (!mounted) return;
+    if (lb.changedName != null) await askChangedAccount(context); // 1.4.5: ekran açıkken hesap değiştiyse burada sorulur
     if (mounted) unawaited(lb.loadBoard(_kind));
   }
 
@@ -620,6 +622,7 @@ class _LeaderboardScreenState extends State<LeaderboardScreen> {
     final (String text, String id) = switch (why) {
       LbMissing.hidden => (loc.lbHiddenText, 'lb-why-hidden'),
       LbMissing.unverified => (loc.lbUnverified, 'lb-why-unverified'),
+      LbMissing.changed => (loc.lbAccountChangedTitle, 'lb-why-changed'),
       _ => (loc.lbNotSentText, 'lb-why-notsent'),
     };
     return <Widget>[

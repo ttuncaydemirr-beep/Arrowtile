@@ -260,7 +260,8 @@ void main() {
           lb.declineChangedAccount();
           await lb.flush();
           expect(lb.joined, isFalse);
-          expect(lb.st.acct, isNull);
+          expect(await lb.join(), isFalse, reason: '1.4.5: aynı farklı hesapla yeniden denerse yine sorulur');
+          expect(lb.changedName, 'Oyuncu B');
           expect(api2.submitted, isEmpty, reason: 'kuyruk başka hesaba gönderilmez');
         }
         expect(lb.total, 1200 + 200, reason: 'yerel puan korunur');

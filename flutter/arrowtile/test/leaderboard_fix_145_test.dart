@@ -211,6 +211,43 @@ void main() {
     });
   });
 
+  group('denetçi bulguları', () {
+    test('üst üste iki doğrulama aynı yanıtı bekler; doğrulama sürerken puan gönderilmez, sonra gönderilir', () async {
+      final _Pg api = _Pg()..authenticated = true;
+      final LeaderboardController lb = await _ctl(api);
+      await lb.join();
+      await _settle();
+      api
+        ..sent.clear()
+        ..playerCalls = 0
+        ..playerGate = Completer<void>();
+      unawaited(lb.refresh());
+      unawaited(lb.refresh());
+      await _settle();
+      lb.award(17, 0, 3, false);
+      await _settle();
+      expect(api.sent, isEmpty);
+      api.playerGate!.complete();
+      await _settle();
+      expect(api.playerCalls, 1);
+      expect(lb.playerName, 'Oyuncu A');
+      expect(api.sent.map(((String, String, int) e) => e.$2), contains(kLbTotal));
+      expect(lb.st.dirty, isFalse);
+    });
+
+    test('önceki hesap için süren tablo yüklemesi yeni hesapta görünmez', () async {
+      final _Pg api = _Pg()..authenticated = true;
+      final LeaderboardController lb = await _ctl(api);
+      await lb.join();
+      await _settle();
+      final Future<void> old = lb.loadBoard(LbKind.all);
+      lb.leave();
+      await old;
+      await _settle();
+      expect(lb.boards, isEmpty);
+    });
+  });
+
   group('6. yedek içe aktarma ve haftalık puan', () {
     test('geri düşen yıldızlar yeniden kazanılınca yalnız toplam artar; gerçekten yeni yıldız haftalığa da yazılır', () async {
       final Map<int, int> stars = <int, int>{1: 3};
@@ -361,6 +398,27 @@ void main() {
       await t.pump(const Duration(milliseconds: 300));
       expect(k('lb-why-unverified'), findsNothing);
       expect(k('lb-account'), findsOneWidget);
+      await end(t);
+    });
+
+    testWidgets('ekran açıkken hesap değişti → düğme "farklı hesap" sorusunu açar', (WidgetTester t) async {
+      final _Pg pg = _Pg()..authenticated = true;
+      final AppController app = await boot(t, pg);
+      pg.me = _b;
+      await t.runAsync(() => app.lb.refresh());
+      await t.pump();
+      expect(k('lb-why-changed'), findsOneWidget);
+      expect(k('lb-why-unverified'), findsNothing);
+      await t.tap(k('lb-why-retry'));
+      await t.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 50)));
+      await t.pump();
+      await t.pump(const Duration(milliseconds: 500));
+      expect(k('lb-account-changed'), findsOneWidget);
+      await t.tap(k('lb-acct-yes'));
+      await t.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 50)));
+      await t.pump();
+      await t.pump(const Duration(milliseconds: 500));
+      expect(app.lb.playerName, 'Oyuncu B');
       await end(t);
     });
 
