@@ -1,6 +1,6 @@
-Versão 1.4.5
-- A loja agora explica para que serve cada tema e cada ajuda.
-- As fases “Extrema” agora se chamam “Especialista”.
-- O ranking agora mostra separadamente sua conta conectada e os pontos deste celular.
-- Pequenas melhorias.
+Versão 1.4.6
+- A mesma dica não custa mais moedas duas vezes.
+- Em tabuleiros grandes, as setas não cobrem mais os corações e as moedas.
+- “Reiniciar” agora pergunta antes.
+- Os textos do menu não se dividem mais em telas pequenas.
 - Seu progresso e suas compras continuam iguais.

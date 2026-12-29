@@ -185,6 +185,14 @@
   "@gameRestart": {
     "description": "game.restart"
   },
+  "gameRestartTitle": "Baştan başlansın mı?",
+  "@gameRestartTitle": {
+    "description": "game.restart_title"
+  },
+  "gameRestartText": "Çıkardığın oklar tahtaya geri döner.",
+  "@gameRestartText": {
+    "description": "game.restart_text"
+  },
   "gamePause": "Duraklat",
   "@gamePause": {
     "description": "game.pause"

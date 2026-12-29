@@ -1,6 +1,6 @@
-Versión 1.4.5
-- La tienda ahora explica para qué sirve cada tema y cada ayuda.
-- Los niveles “Extremo” ahora se llaman “Experto”.
-- La clasificación ahora muestra por separado tu cuenta conectada y los puntos de este teléfono.
-- Pequeñas mejoras.
+Versión 1.4.6
+- La misma pista ya no cuesta monedas dos veces.
+- En tableros grandes, las flechas ya no tapan los corazones ni las monedas.
+- «Reiniciar» ahora pregunta antes.
+- Los textos del menú ya no se cortan en pantallas pequeñas.
 - Tu progreso y tus compras se mantienen igual.

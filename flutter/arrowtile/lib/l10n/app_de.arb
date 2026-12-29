@@ -38,6 +38,8 @@
   "gameArrowsLeft": "Übrige Pfeile: {n}",
   "gameHint": "Tipp",
   "gameRestart": "Neustart",
+  "gameRestartTitle": "Neu starten?",
+  "gameRestartText": "Die entfernten Pfeile kommen zurück aufs Brett.",
   "gamePause": "Pause",
   "gamePaused": "Pausiert",
   "gameResume": "Weiter",

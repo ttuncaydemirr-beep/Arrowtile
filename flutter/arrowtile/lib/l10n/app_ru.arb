@@ -38,6 +38,8 @@
   "gameArrowsLeft": "Осталось стрелок: {n}",
   "gameHint": "Подсказка",
   "gameRestart": "Заново",
+  "gameRestartTitle": "Начать заново?",
+  "gameRestartText": "Убранные стрелки вернутся на поле.",
   "gamePause": "Пауза",
   "gamePaused": "Пауза",
   "gameResume": "Продолжить",

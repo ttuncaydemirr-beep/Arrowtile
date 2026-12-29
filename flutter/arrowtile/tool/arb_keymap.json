@@ -33,6 +33,8 @@
  "gameArrowsLeft": "game.arrows_left",
  "gameHint": "game.hint",
  "gameRestart": "game.restart",
+ "gameRestartTitle": "game.restart_title",
+ "gameRestartText": "game.restart_text",
  "gamePause": "game.pause",
  "gamePaused": "game.paused",
  "gameResume": "game.resume",

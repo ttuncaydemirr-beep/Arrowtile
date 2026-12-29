@@ -38,6 +38,8 @@
   "gameArrowsLeft": "الأسهم المتبقية: {n}",
   "gameHint": "تلميح",
   "gameRestart": "إعادة البدء",
+  "gameRestartTitle": "هل تبدأ من جديد؟",
+  "gameRestartText": "ستعود الأسهم التي أخرجتها إلى اللوحة.",
   "gamePause": "إيقاف مؤقت",
   "gamePaused": "متوقفة مؤقتًا",
   "gameResume": "استئناف",

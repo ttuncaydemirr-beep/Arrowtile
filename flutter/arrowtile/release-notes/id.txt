@@ -1,6 +1,6 @@
-Versi 1.4.5
-- Toko kini menjelaskan kegunaan setiap tema dan bantuan.
-- Nama baru untuk level “Sangat sulit”: Ahli.
-- Peringkat kini menampilkan akun yang terhubung dan poin di ponsel ini secara terpisah.
-- Judul lebih rapi dan perbaikan kecil.
-- Progres dan pembelianmu tetap aman seperti semula.
+Versi 1.4.6
+- Petunjuk yang sama tidak lagi memotong koin dua kali.
+- Di papan besar, panah tidak lagi menutupi hati dan koin.
+- “Ulangi” kini bertanya dulu.
+- Teks menu tidak lagi terpotong di layar kecil.
+- Progres dan pembelianmu tetap sama.

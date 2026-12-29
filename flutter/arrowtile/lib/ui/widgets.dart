@@ -13,9 +13,9 @@ AppLocalizations locOf(BuildContext c) => AppLocalizations.of(c);
 
 // ---------------------------------------------------------------- metin sığdırma (docs/02 §4 "buton kuralı")
 /// Önce satır kaydır (kelime arasından, en çok [maxLines]), sonra yazıyı 1 px adımlarla [minFont]'a dek küçült.
-/// Kelime asla ortadan bölünmez; "…" ile kırpma yoktur. En küçük boyutta hâlâ sığmıyorsa metin yine de tam gösterilir.
-/// 1.3.0: [shrink] true ise en küçük boyutta da sığmayan metin, satır/kelime bölünmeden bütün olarak orantılı küçültülür
-/// (dar ekran + büyük yazı + uzun dil: oyun üst çubuğu, araç çubuğu düğmeleri).
+/// Kelime asla ortadan bölünmez; "…" ile kırpma yoktur. En küçük boyutta da sığmayan metin, satır/kelime bölünmeden
+/// bütün olarak orantılı küçültülür (FittedBox; dar ekran + büyük yazı + uzun dil). 1.3.0'da yalnız [shrink] içindi;
+/// menü kelime kırılması düzeltmesiyle her FitText'te geçerli. [shrink] artık yalnız ölçüm payını sıfırlar.
 class FitText extends StatelessWidget {
   final String text;
   final TextStyle style;
@@ -71,9 +71,10 @@ class FitText extends StatelessWidget {
   Widget build(BuildContext context) {
     return LayoutBuilder(builder: (BuildContext ctx, BoxConstraints c) {
       final TextDirection dir = Directionality.of(ctx);
-      // 1.3.0: [shrink] modunda ölçüm, ekranda çizilecek yazı tipiyle (temadaki Readex Pro + Kiril yedeği) yapılır.
+      // 1.3.0: ölçüm, ekranda çizilecek yazı tipiyle (temadaki Readex Pro + Kiril yedeği) yapılır.
       // Eskiden ölçüm temasız stille (cihazın varsayılan, daha dar yazı tipi) yapılıyor, metin sığıyor sanılıp kesiliyordu.
-      final TextStyle style = shrink ? DefaultTextStyle.of(ctx).style.merge(this.style) : this.style;
+      // Menü kelime kırılması (1.4.0 sonrası, büyük yazı boyutu): bu artık [shrink] olmayan yolda da geçerli.
+      final TextStyle style = DefaultTextStyle.of(ctx).style.merge(this.style);
       double size = style.fontSize ?? 18;
       if (c.maxWidth.isFinite) {
         // shrink modunda pay yok: kelime genişliği sınırı yarım piksel bile aşarsa satır kelime ortasından bölünür
@@ -81,7 +82,10 @@ class FitText extends StatelessWidget {
         while (size > minFont && !_fits(ctx, text, style.copyWith(fontSize: size), c.maxWidth, maxLines, dir, slack: slack)) {
           size -= 1;
         }
-        if (shrink && !_fits(ctx, text, style.copyWith(fontSize: size), c.maxWidth, maxLines, dir, slack: 0)) {
+        // minFont'ta bile sığmıyorsa (büyük sistem yazı ölçeği, dar ekran) harf arasından bölmek yerine bütün olarak
+        // küçült: en uzun kelime tek satırda kalır (FittedBox). Önceden yalnız [shrink] modunda böyleydi; diğer yol
+        // Text(softWrap)'e düşüp "Mağaz|a", "Sıralam|a" gibi kelime ortasından bölüyordu.
+        if (!_fits(ctx, text, style.copyWith(fontSize: size), c.maxWidth, maxLines, dir, slack: 0)) {
           final TextStyle st = style.copyWith(fontSize: size);
           final double w = _neededWidth(ctx, text, st, c.maxWidth, maxLines, dir);
           final AlignmentGeometry al = switch (align) {

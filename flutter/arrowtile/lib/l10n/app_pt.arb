@@ -38,6 +38,8 @@
   "gameArrowsLeft": "Setas restantes: {n}",
   "gameHint": "Dica",
   "gameRestart": "Reiniciar",
+  "gameRestartTitle": "Recomeçar?",
+  "gameRestartText": "As setas que você tirou voltam ao tabuleiro.",
   "gamePause": "Pausar",
   "gamePaused": "Pausado",
   "gameResume": "Continuar",

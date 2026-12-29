@@ -109,6 +109,7 @@ class _GameScreenState extends State<GameScreen> with TickerProviderStateMixin, 
   int session = 0;
   bool winDone = false;
   double hintUntil = 0;
+  int _paidHint = -1; // 1.4.6: ücreti ödenmiş ipucu oku; ok tahtada kaldıkça yeniden göstermek ücretsiz
   double flashT0 = 0;
   _Tut? tut;
   bool curveTip = false;
@@ -981,19 +982,22 @@ class _GameScreenState extends State<GameScreen> with TickerProviderStateMixin, 
     final AppLocalizations loc = AppLocalizations.of(context);
     await showSheet<void>(context, dismissible: false, builder: (BuildContext ctx) {
       final bool canRevive = app.mon.rewardedOffered() && app.revivedFor != levelKey; // ödüllü +1 can: seviye başına en fazla 1 kez
-      return Column(mainAxisSize: MainAxisSize.min, children: <Widget>[
+      bool adBusy = false; // 1.4.6: "İzle"ye basıldıktan sonra diğer düğmeler kapalı (reklam yeni denemenin ortasında açılmasın)
+      return StatefulBuilder(builder: (BuildContext _, StateSetter setSheet) => Column(mainAxisSize: MainAxisSize.min, children: <Widget>[
         sheetTitle(ctx, loc.gameOutOfLivesTitle),
         sheetText(ctx, loc.gameOutOfLivesText),
         actionsColumn(<Widget>[
-          AppButton(loc.gameRetry, kind: BtnKind.primary, onTap: () {
+          AppButton(loc.gameRetry, kind: BtnKind.primary, onTap: adBusy ? null : () {
             Navigator.of(ctx).pop();
             _restartLevel();
           }),
           if (canRevive)
-            AppButton('${loc.adsWatchLife} · ${loc.adsOptional}', onTap: () async {
+            AppButton('${loc.adsWatchLife} · ${loc.adsOptional}', onTap: adBusy ? null : () async {
+              setSheet(() => adBusy = true);
               final bool rewarded = await playRewarded(context, 'life', onReward: () {
                 if (my == session && g.revive()) app.revivedFor = levelKey;
               });
+              if (ctx.mounted) setSheet(() => adBusy = false);
               if (my != session || !mounted) return;
               if (rewarded && !g.isDead) {
                 if (ctx.mounted) Navigator.of(ctx).pop();
@@ -1005,16 +1009,39 @@ class _GameScreenState extends State<GameScreen> with TickerProviderStateMixin, 
                 app.toast(loc.adsNoReward);
               }
             }),
-          AppButton(daily ? loc.commonBack : loc.gameToMap, onTap: () {
+          AppButton(daily ? loc.commonBack : loc.gameToMap, onTap: adBusy ? null : () {
             Navigator.of(ctx).pop();
             if (mounted) daily ? goToMenu(context) : goToMap(context);
           }),
         ]),
-      ]);
+      ]));
     });
   }
 
+  /// 1.4.6: "Baştan Başla" (araç çubuğu + duraklatma penceresi). Tahtadan ok çıkmışsa önce sorulur; emek yanlış dokunuşla gitmesin.
+  Future<void> _askRestart() async {
+    if (g.remaining() >= lv.arrows.length) {
+      _restartLevel();
+      return;
+    }
+    final AppLocalizations loc = AppLocalizations.of(context);
+    final int my = session;
+    final bool? yes = await showSheet<bool>(context, builder: (BuildContext ctx) {
+      return Column(mainAxisSize: MainAxisSize.min, children: <Widget>[
+        sheetTitle(ctx, loc.gameRestartTitle),
+        sheetText(ctx, loc.gameRestartText),
+        actionsColumn(<Widget>[
+          AppButton(loc.gameRestart,
+              key: const ValueKey<String>('restart-yes'), kind: BtnKind.primary, onTap: () => Navigator.of(ctx).pop(true)),
+          AppButton(loc.commonCancel, key: const ValueKey<String>('restart-no'), onTap: () => Navigator.of(ctx).pop(false)),
+        ]),
+      ]);
+    });
+    if (yes == true && mounted && my == session && !winDone && !g.isWon) _restartLevel();
+  }
+
   void _restartLevel() {
+    _paidHint = -1;
     g.reset();
     model.anims.clear();
     model.shake = null;
@@ -1048,7 +1075,7 @@ class _GameScreenState extends State<GameScreen> with TickerProviderStateMixin, 
             AppButton(loc.gameResume, kind: BtnKind.primary, onTap: () => Navigator.of(ctx).pop()),
             AppButton(loc.gameRestart, onTap: () {
               Navigator.of(ctx).pop();
-              _restartLevel();
+              unawaited(_askRestart());
             }),
             AppButton(daily ? loc.commonBack : loc.gameToMap, onTap: () {
               Navigator.of(ctx).pop();
@@ -1067,6 +1094,13 @@ class _GameScreenState extends State<GameScreen> with TickerProviderStateMixin, 
     final AppLocalizations loc = AppLocalizations.of(context);
     final int i = g.hint();
     if (i < 0) return;
+    if (i == _paidHint || i == model.hintIdx) {
+      // 1.4.6: aynı ok için ikinci kez ücret alınmaz (ne jeton ne ücretsiz hak); yalnız yeniden gösterilir
+      app.sfx.hint();
+      app.buzz('button');
+      _showHint(i);
+      return;
+    }
     if (app.save.freeHints <= 0 && app.save.coins < eco.kHintPrice) {
       // ücretsiz hak da jeton da yok: "Jetonun yetmiyor" (reklam izle +50 jeton / Mağaza / Kapat)
       app.sfx.error();
@@ -1085,10 +1119,15 @@ class _GameScreenState extends State<GameScreen> with TickerProviderStateMixin, 
     if (!daily) app.telemetry.hintUsed(level: lv.id);
     app.sfx.hint();
     app.buzz('button');
+    _paidHint = i;
+    app.commit();
+    _showHint(i);
+  }
+
+  void _showHint(int i) {
     model.hintIdx = i;
     hintUntil = model.nowMs + 2600;
     _focusArrow(i); // büyük tahtada ipucu oku ekranda değilse oraya kaydır
-    app.commit();
     _kick();
     final _Tut? t = tut;
     if (t != null && t.id == 3) {
@@ -1237,7 +1276,11 @@ class _GameScreenState extends State<GameScreen> with TickerProviderStateMixin, 
                     onPointerMove: _move,
                     onPointerUp: (PointerUpEvent e) => _end(e, false),
                     onPointerCancel: (PointerCancelEvent e) => _end(e, true),
-                    child: CustomPaint(painter: BoardPainter(model, _repaint), size: Size.infinite),
+                    // 1.4.6: kaydırılan / yakınlaştırılan tahta oyun alanının dışına (üst çubuk, araç çubuğu) çizilmesin
+                    child: ClipRect(
+                      key: const ValueKey<String>('board-clip'),
+                      child: CustomPaint(painter: BoardPainter(model, _repaint), size: Size.infinite),
+                    ),
                   ),
                 ),
                 // 1.3.0 (küçük görsel düzeltmeler): öğretici/ipucu kutusu açıkken zorluk rozeti gizli (kutunun üstünden 2 px taşıyordu)
@@ -1447,8 +1490,8 @@ class _GameScreenState extends State<GameScreen> with TickerProviderStateMixin, 
             subColor: pal.inkSoftC,
             onTap: () {
               app.sfx.button();
-              if (_locked) return;
-              _restartLevel();
+              if (_locked || _modalOpen) return;
+              unawaited(_askRestart());
             },
           ),
         ),

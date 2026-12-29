@@ -38,6 +38,8 @@
   "gameArrowsLeft": "Flechas restantes: {n}",
   "gameHint": "Pista",
   "gameRestart": "Reiniciar",
+  "gameRestartTitle": "¿Empezar de nuevo?",
+  "gameRestartText": "Las flechas que sacaste volverán al tablero.",
   "gamePause": "Pausa",
   "gamePaused": "En pausa",
   "gameResume": "Continuar",

@@ -38,6 +38,8 @@
   "gameArrowsLeft": "Arrows Left: {n}",
   "gameHint": "Hint",
   "gameRestart": "Restart",
+  "gameRestartTitle": "Start over?",
+  "gameRestartText": "The arrows you cleared will return to the board.",
   "gamePause": "Pause",
   "gamePaused": "Paused",
   "gameResume": "Resume",

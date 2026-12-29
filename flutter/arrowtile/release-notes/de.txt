@@ -1,6 +1,6 @@
-Version 1.4.5
-- Der Shop erklärt jetzt, was jedes Design und jede Hilfe bewirkt.
-- „Sehr schwer“ heißt jetzt „Experte“.
-- Die Rangliste zeigt jetzt dein verbundenes Konto und die Punkte auf diesem Handy getrennt.
-- Kleine Verbesserungen.
+Version 1.4.6
+- Derselbe Tipp kostet keine Münzen mehr doppelt.
+- Auf großen Brettern verdecken Pfeile nicht mehr Herzen und Münzen.
+- „Neustart“ fragt jetzt erst nach.
+- Menütexte werden auf kleinen Displays nicht mehr getrennt.
 - Dein Fortschritt und deine Käufe bleiben unverändert.

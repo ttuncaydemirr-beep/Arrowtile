@@ -38,6 +38,8 @@
   "gameArrowsLeft": "Sisa Panah: {n}",
   "gameHint": "Petunjuk",
   "gameRestart": "Ulangi",
+  "gameRestartTitle": "Mulai ulang?",
+  "gameRestartText": "Panah yang sudah keluar akan kembali ke papan.",
   "gamePause": "Jeda",
   "gamePaused": "Dijeda",
   "gameResume": "Lanjutkan",

@@ -41,7 +41,12 @@ Future<void> startLevel(BuildContext context, int id, {bool replace = false}) as
     if (!context.mounted) return;
   }
   if (lv == null) {
-    if (id <= app.prebuilt.length || id > kMaxLevel) return;
+    // 1.4.6: [replace] iken alttaki oyun ekranı bitmiş ve kilitlidir; seviye başlatılmayacaksa haritaya dönülür (ekran kilitli kalmasın)
+    void giveUp() {
+      if (replace && context.mounted) goToMap(context);
+    }
+
+    if (id <= app.prebuilt.length || id > kMaxLevel) return giveUp();
     bool open = true;
     final AppLocalizations loc = AppLocalizations.of(context);
     unawaited(showSheet<void>(context, builder: (BuildContext ctx) {
@@ -57,9 +62,9 @@ Future<void> startLevel(BuildContext context, int id, {bool replace = false}) as
     } catch (_) {
       lv = null;
     }
-    if (!open) return; // oyuncu pencereyi kapattı → başlatma iptal
+    if (!open) return giveUp(); // oyuncu pencereyi kapattı → başlatma iptal
     nav.pop(); // "hazırlanıyor" penceresini kapat
-    if (lv == null) return;
+    if (lv == null) return giveUp();
   }
   final Route<void> r = fadeRoute<void>(GameScreen(level: lv));
   if (replace) {

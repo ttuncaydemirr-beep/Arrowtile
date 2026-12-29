@@ -1,6 +1,6 @@
-Sürüm 1.4.5
-- Mağazada her temanın ve yardımcının ne işe yaradığı artık yazıyor.
-- “Aşırı zor” seviyelerin yeni adı: Usta.
-- Sıralama ekranı artık bağlı hesabını ve telefondaki puanını ayrı gösteriyor.
-- Başlıklar düzenlendi, küçük iyileştirmeler yapıldı.
+Sürüm 1.4.6
+- Aynı ipucu için ikinci kez jeton alınmıyor.
+- Büyük tahtalarda oklar artık kalplerin ve jetonun üstüne binmiyor.
+- “Baştan Başla” artık önce soruyor.
+- Menü yazıları küçük ekranlarda bölünmüyor.
 - İlerlemen ve satın almaların aynen korunuyor.
