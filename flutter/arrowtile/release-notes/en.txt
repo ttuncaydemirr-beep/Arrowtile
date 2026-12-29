@@ -1,4 +1,4 @@
 Version 1.4.3
-- Fixed your points not showing in the rankings and two different scores appearing.
+- Fixed your points sometimes showing late or differently in the rankings.
 - If your points haven’t reached the rankings or your Play Games profile is hidden, the Rankings screen now tells you.
 - Your progress and purchases stay exactly the same.

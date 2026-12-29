@@ -1,4 +1,4 @@
 Versión 1.4.3
-- Corregido: tus puntos no aparecían en la clasificación o se veían dos puntuaciones distintas.
+- Corregido: a veces tus puntos aparecían tarde o distintos en la clasificación.
 - Si tus puntos no han llegado a la clasificación o tu perfil de Play Games está oculto, la pantalla de clasificación ahora te lo indica.
 - Tu progreso y tus compras se mantienen igual.

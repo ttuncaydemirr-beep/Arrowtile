@@ -1,4 +1,4 @@
 Sürüm 1.4.3
-- Sıralamada puanının görünmemesi ve iki puanın farklı görünmesi düzeltildi.
+- Sıralamada puanının bazen geç ya da farklı görünmesi düzeltildi.
 - Puanın sıralamaya ulaşmadıysa ya da Play Games profilin gizliyse, Sıralama ekranı artık bunu söylüyor.
 - İlerlemen ve satın almaların aynen korunuyor.
