@@ -672,3 +672,4 @@ Açılış mesajı: "Arrowtile, docs/00-DURUM.md'yi oku ve devam et (en alttaki 
   4. Kendi satırı eşleştirmesi sıra+değerle; eski "mine" ile listedeki değer farklıysa oyuncu iki kez görünebilir.
   5. Play en yüksek değeri tutar: kaldır-yükle veya "ilerlemeyi sıfırla" sonrası yerel toplam Play'dekinden düşük kalır.
   Elendi: haftalık sıfırlama saati Google'la aynı (Cumartesi→Pazar UTC-7). Öneri ve CEO kararı bekleyen düzeltme planı sohbette.
+- **29 Aralık 2026 (13:12) — CEO: sıralama düzeltmesi seçenek A.** Yayındaki 1.4.1 (`claude/npa-1-4-0`, vc20) üstüne **1.4.3 (vc22)** küçük düzeltme sürümü. İş Code'da, dal `claude/siralama-duzeltme-1-4-3` (taban `claude/npa-1-4-0`, main DEĞİL — 1.4.2 sıralama özellikleri girmez). Sonra aynı düzeltmeler main'e taşınır; beklemedeki sıralama sürümü **1.4.4 (vc23)** olarak derlenir (1.4.2/vc21 artık üretime çıkamaz, versionCode düşmez). Derleme tek sefer, CEO onayıyla (Actions bütçesi).
