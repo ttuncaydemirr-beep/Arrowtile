@@ -17,7 +17,10 @@ class LbRow {
   final int rank;
   final String name;
   final int value;
-  const LbRow(this.rank, this.name, this.value);
+
+  /// Play Games oyuncu kimliği (1.4.3: kendi satırını bulmak için; yalnızca bellekte, kaydedilmez). Gizlilik ayarı yüzünden boş olabilir.
+  final String? id;
+  const LbRow(this.rank, this.name, this.value, [this.id]);
 }
 
 /// Oyuncunun kendi sırası (null: tabloda yok).
@@ -50,7 +53,7 @@ abstract class PlayGamesApi {
   /// İlk [max] satır (herkese açık görünüm). Hata → null.
   Future<List<LbRow>?> top(String board, LbSpan span, int max);
 
-  /// Oyuncunun kendi sırası. Tabloda yoksa veya hata → null.
+  /// Oyuncunun kendi sırası. Play'de puan/sıra yoksa null; 1.4.3: hata / zaman aşımında istisna fırlatır ("yok" ile karışmasın).
   Future<LbMine?> mine(String board, LbSpan span);
 }
 
@@ -109,7 +112,7 @@ class GamesServicesApi implements PlayGamesApi {
               androidLeaderboardID: board, scope: gs.PlayerScope.global, timeScope: _scope(span), maxResults: max, forceRefresh: true)
           .timeout(_timeout);
       if (r == null) return null;
-      return <LbRow>[for (final gs.LeaderboardScoreData d in r) LbRow(d.rank, d.scoreHolder.displayName, d.rawScore)];
+      return <LbRow>[for (final gs.LeaderboardScoreData d in r) LbRow(d.rank, d.scoreHolder.displayName, d.rawScore, d.scoreHolder.playerID)];
     } catch (_) {
       return null;
     }
@@ -117,15 +120,11 @@ class GamesServicesApi implements PlayGamesApi {
 
   @override
   Future<LbMine?> mine(String board, LbSpan span) async {
-    try {
-      final gs.LeaderboardScoreData? d = await gs.Leaderboards.getPlayerScoreObject(
-              androidLeaderboardID: board, scope: gs.PlayerScope.global, timeScope: _scope(span))
-          .timeout(_timeout);
-      if (d == null || d.rank <= 0 || d.rawScore <= 0) return null;
-      return LbMine(d.rank, d.rawScore);
-    } catch (_) {
-      return null;
-    }
+    final gs.LeaderboardScoreData? d = await gs.Leaderboards.getPlayerScoreObject(
+            androidLeaderboardID: board, scope: gs.PlayerScope.global, timeScope: _scope(span))
+        .timeout(_timeout);
+    if (d == null || d.rank <= 0 || d.rawScore <= 0) return null;
+    return LbMine(d.rank, d.rawScore);
   }
 }
 

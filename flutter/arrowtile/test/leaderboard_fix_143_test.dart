@@ -27,6 +27,7 @@ final DateTime _now = DateTime.utc(2026, 12, 8, 12);
 class _Pg extends FakePlayGames {
   final List<String> log = <String>[];
   bool submitFails = false;
+  bool mineThrows = false;
 
   /// doluysa: toplam puan gönderilince Play listesi bu satırı da içerir (oyuncu listeye girer)
   LbRow? rowAfterSubmit;
@@ -40,6 +41,12 @@ class _Pg extends FakePlayGames {
     final LbRow? r = rowAfterSubmit;
     if (r != null && board == kLbTotal && !rows.any((LbRow x) => x.name == r.name)) rows = <LbRow>[...rows, r];
     return true;
+  }
+
+  @override
+  Future<LbMine?> mine(String board, LbSpan span) async {
+    if (mineThrows) throw TimeoutException('test');
+    return super.mine(board, span);
   }
 
   @override
@@ -92,6 +99,18 @@ void main() {
       expect(none.meIndex, isNull);
       expect(none.mine!.rank, 30);
       expect(lbResolveBoard(dup, null, 'Ali').meIndex, isNull);
+    });
+
+    test('satırlarda Play kimliği varsa yalnızca kimlikle eşleşir: aynı adlı başka oyuncu "Sen" sayılmaz', () {
+      const List<LbRow> withId = <LbRow>[LbRow(1, 'Oyuncu A', 20000, 'stranger'), LbRow(7, 'Oyuncu A', 3000, 'me')];
+      final LbBoard b = lbResolveBoard(withId, null, 'Oyuncu A', playerId: 'me');
+      expect(b.meIndex, 1);
+      expect(b.mine!.rank, 7);
+      final LbBoard none = lbResolveBoard(const <LbRow>[LbRow(1, 'Oyuncu A', 20000, 'stranger')], null, 'Oyuncu A', playerId: 'me');
+      expect(none.meIndex, isNull);
+      expect(none.mine, isNull);
+      // kimliği boş gelen satırda (gizlilik) ada bakılır
+      expect(lbResolveBoard(const <LbRow>[LbRow(4, 'Oyuncu A', 900)], null, 'Oyuncu A', playerId: 'me').meIndex, 0);
     });
 
     test('ad listede yok / ad bilinmiyor: mine aynen kalır, satır işaretlenmez', () {
@@ -164,6 +183,57 @@ void main() {
       api.myRank = const LbMine(8, 4000);
       await lb.loadBoard(LbKind.all);
       expect(lb.missingReason(LbKind.all), LbMissing.none);
+    });
+  });
+
+  group('denetçi bulguları', () {
+    test('Yeniden dene / uygulamaya dönüş: başarılı gönderimden sonra açık sekme de yenilenir (yalnız katılmada değil)', () async {
+      final _Pg api = _Pg()
+        ..authenticated = true
+        ..submitFails = true
+        ..rowAfterSubmit = const LbRow(3, 'Oyuncu A', 4000, 'player-A');
+      final LeaderboardController lb = await _ctl(api);
+      await lb.join();
+      await lb.loadBoard(LbKind.all);
+      expect(lb.missingReason(LbKind.all), LbMissing.notSent);
+      api.submitFails = false;
+      await lb.refresh(); // uygulamaya dönüş / Yeniden dene
+      for (int i = 0; i < 5; i++) {
+        await Future<void>.delayed(Duration.zero);
+      }
+      expect(lb.boards[LbKind.all]!.meIndex, isNotNull, reason: 'gönderimden önce yüklenen eski tablo kalmamalı');
+      expect(lb.missingReason(LbKind.all), LbMissing.none);
+    });
+
+    test('kendi puanım sorusu hata verirse (zaman aşımı) "profil gizli" denmez', () async {
+      final _Pg api = _Pg()
+        ..authenticated = true
+        ..mineThrows = true;
+      final LeaderboardController lb = await _ctl(api);
+      await lb.join();
+      await lb.loadBoard(LbKind.all);
+      expect(lb.boards[LbKind.all]!.mineFailed, isTrue);
+      expect(lb.missingReason(LbKind.all), LbMissing.none);
+    });
+
+    test('gönderim hatası işareti: gönderilecek şey kalmayınca ve ayrılınca sıfırlanır', () async {
+      final _Pg api = _Pg()
+        ..authenticated = true
+        ..submitFails = true;
+      final LeaderboardController lb = await _ctl(api);
+      await lb.join();
+      await lb.flush();
+      expect(lb.sendFailed, isTrue);
+      lb.st
+        ..dirty = false
+        ..dirtyWeek = null;
+      await lb.flush();
+      expect(lb.sendFailed, isFalse);
+      lb.st.dirty = true;
+      await lb.flush();
+      expect(lb.sendFailed, isTrue);
+      lb.leave();
+      expect(lb.sendFailed, isFalse);
     });
   });
 
