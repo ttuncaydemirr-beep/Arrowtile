@@ -12,14 +12,14 @@ Oyun terimleri: 1.3.0 oyun içi çevirilerinde bu metinlerdeki adlar kullanılac
 
 | Dil | Başlık | Kısa açıklama | Uzun |
 |---|---|---|---|
-| tr | Arrowtile: Ok Bulmacası (23/30) | 5.000 ok bulmacası! Süre sınırı yok, internetsiz oyna, sıralamada yarış. (72/80) | 2465/4000 |
-| en | Arrowtile: Arrow Puzzle (23/30) | 5,000 arrow puzzles! No timers, play offline and climb the rankings. (68/80) | 2415/4000 |
-| de | Arrowtile: Pfeil-Rätsel (23/30) | 5.000 Rätsel! Kein Zeitlimit, ohne Internet spielbar und mit Rangliste. (71/80) | 2664/4000 |
-| ar | Arrowtile: لغز الأسهم (21/30) | 5000 لغز أسهم! بلا وقت محدد، بلا إنترنت، وتنافس في لوحة الترتيب. (64/80) | 2101/4000 |
+| tr | Arrowtile: Ok Bulmacası (23/30) | 5.000 ok bulmacası! Süre sınırı yok, internetsiz oyna, sıralamada yarış. (72/80) | 2460/4000 |
+| en | Arrowtile: Arrow Puzzle (23/30) | 5,000 arrow puzzles! No timers, play offline and climb the rankings. (68/80) | 2412/4000 |
+| de | Arrowtile: Pfeil-Rätsel (23/30) | 5.000 Rätsel! Kein Zeitlimit, ohne Internet spielbar und mit Rangliste. (71/80) | 2660/4000 |
+| ar | Arrowtile: لغز الأسهم (21/30) | 5000 لغز أسهم! بلا وقت محدد، بلا إنترنت، وتنافس في لوحة الترتيب. (64/80) | 2097/4000 |
 | es | Arrowtile: Puzle de flechas (27/30) | ¡5000 puzles de flechas! Sin límite de tiempo, sin internet y con clasificación. (80/80) | 2711/4000 |
-| pt | Arrowtile: Puzzle de Setas (26/30) | 5.000 quebra-cabeças! Sem limite de tempo, sem internet e com ranking. (70/80) | 2628/4000 |
-| ru | Arrowtile: Пазл со стрелками (28/30) | 5000 головоломок! Без таймера, без интернета и с рейтингом игроков. (67/80) | 2565/4000 |
-| id | Arrowtile: Teka-teki Panah (26/30) | 5.000 teka-teki panah! Tanpa batas waktu, tanpa internet, ada peringkat. (72/80) | 2613/4000 |
+| pt | Arrowtile: Puzzle de Setas (26/30) | 5.000 quebra-cabeças! Sem limite de tempo, sem internet e com ranking. (70/80) | 2633/4000 |
+| ru | Arrowtile: Пазл со стрелками (28/30) | 5000 головоломок! Без таймера, без интернета и с рейтингом игроков. (67/80) | 2559/4000 |
+| id | Arrowtile: Teka-teki Panah (26/30) | 5.000 teka-teki panah! Tanpa batas waktu, tanpa internet, ada peringkat. (72/80) | 2605/4000 |
 
 ## Play Console notları
 
@@ -34,7 +34,7 @@ Oyun terimleri: 1.3.0 oyun içi çevirilerinde bu metinlerdeki adlar kullanılac
 
 **Kısa açıklama (72/80):** 5.000 ok bulmacası! Süre sınırı yok, internetsiz oyna, sıralamada yarış.
 
-**Uzun açıklama (2465/4000):**
+**Uzun açıklama (2460/4000):**
 
 ```
 Hangi ok önce çıkmalı? Doğru sırayı bul, okların yolunu aç ve tahtayı tamamen boşalt!
@@ -51,7 +51,7 @@ KENDİ HIZINDA OYNA
 
 5.000 SEVİYE VE DAHA FAZLASI
 • 250 bölümde 5.000 bulmaca.
-• Dört zorluk seviyesi: Kolay, Orta, Zor ve Aşırı zor.
+• Dört zorluk seviyesi: Kolay, Orta, Zor ve Usta.
 • 28×45 boyutuna ulaşan büyük oyun tahtaları.
 • Kıvrımlı oklar ve düşündüren bulmacalar.
 • 5.000 seviyeden sonra devam eden sonsuz bölümler.
@@ -98,7 +98,7 @@ Soruların ve önerilerin için: destek@demirgamesstudio.com
 
 **Kısa açıklama (68/80):** 5,000 arrow puzzles! No timers, play offline and climb the rankings.
 
-**Uzun açıklama (2415/4000):**
+**Uzun açıklama (2412/4000):**
 
 ```
 Which arrow should escape first? Find the right order, clear the paths and empty the board!
@@ -115,7 +115,7 @@ PLAY AT YOUR OWN PACE
 
 5,000 LEVELS AND MORE
 • 5,000 puzzles across 250 chapters.
-• Four difficulty levels: Easy, Medium, Hard and Very hard.
+• Four difficulty levels: Easy, Medium, Hard and Expert.
 • Large boards up to 28×45.
 • Curved arrows and challenging puzzles.
 • Endless chapters beyond the first 5,000 levels.
@@ -162,7 +162,7 @@ Questions or suggestions? destek@demirgamesstudio.com
 
 **Kısa açıklama (71/80):** 5.000 Rätsel! Kein Zeitlimit, ohne Internet spielbar und mit Rangliste.
 
-**Uzun açıklama (2664/4000):**
+**Uzun açıklama (2660/4000):**
 
 ```
 Welcher Pfeil soll zuerst raus? Finde die richtige Reihenfolge, mach die Wege frei und räume das Brett komplett leer!
@@ -179,7 +179,7 @@ IN DEINEM EIGENEN TEMPO SPIELEN
 
 5.000 LEVEL UND MEHR
 • 5.000 Rätsel in 250 Kapiteln.
-• Vier Schwierigkeitsstufen: Leicht, Mittel, Schwer und Sehr schwer.
+• Vier Schwierigkeitsstufen: Leicht, Mittel, Schwer und Experte.
 • Große Spielbretter bis 28×45.
 • Gebogene Pfeile und knifflige Rätsel.
 • Endlose Kapitel nach den 5.000 Leveln.
@@ -226,7 +226,7 @@ Fragen oder Ideen? destek@demirgamesstudio.com
 
 **Kısa açıklama (64/80):** 5000 لغز أسهم! بلا وقت محدد، بلا إنترنت، وتنافس في لوحة الترتيب.
 
-**Uzun açıklama (2101/4000):**
+**Uzun açıklama (2097/4000):**
 
 ```
 أي سهم يجب أن يخرج أولًا؟ اعثر على الترتيب الصحيح، وافتح مسارات الأسهم، وأفرغ اللوحة تمامًا!
@@ -243,7 +243,7 @@ Arrowtile لعبة ذكاء وألغاز أسهم تستخدم فيها منطق
 
 5000 مستوى وأكثر
 • 5000 لغز في 250 فصلًا.
-• أربعة مستويات صعوبة: سهل ومتوسط وصعب وصعب جدًا.
+• أربعة مستويات صعوبة: سهل ومتوسط وصعب وخبير.
 • لوحات لعب كبيرة تصل إلى 28×45.
 • أسهم منحنية وألغاز تتطلب التفكير.
 • فصول لا تنتهي بعد المستوى 5000.
@@ -307,7 +307,7 @@ JUEGA A TU RITMO
 
 5000 NIVELES Y MÁS
 • 5000 puzles en 250 capítulos.
-• Cuatro niveles de dificultad: Fácil, Medio, Difícil y Extremo.
+• Cuatro niveles de dificultad: Fácil, Medio, Difícil y Experto.
 • Tableros de juego grandes, de hasta 28x45.
 • Flechas con curvas y puzles que te harán pensar.
 • Capítulos sin fin después de los 5000 niveles.
@@ -354,7 +354,7 @@ Para preguntas y sugerencias: destek@demirgamesstudio.com
 
 **Kısa açıklama (70/80):** 5.000 quebra-cabeças! Sem limite de tempo, sem internet e com ranking.
 
-**Uzun açıklama (2628/4000):**
+**Uzun açıklama (2633/4000):**
 
 ```
 Qual seta deve sair primeiro? Descubra a ordem certa, abra o caminho das setas e esvazie o tabuleiro por completo!
@@ -371,7 +371,7 @@ JOGUE NO SEU RITMO
 
 5.000 FASES E MAIS
 • 5.000 quebra-cabeças em 250 capítulos.
-• Quatro níveis de dificuldade: Fácil, Média, Difícil e Extrema.
+• Quatro níveis de dificuldade: Fácil, Média, Difícil e Especialista.
 • Tabuleiros grandes de até 28x45.
 • Setas com curvas e quebra-cabeças que fazem você pensar.
 • Capítulos sem fim depois das 5.000 fases.
@@ -418,7 +418,7 @@ Dúvidas e sugestões: destek@demirgamesstudio.com
 
 **Kısa açıklama (67/80):** 5000 головоломок! Без таймера, без интернета и с рейтингом игроков.
 
-**Uzun açıklama (2565/4000):**
+**Uzun açıklama (2559/4000):**
 
 ```
 Какая стрелка должна выйти первой? Найди правильный порядок, освободи путь стрелкам и полностью очисти поле!
@@ -435,7 +435,7 @@ Arrowtile — логическая игра и головоломка со ст�
 
 5000 УРОВНЕЙ И БОЛЬШЕ
 • 5000 головоломок в 250 главах.
-• Четыре уровня сложности: Лёгкий, Средний, Сложный и Очень сложный.
+• Четыре уровня сложности: Лёгкий, Средний, Сложный и Эксперт.
 • Большие игровые поля до 28x45.
 • Изогнутые стрелки и головоломки, над которыми придётся подумать.
 • Бесконечные главы после 5000 уровней.
@@ -482,7 +482,7 @@ Arrowtile — логическая игра и головоломка со ст�
 
 **Kısa açıklama (72/80):** 5.000 teka-teki panah! Tanpa batas waktu, tanpa internet, ada peringkat.
 
-**Uzun açıklama (2613/4000):**
+**Uzun açıklama (2605/4000):**
 
 ```
 Panah mana yang harus keluar lebih dulu? Temukan urutan yang tepat, bukakan jalur panah, dan kosongkan papan sepenuhnya!
@@ -499,7 +499,7 @@ MAIN SESUAI KECEPATANMU
 
 5.000 LEVEL DAN LEBIH
 • 5.000 teka-teki dalam 250 bab.
-• Empat tingkat kesulitan: Mudah, Sedang, Sulit, dan Sangat sulit.
+• Empat tingkat kesulitan: Mudah, Sedang, Sulit, dan Ahli.
 • Papan permainan besar hingga 28x45.
 • Panah berkelok dan teka-teki yang menantang.
 • Bab tanpa akhir setelah 5.000 level.
