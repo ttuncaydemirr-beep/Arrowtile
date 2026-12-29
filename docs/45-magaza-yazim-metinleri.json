@@ -393,6 +393,8 @@
     "shop.coins_use": "Koin dipakai untuk tema panah dan petunjuk.",
     "shop.confirm_theme": "Tema panah “{name}”: {n} koin. Langsung dipakai.",
     "shop.need_coins": "Koin yang kurang: {n}",
-    "ads.remove_keeps": "Iklan berhadiah opsional tetap tersedia."
+    "ads.remove_keeps": "Iklan berhadiah opsional tetap tersedia.",
+    "lb.visible_how": "Cara Menjadikannya Publik?",
+    "lb.visible_title": "Jadikan Profil Play Games-mu Publik"
   }
 }
