@@ -408,6 +408,8 @@ void main() {
       await t.runAsync(() => app.lb.refresh());
       await t.pump();
       expect(k('lb-why-changed'), findsOneWidget);
+      app.lb.boards.clear(); // tablo hiç yüklenmemiş olsa da düğme görünür
+      expect(app.lb.missingReason(LbKind.level), LbMissing.changed);
       expect(k('lb-why-unverified'), findsNothing);
       await t.tap(k('lb-why-retry'));
       await t.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 50)));

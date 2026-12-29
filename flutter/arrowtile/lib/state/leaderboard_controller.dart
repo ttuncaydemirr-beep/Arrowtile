@@ -319,9 +319,9 @@ class LeaderboardController extends ChangeNotifier {
   /// Kart açıklaması (1.4.3): son gönderim başarısızsa her zaman "henüz ulaşmadı" (Play eski bir puan gösterse de); Play kendi
   /// puanını vermediyse ve yerelde puan varsa neden görünmediği. "Profil gizli" yalnızca Play'in yanıtı hatasızsa.
   LbMissing missingReason(LbKind k) {
+    if (changedName != null) return LbMissing.changed;
     final LbBoard? b = boards[k];
     if (b == null || localValue(k) <= 0) return LbMissing.none;
-    if (changedName != null) return LbMissing.changed;
     if (_playerId == null) return verifying ? LbMissing.none : LbMissing.unverified;
     if (sendFailed) return LbMissing.notSent;
     if (b.mine?.ranked ?? false) return LbMissing.none;
