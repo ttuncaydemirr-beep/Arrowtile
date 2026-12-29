@@ -1,5 +1,6 @@
-Versão 1.4.4
+Versão 1.4.5
 - A loja agora explica para que serve cada tema e cada ajuda.
 - As fases “Extrema” agora se chamam “Especialista”.
+- O ranking agora mostra separadamente sua conta conectada e os pontos deste celular.
 - Pequenas melhorias.
 - Seu progresso e suas compras continuam iguais.

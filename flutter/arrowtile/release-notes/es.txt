@@ -1,5 +1,6 @@
-Versión 1.4.4
+Versión 1.4.5
 - La tienda ahora explica para qué sirve cada tema y cada ayuda.
 - Los niveles “Extremo” ahora se llaman “Experto”.
+- La clasificación ahora muestra por separado tu cuenta conectada y los puntos de este teléfono.
 - Pequeñas mejoras.
 - Tu progreso y tus compras se mantienen igual.

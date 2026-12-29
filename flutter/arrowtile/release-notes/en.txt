@@ -1,5 +1,6 @@
-Version 1.4.4
+Version 1.4.5
 - The Shop now explains what each theme and booster does.
 - “Very hard” levels have a new name: Expert.
+- The rankings now show your connected account and your points on this phone separately.
 - Tidier titles and small improvements.
 - Your progress and purchases stay exactly the same.

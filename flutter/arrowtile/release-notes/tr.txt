@@ -1,5 +1,6 @@
-Sürüm 1.4.4
+Sürüm 1.4.5
 - Mağazada her temanın ve yardımcının ne işe yaradığı artık yazıyor.
 - “Aşırı zor” seviyelerin yeni adı: Usta.
+- Sıralama ekranı artık bağlı hesabını ve telefondaki puanını ayrı gösteriyor.
 - Başlıklar düzenlendi, küçük iyileştirmeler yapıldı.
 - İlerlemen ve satın almaların aynen korunuyor.
