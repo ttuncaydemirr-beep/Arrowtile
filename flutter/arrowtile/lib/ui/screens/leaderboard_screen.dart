@@ -461,7 +461,11 @@ class _LeaderboardScreenState extends State<LeaderboardScreen> {
     final LbBoard? b = lb.boards[k];
     final LbMine? mine = b?.mine;
     final int local = lb.localValue(k);
-    final int myVal = mine?.value ?? local;
+    // 1.4.5: sırayı Play verdiyse Play'in puanı; vermediyse telefondaki puan "Bu telefonda" diye ayrı yazılır (sıralama puanı sanılmasın)
+    final bool ranked = mine?.ranked ?? false;
+    final int myVal = ranked ? mine!.value : local;
+    final LbMissing why = lb.missingReason(k);
+    final TextStyle sub = TextStyle(color: pal.inkC, fontSize: 14);
     final String you = lb.playerName == null ? loc.lbYou : '${loc.lbYou} (${lb.playerName})';
     final List<Widget> out = <Widget>[
       // bağlantı yokken önbellekteki tablo gösteriliyorsa bunu açıkça söyle
@@ -498,41 +502,67 @@ class _LeaderboardScreenState extends State<LeaderboardScreen> {
         margin: const EdgeInsets.only(bottom: 12),
         padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
         decoration: BoxDecoration(color: Color.alphaBlend(rgba(pal.accent, 0.14), pal.boardC), border: pal.hcBorder, borderRadius: BorderRadius.circular(16)),
-        child: Row(
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
           children: <Widget>[
-            Expanded(
-              child: Text(
-                loc.lbYourRank,
-                style: TextStyle(color: pal.inkC, fontSize: 16, fontWeight: FontWeight.w700),
-              ),
+            Row(
+              children: <Widget>[
+                Expanded(
+                  child: Text(
+                    loc.lbYourRank,
+                    style: TextStyle(color: pal.inkC, fontSize: 16, fontWeight: FontWeight.w700),
+                  ),
+                ),
+                const SizedBox(width: 8),
+                // dar ekranda / büyük yazıda sıra ve değer taşmasın: gerekirse birlikte küçülür
+                Flexible(
+                  child: FittedBox(
+                    fit: BoxFit.scaleDown,
+                    alignment: AlignmentDirectional.centerEnd,
+                    child: Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: <Widget>[
+                        Text(
+                          ranked ? '#${lbFmt(mine!.rank, lang)}' : '–',
+                          style: TextStyle(color: pal.inkC, fontSize: 20, fontWeight: FontWeight.w700),
+                        ),
+                        if (ranked || myVal <= 0) ...<Widget>[
+                          const SizedBox(width: 12),
+                          Text(
+                            ranked ? label(myVal) : loc.lbUnranked,
+                            // vurgulu zeminde soluk mürekkep 4.5:1'in altına düşüyor (açık tema 4.46) → koyu mürekkep
+                            style: TextStyle(color: pal.inkC, fontSize: 15, fontWeight: FontWeight.w700),
+                          ),
+                        ],
+                      ],
+                    ),
+                  ),
+                ),
+              ],
             ),
-            const SizedBox(width: 8),
-            // dar ekranda / büyük yazıda sıra ve değer taşmasın: gerekirse birlikte küçülür
-            Flexible(
-              child: FittedBox(
-                fit: BoxFit.scaleDown,
-                alignment: AlignmentDirectional.centerEnd,
-                child: Row(
-                  mainAxisSize: MainAxisSize.min,
-                  children: <Widget>[
-                    Text(
-                      mine != null ? '#${lbFmt(mine.rank, lang)}' : '–',
-                      style: TextStyle(color: pal.inkC, fontSize: 20, fontWeight: FontWeight.w700),
-                    ),
-                    const SizedBox(width: 12),
-                    Text(
-                      myVal > 0 ? label(myVal) : loc.lbUnranked,
-                      // vurgulu zeminde soluk mürekkep 4.5:1'in altına düşüyor (açık tema 4.46) → koyu mürekkep
-                      style: TextStyle(color: pal.inkC, fontSize: 15, fontWeight: FontWeight.w700),
-                    ),
-                  ],
+            if (local > 0 && (!ranked || why == LbMissing.notSent))
+              Padding(
+                padding: const EdgeInsets.only(top: 6),
+                child: Text(loc.lbOnPhone(label(local)), key: const ValueKey<String>('lb-on-phone'), style: sub.copyWith(fontWeight: FontWeight.w700)),
+              ),
+            if (mine != null && !ranked)
+              Padding(
+                padding: const EdgeInsets.only(top: 4),
+                child: Text(loc.lbOnPlay(label(mine.value)), key: const ValueKey<String>('lb-on-play'), style: sub),
+              ),
+            if (lb.playerName != null || lb.verifying)
+              Padding(
+                padding: const EdgeInsets.only(top: 4),
+                child: Text(
+                  lb.playerName != null ? loc.lbAccount(lb.playerName!) : loc.commonLoading,
+                  key: const ValueKey<String>('lb-account'),
+                  style: sub,
                 ),
               ),
-            ),
           ],
         ),
       ),
-      ..._missing(context, lb, loc, lb.missingReason(k)),
+      ..._missing(context, lb, loc, why),
       if (myVal <= 0)
         Padding(
           padding: const EdgeInsets.only(bottom: 10),
@@ -560,9 +590,9 @@ class _LeaderboardScreenState extends State<LeaderboardScreen> {
     for (int i = 0; i < b.rows.length; i++) {
       final LbRow r = b.rows[i];
       final bool me = i == b.meIndex;
-      out.add(_row(pal, loc, r.rank, me ? you : r.name, label(me && mine != null ? mine.value : r.value), me, lang));
+      out.add(_row(pal, loc, r.rank, me ? you : r.name, label(me && ranked ? mine!.value : r.value), me, lang));
     }
-    if (mine != null && b.meIndex == null) {
+    if (mine != null && ranked && b.meIndex == null) {
       out.add(
         Padding(
           key: const ValueKey<String>('lb-gap'),
@@ -586,24 +616,29 @@ class _LeaderboardScreenState extends State<LeaderboardScreen> {
   List<Widget> _missing(BuildContext context, LeaderboardController lb, AppLocalizations loc, LbMissing why) {
     if (why == LbMissing.none) return const <Widget>[];
     final Palette pal = Palette.of(context);
-    final bool notSent = why == LbMissing.notSent;
+    final bool hidden = why == LbMissing.hidden;
+    final (String text, String id) = switch (why) {
+      LbMissing.hidden => (loc.lbHiddenText, 'lb-why-hidden'),
+      LbMissing.unverified => (loc.lbUnverified, 'lb-why-unverified'),
+      _ => (loc.lbNotSentText, 'lb-why-notsent'),
+    };
     return <Widget>[
       Padding(
         padding: const EdgeInsets.only(bottom: 4),
         child: Text(
-          notSent ? loc.lbNotSentText : loc.lbHiddenText,
-          key: ValueKey<String>(notSent ? 'lb-why-notsent' : 'lb-why-hidden'),
+          text,
+          key: ValueKey<String>(id),
           textAlign: TextAlign.center,
           style: TextStyle(color: pal.inkC, fontSize: 15),
         ),
       ),
       Center(
         child: TextButton(
-          key: ValueKey<String>(notSent ? 'lb-why-retry' : 'lb-why-how'),
-          onPressed: notSent ? () => unawaited(_retry()) : () => unawaited(openHowVisible(context)),
+          key: ValueKey<String>(hidden ? 'lb-why-how' : 'lb-why-retry'),
+          onPressed: hidden ? () => unawaited(openHowVisible(context)) : () => unawaited(_retry()),
           // bağlantı: koyu mürekkep + alt çizgi (Puan nasıl hesaplanır? ile aynı)
           child: Text(
-            notSent ? loc.lbRetry : loc.lbVisibleHow,
+            hidden ? loc.lbVisibleHow : loc.lbRetry,
             style: TextStyle(color: pal.inkC, fontSize: 15, fontWeight: FontWeight.w700, decoration: TextDecoration.underline, decorationColor: pal.inkC),
           ),
         ),

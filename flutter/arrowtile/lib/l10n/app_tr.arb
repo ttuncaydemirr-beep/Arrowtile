@@ -1463,7 +1463,7 @@
   "@lbNotSentText": {
     "description": "Sıralama kartı (1.4.3): Play kendi puanını vermedi, gönderim bekliyor ya da başarısız; altında Yeniden dene"
   },
-  "lbHiddenText": "Puanın gönderildi, ama Play Games profilin herkese açık değilse genel listede görünmezsin.",
+  "lbHiddenText": "Puanın gönderildi, ama Play Games bu hesaba henüz sıra vermiyor. Bir nedeni, Play Games profilinin herkese açık olmaması olabilir.",
   "@lbHiddenText": {
     "description": "Sıralama kartı (1.4.3): gönderim başarılı ama Play sıra vermiyor (profil gizli olabilir); altında Nasıl açılır? bağlantısı"
   },
@@ -1478,6 +1478,37 @@
   "lbVisibleText": "Play Store’u aç → sağ üstteki profil resmine dokun → Ayarlar → Genel → Play Games profili. Profilini herkese açık yap, sonra Sıralama’ya geri dön. Bu ayar Google’da; Arrowtile değiştiremez.",
   "@lbVisibleText": {
     "description": "Profil görünürlüğü penceresi: Play Store menü yolu (1.4.3; menü adları Play Store'daki gibi)"
+  },
+  "lbOnPhone": "Bu telefonda: {v}",
+  "@lbOnPhone": {
+    "description": "Sıralama kartı (1.4.5): Play sıra vermediyse / puan gönderilmediyse telefondaki puan ya da seviye",
+    "placeholders": {
+      "v": {
+        "type": "String"
+      }
+    }
+  },
+  "lbOnPlay": "Play Games’te: {v}",
+  "@lbOnPlay": {
+    "description": "Sıralama kartı (1.4.5): Play puanı tutuyor ama sıra vermiyor; Play Games’teki değer",
+    "placeholders": {
+      "v": {
+        "type": "String"
+      }
+    }
+  },
+  "lbAccount": "Bağlı hesap: {name}",
+  "@lbAccount": {
+    "description": "Sıralama kartı (1.4.5): katılınan Play Games hesabının adı",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "lbUnverified": "Play Games hesabın doğrulanamadı. Puanın şimdilik gönderilmiyor.",
+  "@lbUnverified": {
+    "description": "Sıralama kartı (1.4.5): Play Games hesabı okunamadı; altında Yeniden Dene"
   },
   "shopThemesDesc": "Temalar yalnız ok renklerini değiştirir, avantaj vermez.",
   "@shopThemesDesc": {

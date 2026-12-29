@@ -30,9 +30,12 @@ const FZB = JSON.parse(fs.readFileSync(path.join(ROOT, 'docs', '31-fazb-cevirile
 const EK = JSON.parse(fs.readFileSync(path.join(ROOT, 'docs', '31-fazb-ek-metinler.json'), 'utf8'));
 // 1.4.4 (docs/45): mağaza açıklamaları ve başlık yazımı; bu dosyada olan anahtar+dil için tek kaynak odur
 const YZM = JSON.parse(fs.readFileSync(path.join(ROOT, 'docs', '45-magaza-yazim-metinleri.json'), 'utf8'));
+// 1.4.5 (docs/46): sıralama düzeltmesi metinleri; bu dosyada olan anahtar+dil için tek kaynak odur
+const SRL = JSON.parse(fs.readFileSync(path.join(ROOT, 'docs', '46-siralama-1-4-5-metinleri.json'), 'utf8'));
 const q = v => String(v).replace(/'/g, '’');
 for (const cam of ref) {
   const wk = map[cam];
+  if (wk in SRL.tr) { for (const l of LANGS) if (arb[l][cam] !== q(SRL[l][wk])) errs.push(`${l}.${cam}: docs/46-siralama-1-4-5-metinleri.json ile uyuşmuyor`); continue; }
   const own = l => wk in YZM[l];
   for (const l of LANGS) if (own(l) && arb[l][cam] !== q(YZM[l][wk])) errs.push(`${l}.${cam}: docs/45-magaza-yazim-metinleri.json ile uyuşmuyor`);
   if (wk in EK.tr) { for (const l of LANGS) if (!own(l) && arb[l][cam] !== q(EK[l][wk])) errs.push(`${l}.${cam}: docs/31-fazb-ek-metinler.json ile uyuşmuyor`); continue; }

@@ -24,10 +24,12 @@ class LbRow {
 }
 
 /// Oyuncunun kendi sırası (null: tabloda yok).
+/// 1.4.5: [rank] 0 = Play puanı tutuyor ama herkese açık sıra vermiyor (gizli profil, gizlenen puan …).
 class LbMine {
   final int rank;
   final int value;
   const LbMine(this.rank, this.value);
+  bool get ranked => rank > 0;
 }
 
 /// 1.4.3: games_services 5.3.0, Play oyuncunun puanını vermediğinde (puan yok / gizli profil) null yerine bu hatayı döndürür
@@ -133,8 +135,8 @@ class GamesServicesApi implements PlayGamesApi {
       if (pgIsNoScore(e)) return null; // Play'de puan/sıra yok
       rethrow;
     }
-    if (d == null || d.rank <= 0 || d.rawScore <= 0) return null;
-    return LbMine(d.rank, d.rawScore);
+    if (d == null || d.rawScore <= 0) return null;
+    return LbMine(d.rank > 0 ? d.rank : 0, d.rawScore); // 1.4.5: sıra yoksa da Play'in tuttuğu puan atılmaz
   }
 }
 
