@@ -948,7 +948,7 @@
   "@diffHard": {
     "description": "diff.hard"
   },
-  "diffExtreme": "Aşırı Zor",
+  "diffExtreme": "Usta",
   "@diffExtreme": {
     "description": "diff.extreme"
   },
@@ -1032,7 +1032,7 @@
   "@celExtremeFlawless": {
     "description": "cel.extreme.flawless"
   },
-  "celExtremeL1": "Aşırı zoru geçtin, müthiş!|Bunu çok az kişi yapar!|Neredeyse efsane!",
+  "celExtremeL1": "Usta seviyesini geçtin, müthiş!|Bunu çok az kişi yapar!|Neredeyse efsane!",
   "@celExtremeL1": {
     "description": "cel.extreme.l1"
   },
@@ -1040,7 +1040,7 @@
   "@celExtremeL2": {
     "description": "cel.extreme.l2"
   },
-  "celExtremeAd": "Yılmadın ve bitirdin!|Aşırı zor bile seni durduramadı!|Bu azim her kapıyı açar!",
+  "celExtremeAd": "Yılmadın ve bitirdin!|Usta seviyesi bile seni durduramadı!|Bu azim her kapıyı açar!",
   "@celExtremeAd": {
     "description": "cel.extreme.ad"
   },

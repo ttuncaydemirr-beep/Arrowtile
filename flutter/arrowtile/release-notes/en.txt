@@ -1,4 +1,5 @@
-Version 1.4.3
-- Fixed your points sometimes showing late or differently in the rankings.
-- If your points haven’t reached the rankings or your Play Games profile is hidden, the Rankings screen now tells you.
+Version 1.4.4
+- The Shop now explains what each theme and booster does.
+- “Very hard” levels have a new name: Expert.
+- Tidier titles and small improvements.
 - Your progress and purchases stay exactly the same.

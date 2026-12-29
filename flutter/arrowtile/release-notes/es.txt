@@ -1,4 +1,5 @@
-Versión 1.4.3
-- Corregido: a veces tus puntos aparecían tarde o distintos en la clasificación.
-- Si tus puntos no han llegado a la clasificación o tu perfil de Play Games está oculto, la pantalla de clasificación ahora te lo indica.
+Versión 1.4.4
+- La tienda ahora explica para qué sirve cada tema y cada ayuda.
+- Los niveles “Extremo” ahora se llaman “Experto”.
+- Pequeñas mejoras.
 - Tu progreso y tus compras se mantienen igual.

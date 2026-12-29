@@ -1,4 +1,5 @@
-Version 1.4.3
-- Behoben: Deine Punkte wurden in der Rangliste manchmal verspätet oder abweichend angezeigt.
-- Wenn deine Punkte die Rangliste noch nicht erreicht haben oder dein Play Games-Profil verborgen ist, sagt dir das jetzt der Ranglisten-Bildschirm.
+Version 1.4.4
+- Der Shop erklärt jetzt, was jedes Design und jede Hilfe bewirkt.
+- „Sehr schwer“ heißt jetzt „Experte“.
+- Kleine Verbesserungen.
 - Dein Fortschritt und deine Käufe bleiben unverändert.

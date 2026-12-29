@@ -1,4 +1,5 @@
-Sürüm 1.4.3
-- Sıralamada puanının bazen geç ya da farklı görünmesi düzeltildi.
-- Puanın sıralamaya ulaşmadıysa ya da Play Games profilin gizliyse, Sıralama ekranı artık bunu söylüyor.
+Sürüm 1.4.4
+- Mağazada her temanın ve yardımcının ne işe yaradığı artık yazıyor.
+- “Aşırı zor” seviyelerin yeni adı: Usta.
+- Başlıklar düzenlendi, küçük iyileştirmeler yapıldı.
 - İlerlemen ve satın almaların aynen korunuyor.

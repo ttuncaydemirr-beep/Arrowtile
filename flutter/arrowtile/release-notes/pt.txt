@@ -1,4 +1,5 @@
-Versão 1.4.3
-- Corrigido: às vezes seus pontos apareciam atrasados ou diferentes no ranking.
-- Se seus pontos não chegaram ao ranking ou seu perfil do Play Games está oculto, a tela do ranking agora avisa.
+Versão 1.4.4
+- A loja agora explica para que serve cada tema e cada ajuda.
+- As fases “Extrema” agora se chamam “Especialista”.
+- Pequenas melhorias.
 - Seu progresso e suas compras continuam iguais.

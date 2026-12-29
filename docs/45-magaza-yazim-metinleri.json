@@ -45,7 +45,7 @@
     "settings.aim": "Önce Seç, Sonra Fırlat",
     "settings.high_contrast": "Yüksek Kontrast",
     "settings.relaxed": "Rahat Mod",
-    "diff.extreme": "Aşırı Zor",
+    "diff.extreme": "Usta",
     "settings.arrow_color": "Ok Rengi",
     "settings.ac_mono": "Tek Renk",
     "settings.licenses": "Açık Kaynak Lisansları",
@@ -109,7 +109,9 @@
     "settings.import": "İçe Aktar",
     "settings.export": "Dışa Aktar",
     "lb.visible_how": "Nasıl Açılır?",
-    "lb.visible_title": "Play Games Profilini Herkese Aç"
+    "lb.visible_title": "Play Games Profilini Herkese Aç",
+    "cel.extreme.l1": "Usta seviyesini geçtin, müthiş!|Bunu çok az kişi yapar!|Neredeyse efsane!",
+    "cel.extreme.ad": "Yılmadın ve bitirdin!|Usta seviyesi bile seni durduramadı!|Bu azim her kapıyı açar!"
   },
   "en": {
     "menu.daily": "Daily Reward",
@@ -151,7 +153,7 @@
     "settings.aim": "Select, Then Launch",
     "settings.high_contrast": "High Contrast",
     "settings.relaxed": "Relaxed Mode",
-    "diff.extreme": "Very Hard",
+    "diff.extreme": "Expert",
     "settings.arrow_color": "Arrow Color",
     "settings.ac_mono": "Single Color",
     "settings.licenses": "Open-Source Licenses",
@@ -189,7 +191,7 @@
     "privacy.p_buy": "The “Remove Ads” purchase is handled by Google Play. Your payment details never reach us; the game only learns whether the purchase is valid.",
     "privacy.p_delete": "You can delete your progress with Settings > Reset Progress. If Google cloud backup is on, your progress may come back when you reinstall the app; to prevent that, delete the backup in your device’s Google backup settings.",
     "game.aim_suggest": "The cells are small. You can pinch to zoom. Also turn on “Select, Then Launch”?",
-    "cel.extreme.ad": "You never backed down!|Even Very Hard couldn’t stop you!|Grit like this opens every door!",
+    "cel.extreme.ad": "You never backed down!|Even Expert couldn’t stop you!|Grit like this opens every door!",
     "privacy.p_games": "Rankings are optional; even if you don’t join, the game is fully playable offline. If Google Play Games is installed on your phone, then as standard Google behaviour the game may silently connect to your Play Games account when it opens; however, unless you tap “Join the Rankings”, the game does not show your name, does not read your player ID and does not send any scores. When you join, the game sends three values to Google Play Games: your score this week, your all-time score and the highest level you have finished (on first join, these values are calculated from the stars you earned earlier). To show the leaderboards, the top players and your rank are fetched from Google. Your player name, avatar and scores are visible to other players on the leaderboards; Google processes this data under its own terms. While offline, scores wait on your device and are sent once a connection is available. The daily puzzle gives no points. So that a different account can be detected, only an irreversible hash of the player ID is kept on your device; this hash is never sent anywhere. When you restore from a phone backup, your choice to participate carries over; if you sign in with a different Play Games account, participation is reset and you are asked again. You can stop sending scores at any time with Settings > Rankings & Invites > Leave the Rankings; scores sent earlier remain in Play Games. You can manage or delete your Play Games profile and data in the Google Play Games settings. We do not receive or store this data on our own servers.",
     "cel.extreme.flawless": "You’re amazing!|Legendary! Not a scratch!|That’s what mastery looks like!",
     "ads.reward_coins": "+{n} Coins",
@@ -209,7 +211,8 @@
     "shop.need_coins": "Coins still needed: {n}",
     "ads.remove_keeps": "Optional rewarded ads stay available.",
     "lb.visible_how": "How to Make It Public?",
-    "lb.visible_title": "Make Your Play Games Profile Public"
+    "lb.visible_title": "Make Your Play Games Profile Public",
+    "cel.extreme.l1": "Expert level, and you beat it!|Few players pull this off!|Almost legendary!"
   },
   "de": {
     "cel.extreme.flawless": "Du bist großartig!|Legendär! Kein Kratzer!|Das nennt man Meisterschaft!",
@@ -227,7 +230,10 @@
     "shop.coins_use": "Münzen gelten für Pfeil-Designs und Tipps im Spiel.",
     "shop.confirm_theme": "Pfeil-Design „{name}“: {n} Münzen. Es wird sofort genutzt.",
     "shop.need_coins": "Fehlende Münzen: {n}",
-    "ads.remove_keeps": "Freiwillige Werbung mit Belohnung bleibt verfügbar."
+    "ads.remove_keeps": "Freiwillige Werbung mit Belohnung bleibt verfügbar.",
+    "diff.extreme": "Experte",
+    "cel.extreme.l1": "Experten-Level geschafft!|Das gelingt nur wenigen!|Fast legendär!",
+    "cel.extreme.ad": "Du hast dich nicht unterkriegen lassen!|Selbst „Experte“ hält dich nicht auf!|Mit diesem Willen schaffst du alles!"
   },
   "ar": {
     "cel.extreme.flawless": "أنت مذهل!|أسطوري! بلا خدش واحد!|هذا هو الإتقان بعينه!",
@@ -245,7 +251,10 @@
     "shop.coins_use": "استخدم العملات لأشكال الأسهم وللتلميحات أثناء اللعب.",
     "shop.confirm_theme": "شكل الأسهم «{name}»: {n} عملة. يُطبَّق فورًا.",
     "shop.need_coins": "العملات الناقصة: {n}",
-    "ads.remove_keeps": "تبقى الإعلانات ذات المكافأة متاحة اختياريًا."
+    "ads.remove_keeps": "تبقى الإعلانات ذات المكافأة متاحة اختياريًا.",
+    "diff.extreme": "خبير",
+    "cel.extreme.l1": "مستوى الخبير وقد تجاوزته!|قلّة من يفعلون ذلك!|على أعتاب الأسطورة!",
+    "cel.extreme.ad": "لم تتراجع وأكملت!|حتى مستوى «خبير» لم يوقفك!|بهذه العزيمة تُفتح كل الأبواب!"
   },
   "es": {
     "cel.extreme.flawless": "¡Eres increíble!|¡Leyenda! ¡Ni un rasguño!|¡Eso es dominar el juego!",
@@ -263,7 +272,10 @@
     "shop.coins_use": "Las monedas sirven para temas de flechas y pistas.",
     "shop.confirm_theme": "Tema de flechas “{name}”: {n} monedas. Se aplica al momento.",
     "shop.need_coins": "Monedas que faltan: {n}",
-    "ads.remove_keeps": "Los anuncios con premio, opcionales, siguen disponibles."
+    "ads.remove_keeps": "Los anuncios con premio, opcionales, siguen disponibles.",
+    "diff.extreme": "Experto",
+    "cel.extreme.l1": "¡Nivel Experto, y lo superaste!|¡Pocos lo consiguen!|¡Casi una leyenda!",
+    "cel.extreme.ad": "¡No retrocediste!|¡Ni el nivel Experto te frenó!|¡Con tanto tesón se abren todas las puertas!"
   },
   "pt": {
     "cel.extreme.flawless": "Você é incrível!|Lenda! Nem um arranhão!|Isso é maestria!",
@@ -281,7 +293,10 @@
     "shop.coins_use": "Moedas servem para temas de setas e dicas no jogo.",
     "shop.confirm_theme": "Tema de setas “{name}”: {n} moedas. É aplicado na hora.",
     "shop.need_coins": "Moedas que faltam: {n}",
-    "ads.remove_keeps": "Os anúncios com prêmio, opcionais, continuam disponíveis."
+    "ads.remove_keeps": "Os anúncios com prêmio, opcionais, continuam disponíveis.",
+    "diff.extreme": "Especialista",
+    "cel.extreme.l1": "Fase Especialista, e você venceu!|Poucos conseguem isso!|Quase uma lenda!",
+    "cel.extreme.ad": "Você não recuou!|Nem a fase Especialista te parou!|Garra assim abre todas as portas!"
   },
   "ru": {
     "cel.extreme.flawless": "Потрясающе!|Легенда! Ни царапины!|Вот что такое мастерство!",
@@ -299,7 +314,10 @@
     "shop.coins_use": "Монеты нужны для тем стрелок и подсказок в игре.",
     "shop.confirm_theme": "Тема стрелок «{name}», монеты: {n}. Включится сразу.",
     "shop.need_coins": "Не хватает монет: {n}",
-    "ads.remove_keeps": "Реклама за награду остаётся по желанию."
+    "ads.remove_keeps": "Реклама за награду остаётся по желанию.",
+    "diff.extreme": "Эксперт",
+    "cel.extreme.l1": "Уровень «Эксперт» — и победа твоя!|Так могут немногие!|Почти легенда!",
+    "cel.extreme.ad": "Ни шагу назад!|Даже «Эксперт» тебя не остановил!|С таким упорством открыты все двери!"
   },
   "id": {
     "menu.daily": "Hadiah Harian",
@@ -339,7 +357,7 @@
     "settings.aim": "Pilih Dulu, Baru Luncurkan",
     "settings.high_contrast": "Kontras Tinggi",
     "settings.relaxed": "Mode Santai",
-    "diff.extreme": "Sangat Sulit",
+    "diff.extreme": "Ahli",
     "settings.arrow_color": "Warna Panah",
     "settings.ac_mono": "Satu Warna",
     "settings.licenses": "Lisensi Sumber Terbuka",
@@ -395,6 +413,8 @@
     "shop.need_coins": "Koin yang kurang: {n}",
     "ads.remove_keeps": "Iklan berhadiah opsional tetap tersedia.",
     "lb.visible_how": "Cara Menjadikannya Publik?",
-    "lb.visible_title": "Jadikan Profil Play Games-mu Publik"
+    "lb.visible_title": "Jadikan Profil Play Games-mu Publik",
+    "cel.extreme.l1": "Level Ahli, dan kamu kalahkan!|Jarang ada yang sanggup!|Hampir legendaris!",
+    "cel.extreme.ad": "Kamu tidak pernah mundur!|Level Ahli pun tak bisa menghentikanmu!|Tekad seperti ini membuka semua pintu!"
   }
 }

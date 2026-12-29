@@ -1,4 +1,5 @@
-Versi 1.4.3
-- Diperbaiki: poinmu kadang muncul terlambat atau berbeda di peringkat.
-- Jika poinmu belum sampai ke peringkat atau profil Play Games-mu tersembunyi, layar Peringkat kini memberitahumu.
+Versi 1.4.4
+- Toko kini menjelaskan kegunaan setiap tema dan bantuan.
+- Nama baru untuk level “Sangat sulit”: Ahli.
+- Judul lebih rapi dan perbaikan kecil.
 - Progres dan pembelianmu tetap aman seperti semula.
