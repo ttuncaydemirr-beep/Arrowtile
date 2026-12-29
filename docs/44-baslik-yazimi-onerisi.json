@@ -1,0 +1,1273 @@
+{
+ "tr": {
+  "menuDaily": {
+   "eski": "Günlük ödül",
+   "yeni": "Günlük Ödül",
+   "tur": "etiket/başlık/düğme"
+  },
+  "mapChapterBonus": {
+   "eski": "Bölüm bonusu: +{n} jeton",
+   "yeni": "Bölüm Bonusu: +{n} Jeton",
+   "tur": "etiket/başlık/düğme"
+  },
+  "gameArrowsLeft": {
+   "eski": "Kalan ok: {n}",
+   "yeni": "Kalan Ok: {n}",
+   "tur": "etiket/başlık/düğme"
+  },
+  "gameRestart": {
+   "eski": "Baştan başla",
+   "yeni": "Baştan Başla",
+   "tur": "etiket/başlık/düğme"
+  },
+  "gameResume": {
+   "eski": "Devam et",
+   "yeni": "Devam Et",
+   "tur": "etiket/başlık/düğme"
+  },
+  "gameToMap": {
+   "eski": "Haritaya dön",
+   "yeni": "Haritaya Dön",
+   "tur": "etiket/başlık/düğme"
+  },
+  "gameBuyHint": {
+   "eski": "İpucu al: {n} jeton",
+   "yeni": "İpucu Al: {n} Jeton",
+   "tur": "etiket/başlık/düğme"
+  },
+  "gameFreeLeft": {
+   "eski": "{n} ücretsiz",
+   "yeni": "{n} Ücretsiz",
+   "tur": "etiket/başlık/düğme"
+  },
+  "gameOutOfLivesTitle": {
+   "eski": "Canın bitti!",
+   "yeni": "Canın Bitti!",
+   "tur": "etiket/başlık/düğme"
+  },
+  "gameRetry": {
+   "eski": "Tekrar dene",
+   "yeni": "Tekrar Dene",
+   "tur": "etiket/başlık/düğme"
+  },
+  "endTitle": {
+   "eski": "Seviye tamam!",
+   "yeni": "Seviye Tamam!",
+   "tur": "etiket/başlık/düğme"
+  },
+  "endReward": {
+   "eski": "+{n} jeton",
+   "yeni": "+{n} Jeton",
+   "tur": "etiket/başlık/düğme"
+  },
+  "endNewBest": {
+   "eski": "Yeni rekor!",
+   "yeni": "Yeni Rekor!",
+   "tur": "etiket/başlık/düğme"
+  },
+  "endNext": {
+   "eski": "Sonraki seviye",
+   "yeni": "Sonraki Seviye",
+   "tur": "etiket/başlık/düğme"
+  },
+  "endReplay": {
+   "eski": "Tekrar oyna",
+   "yeni": "Tekrar Oyna",
+   "tur": "etiket/başlık/düğme"
+  },
+  "endChapterDone": {
+   "eski": "Bölüm tamamlandı!",
+   "yeni": "Bölüm Tamamlandı!",
+   "tur": "etiket/başlık/düğme"
+  },
+  "shopThemes": {
+   "eski": "Ok temaları",
+   "yeni": "Ok Temaları",
+   "tur": "etiket/başlık/düğme"
+  },
+  "shopBuy": {
+   "eski": "Satın al",
+   "yeni": "Satın Al",
+   "tur": "etiket/başlık/düğme"
+  },
+  "shopOwned": {
+   "eski": "Sende var",
+   "yeni": "Sende Var",
+   "tur": "etiket/başlık/düğme"
+  },
+  "shopPrice": {
+   "eski": "{n} jeton",
+   "yeni": "{n} Jeton",
+   "tur": "etiket/başlık/düğme"
+  },
+  "dailyDay": {
+   "eski": "{n}. gün",
+   "yeni": "{n}. Gün",
+   "tur": "etiket/başlık/düğme"
+  },
+  "dailyBonusHint": {
+   "eski": "+1 ipucu",
+   "yeni": "+1 İpucu",
+   "tur": "etiket/başlık/düğme"
+  },
+  "settingsReset": {
+   "eski": "İlerlemeyi sıfırla",
+   "yeni": "İlerlemeyi Sıfırla",
+   "tur": "etiket/başlık/düğme"
+  },
+  "adsRemoveTitle": {
+   "eski": "Reklamları kaldır",
+   "yeni": "Reklamları Kaldır",
+   "tur": "etiket/başlık/düğme"
+  },
+  "adsRestore": {
+   "eski": "Satın alımları geri yükle",
+   "yeni": "Satın Alımları Geri Yükle",
+   "tur": "etiket/başlık/düğme"
+  },
+  "adsAdFree": {
+   "eski": "Reklamsız sürüm etkin",
+   "yeni": "Reklamsız Sürüm Etkin",
+   "tur": "etiket/başlık/düğme"
+  },
+  "adsWatchLife": {
+   "eski": "Reklam izle: +1 can",
+   "yeni": "Reklam İzle: +1 Can",
+   "tur": "etiket/başlık/düğme"
+  },
+  "adsWatchHint": {
+   "eski": "Reklam izle: +1 ipucu",
+   "yeni": "Reklam İzle: +1 İpucu",
+   "tur": "etiket/başlık/düğme"
+  },
+  "adsWatchCoins": {
+   "eski": "Reklam izle: +{n} jeton",
+   "yeni": "Reklam İzle: +{n} Jeton",
+   "tur": "etiket/başlık/düğme"
+  },
+  "adsOptional": {
+   "eski": "İsteğe bağlı",
+   "yeni": "İsteğe Bağlı",
+   "tur": "etiket/başlık/düğme"
+  },
+  "adsCoinsLeft": {
+   "eski": "Bugün kalan hak: {n}/{max}",
+   "yeni": "Bugün Kalan Hak: {n}/{max}",
+   "tur": "etiket/başlık/düğme"
+  },
+  "adsBannerPlaceholder": {
+   "eski": "Reklam alanı",
+   "yeni": "Reklam Alanı",
+   "tur": "etiket/başlık/düğme"
+  },
+  "gameLowCoinsTitle": {
+   "eski": "Jetonun yetmiyor",
+   "yeni": "Jetonun Yetmiyor",
+   "tur": "etiket/başlık/düğme"
+  },
+  "adsPrivacyOptions": {
+   "eski": "Gizlilik seçenekleri",
+   "yeni": "Gizlilik Seçenekleri",
+   "tur": "etiket/başlık/düğme"
+  },
+  "privacyTitle": {
+   "eski": "Gizlilik politikası",
+   "yeni": "Gizlilik Politikası",
+   "tur": "etiket/başlık/düğme"
+  },
+  "privacyUpdated": {
+   "eski": "Son güncelleme: {v}",
+   "yeni": "Son Güncelleme: {v}",
+   "tur": "etiket/başlık/düğme"
+  },
+  "privacyHData": {
+   "eski": "Oyun verilerin",
+   "yeni": "Oyun Verilerin",
+   "tur": "etiket/başlık/düğme"
+  },
+  "privacyHAnalytics": {
+   "eski": "Analiz ve çökme raporları",
+   "yeni": "Analiz ve Çökme Raporları",
+   "tur": "etiket/başlık/düğme"
+  },
+  "privacyHInvite": {
+   "eski": "Arkadaş daveti",
+   "yeni": "Arkadaş Daveti",
+   "tur": "etiket/başlık/düğme"
+  },
+  "privacyHBuy": {
+   "eski": "Satın alımlar",
+   "yeni": "Satın Alımlar",
+   "tur": "etiket/başlık/düğme"
+  },
+  "privacyHDelete": {
+   "eski": "Verilerini silme",
+   "yeni": "Verilerini Silme",
+   "tur": "etiket/başlık/düğme"
+  },
+  "settingsAim": {
+   "eski": "Önce seç, sonra fırlat",
+   "yeni": "Önce Seç, Sonra Fırlat",
+   "tur": "etiket/başlık/düğme"
+  },
+  "settingsHighContrast": {
+   "eski": "Yüksek kontrast",
+   "yeni": "Yüksek Kontrast",
+   "tur": "etiket/başlık/düğme"
+  },
+  "settingsRelaxed": {
+   "eski": "Rahat mod",
+   "yeni": "Rahat Mod",
+   "tur": "etiket/başlık/düğme"
+  },
+  "diffExtreme": {
+   "eski": "Aşırı zor",
+   "yeni": "Aşırı Zor",
+   "tur": "etiket/başlık/düğme"
+  },
+  "settingsArrowColor": {
+   "eski": "Ok rengi",
+   "yeni": "Ok Rengi",
+   "tur": "etiket/başlık/düğme"
+  },
+  "settingsAcMono": {
+   "eski": "Tek renk",
+   "yeni": "Tek Renk",
+   "tur": "etiket/başlık/düğme"
+  },
+  "settingsLicenses": {
+   "eski": "Açık kaynak lisansları",
+   "yeni": "Açık Kaynak Lisansları",
+   "tur": "etiket/başlık/düğme"
+  },
+  "dpMenu": {
+   "eski": "Günlük bulmaca",
+   "yeni": "Günlük Bulmaca",
+   "tur": "etiket/başlık/düğme"
+  },
+  "dpPlay": {
+   "eski": "Bugünün bulmacası",
+   "yeni": "Bugünün Bulmacası",
+   "tur": "etiket/başlık/düğme"
+  },
+  "dpStreak": {
+   "eski": "Seri: {n} gün",
+   "yeni": "Seri: {n} Gün",
+   "tur": "etiket/başlık/düğme"
+  },
+  "dpBest": {
+   "eski": "En iyi: {n}",
+   "yeni": "En İyi: {n}",
+   "tur": "etiket/başlık/düğme"
+  },
+  "settingsExit": {
+   "eski": "Oyundan çık",
+   "yeni": "Oyundan Çık",
+   "tur": "etiket/başlık/düğme"
+  },
+  "lbTabLevel": {
+   "eski": "En yüksek seviye",
+   "yeni": "En Yüksek Seviye",
+   "tur": "etiket/başlık/düğme"
+  },
+  "lbWeek": {
+   "eski": "Bu hafta",
+   "yeni": "Bu Hafta",
+   "tur": "etiket/başlık/düğme"
+  },
+  "lbAll": {
+   "eski": "Tüm zamanlar",
+   "yeni": "Tüm Zamanlar",
+   "tur": "etiket/başlık/düğme"
+  },
+  "lbYourRank": {
+   "eski": "Senin sıran",
+   "yeni": "Senin Sıran",
+   "tur": "etiket/başlık/düğme"
+  },
+  "lbUnranked": {
+   "eski": "Sıralamada değil",
+   "yeni": "Sıralamada Değil",
+   "tur": "etiket/başlık/düğme"
+  },
+  "lbPts": {
+   "eski": "{n} puan",
+   "yeni": "{n} Puan",
+   "tur": "etiket/başlık/düğme"
+  },
+  "lbHow": {
+   "eski": "Puan nasıl hesaplanır?",
+   "yeni": "Puan Nasıl Hesaplanır?",
+   "tur": "etiket/başlık/düğme"
+  },
+  "lbHowTitle": {
+   "eski": "Puan nasıl hesaplanır?",
+   "yeni": "Puan Nasıl Hesaplanır?",
+   "tur": "etiket/başlık/düğme"
+  },
+  "lbJoinTitle": {
+   "eski": "Sıralamaya katıl",
+   "yeni": "Sıralamaya Katıl",
+   "tur": "etiket/başlık/düğme"
+  },
+  "lbJoinBtn": {
+   "eski": "Google Play Games ile giriş yap",
+   "yeni": "Google Play Games ile Giriş Yap",
+   "tur": "etiket/başlık/düğme"
+  },
+  "lbJoinLater": {
+   "eski": "Şimdi değil",
+   "yeni": "Şimdi Değil",
+   "tur": "etiket/başlık/düğme"
+  },
+  "lbOfflineTitle": {
+   "eski": "İnternet bağlantısı yok",
+   "yeni": "İnternet Bağlantısı Yok",
+   "tur": "etiket/başlık/düğme"
+  },
+  "lbRetry": {
+   "eski": "Yeniden dene",
+   "yeni": "Yeniden Dene",
+   "tur": "etiket/başlık/düğme"
+  },
+  "lbSignedOut": {
+   "eski": "Google Play Games: giriş yapılmadı",
+   "yeni": "Google Play Games: Giriş Yapılmadı",
+   "tur": "etiket/başlık/düğme"
+  },
+  "lbSignIn": {
+   "eski": "Giriş yap",
+   "yeni": "Giriş Yap",
+   "tur": "etiket/başlık/düğme"
+  },
+  "lbEndPts": {
+   "eski": "+{n} puan",
+   "yeni": "+{n} Puan",
+   "tur": "etiket/başlık/düğme"
+  },
+  "invMenu": {
+   "eski": "Davet et",
+   "yeni": "Davet Et",
+   "tur": "etiket/başlık/düğme"
+  },
+  "invBtn": {
+   "eski": "Arkadaşını davet et",
+   "yeni": "Arkadaşını Davet Et",
+   "tur": "etiket/başlık/düğme"
+  },
+  "invTitle": {
+   "eski": "Arkadaşını davet et",
+   "yeni": "Arkadaşını Davet Et",
+   "tur": "etiket/başlık/düğme"
+  },
+  "invWhatsapp": {
+   "eski": "WhatsApp ile gönder",
+   "yeni": "WhatsApp ile Gönder",
+   "tur": "etiket/başlık/düğme"
+  },
+  "invOther": {
+   "eski": "Başka uygulamayla paylaş",
+   "yeni": "Başka Uygulamayla Paylaş",
+   "tur": "etiket/başlık/düğme"
+  },
+  "settingsSocial": {
+   "eski": "Sıralama ve davet",
+   "yeni": "Sıralama ve Davet",
+   "tur": "etiket/başlık/düğme"
+  },
+  "lbWeekReset": {
+   "eski": "Yeni haftaya {d} g {h} sa",
+   "yeni": "Yeni Haftaya {d} g {h} sa",
+   "tur": "etiket/başlık/düğme"
+  },
+  "lbWeekResetSoon": {
+   "eski": "Yeni haftaya {h} sa {m} dk",
+   "yeni": "Yeni Haftaya {h} sa {m} dk",
+   "tur": "etiket/başlık/düğme"
+  },
+  "lbWeekResetMin": {
+   "eski": "Yeni haftaya {m} dk",
+   "yeni": "Yeni Haftaya {m} dk",
+   "tur": "etiket/başlık/düğme"
+  },
+  "lbJoinBtnReady": {
+   "eski": "Sıralamaya katıl",
+   "yeni": "Sıralamaya Katıl",
+   "tur": "etiket/başlık/düğme"
+  },
+  "lbLeave": {
+   "eski": "Sıralamadan ayrıl",
+   "yeni": "Sıralamadan Ayrıl",
+   "tur": "etiket/başlık/düğme"
+  },
+  "lbFriendsAskBtn": {
+   "eski": "Arkadaşlarımı göster",
+   "yeni": "Arkadaşlarımı Göster",
+   "tur": "etiket/başlık/düğme"
+  },
+  "lbNameChange": {
+   "eski": "Sıralamadaki adını değiştir",
+   "yeni": "Sıralamadaki Adını Değiştir",
+   "tur": "etiket/başlık/düğme"
+  },
+  "lbAskNo": {
+   "eski": "Hayır, teşekkürler",
+   "yeni": "Hayır, Teşekkürler",
+   "tur": "etiket/başlık/düğme"
+  },
+  "lbAccountChangedTitle": {
+   "eski": "Farklı bir Play Games hesabı",
+   "yeni": "Farklı Bir Play Games Hesabı",
+   "tur": "etiket/başlık/düğme"
+  },
+  "lbAccountChangedYes": {
+   "eski": "Evet, katıl",
+   "yeni": "Evet, Katıl",
+   "tur": "etiket/başlık/düğme"
+  },
+  "privacyPGames": {
+   "eski": "Sıralama isteğe bağlıdır; katılmasan da oyun internetsiz ve eksiksiz oynanır. Telefonunda Google Play Games varsa, Google’ın standart davranışı olarak oyun açılırken Play Games hesabına sessizce bağlanabilir; bu bağlantı sıralamaya katılım sayılmaz. Oyun, en az bir seviye bitirdikten sonra ana menüde sana sıralamaya katılmak isteyip istemediğini sorar. Sen “Katıl” veya “Sıralamaya katıl” demedikçe oyun oyuncu adını göstermez, oyuncu kimliğini okumaz ve puan göndermez. Katılırsan oyun adın ve puanların Google Play Games sıralamasına gönderilir ve diğer oyuncular bunları görebilir; bu veriler Google tarafından işlenir ve bulunduğun ülke dışındaki sunucularda saklanabilir. “Arkadaşlar” tablosu için Google’ın izniyle Play Games arkadaşların yalnızca ekranda gösterilir; oyun bu listeyi saklamaz ve bize göndermez. “Sıralamadan ayrıl” dersen yeni puan gönderilmez; daha önce gönderilenler Google’da kalır. Katıldığında oyun Google Play Games’e üç değer gönderir: bu haftaki puanın, tüm zamanlardaki puanın ve bitirdiğin en yüksek seviye (ilk katılımda bu değerler daha önce kazandığın yıldızlardan hesaplanır). Tabloları göstermek için en iyi oyuncular ve senin sıran Google’dan alınır. Oyuncu adın, avatarın ve puanların tablolarda diğer oyunculara görünür; Google bu verileri kendi koşullarına göre işler. İnternet yokken puanlar cihazında bekler, bağlantı gelince gönderilir. Günlük bulmaca puan vermez. Farklı bir hesap fark edilebilsin diye cihazında oyuncu kimliğinin yalnızca geri çevrilemez bir özeti tutulur; bu özet hiçbir yere gönderilmez. Telefon yedeğinden geri yüklediğinde katılım tercihin devam eder; başka bir Play Games hesabıyla girersen katılım sıfırlanır ve sana yeniden sorulur. Ayarlar > Sıralama ve davet > Sıralamadan ayrıl ile puan göndermeyi istediğin zaman durdurabilirsin; daha önce gönderilen puanlar Play Games’te kalır. Play Games profilini ve verilerini Google Play Games ayarlarından yönetebilir veya silebilirsin. Bu verileri kendi sunucularımızda almayız ve saklamayız.",
+   "yeni": "Sıralama isteğe bağlıdır; katılmasan da oyun internetsiz ve eksiksiz oynanır. Telefonunda Google Play Games varsa, Google’ın standart davranışı olarak oyun açılırken Play Games hesabına sessizce bağlanabilir; bu bağlantı sıralamaya katılım sayılmaz. Oyun, en az bir seviye bitirdikten sonra ana menüde sana sıralamaya katılmak isteyip istemediğini sorar. Sen “Katıl” veya “Sıralamaya Katıl” demedikçe oyun oyuncu adını göstermez, oyuncu kimliğini okumaz ve puan göndermez. Katılırsan oyun adın ve puanların Google Play Games sıralamasına gönderilir ve diğer oyuncular bunları görebilir; bu veriler Google tarafından işlenir ve bulunduğun ülke dışındaki sunucularda saklanabilir. “Arkadaşlar” tablosu için Google’ın izniyle Play Games arkadaşların yalnızca ekranda gösterilir; oyun bu listeyi saklamaz ve bize göndermez. “Sıralamadan Ayrıl” dersen yeni puan gönderilmez; daha önce gönderilenler Google’da kalır. Katıldığında oyun Google Play Games’e üç değer gönderir: bu haftaki puanın, tüm zamanlardaki puanın ve bitirdiğin en yüksek seviye (ilk katılımda bu değerler daha önce kazandığın yıldızlardan hesaplanır). Tabloları göstermek için en iyi oyuncular ve senin sıran Google’dan alınır. Oyuncu adın, avatarın ve puanların tablolarda diğer oyunculara görünür; Google bu verileri kendi koşullarına göre işler. İnternet yokken puanlar cihazında bekler, bağlantı gelince gönderilir. Günlük bulmaca puan vermez. Farklı bir hesap fark edilebilsin diye cihazında oyuncu kimliğinin yalnızca geri çevrilemez bir özeti tutulur; bu özet hiçbir yere gönderilmez. Telefon yedeğinden geri yüklediğinde katılım tercihin devam eder; başka bir Play Games hesabıyla girersen katılım sıfırlanır ve sana yeniden sorulur. Ayarlar > Sıralama ve Davet > Sıralamadan Ayrıl ile puan göndermeyi istediğin zaman durdurabilirsin; daha önce gönderilen puanlar Play Games’te kalır. Play Games profilini ve verilerini Google Play Games ayarlarından yönetebilir veya silebilirsin. Bu verileri kendi sunucularımızda almayız ve saklamayız.",
+   "tur": "metin (yalnız içinde geçen düğme/ayar/kademe adı)"
+  },
+  "privacyPInvite": {
+   "eski": "“Arkadaşını davet et” WhatsApp’ı (yüklü değilse telefonunun paylaşım ekranını) hazır bir mesajla açar. Mesajda oyunun Google Play bağlantısı ve, bir seviye bitirdiysen, şu anki seviyen yer alır. Mesajı kime göndereceğini sen seçersin; oyun kendiliğinden mesaj göndermez, rehberine erişmez ve kime ne gönderdiğini öğrenmez. Davet için ödül verilmez ve ek izin istenmez.",
+   "yeni": "“Arkadaşını Davet Et” WhatsApp’ı (yüklü değilse telefonunun paylaşım ekranını) hazır bir mesajla açar. Mesajda oyunun Google Play bağlantısı ve, bir seviye bitirdiysen, şu anki seviyen yer alır. Mesajı kime göndereceğini sen seçersin; oyun kendiliğinden mesaj göndermez, rehberine erişmez ve kime ne gönderdiğini öğrenmez. Davet için ödül verilmez ve ek izin istenmez.",
+   "tur": "metin (yalnız içinde geçen düğme/ayar/kademe adı)"
+  },
+  "privacyPBuy": {
+   "eski": "“Reklamları kaldır” satın alımı Google Play üzerinden yapılır. Ödeme bilgilerin bize ulaşmaz; oyun yalnızca satın alımın geçerli olup olmadığını öğrenir.",
+   "yeni": "“Reklamları Kaldır” satın alımı Google Play üzerinden yapılır. Ödeme bilgilerin bize ulaşmaz; oyun yalnızca satın alımın geçerli olup olmadığını öğrenir.",
+   "tur": "metin (yalnız içinde geçen düğme/ayar/kademe adı)"
+  },
+  "privacyPDelete": {
+   "eski": "İlerlemeni Ayarlar > İlerlemeyi sıfırla ile silebilirsin. Google bulut yedeği açıksa uygulamayı kaldırıp yeniden kurduğunda ilerleme geri gelebilir; bunu istemezsen yedeği cihazının Google yedekleme ayarlarından silebilirsin.",
+   "yeni": "İlerlemeni Ayarlar > İlerlemeyi Sıfırla ile silebilirsin. Google bulut yedeği açıksa uygulamayı kaldırıp yeniden kurduğunda ilerleme geri gelebilir; bunu istemezsen yedeği cihazının Google yedekleme ayarlarından silebilirsin.",
+   "tur": "metin (yalnız içinde geçen düğme/ayar/kademe adı)"
+  },
+  "gameAimSuggest": {
+   "eski": "Hücreler küçük. İki parmakla yakınlaştırabilirsin. “Önce seç, sonra fırlat” da açılsın mı?",
+   "yeni": "Hücreler küçük. İki parmakla yakınlaştırabilirsin. “Önce Seç, Sonra Fırlat” da açılsın mı?",
+   "tur": "metin (yalnız içinde geçen düğme/ayar/kademe adı)"
+  },
+  "backupExportText": {
+   "eski": "Bu kodu kopyalayıp güvenli bir yere kaydet. Yeni cihazda “İçe aktar” ile geri yükleyebilirsin.",
+   "yeni": "Bu kodu kopyalayıp güvenli bir yere kaydet. Yeni cihazda “İçe Aktar” ile geri yükleyebilirsin.",
+   "tur": "metin (yalnız içinde geçen düğme/ayar/kademe adı)"
+  },
+  "celExtremeFlawless": {
+   "eski": "Harikasın..!|Efsane! Tek çizik yok!|Buna ustalık denir!",
+   "yeni": "Harikasın!|Efsane! Tek çizik yok!|Buna ustalık denir!",
+   "tur": "yazım düzeltmesi"
+  }
+ },
+ "en": {
+  "menuDaily": {
+   "eski": "Daily reward",
+   "yeni": "Daily Reward",
+   "tur": "etiket/başlık/düğme"
+  },
+  "mapChapterBonus": {
+   "eski": "Chapter bonus: +{n} coins",
+   "yeni": "Chapter Bonus: +{n} Coins",
+   "tur": "etiket/başlık/düğme"
+  },
+  "gameArrowsLeft": {
+   "eski": "Arrows left: {n}",
+   "yeni": "Arrows Left: {n}",
+   "tur": "etiket/başlık/düğme"
+  },
+  "gameToMap": {
+   "eski": "Back to map",
+   "yeni": "Back to Map",
+   "tur": "etiket/başlık/düğme"
+  },
+  "gameBuyHint": {
+   "eski": "Get a hint: {n} coins",
+   "yeni": "Get a Hint: {n} Coins",
+   "tur": "etiket/başlık/düğme"
+  },
+  "gameFreeLeft": {
+   "eski": "{n} free",
+   "yeni": "{n} Free",
+   "tur": "etiket/başlık/düğme"
+  },
+  "gameOutOfLivesTitle": {
+   "eski": "Out of lives!",
+   "yeni": "Out of Lives!",
+   "tur": "etiket/başlık/düğme"
+  },
+  "gameRetry": {
+   "eski": "Try again",
+   "yeni": "Try Again",
+   "tur": "etiket/başlık/düğme"
+  },
+  "endTitle": {
+   "eski": "Level complete!",
+   "yeni": "Level Complete!",
+   "tur": "etiket/başlık/düğme"
+  },
+  "endReward": {
+   "eski": "+{n} coins",
+   "yeni": "+{n} Coins",
+   "tur": "etiket/başlık/düğme"
+  },
+  "endNewBest": {
+   "eski": "New best!",
+   "yeni": "New Best!",
+   "tur": "etiket/başlık/düğme"
+  },
+  "endNext": {
+   "eski": "Next level",
+   "yeni": "Next Level",
+   "tur": "etiket/başlık/düğme"
+  },
+  "endReplay": {
+   "eski": "Play again",
+   "yeni": "Play Again",
+   "tur": "etiket/başlık/düğme"
+  },
+  "endChapterDone": {
+   "eski": "Chapter complete!",
+   "yeni": "Chapter Complete!",
+   "tur": "etiket/başlık/düğme"
+  },
+  "shopThemes": {
+   "eski": "Arrow themes",
+   "yeni": "Arrow Themes",
+   "tur": "etiket/başlık/düğme"
+  },
+  "shopBalance": {
+   "eski": "Your coins: {n}",
+   "yeni": "Your Coins: {n}",
+   "tur": "etiket/başlık/düğme"
+  },
+  "shopEquipped": {
+   "eski": "In use",
+   "yeni": "In Use",
+   "tur": "etiket/başlık/düğme"
+  },
+  "shopPrice": {
+   "eski": "{n} coins",
+   "yeni": "{n} Coins",
+   "tur": "etiket/başlık/düğme"
+  },
+  "dailyBonusHint": {
+   "eski": "+1 hint",
+   "yeni": "+1 Hint",
+   "tur": "etiket/başlık/düğme"
+  },
+  "settingsReset": {
+   "eski": "Reset progress",
+   "yeni": "Reset Progress",
+   "tur": "etiket/başlık/düğme"
+  },
+  "adsRemoveTitle": {
+   "eski": "Remove ads",
+   "yeni": "Remove Ads",
+   "tur": "etiket/başlık/düğme"
+  },
+  "adsRestore": {
+   "eski": "Restore purchases",
+   "yeni": "Restore Purchases",
+   "tur": "etiket/başlık/düğme"
+  },
+  "adsAdFree": {
+   "eski": "Ad-free version active",
+   "yeni": "Ad-Free Version Active",
+   "tur": "etiket/başlık/düğme"
+  },
+  "adsWatchLife": {
+   "eski": "Watch an ad: +1 life",
+   "yeni": "Watch an Ad: +1 Life",
+   "tur": "etiket/başlık/düğme"
+  },
+  "adsWatchHint": {
+   "eski": "Watch an ad: +1 hint",
+   "yeni": "Watch an Ad: +1 Hint",
+   "tur": "etiket/başlık/düğme"
+  },
+  "adsWatchCoins": {
+   "eski": "Watch an ad: +{n} coins",
+   "yeni": "Watch an Ad: +{n} Coins",
+   "tur": "etiket/başlık/düğme"
+  },
+  "adsCoinsLeft": {
+   "eski": "Left today: {n}/{max}",
+   "yeni": "Left Today: {n}/{max}",
+   "tur": "etiket/başlık/düğme"
+  },
+  "adsBannerPlaceholder": {
+   "eski": "Ad space",
+   "yeni": "Ad Space",
+   "tur": "etiket/başlık/düğme"
+  },
+  "gameLowCoinsTitle": {
+   "eski": "Not enough coins",
+   "yeni": "Not Enough Coins",
+   "tur": "etiket/başlık/düğme"
+  },
+  "adsPrivacyOptions": {
+   "eski": "Privacy options",
+   "yeni": "Privacy Options",
+   "tur": "etiket/başlık/düğme"
+  },
+  "privacyTitle": {
+   "eski": "Privacy policy",
+   "yeni": "Privacy Policy",
+   "tur": "etiket/başlık/düğme"
+  },
+  "privacyUpdated": {
+   "eski": "Last updated: {v}",
+   "yeni": "Last Updated: {v}",
+   "tur": "etiket/başlık/düğme"
+  },
+  "privacyHData": {
+   "eski": "Your game data",
+   "yeni": "Your Game Data",
+   "tur": "etiket/başlık/düğme"
+  },
+  "privacyHAnalytics": {
+   "eski": "Analytics and crash reports",
+   "yeni": "Analytics and Crash Reports",
+   "tur": "etiket/başlık/düğme"
+  },
+  "privacyHInvite": {
+   "eski": "Friend invitation",
+   "yeni": "Friend Invitation",
+   "tur": "etiket/başlık/düğme"
+  },
+  "privacyHDelete": {
+   "eski": "Deleting your data",
+   "yeni": "Deleting Your Data",
+   "tur": "etiket/başlık/düğme"
+  },
+  "settingsAim": {
+   "eski": "Select, then launch",
+   "yeni": "Select, Then Launch",
+   "tur": "etiket/başlık/düğme"
+  },
+  "settingsHighContrast": {
+   "eski": "High contrast",
+   "yeni": "High Contrast",
+   "tur": "etiket/başlık/düğme"
+  },
+  "settingsRelaxed": {
+   "eski": "Relaxed mode",
+   "yeni": "Relaxed Mode",
+   "tur": "etiket/başlık/düğme"
+  },
+  "diffExtreme": {
+   "eski": "Very hard",
+   "yeni": "Very Hard",
+   "tur": "etiket/başlık/düğme"
+  },
+  "settingsArrowColor": {
+   "eski": "Arrow color",
+   "yeni": "Arrow Color",
+   "tur": "etiket/başlık/düğme"
+  },
+  "settingsAcMono": {
+   "eski": "Single color",
+   "yeni": "Single Color",
+   "tur": "etiket/başlık/düğme"
+  },
+  "settingsLicenses": {
+   "eski": "Open-source licenses",
+   "yeni": "Open-Source Licenses",
+   "tur": "etiket/başlık/düğme"
+  },
+  "dpMenu": {
+   "eski": "Daily puzzle",
+   "yeni": "Daily Puzzle",
+   "tur": "etiket/başlık/düğme"
+  },
+  "dpPlay": {
+   "eski": "Today’s puzzle",
+   "yeni": "Today’s Puzzle",
+   "tur": "etiket/başlık/düğme"
+  },
+  "dpStreak": {
+   "eski": "Streak: {n} days",
+   "yeni": "Streak: {n} Days",
+   "tur": "etiket/başlık/düğme"
+  },
+  "settingsExit": {
+   "eski": "Quit game",
+   "yeni": "Quit Game",
+   "tur": "etiket/başlık/düğme"
+  },
+  "lbTabLevel": {
+   "eski": "Highest level",
+   "yeni": "Highest Level",
+   "tur": "etiket/başlık/düğme"
+  },
+  "lbWeek": {
+   "eski": "This week",
+   "yeni": "This Week",
+   "tur": "etiket/başlık/düğme"
+  },
+  "lbAll": {
+   "eski": "All time",
+   "yeni": "All Time",
+   "tur": "etiket/başlık/düğme"
+  },
+  "lbYourRank": {
+   "eski": "Your rank",
+   "yeni": "Your Rank",
+   "tur": "etiket/başlık/düğme"
+  },
+  "lbUnranked": {
+   "eski": "Not ranked yet",
+   "yeni": "Not Ranked Yet",
+   "tur": "etiket/başlık/düğme"
+  },
+  "lbHow": {
+   "eski": "How are points counted?",
+   "yeni": "How Are Points Counted?",
+   "tur": "etiket/başlık/düğme"
+  },
+  "lbHowTitle": {
+   "eski": "How are points counted?",
+   "yeni": "How Are Points Counted?",
+   "tur": "etiket/başlık/düğme"
+  },
+  "lbJoinTitle": {
+   "eski": "Join the rankings",
+   "yeni": "Join the Rankings",
+   "tur": "etiket/başlık/düğme"
+  },
+  "lbJoinBtn": {
+   "eski": "Sign in with Google Play Games",
+   "yeni": "Sign In with Google Play Games",
+   "tur": "etiket/başlık/düğme"
+  },
+  "lbJoinLater": {
+   "eski": "Not now",
+   "yeni": "Not Now",
+   "tur": "etiket/başlık/düğme"
+  },
+  "lbOfflineTitle": {
+   "eski": "No internet connection",
+   "yeni": "No Internet Connection",
+   "tur": "etiket/başlık/düğme"
+  },
+  "lbRetry": {
+   "eski": "Try again",
+   "yeni": "Try Again",
+   "tur": "etiket/başlık/düğme"
+  },
+  "lbSignedOut": {
+   "eski": "Google Play Games: not signed in",
+   "yeni": "Google Play Games: Not Signed In",
+   "tur": "etiket/başlık/düğme"
+  },
+  "lbSignIn": {
+   "eski": "Sign in",
+   "yeni": "Sign In",
+   "tur": "etiket/başlık/düğme"
+  },
+  "invBtn": {
+   "eski": "Invite a friend",
+   "yeni": "Invite a Friend",
+   "tur": "etiket/başlık/düğme"
+  },
+  "invTitle": {
+   "eski": "Invite a friend",
+   "yeni": "Invite a Friend",
+   "tur": "etiket/başlık/düğme"
+  },
+  "invOther": {
+   "eski": "Share with another app",
+   "yeni": "Share with Another App",
+   "tur": "etiket/başlık/düğme"
+  },
+  "settingsSocial": {
+   "eski": "Rankings & invites",
+   "yeni": "Rankings & Invites",
+   "tur": "etiket/başlık/düğme"
+  },
+  "lbWeekReset": {
+   "eski": "New week in {d}d {h}h",
+   "yeni": "New Week in {d}d {h}h",
+   "tur": "etiket/başlık/düğme"
+  },
+  "lbWeekResetSoon": {
+   "eski": "New week in {h}h {m}m",
+   "yeni": "New Week in {h}h {m}m",
+   "tur": "etiket/başlık/düğme"
+  },
+  "lbWeekResetMin": {
+   "eski": "New week in {m}m",
+   "yeni": "New Week in {m}m",
+   "tur": "etiket/başlık/düğme"
+  },
+  "lbJoinBtnReady": {
+   "eski": "Join the rankings",
+   "yeni": "Join the Rankings",
+   "tur": "etiket/başlık/düğme"
+  },
+  "lbLeave": {
+   "eski": "Leave the rankings",
+   "yeni": "Leave the Rankings",
+   "tur": "etiket/başlık/düğme"
+  },
+  "lbFriendsAskBtn": {
+   "eski": "Show my friends",
+   "yeni": "Show My Friends",
+   "tur": "etiket/başlık/düğme"
+  },
+  "lbNameChange": {
+   "eski": "Change your ranking name",
+   "yeni": "Change Your Ranking Name",
+   "tur": "etiket/başlık/düğme"
+  },
+  "lbAskNo": {
+   "eski": "No, thanks",
+   "yeni": "No, Thanks",
+   "tur": "etiket/başlık/düğme"
+  },
+  "lbAccountChangedYes": {
+   "eski": "Yes, join",
+   "yeni": "Yes, Join",
+   "tur": "etiket/başlık/düğme"
+  },
+  "lbAccountChangedTitle": {
+   "eski": "Different Play Games account",
+   "yeni": "Different Play Games Account",
+   "tur": "etiket/başlık/düğme"
+  },
+  "gameZoomDefault": {
+   "eski": "Zoom in",
+   "yeni": "Zoom In",
+   "tur": "etiket/başlık/düğme"
+  },
+  "privacyPGames": {
+   "eski": "Rankings are optional; even if you don’t join, the game is fully playable offline. If Google Play Games is installed on your phone, then as standard Google behaviour the game may silently connect to your Play Games account when it opens; this connection does not count as joining the rankings. After you finish at least one level, the game asks you once in the main menu whether you want to join the rankings. Unless you tap “Join” or “Join the rankings”, the game does not show your name, does not read your player ID and does not send any scores. If you join, your gamer name and points are sent to the Google Play Games rankings, where other players can see them; this data is processed by Google and may be stored on servers outside your country. For the “Friends” table, with Google’s permission your Play Games friends are only shown on screen; the game does not store this list or send it to us. If you tap “Leave the rankings”, no new points are sent; points already sent stay with Google. When you join, the game sends three values to Google Play Games: your score this week, your all-time score and the highest level you have finished (on first join, these values are calculated from the stars you earned earlier). To show the leaderboards, the top players and your rank are fetched from Google. Your player name, avatar and scores are visible to other players on the leaderboards; Google processes this data under its own terms. While offline, scores wait on your device and are sent once a connection is available. The daily puzzle gives no points. So that a different account can be detected, only an irreversible hash of the player ID is kept on your device; this hash is never sent anywhere. When you restore from a phone backup, your choice to participate carries over; if you sign in with a different Play Games account, participation is reset and you are asked again. You can stop sending scores at any time with Settings > Rankings & invites > Leave the rankings; scores sent earlier remain in Play Games. You can manage or delete your Play Games profile and data in the Google Play Games settings. We do not receive or store this data on our own servers.",
+   "yeni": "Rankings are optional; even if you don’t join, the game is fully playable offline. If Google Play Games is installed on your phone, then as standard Google behaviour the game may silently connect to your Play Games account when it opens; this connection does not count as joining the rankings. After you finish at least one level, the game asks you once in the main menu whether you want to join the rankings. Unless you tap “Join” or “Join the Rankings”, the game does not show your name, does not read your player ID and does not send any scores. If you join, your gamer name and points are sent to the Google Play Games rankings, where other players can see them; this data is processed by Google and may be stored on servers outside your country. For the “Friends” table, with Google’s permission your Play Games friends are only shown on screen; the game does not store this list or send it to us. If you tap “Leave the Rankings”, no new points are sent; points already sent stay with Google. When you join, the game sends three values to Google Play Games: your score this week, your all-time score and the highest level you have finished (on first join, these values are calculated from the stars you earned earlier). To show the leaderboards, the top players and your rank are fetched from Google. Your player name, avatar and scores are visible to other players on the leaderboards; Google processes this data under its own terms. While offline, scores wait on your device and are sent once a connection is available. The daily puzzle gives no points. So that a different account can be detected, only an irreversible hash of the player ID is kept on your device; this hash is never sent anywhere. When you restore from a phone backup, your choice to participate carries over; if you sign in with a different Play Games account, participation is reset and you are asked again. You can stop sending scores at any time with Settings > Rankings & Invites > Leave the Rankings; scores sent earlier remain in Play Games. You can manage or delete your Play Games profile and data in the Google Play Games settings. We do not receive or store this data on our own servers.",
+   "tur": "metin (yalnız içinde geçen düğme/ayar/kademe adı)"
+  },
+  "privacyPInvite": {
+   "eski": "“Invite a friend” opens WhatsApp (or your phone’s share sheet if it isn’t installed) with a ready-made message. The message contains the game’s Google Play link and, if you have finished a level, your current level. You choose who to send the message to; the game never sends messages by itself, doesn’t access your contacts and doesn’t learn who you sent what to. No reward is given for invitations and no extra permission is requested.",
+   "yeni": "“Invite a Friend” opens WhatsApp (or your phone’s share sheet if it isn’t installed) with a ready-made message. The message contains the game’s Google Play link and, if you have finished a level, your current level. You choose who to send the message to; the game never sends messages by itself, doesn’t access your contacts and doesn’t learn who you sent what to. No reward is given for invitations and no extra permission is requested.",
+   "tur": "metin (yalnız içinde geçen düğme/ayar/kademe adı)"
+  },
+  "privacyPBuy": {
+   "eski": "The “Remove ads” purchase is handled by Google Play. Your payment details never reach us; the game only learns whether the purchase is valid.",
+   "yeni": "The “Remove Ads” purchase is handled by Google Play. Your payment details never reach us; the game only learns whether the purchase is valid.",
+   "tur": "metin (yalnız içinde geçen düğme/ayar/kademe adı)"
+  },
+  "privacyPDelete": {
+   "eski": "You can delete your progress with Settings > Reset progress. If Google cloud backup is on, your progress may come back when you reinstall the app; to prevent that, delete the backup in your device’s Google backup settings.",
+   "yeni": "You can delete your progress with Settings > Reset Progress. If Google cloud backup is on, your progress may come back when you reinstall the app; to prevent that, delete the backup in your device’s Google backup settings.",
+   "tur": "metin (yalnız içinde geçen düğme/ayar/kademe adı)"
+  },
+  "gameAimSuggest": {
+   "eski": "The cells are small. You can pinch to zoom. Also turn on “Select, then launch”?",
+   "yeni": "The cells are small. You can pinch to zoom. Also turn on “Select, Then Launch”?",
+   "tur": "metin (yalnız içinde geçen düğme/ayar/kademe adı)"
+  },
+  "celExtremeAd": {
+   "eski": "You never backed down!|Even Very hard couldn’t stop you!|Grit like this opens every door!",
+   "yeni": "You never backed down!|Even Very Hard couldn’t stop you!|Grit like this opens every door!",
+   "tur": "metin (yalnız içinde geçen düğme/ayar/kademe adı)"
+  },
+  "celExtremeFlawless": {
+   "eski": "You’re amazing..!|Legendary! Not a scratch!|That’s what mastery looks like!",
+   "yeni": "You’re amazing!|Legendary! Not a scratch!|That’s what mastery looks like!",
+   "tur": "yazım düzeltmesi"
+  }
+ },
+ "id": {
+  "menuDaily": {
+   "eski": "Hadiah harian",
+   "yeni": "Hadiah Harian",
+   "tur": "etiket/başlık/düğme"
+  },
+  "mapChapterBonus": {
+   "eski": "Bonus bab: +{n} koin",
+   "yeni": "Bonus Bab: +{n} Koin",
+   "tur": "etiket/başlık/düğme"
+  },
+  "gameArrowsLeft": {
+   "eski": "Sisa panah: {n}",
+   "yeni": "Sisa Panah: {n}",
+   "tur": "etiket/başlık/düğme"
+  },
+  "gameToMap": {
+   "eski": "Kembali ke peta",
+   "yeni": "Kembali ke Peta",
+   "tur": "etiket/başlık/düğme"
+  },
+  "gameBuyHint": {
+   "eski": "Beli petunjuk: {n} koin",
+   "yeni": "Beli Petunjuk: {n} Koin",
+   "tur": "etiket/başlık/düğme"
+  },
+  "gameFreeLeft": {
+   "eski": "{n} gratis",
+   "yeni": "{n} Gratis",
+   "tur": "etiket/başlık/düğme"
+  },
+  "gameOutOfLivesTitle": {
+   "eski": "Nyawa habis!",
+   "yeni": "Nyawa Habis!",
+   "tur": "etiket/başlık/düğme"
+  },
+  "gameRetry": {
+   "eski": "Coba lagi",
+   "yeni": "Coba Lagi",
+   "tur": "etiket/başlık/düğme"
+  },
+  "endTitle": {
+   "eski": "Level selesai!",
+   "yeni": "Level Selesai!",
+   "tur": "etiket/başlık/düğme"
+  },
+  "endReward": {
+   "eski": "+{n} koin",
+   "yeni": "+{n} Koin",
+   "tur": "etiket/başlık/düğme"
+  },
+  "endNewBest": {
+   "eski": "Rekor baru!",
+   "yeni": "Rekor Baru!",
+   "tur": "etiket/başlık/düğme"
+  },
+  "endNext": {
+   "eski": "Level berikutnya",
+   "yeni": "Level Berikutnya",
+   "tur": "etiket/başlık/düğme"
+  },
+  "endReplay": {
+   "eski": "Main lagi",
+   "yeni": "Main Lagi",
+   "tur": "etiket/başlık/düğme"
+  },
+  "endChapterDone": {
+   "eski": "Bab selesai!",
+   "yeni": "Bab Selesai!",
+   "tur": "etiket/başlık/düğme"
+  },
+  "shopThemes": {
+   "eski": "Tema panah",
+   "yeni": "Tema Panah",
+   "tur": "etiket/başlık/düğme"
+  },
+  "shopPrice": {
+   "eski": "{n} koin",
+   "yeni": "{n} Koin",
+   "tur": "etiket/başlık/düğme"
+  },
+  "dailyBonusHint": {
+   "eski": "+1 petunjuk",
+   "yeni": "+1 Petunjuk",
+   "tur": "etiket/başlık/düğme"
+  },
+  "settingsReset": {
+   "eski": "Reset kemajuan",
+   "yeni": "Reset Kemajuan",
+   "tur": "etiket/başlık/düğme"
+  },
+  "adsRemoveTitle": {
+   "eski": "Hapus iklan",
+   "yeni": "Hapus Iklan",
+   "tur": "etiket/başlık/düğme"
+  },
+  "adsRestore": {
+   "eski": "Pulihkan pembelian",
+   "yeni": "Pulihkan Pembelian",
+   "tur": "etiket/başlık/düğme"
+  },
+  "adsAdFree": {
+   "eski": "Versi bebas iklan aktif",
+   "yeni": "Versi Bebas Iklan Aktif",
+   "tur": "etiket/başlık/düğme"
+  },
+  "adsWatchLife": {
+   "eski": "Tonton iklan: +1 nyawa",
+   "yeni": "Tonton Iklan: +1 Nyawa",
+   "tur": "etiket/başlık/düğme"
+  },
+  "adsWatchHint": {
+   "eski": "Tonton iklan: +1 petunjuk",
+   "yeni": "Tonton Iklan: +1 Petunjuk",
+   "tur": "etiket/başlık/düğme"
+  },
+  "adsWatchCoins": {
+   "eski": "Tonton iklan: +{n} koin",
+   "yeni": "Tonton Iklan: +{n} Koin",
+   "tur": "etiket/başlık/düğme"
+  },
+  "adsCoinsLeft": {
+   "eski": "Sisa hari ini: {n}/{max}",
+   "yeni": "Sisa Hari Ini: {n}/{max}",
+   "tur": "etiket/başlık/düğme"
+  },
+  "adsBannerPlaceholder": {
+   "eski": "Ruang iklan",
+   "yeni": "Ruang Iklan",
+   "tur": "etiket/başlık/düğme"
+  },
+  "gameLowCoinsTitle": {
+   "eski": "Koin tidak cukup",
+   "yeni": "Koin Tidak Cukup",
+   "tur": "etiket/başlık/düğme"
+  },
+  "adsPrivacyOptions": {
+   "eski": "Opsi privasi",
+   "yeni": "Opsi Privasi",
+   "tur": "etiket/başlık/düğme"
+  },
+  "privacyTitle": {
+   "eski": "Kebijakan privasi",
+   "yeni": "Kebijakan Privasi",
+   "tur": "etiket/başlık/düğme"
+  },
+  "privacyUpdated": {
+   "eski": "Terakhir diperbarui: {v}",
+   "yeni": "Terakhir Diperbarui: {v}",
+   "tur": "etiket/başlık/düğme"
+  },
+  "privacyHData": {
+   "eski": "Data gamemu",
+   "yeni": "Data Gamemu",
+   "tur": "etiket/başlık/düğme"
+  },
+  "privacyHAnalytics": {
+   "eski": "Analitik dan laporan error",
+   "yeni": "Analitik dan Laporan Error",
+   "tur": "etiket/başlık/düğme"
+  },
+  "privacyHInvite": {
+   "eski": "Undangan teman",
+   "yeni": "Undangan Teman",
+   "tur": "etiket/başlık/düğme"
+  },
+  "privacyHDelete": {
+   "eski": "Menghapus datamu",
+   "yeni": "Menghapus Datamu",
+   "tur": "etiket/başlık/düğme"
+  },
+  "settingsAim": {
+   "eski": "Pilih dulu, baru luncurkan",
+   "yeni": "Pilih Dulu, Baru Luncurkan",
+   "tur": "etiket/başlık/düğme"
+  },
+  "settingsHighContrast": {
+   "eski": "Kontras tinggi",
+   "yeni": "Kontras Tinggi",
+   "tur": "etiket/başlık/düğme"
+  },
+  "settingsRelaxed": {
+   "eski": "Mode santai",
+   "yeni": "Mode Santai",
+   "tur": "etiket/başlık/düğme"
+  },
+  "diffExtreme": {
+   "eski": "Sangat sulit",
+   "yeni": "Sangat Sulit",
+   "tur": "etiket/başlık/düğme"
+  },
+  "settingsArrowColor": {
+   "eski": "Warna panah",
+   "yeni": "Warna Panah",
+   "tur": "etiket/başlık/düğme"
+  },
+  "settingsAcMono": {
+   "eski": "Satu warna",
+   "yeni": "Satu Warna",
+   "tur": "etiket/başlık/düğme"
+  },
+  "settingsLicenses": {
+   "eski": "Lisensi sumber terbuka",
+   "yeni": "Lisensi Sumber Terbuka",
+   "tur": "etiket/başlık/düğme"
+  },
+  "dpTitle": {
+   "eski": "Teka-teki Harian",
+   "yeni": "Teka-Teki Harian",
+   "tur": "etiket/başlık/düğme"
+  },
+  "dpMenu": {
+   "eski": "Teka-teki harian",
+   "yeni": "Teka-Teki Harian",
+   "tur": "etiket/başlık/düğme"
+  },
+  "dpPlay": {
+   "eski": "Teka-teki hari ini",
+   "yeni": "Teka-Teki Hari Ini",
+   "tur": "etiket/başlık/düğme"
+  },
+  "dpStreak": {
+   "eski": "Rentetan: {n} hari",
+   "yeni": "Rentetan: {n} Hari",
+   "tur": "etiket/başlık/düğme"
+  },
+  "settingsExit": {
+   "eski": "Keluar dari game",
+   "yeni": "Keluar dari Game",
+   "tur": "etiket/başlık/düğme"
+  },
+  "lbTabLevel": {
+   "eski": "Level tertinggi",
+   "yeni": "Level Tertinggi",
+   "tur": "etiket/başlık/düğme"
+  },
+  "lbWeek": {
+   "eski": "Minggu ini",
+   "yeni": "Minggu Ini",
+   "tur": "etiket/başlık/düğme"
+  },
+  "lbAll": {
+   "eski": "Sepanjang masa",
+   "yeni": "Sepanjang Masa",
+   "tur": "etiket/başlık/düğme"
+  },
+  "lbUnranked": {
+   "eski": "Belum masuk peringkat",
+   "yeni": "Belum Masuk Peringkat",
+   "tur": "etiket/başlık/düğme"
+  },
+  "lbPts": {
+   "eski": "{n} poin",
+   "yeni": "{n} Poin",
+   "tur": "etiket/başlık/düğme"
+  },
+  "lbHow": {
+   "eski": "Bagaimana poin dihitung?",
+   "yeni": "Bagaimana Poin Dihitung?",
+   "tur": "etiket/başlık/düğme"
+  },
+  "lbHowTitle": {
+   "eski": "Bagaimana poin dihitung?",
+   "yeni": "Bagaimana Poin Dihitung?",
+   "tur": "etiket/başlık/düğme"
+  },
+  "lbJoinTitle": {
+   "eski": "Ikut peringkat",
+   "yeni": "Ikut Peringkat",
+   "tur": "etiket/başlık/düğme"
+  },
+  "lbJoinLater": {
+   "eski": "Nanti saja",
+   "yeni": "Nanti Saja",
+   "tur": "etiket/başlık/düğme"
+  },
+  "lbOfflineTitle": {
+   "eski": "Tidak ada koneksi internet",
+   "yeni": "Tidak Ada Koneksi Internet",
+   "tur": "etiket/başlık/düğme"
+  },
+  "lbRetry": {
+   "eski": "Coba lagi",
+   "yeni": "Coba Lagi",
+   "tur": "etiket/başlık/düğme"
+  },
+  "lbSignedOut": {
+   "eski": "Google Play Games: belum masuk",
+   "yeni": "Google Play Games: Belum Masuk",
+   "tur": "etiket/başlık/düğme"
+  },
+  "lbEndPts": {
+   "eski": "+{n} poin",
+   "yeni": "+{n} Poin",
+   "tur": "etiket/başlık/düğme"
+  },
+  "invBtn": {
+   "eski": "Undang teman",
+   "yeni": "Undang Teman",
+   "tur": "etiket/başlık/düğme"
+  },
+  "invTitle": {
+   "eski": "Undang teman",
+   "yeni": "Undang Teman",
+   "tur": "etiket/başlık/düğme"
+  },
+  "invOther": {
+   "eski": "Bagikan ke aplikasi lain",
+   "yeni": "Bagikan ke Aplikasi Lain",
+   "tur": "etiket/başlık/düğme"
+  },
+  "settingsSocial": {
+   "eski": "Peringkat & undangan",
+   "yeni": "Peringkat & Undangan",
+   "tur": "etiket/başlık/düğme"
+  },
+  "lbWeekReset": {
+   "eski": "Minggu baru dalam {d} hr {h} jam",
+   "yeni": "Minggu Baru dalam {d} hr {h} jam",
+   "tur": "etiket/başlık/düğme"
+  },
+  "lbWeekResetSoon": {
+   "eski": "Minggu baru dalam {h} jam {m} mnt",
+   "yeni": "Minggu Baru dalam {h} jam {m} mnt",
+   "tur": "etiket/başlık/düğme"
+  },
+  "lbWeekResetMin": {
+   "eski": "Minggu baru dalam {m} mnt",
+   "yeni": "Minggu Baru dalam {m} mnt",
+   "tur": "etiket/başlık/düğme"
+  },
+  "lbJoinBtnReady": {
+   "eski": "Ikut peringkat",
+   "yeni": "Ikut Peringkat",
+   "tur": "etiket/başlık/düğme"
+  },
+  "lbLeave": {
+   "eski": "Keluar dari peringkat",
+   "yeni": "Keluar dari Peringkat",
+   "tur": "etiket/başlık/düğme"
+  },
+  "lbFriendsAskBtn": {
+   "eski": "Tampilkan temanku",
+   "yeni": "Tampilkan Temanku",
+   "tur": "etiket/başlık/düğme"
+  },
+  "lbNameChange": {
+   "eski": "Ubah namamu di peringkat",
+   "yeni": "Ubah Namamu di Peringkat",
+   "tur": "etiket/başlık/düğme"
+  },
+  "lbAskNo": {
+   "eski": "Tidak, terima kasih",
+   "yeni": "Tidak, Terima Kasih",
+   "tur": "etiket/başlık/düğme"
+  },
+  "lbAccountChangedYes": {
+   "eski": "Ya, ikut",
+   "yeni": "Ya, Ikut",
+   "tur": "etiket/başlık/düğme"
+  },
+  "lbAccountChangedTitle": {
+   "eski": "Akun Play Games lain",
+   "yeni": "Akun Play Games Lain",
+   "tur": "etiket/başlık/düğme"
+  },
+  "privacyPGames": {
+   "eski": "Peringkat bersifat opsional; meski kamu tidak ikut, game tetap bisa dimainkan secara lengkap tanpa internet. Jika Google Play Games ada di ponselmu, sebagai perilaku standar Google game bisa terhubung diam-diam ke akun Play Games-mu saat dibuka; koneksi ini tidak dihitung sebagai ikut peringkat. Setelah kamu menyelesaikan setidaknya satu level, game menanyakan satu kali di menu utama apakah kamu ingin ikut peringkat. Selama kamu belum memilih “Ikut” atau “Ikut peringkat”, game tidak menampilkan namamu, tidak membaca ID pemain, dan tidak mengirim skor. Jika kamu ikut, nama pemain dan skormu dikirim ke peringkat Google Play Games dan bisa dilihat pemain lain; data ini diproses oleh Google dan bisa disimpan di server di luar negaramu. Untuk tabel “Teman”, dengan izin Google, teman Play Games-mu hanya ditampilkan di layar; game tidak menyimpan daftar ini dan tidak mengirimkannya kepada kami. Jika kamu memilih “Keluar dari peringkat”, tidak ada skor baru yang dikirim; skor yang sudah dikirim tetap ada di Google. Saat kamu ikut, game mengirim tiga nilai ke Google Play Games: skormu minggu ini, skormu sepanjang masa, dan level tertinggi yang sudah kamu selesaikan (pada partisipasi pertama, nilai-nilai ini dihitung dari bintang yang kamu peroleh sebelumnya). Untuk menampilkan tabel, pemain terbaik dan posisimu diambil dari Google. Nama pemain, avatar, dan skormu terlihat oleh pemain lain di tabel; Google memproses data ini sesuai ketentuannya sendiri. Saat tidak ada internet, skor menunggu di perangkatmu dan dikirim begitu terhubung. Teka-teki harian tidak memberi skor. Agar akun yang berbeda bisa dikenali, di perangkatmu hanya disimpan ringkasan ID pemain yang tidak bisa dibalik; ringkasan ini tidak dikirim ke mana pun. Saat memulihkan dari cadangan ponsel, pilihan ikutmu tetap berlaku; jika kamu masuk dengan akun Play Games lain, partisipasi direset dan kamu ditanya lagi. Lewat Pengaturan > Peringkat & undangan > Keluar dari peringkat, kamu bisa berhenti mengirim skor kapan saja; skor yang sudah dikirim tetap ada di Play Games. Kamu bisa mengelola atau menghapus profil dan data Play Games-mu di pengaturan Google Play Games. Kami tidak menerima dan tidak menyimpan data ini di server kami sendiri.",
+   "yeni": "Peringkat bersifat opsional; meski kamu tidak ikut, game tetap bisa dimainkan secara lengkap tanpa internet. Jika Google Play Games ada di ponselmu, sebagai perilaku standar Google game bisa terhubung diam-diam ke akun Play Games-mu saat dibuka; koneksi ini tidak dihitung sebagai ikut peringkat. Setelah kamu menyelesaikan setidaknya satu level, game menanyakan satu kali di menu utama apakah kamu ingin ikut peringkat. Selama kamu belum memilih “Ikut” atau “Ikut Peringkat”, game tidak menampilkan namamu, tidak membaca ID pemain, dan tidak mengirim skor. Jika kamu ikut, nama pemain dan skormu dikirim ke peringkat Google Play Games dan bisa dilihat pemain lain; data ini diproses oleh Google dan bisa disimpan di server di luar negaramu. Untuk tabel “Teman”, dengan izin Google, teman Play Games-mu hanya ditampilkan di layar; game tidak menyimpan daftar ini dan tidak mengirimkannya kepada kami. Jika kamu memilih “Keluar dari Peringkat”, tidak ada skor baru yang dikirim; skor yang sudah dikirim tetap ada di Google. Saat kamu ikut, game mengirim tiga nilai ke Google Play Games: skormu minggu ini, skormu sepanjang masa, dan level tertinggi yang sudah kamu selesaikan (pada partisipasi pertama, nilai-nilai ini dihitung dari bintang yang kamu peroleh sebelumnya). Untuk menampilkan tabel, pemain terbaik dan posisimu diambil dari Google. Nama pemain, avatar, dan skormu terlihat oleh pemain lain di tabel; Google memproses data ini sesuai ketentuannya sendiri. Saat tidak ada internet, skor menunggu di perangkatmu dan dikirim begitu terhubung. Teka-teki harian tidak memberi skor. Agar akun yang berbeda bisa dikenali, di perangkatmu hanya disimpan ringkasan ID pemain yang tidak bisa dibalik; ringkasan ini tidak dikirim ke mana pun. Saat memulihkan dari cadangan ponsel, pilihan ikutmu tetap berlaku; jika kamu masuk dengan akun Play Games lain, partisipasi direset dan kamu ditanya lagi. Lewat Pengaturan > Peringkat & Undangan > Keluar dari Peringkat, kamu bisa berhenti mengirim skor kapan saja; skor yang sudah dikirim tetap ada di Play Games. Kamu bisa mengelola atau menghapus profil dan data Play Games-mu di pengaturan Google Play Games. Kami tidak menerima dan tidak menyimpan data ini di server kami sendiri.",
+   "tur": "metin (yalnız içinde geçen düğme/ayar/kademe adı)"
+  },
+  "privacyPInvite": {
+   "eski": "“Undang teman” membuka WhatsApp (atau layar berbagi ponselmu jika belum terpasang) dengan pesan siap kirim. Pesan berisi tautan Google Play game ini dan, jika kamu sudah menyelesaikan level, levelmu saat ini. Kamu sendiri yang memilih kepada siapa pesan dikirim; game tidak mengirim pesan dengan sendirinya, tidak mengakses kontakmu, dan tidak tahu kamu mengirim apa kepada siapa. Tidak ada hadiah untuk undangan dan tidak diminta izin tambahan.",
+   "yeni": "“Undang Teman” membuka WhatsApp (atau layar berbagi ponselmu jika belum terpasang) dengan pesan siap kirim. Pesan berisi tautan Google Play game ini dan, jika kamu sudah menyelesaikan level, levelmu saat ini. Kamu sendiri yang memilih kepada siapa pesan dikirim; game tidak mengirim pesan dengan sendirinya, tidak mengakses kontakmu, dan tidak tahu kamu mengirim apa kepada siapa. Tidak ada hadiah untuk undangan dan tidak diminta izin tambahan.",
+   "tur": "metin (yalnız içinde geçen düğme/ayar/kademe adı)"
+  },
+  "privacyPBuy": {
+   "eski": "Pembelian “Hapus iklan” diproses oleh Google Play. Data pembayaranmu tidak pernah sampai ke kami; game hanya tahu apakah pembeliannya valid.",
+   "yeni": "Pembelian “Hapus Iklan” diproses oleh Google Play. Data pembayaranmu tidak pernah sampai ke kami; game hanya tahu apakah pembeliannya valid.",
+   "tur": "metin (yalnız içinde geçen düğme/ayar/kademe adı)"
+  },
+  "privacyPDelete": {
+   "eski": "Kamu bisa menghapus kemajuanmu lewat Pengaturan > Reset kemajuan. Jika cadangan cloud Google aktif, kemajuanmu bisa kembali saat aplikasi dipasang ulang; untuk mencegahnya, hapus cadangan di pengaturan cadangan Google perangkatmu.",
+   "yeni": "Kamu bisa menghapus kemajuanmu lewat Pengaturan > Reset Kemajuan. Jika cadangan cloud Google aktif, kemajuanmu bisa kembali saat aplikasi dipasang ulang; untuk mencegahnya, hapus cadangan di pengaturan cadangan Google perangkatmu.",
+   "tur": "metin (yalnız içinde geçen düğme/ayar/kademe adı)"
+  },
+  "gameAimSuggest": {
+   "eski": "Selnya kecil. Kamu bisa mencubit untuk memperbesar. Aktifkan juga “Pilih dulu, baru luncurkan”?",
+   "yeni": "Selnya kecil. Kamu bisa mencubit untuk memperbesar. Aktifkan juga “Pilih Dulu, Baru Luncurkan”?",
+   "tur": "metin (yalnız içinde geçen düğme/ayar/kademe adı)"
+  }
+ }
+}
