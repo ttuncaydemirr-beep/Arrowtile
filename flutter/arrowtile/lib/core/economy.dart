@@ -8,6 +8,7 @@ import 'save_data.dart';
 
 const List<int> kDailyRewards = <int>[20, 30, 40, 50, 60, 80, 150];
 const int kHintPrice = 50; // v1.2: geri alma kaldırıldı, ipucu pahalandı
+const int kPathGuidePrice = 600; // 1.5.0: Yol Göstergesi, bir kez (CEO kararı 29 Aralık 2026)
 const int kAdCoins = kHintPrice; // v1.4: ödüllü reklam başına jeton (= bir ipucu fiyatı)
 const int kMaxCoinAdsPerDay = 10; // v1.4: takvim günü başına en çok reklam-jeton hakkı
 const Map<String, double> kTierMult = <String, double>{'easy': 1, 'medium': 1.5, 'hard': 2, 'extreme': 3};
@@ -189,7 +190,34 @@ SaveData resetProgress(SaveData old) {
   n.ads.coinCount = old.ads.coinCount;
   n.ads.refundMiss = old.ads.refundMiss; // 1.2.4: iade sayacı satın alma durumunun parçası
   n.ads.refundMissAt = old.ads.refundMissAt;
+  // 1.5.0: Yol Göstergesi "hep senin" diye satılır (eski oyuncuda bedava hak) → sıfırlama silmez; deneme hakkı da yenilenmez
+  n.aimPath = old.aimPath;
+  n.aim = old.aim;
+  n.aimTrial = List<String>.of(old.aimTrial);
   return n;
+}
+
+// ---- Yol Göstergesi (1.5.0; main.js aimTrial* / payAimPath) ----
+int aimTrialLeft(SaveData s) => s.aimTrial.length >= kAimTrial ? 0 : kAimTrial - s.aimTrial.length;
+
+/// Sahip olmayan oyuncu bu seviyede ilk kez ok seçti → bir deneme hakkı gider. Hak kullanıldıysa true.
+bool useAimTrial(SaveData s, String levelKey) {
+  if (s.aimPath || s.aimTrial.contains(levelKey) || aimTrialLeft(s) == 0) return false;
+  s.aimTrial.add(levelKey);
+  return true;
+}
+
+/// Yeni açılan seviyede deneme bitmiş mi (ayar açık, sahip değil, hak yok)?
+bool aimTrialOver(SaveData s, String levelKey) =>
+    s.aim && !s.aimPath && aimTrialLeft(s) == 0 && !s.aimTrial.contains(levelKey);
+
+/// Yol Göstergesi'ni satın alır ve açar; jeton yetmezse ya da zaten varsa hiçbir şey değişmez.
+bool buyPathGuide(SaveData s) {
+  if (s.aimPath || s.coins < kPathGuidePrice) return false;
+  s.coins -= kPathGuidePrice;
+  s.aimPath = true;
+  s.aim = true;
+  return true;
 }
 
 // ---- Yedek kodu (G6): "ARROWTILE1-<base64(JSON)>-<sağlama>" ----

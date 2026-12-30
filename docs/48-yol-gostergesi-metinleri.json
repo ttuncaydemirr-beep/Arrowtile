@@ -1,0 +1,99 @@
+{
+  "_aciklama": "1.5.0 Yol Göstergesi metinleri (CEO onayı 30 Aralık 2026). 8 dil; tr/en/de/ar web i18n.js ile aynı.",
+  "tr": {
+    "path.name": "Yol Göstergesi",
+    "path.desc": "İlk dokunuş okun yolunu ve çarpacağı engeli gösterir, ikinci dokunuş fırlatır. Bir kez al, hep senin.",
+    "path.aim_desc": "İlk dokunuş yolu gösterir, ikinci dokunuş fırlatır.",
+    "path.trial_on": "Bedava deneme: {n} seviye.",
+    "path.trial": "Yol Göstergesi denemesi: {n} seviye daha hakkın var.",
+    "path.trial_last": "Bu, Yol Göstergesi’nin son deneme seviyesi.",
+    "path.trial_end": "Yol Göstergesi denemesi bitti. Artık tek dokunuş fırlatır. {n} jetona alabilirsin.",
+    "path.trial_left": "{n} deneme kaldı",
+    "path.need": "{n} jeton daha gerekiyor",
+    "path.confirm": "Yol Göstergesi {n} jeton. Bir kez alırsın, hep senin."
+  },
+  "en": {
+    "path.name": "Path Guide",
+    "path.desc": "The first tap shows the arrow’s path and what it would hit, the second tap launches it. Buy once, keep it.",
+    "path.aim_desc": "The first tap shows the path, the second tap launches.",
+    "path.trial_on": "Free trial, levels: {n}",
+    "path.trial": "Path Guide trial, levels left: {n}",
+    "path.trial_last": "This is your last Path Guide trial level.",
+    "path.trial_end": "Path Guide trial over. One tap now launches. You can get it for {n} coins.",
+    "path.trial_left": "Trials left: {n}",
+    "path.need": "Coins still needed: {n}",
+    "path.confirm": "Path Guide: {n} coins. Buy once, keep it."
+  },
+  "de": {
+    "path.name": "Wegweiser",
+    "path.desc": "Der erste Tipp zeigt Weg und Hindernis, der zweite startet den Pfeil. Einmal kaufen, für immer.",
+    "path.aim_desc": "Der erste Tipp zeigt den Weg, der zweite startet.",
+    "path.trial_on": "Kostenloser Test: {n} Level.",
+    "path.trial": "Wegweiser-Test, Level übrig: {n}",
+    "path.trial_last": "Das ist dein letztes Test-Level mit Wegweiser.",
+    "path.trial_end": "Wegweiser-Test beendet. Ab jetzt startet der Pfeil bei einmaligem Antippen. Du bekommst den Wegweiser für {n} Münzen.",
+    "path.trial_left": "Tests übrig: {n}",
+    "path.need": "Fehlende Münzen: {n}",
+    "path.confirm": "Wegweiser: {n} Münzen. Einmal kaufen, für immer."
+  },
+  "ar": {
+    "path.name": "دليل المسار",
+    "path.desc": "اللمسة الأولى تعرض مسار السهم والعائق، والثانية تطلقه. اشترِه مرة ويبقى لك.",
+    "path.aim_desc": "اللمسة الأولى تعرض المسار، والثانية تطلق.",
+    "path.trial_on": "تجربة مجانية، عدد المستويات: {n}",
+    "path.trial": "تجربة دليل المسار، المستويات المتبقية: {n}",
+    "path.trial_last": "هذا آخر مستوى تجريبي لدليل المسار.",
+    "path.trial_end": "انتهت تجربة دليل المسار. لمسة واحدة تطلق السهم الآن. يمكنك شراؤه مقابل {n} عملة.",
+    "path.trial_left": "التجارب المتبقية: {n}",
+    "path.need": "العملات الناقصة: {n}",
+    "path.confirm": "دليل المسار: {n} عملة. تشتريه مرة ويبقى لك."
+  },
+  "es": {
+    "path.name": "Guía de ruta",
+    "path.desc": "El primer toque muestra el camino de la flecha y contra qué chocaría; el segundo la lanza. La compras una vez y es tuya para siempre.",
+    "path.aim_desc": "El primer toque muestra el camino, el segundo lanza.",
+    "path.trial_on": "Prueba gratis, niveles: {n}",
+    "path.trial": "Prueba de la Guía de ruta, niveles restantes: {n}",
+    "path.trial_last": "Este es tu último nivel de prueba con la Guía de ruta.",
+    "path.trial_end": "La prueba de la Guía de ruta terminó. Ahora un toque lanza la flecha. Puedes comprarla por {n} monedas.",
+    "path.trial_left": "Pruebas restantes: {n}",
+    "path.need": "Monedas que faltan: {n}",
+    "path.confirm": "Guía de ruta: {n} monedas. La compras una vez y es tuya para siempre."
+  },
+  "pt": {
+    "path.name": "Guia de caminho",
+    "path.desc": "O primeiro toque mostra o caminho da seta e em que ela bateria; o segundo a lança. Compre uma vez e é seu para sempre.",
+    "path.aim_desc": "O primeiro toque mostra o caminho, o segundo lança.",
+    "path.trial_on": "Teste grátis, níveis: {n}",
+    "path.trial": "Teste do Guia de caminho, níveis restantes: {n}",
+    "path.trial_last": "Este é seu último nível de teste com o Guia de caminho.",
+    "path.trial_end": "O teste do Guia de caminho acabou. Agora um toque lança a seta. Você pode comprá-lo por {n} moedas.",
+    "path.trial_left": "Testes restantes: {n}",
+    "path.need": "Moedas que faltam: {n}",
+    "path.confirm": "Guia de caminho: {n} moedas. Compre uma vez e é seu para sempre."
+  },
+  "ru": {
+    "path.name": "Указатель пути",
+    "path.desc": "Первое касание показывает путь стрелки и препятствие, второе запускает её. Покупается один раз и остаётся навсегда.",
+    "path.aim_desc": "Первое касание показывает путь, второе запускает.",
+    "path.trial_on": "Бесплатная проба, уровней: {n}",
+    "path.trial": "Проба указателя пути, осталось уровней: {n}",
+    "path.trial_last": "Это последний пробный уровень с указателем пути.",
+    "path.trial_end": "Проба указателя пути закончилась. Теперь стрелка запускается одним касанием. Цена указателя пути, монеты: {n}.",
+    "path.trial_left": "Осталось проб: {n}",
+    "path.need": "Не хватает монет: {n}",
+    "path.confirm": "Указатель пути, монеты: {n}. Покупается один раз и остаётся навсегда."
+  },
+  "id": {
+    "path.name": "Pemandu Jalur",
+    "path.desc": "Ketukan pertama menunjukkan jalur panah dan penghalangnya, ketukan kedua meluncurkannya. Beli sekali, milikmu selamanya.",
+    "path.aim_desc": "Ketukan pertama menunjukkan jalur, ketukan kedua meluncurkan.",
+    "path.trial_on": "Coba gratis, level: {n}",
+    "path.trial": "Coba Pemandu Jalur, sisa level: {n}",
+    "path.trial_last": "Ini level percobaan terakhirmu dengan Pemandu Jalur.",
+    "path.trial_end": "Percobaan Pemandu Jalur selesai. Kini satu ketukan langsung meluncurkan. Kamu bisa membelinya seharga {n} koin.",
+    "path.trial_left": "Sisa percobaan: {n}",
+    "path.need": "Koin yang kurang: {n}",
+    "path.confirm": "Pemandu Jalur: {n} koin. Beli sekali, milikmu selamanya."
+  }
+}

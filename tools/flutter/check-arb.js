@@ -34,6 +34,8 @@ const YZM = JSON.parse(fs.readFileSync(path.join(ROOT, 'docs', '45-magaza-yazim-
 const SRL = JSON.parse(fs.readFileSync(path.join(ROOT, 'docs', '46-siralama-1-4-5-metinleri.json'), 'utf8'));
 // 1.4.6 (docs/47): düzeltme metinleri
 const DZL = JSON.parse(fs.readFileSync(path.join(ROOT, 'docs', '47-duzeltme-1-4-6-metinleri.json'), 'utf8'));
+// 1.5.0 (docs/48): Yol Göstergesi metinleri
+const YOL = JSON.parse(fs.readFileSync(path.join(ROOT, 'docs', '48-yol-gostergesi-metinleri.json'), 'utf8'));
 const q = v => String(v).replace(/'/g, '’');
 // 1.4.1 karar 17 (açık katılım sorusu): 4 anahtarın kaynağı docs/43-siralama-acik-katilim-metinleri.json (8 dil; `_` alanları atlanır).
 // Otomatik katılım (karar 15, docs/39) kaldırıldı: lbAutoTitle/lbAutoText ARB'de olmamalı.
@@ -55,6 +57,7 @@ for (const cam of ref) {
   if (cam in FRD && !cam.startsWith('_')) { for (const l of LANGS) if (arb[l][cam] !== q(FRD[cam][l])) errs.push(`${l}.${cam}: docs/42-siralama-arkadaslar-metinleri.json ile uyuşmuyor`); continue; }
   if (cam in ASK && !cam.startsWith('_')) { for (const l of LANGS) if (arb[l][cam] !== q(ASK[cam][l])) errs.push(`${l}.${cam}: docs/43-siralama-acik-katilim-metinleri.json ile uyuşmuyor`); continue; }
   if (wk in SRL.tr) { for (const l of LANGS) if (arb[l][cam] !== q(SRL[l][wk])) errs.push(`${l}.${cam}: docs/46-siralama-1-4-5-metinleri.json ile uyuşmuyor`); continue; }
+  if (wk in YOL.tr) for (const l of LANGS) if (arb[l][cam] !== q(YOL[l][wk])) errs.push(`${l}.${cam}: docs/48-yol-gostergesi-metinleri.json ile uyuşmuyor`);
   if (wk in DZL.tr) { for (const l of LANGS) if (arb[l][cam] !== q(DZL[l][wk])) errs.push(`${l}.${cam}: docs/47-duzeltme-1-4-6-metinleri.json ile uyuşmuyor`); continue; }
   const own = l => wk in YZM[l];
   for (const l of LANGS) if (own(l) && arb[l][cam] !== q(YZM[l][wk])) errs.push(`${l}.${cam}: docs/45-magaza-yazim-metinleri.json ile uyuşmuyor`);

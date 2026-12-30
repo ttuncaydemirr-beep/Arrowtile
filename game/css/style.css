@@ -518,3 +518,6 @@ body.doc-page { user-select: text; -webkit-user-select: text; }
 [dir="rtl"] .inv-bubble { border-radius: 16px 16px 4px 16px; }
 .reward.pts { color: var(--accent); font-size: 22px; margin-inline-start: 10px; }
 .how-tier { justify-self: start; padding: 3px 12px; border-radius: 999px; font-weight: 700; font-size: calc(14px * var(--fs-scale)); }
+
+/* Yol Göstergesi satın alma satırı (önizleme) */
+.path-buy{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:4px 0 12px;flex-wrap:wrap}.path-buy .btn{flex:0 0 auto;min-width:120px}

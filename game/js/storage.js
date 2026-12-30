@@ -56,7 +56,9 @@
       ads: { since: 0, lastAt: 0, adFree: false, test: false, coinDate: null, coinCount: 0 }, // reklam sayacı + "reklamları kaldır" (ads.js) + günlük reklam-jeton hakkı
       appearance: 'auto',   // G7: auto | light | dark
       relaxed: false,       // G3: rahat mod
-      aim: false,           // G1: önce seç, sonra fırlat
+      aim: false,           // G1: önce seç, sonra fırlat (bedava)
+      aimPath: false,       // Yol Göstergesi satın alındı mı (önizleme, 29 Aralık 2026)
+      aimTrial: [],         // Yol Göstergesi'nin bedava denendiği seviyeler (en çok AIM_TRIAL)
       highContrast: null,   // 1.2.2 (Madde 9): null = cihaz ayarı (prefers-contrast: more); true / false = oyuncunun seçimi
       arrowColor: 'color',  // 1.2.0: ok rengi — color (renkli) | mono (tek renk ince çizgi)
       tips: [],             // tek seferlik ipuçları (aim_suggest, zoom_tip …)
@@ -126,6 +128,9 @@
     if (['auto', 'light', 'dark'].indexOf(raw.appearance) >= 0) s.appearance = raw.appearance;
     if (typeof raw.relaxed === 'boolean') s.relaxed = raw.relaxed;
     if (typeof raw.aim === 'boolean') s.aim = raw.aim;
+    // Eski kayıtta (aimPath alanı yok) ayarı açık olan oyuncu yol gösterimini kaybetmez.
+    s.aimPath = typeof raw.aimPath === 'boolean' ? raw.aimPath : raw.aim === true;
+    if (Array.isArray(raw.aimTrial)) s.aimTrial = raw.aimTrial.filter(function (x, i, a) { return typeof x === 'string' && /^[0-9-]{1,10}$/.test(x) && a.indexOf(x) === i; }).slice(0, 3);
     if (typeof raw.highContrast === 'boolean') s.highContrast = raw.highContrast;
     if (raw.arrowColor === 'color' || raw.arrowColor === 'mono') s.arrowColor = raw.arrowColor;
     if (raw.dp && typeof raw.dp === 'object') {
@@ -183,8 +188,10 @@
   function resetProgress() {
     var lang = state ? state.lang : detectLang();
     var keepAds = state && state.ads ? { adFree: !!state.ads.adFree, test: !!state.ads.test, coinDate: state.ads.coinDate || null, coinCount: state.ads.coinCount | 0 } : null;
+    var keepPath = state ? { aim: !!state.aim, aimPath: !!state.aimPath, aimTrial: (state.aimTrial || []).slice() } : null; // Yol Göstergesi: "hep senin"
     try { localStorage.removeItem(KEY); } catch (e) {}
     state = defaults(lang);
+    if (keepPath) { state.aim = keepPath.aim; state.aimPath = keepPath.aimPath; state.aimTrial = keepPath.aimTrial; }
     // satın alma ve günlük reklam-jeton hakkı ilerlemeye bağlı değildir (sıfırlamayla hak yenilenmez)
     if (keepAds) { state.ads.adFree = keepAds.adFree; state.ads.test = keepAds.test; state.ads.coinDate = keepAds.coinDate; state.ads.coinCount = keepAds.coinCount; }
     save();
