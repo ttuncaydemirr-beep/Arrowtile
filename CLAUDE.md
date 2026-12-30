@@ -66,7 +66,8 @@ gizlilik veya depo kuralı ilgilendiriyorsa Sistem Güvenliği). İşi yapan ken
 13. AdMob, satın alma (reklamları kaldır), Firebase/Crashlytics veya toplanan veri değişirse
     önceden bildir; gerekirse Play veri güvenliği formu ve gizlilik politikası güncellenmeli.
 14. Her yayından sonra o sürüm GitHub'da etiketlenir (ör. v1.2.4); etiketlemeyi Code yapar. Acil geri dönüş gerekirse eski sürümün kodu daha yüksek bir versionCode ile yeniden yayınlanır; Play'de sürüm numarası asla düşürülmez. Kademeli yayında sorun görülürse önce Play Console'dan yayın durdurulur.
-15. Her yayın kademeli açılır; ilk aşama en fazla %50 (CEO kararı 27 Aralık 2026; önce %20 idi).
+15. Play'deki "Etkin cihazlarda yükleme sayısı" 1000'in altındayken yayın doğrudan %100 açılır (CEO kararı 30 Aralık 2026).
+    1000 ve üzerinde yayın kademeli açılır; ilk aşama en fazla %50 (CEO kararı 27 Aralık 2026).
 16. Yayından sonraki ilk günlerde Crashlytics çökmeleri ve mağaza yorumları takip edilir.
 17. Yayın, imza anahtarı yenileme ve Play Console işlemleri Tuncay'ın onayıyla ve onun hesabından yapılır.
 
