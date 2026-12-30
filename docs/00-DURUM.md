@@ -742,4 +742,5 @@ Açılış mesajı: "Arrowtile, docs/00-DURUM.md'yi oku ve devam et (en alttaki 
   - **Mağaza metni:** `play-listing.yml` (main, hold=false) başlatıldı; CEO "Approve and deploy" → Google incelemesi → CEO "yayınla".
   - **Sıradaki:** `sohbet/yol-gostergesi-1-5-0` ana dala alma ("birleştir" bekliyor; v1.5.0 etiketi bundan sonra); ilk günler Crashlytics + yorum takibi.
 - **30 Aralık 2026 (16:55) — 1.5.0 ANA DALDA** (CEO: "birleştir"). Çakışma çıkmadı; `sohbet/birlestirme-1-5-0` dalında 1042/1042 test, Android ve emülatör denetimleri yeşil: https://github.com/ttuncaydemirr-beep/Arrowtile/actions/runs/52761302784 . Bağımsız denetim: engel yok. Birleşmiş kod telefonda denenmedi.
+  - v1.5.0 etiketi (06699ff) iş akışı başlatıldı, CEO "Approve and deploy" bekliyor.
   - Ana dalda yayınlanmamış Arkadaşlar sekmesi + katılım sorusu var. Bunların yayını ayrı CEO kararı; versionCode en az 27 olmalı ve sürüm notları yenilenmeli.
