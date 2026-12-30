@@ -728,3 +728,5 @@ Açılış mesajı: "Arrowtile, docs/00-DURUM.md'yi oku ve devam et (en alttaki 
   - **Mağaza:** metin + görseller 9 Play dilinde kaydedildi, Google incelemesinde (11:23); yönetilen yayınlama açık, "yayınla" CEO'da. `hold_for_review=true` bu uygulamada Play tarafından reddediliyor; false kullanılır.
   - **1.5.0 (vc26)** imzalı derleme (yalnız internal) başlatıldı, CEO "Approve and deploy" bekliyor: https://github.com/ttuncaydemirr-beep/Arrowtile/actions/runs/52711424746
   - **Etiketler** v1.4.6, v1.4.3, v1.4.1 iş akışı başlatıldı, CEO onayı bekliyor.
+- **30 Aralık 2026 (13:12) — Sohbet: 1.5.0 (vc26, Yol Göstergesi) DAHİLİ TESTTE** (derleme 52711424746 başarılı; imza, 16 KB ve sembol denetimleri geçti; kapalı test ve üretim değişmedi). **Bekleyen:** CEO telefon denemesi → "1.5.0 tamam". Üretimden önce mağaza metninde "Önce Seç, Sonra Fırlat" → Yol Göstergesi (8 dil).
+  - **Mağaza sayfası Google'dan ONAYLANDI** (13:00), 36 değişiklik yayınlanmayı bekliyor; CEO "yayınla" demedi.
