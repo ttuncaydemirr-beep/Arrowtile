@@ -370,6 +370,39 @@ void main() {
       await end(t);
     });
 
+    testWidgets('Arkadaşlar\'dan önbellekteki Herkes\'e dönülünce gönderim sonrası tablo yeniden yüklenir', (WidgetTester t) async {
+      final (AppController app, FakePlayGames pg) = await boot(t);
+      await join(t, app, pg);
+      await openLb(t, app);
+      await tapRun(t, k('lbg-friends'));
+      await tapRun(t, k('lb-friends-ask-btn'));
+      await tapRun(t, k('lbt-level'));
+      await tapRun(t, k('lbt-points'));
+      expect(app.lb.viewKind, isNull);
+      await tapRun(t, k('lbg-all'));
+      expect(app.lb.viewKind, LbKind.week);
+      app.lb.award(40, 0, 3, false); // tablolar silinir, gönderim başlar
+      await t.pump();
+      await t.pump(const Duration(seconds: 1));
+      expect(app.lb.boards[LbKind.week], isNotNull);
+      expect(find.text('Birinci'), findsOneWidget);
+      await end(t);
+    });
+
+    testWidgets('aynı adlı arkadaş "Sen" sayılmaz (Play kimliği farklı)', (WidgetTester t) async {
+      final (AppController app, FakePlayGames pg) = await boot(t,
+          api: FakePlayGames()
+            ..friendRows = const <LbRow>[LbRow(1, 'Oyuncu A', 5000, 'baska-kimlik')]
+            ..friendsMyRank = null);
+      await join(t, app, pg);
+      await openLb(t, app);
+      await tapRun(t, k('lbg-friends'));
+      await tapRun(t, k('lb-friends-ask-btn'));
+      expect(k('lb-row-me'), findsNothing);
+      expect(k('lb-friends-empty'), findsNothing);
+      await end(t);
+    });
+
     testWidgets('boş arkadaş listesi → boş kart + davet düğmesi', (WidgetTester t) async {
       final (AppController app, FakePlayGames pg) =
           await boot(t, api: FakePlayGames()..friendRows = const <LbRow>[LbRow(1, 'Oyuncu A', 5000)]..friendsMyRank = const LbMine(1, 5000));

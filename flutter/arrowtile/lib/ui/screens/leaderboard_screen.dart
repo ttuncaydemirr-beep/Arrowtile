@@ -123,6 +123,25 @@ Future<void> confirmLeave(BuildContext context) {
   );
 }
 
+/// 1.4.3: "Play Games profilini herkese aç" penceresi (kartta "Nasıl açılır?"). Yalnızca yol tarifi; uygulama ayar değiştirmez.
+Future<void> openHowVisible(BuildContext context) {
+  final AppLocalizations loc = locOf(context);
+  return showSheet<void>(
+    context,
+    builder: (BuildContext ctx) {
+      return Column(
+        key: const ValueKey<String>('lb-visible-sheet'),
+        mainAxisSize: MainAxisSize.min,
+        children: <Widget>[
+          sheetTitle(ctx, loc.lbVisibleTitle),
+          sheetText(ctx, loc.lbVisibleText),
+          actionsColumn(<Widget>[AppButton(loc.commonClose, onTap: () => Navigator.of(ctx).pop())]),
+        ],
+      );
+    },
+  );
+}
+
 /// "Puan nasıl hesaplanır?" penceresi.
 Future<void> openHowPoints(BuildContext context) {
   final AppLocalizations loc = locOf(context);
@@ -206,6 +225,8 @@ class _LeaderboardScreenState extends State<LeaderboardScreen> {
   void dispose() {
     _tick?.cancel();
     _lb?.clearFriends(); // karar 16c: arkadaş listesi ekran dışında tutulmaz
+    // 1.4.3: ekran kapalıyken başarılı gönderim sonrası tablo yeniden istenmesin
+    _lb?.viewKind = null;
     super.dispose();
   }
 
@@ -231,6 +252,8 @@ class _LeaderboardScreenState extends State<LeaderboardScreen> {
     final AppController app = AppScope.read(context);
     app.sfx.button();
     app.lb.setGroup(g);
+    // gönderim sonrası yalnız açık Herkes tablosu kendiliğinden yenilenir (önbellekten dönülürse de)
+    app.lb.viewKind = g == LbGroup.everyone ? _kind : null;
     if (g == LbGroup.everyone && app.lb.boards[_kind] != null) return;
     _loadCurrent(app.lb);
   }
@@ -255,6 +278,8 @@ class _LeaderboardScreenState extends State<LeaderboardScreen> {
     final LeaderboardController lb = AppScope.read(context).lb;
     if (lb.group == LbGroup.friends) return _askFriends();
     await lb.refresh();
+    if (!mounted) return;
+    if (lb.changedName != null) await askChangedAccount(context); // 1.4.5: ekran açıkken hesap değiştiyse burada sorulur
     if (mounted) unawaited(lb.loadBoard(_kind));
   }
 
@@ -266,10 +291,12 @@ class _LeaderboardScreenState extends State<LeaderboardScreen> {
       if (span != null) _span = span;
     });
     if (app.lb.group == LbGroup.friends) {
+      app.lb.viewKind = null; // gönderim sonrası yalnız Herkes tablosu kendiliğinden yenilenir
       _loadCurrent(app.lb);
-    } else if (app.lb.boards[_kind] == null) {
-      unawaited(app.lb.loadBoard(_kind));
+      return;
     }
+    app.lb.viewKind = _kind;
+    if (app.lb.boards[_kind] == null) unawaited(app.lb.loadBoard(_kind));
   }
 
   @override
@@ -327,7 +354,7 @@ class _LeaderboardScreenState extends State<LeaderboardScreen> {
       if (lb.friendsOffline && !lb.friendsBusy) return <Widget>[_offlineCard(context, lb, loc), ..._footer(context, loc)];
     }
     final List<Widget> board = _board(context, app, lb, loc, b, friends: true);
-    final bool empty = b != null && !b.rows.any((LbRow r) => !_isMe(r, b.mine, friendsName: lb.playerName));
+    final bool empty = b != null && b.rows.length <= (b.meIndex == null ? 0 : 1);
     return <Widget>[
       ..._tabs(context, loc),
       ...board,
@@ -345,11 +372,6 @@ class _LeaderboardScreenState extends State<LeaderboardScreen> {
       ..._footer(context, loc, invite: !empty),
     ];
   }
-
-  /// Kendi satırın: sıra + değer eşleşmesi. Arkadaşlar'da kendi sıra sorgusu düştüyse (mine yok) Play Games adıyla tanınır,
-  /// böylece oyuncu kendini arkadaş gibi görmez.
-  static bool _isMe(LbRow r, LbMine? mine, {String? friendsName}) =>
-      mine != null ? r.rank == mine.rank && r.value == mine.value : friendsName != null && r.name == friendsName;
 
   Widget _friendsCard(BuildContext context, LeaderboardController lb, AppLocalizations loc, bool denied) {
     final Palette pal = Palette.of(context);
@@ -576,7 +598,11 @@ class _LeaderboardScreenState extends State<LeaderboardScreen> {
     };
     final LbMine? mine = b?.mine;
     final int local = lb.localValue(k);
-    final int myVal = mine?.value ?? local;
+    // 1.4.5: sırayı Play verdiyse Play'in puanı; vermediyse telefondaki puan "Bu telefonda" diye ayrı yazılır (sıralama puanı sanılmasın)
+    final bool ranked = mine?.ranked ?? false;
+    final int myVal = ranked ? mine!.value : local;
+    final LbMissing why = friends ? LbMissing.none : lb.missingReason(k); // açıklama Herkes tablosunun yanıtına dayanır
+    final TextStyle sub = TextStyle(color: pal.inkC, fontSize: 14);
     final String you = lb.playerName == null ? loc.lbYou : '${loc.lbYou} (${lb.playerName})';
     final List<Widget> out = <Widget>[
       // bağlantı yokken önbellekteki tablo gösteriliyorsa bunu açıkça söyle
@@ -613,40 +639,67 @@ class _LeaderboardScreenState extends State<LeaderboardScreen> {
         margin: const EdgeInsets.only(bottom: 12),
         padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
         decoration: BoxDecoration(color: Color.alphaBlend(rgba(pal.accent, 0.14), pal.boardC), border: pal.hcBorder, borderRadius: BorderRadius.circular(16)),
-        child: Row(
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
           children: <Widget>[
-            Expanded(
-              child: Text(
-                loc.lbYourRank,
-                style: TextStyle(color: pal.inkC, fontSize: 16, fontWeight: FontWeight.w700),
-              ),
+            Row(
+              children: <Widget>[
+                Expanded(
+                  child: Text(
+                    loc.lbYourRank,
+                    style: TextStyle(color: pal.inkC, fontSize: 16, fontWeight: FontWeight.w700),
+                  ),
+                ),
+                const SizedBox(width: 8),
+                // dar ekranda / büyük yazıda sıra ve değer taşmasın: gerekirse birlikte küçülür
+                Flexible(
+                  child: FittedBox(
+                    fit: BoxFit.scaleDown,
+                    alignment: AlignmentDirectional.centerEnd,
+                    child: Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: <Widget>[
+                        Text(
+                          ranked ? '#${lbFmt(mine!.rank, lang)}' : '–',
+                          style: TextStyle(color: pal.inkC, fontSize: 20, fontWeight: FontWeight.w700),
+                        ),
+                        if (ranked || myVal <= 0) ...<Widget>[
+                          const SizedBox(width: 12),
+                          Text(
+                            ranked ? label(myVal) : loc.lbUnranked,
+                            // vurgulu zeminde soluk mürekkep 4.5:1'in altına düşüyor (açık tema 4.46) → koyu mürekkep
+                            style: TextStyle(color: pal.inkC, fontSize: 15, fontWeight: FontWeight.w700),
+                          ),
+                        ],
+                      ],
+                    ),
+                  ),
+                ),
+              ],
             ),
-            const SizedBox(width: 8),
-            // dar ekranda / büyük yazıda sıra ve değer taşmasın: gerekirse birlikte küçülür
-            Flexible(
-              child: FittedBox(
-                fit: BoxFit.scaleDown,
-                alignment: AlignmentDirectional.centerEnd,
-                child: Row(
-                  mainAxisSize: MainAxisSize.min,
-                  children: <Widget>[
-                    Text(
-                      mine != null ? '#${lbFmt(mine.rank, lang)}' : '–',
-                      style: TextStyle(color: pal.inkC, fontSize: 20, fontWeight: FontWeight.w700),
-                    ),
-                    const SizedBox(width: 12),
-                    Text(
-                      myVal > 0 ? label(myVal) : loc.lbUnranked,
-                      // vurgulu zeminde soluk mürekkep 4.5:1'in altına düşüyor (açık tema 4.46) → koyu mürekkep
-                      style: TextStyle(color: pal.inkC, fontSize: 15, fontWeight: FontWeight.w700),
-                    ),
-                  ],
+            if (local > 0 && (!ranked || why == LbMissing.notSent))
+              Padding(
+                padding: const EdgeInsets.only(top: 6),
+                child: Text(loc.lbOnPhone(label(local)), key: const ValueKey<String>('lb-on-phone'), style: sub.copyWith(fontWeight: FontWeight.w700)),
+              ),
+            if (mine != null && !ranked)
+              Padding(
+                padding: const EdgeInsets.only(top: 4),
+                child: Text(loc.lbOnPlay(label(mine.value)), key: const ValueKey<String>('lb-on-play'), style: sub),
+              ),
+            if (lb.playerName != null || lb.verifying)
+              Padding(
+                padding: const EdgeInsets.only(top: 4),
+                child: Text(
+                  lb.playerName != null ? loc.lbAccount(lb.playerName!) : loc.commonLoading,
+                  key: const ValueKey<String>('lb-account'),
+                  style: sub,
                 ),
               ),
-            ),
           ],
         ),
       ),
+      ..._missing(context, lb, loc, why),
       if (myVal <= 0)
         Padding(
           padding: const EdgeInsets.only(bottom: 10),
@@ -670,14 +723,13 @@ class _LeaderboardScreenState extends State<LeaderboardScreen> {
       );
       return out;
     }
-    bool placed = false;
-    for (final LbRow r in b.rows) {
-      // eşit sırada iki oyuncu olabilir: sıra ile birlikte değer de tutmalı
-      final bool me = _isMe(r, mine, friendsName: friends ? lb.playerName : null);
-      if (me) placed = true;
-      out.add(_row(pal, loc, r.rank, me ? you : r.name, label(r.value), me, lang));
+    // 1.4.3: kendi satırın denetleyicide bir kez belirlenir (ad + sıra); değer farkı yüzünden iki kez görünmez
+    for (int i = 0; i < b.rows.length; i++) {
+      final LbRow r = b.rows[i];
+      final bool me = i == b.meIndex;
+      out.add(_row(pal, loc, r.rank, me ? you : r.name, label(me && ranked ? mine!.value : r.value), me, lang));
     }
-    if (mine != null && !placed) {
+    if (mine != null && ranked && b.meIndex == null) {
       out.add(
         Padding(
           key: const ValueKey<String>('lb-gap'),
@@ -695,6 +747,42 @@ class _LeaderboardScreenState extends State<LeaderboardScreen> {
       out.add(_row(pal, loc, mine.rank, you, label(mine.value), true, lang));
     }
     return out;
+  }
+
+  /// 1.4.3: Play kendi puanını vermediğinde kartın altındaki açıklama: henüz gönderilmedi (Yeniden dene) ya da profil gizli (Nasıl açılır?).
+  List<Widget> _missing(BuildContext context, LeaderboardController lb, AppLocalizations loc, LbMissing why) {
+    if (why == LbMissing.none) return const <Widget>[];
+    final Palette pal = Palette.of(context);
+    final bool hidden = why == LbMissing.hidden;
+    final (String text, String id) = switch (why) {
+      LbMissing.hidden => (loc.lbHiddenText, 'lb-why-hidden'),
+      LbMissing.unverified => (loc.lbUnverified, 'lb-why-unverified'),
+      LbMissing.changed => (loc.lbAccountChangedTitle, 'lb-why-changed'),
+      _ => (loc.lbNotSentText, 'lb-why-notsent'),
+    };
+    return <Widget>[
+      Padding(
+        padding: const EdgeInsets.only(bottom: 4),
+        child: Text(
+          text,
+          key: ValueKey<String>(id),
+          textAlign: TextAlign.center,
+          style: TextStyle(color: pal.inkC, fontSize: 15),
+        ),
+      ),
+      Center(
+        child: TextButton(
+          key: ValueKey<String>(hidden ? 'lb-why-how' : 'lb-why-retry'),
+          onPressed: hidden ? () => unawaited(openHowVisible(context)) : () => unawaited(_retry()),
+          // bağlantı: koyu mürekkep + alt çizgi (Puan nasıl hesaplanır? ile aynı)
+          child: Text(
+            hidden ? loc.lbVisibleHow : loc.lbRetry,
+            style: TextStyle(color: pal.inkC, fontSize: 15, fontWeight: FontWeight.w700, decoration: TextDecoration.underline, decorationColor: pal.inkC),
+          ),
+        ),
+      ),
+      const SizedBox(height: 6),
+    ];
   }
 
   Widget _row(Palette pal, AppLocalizations loc, int rank, String name, String value, bool me, String lang) {

@@ -1,6 +1,6 @@
-Versión 1.4.2
-- Unirte a la clasificación ahora es tu decisión: tras tu primer nivel, el menú principal te lo pregunta una sola vez con «Unirme» o «No, gracias». No se envía nada a la clasificación hasta que elijas.
-- Nuevo: pestañas «Todos» y «Amigos» en la clasificación.
-- Ajustes ahora explica cómo cambiar tu nombre en la clasificación.
-- Menú corregido con texto grande; aviso de privacidad actualizado.
+Versión 1.4.6
+- La misma pista ya no cuesta monedas dos veces.
+- En tableros grandes, las flechas ya no tapan los corazones ni las monedas.
+- «Reiniciar» ahora pregunta antes.
+- Los textos del menú ya no se cortan en pantallas pequeñas.
 - Tu progreso y tus compras se mantienen igual.

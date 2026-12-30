@@ -122,6 +122,17 @@ int _int(dynamic v, int max) {
   return 0;
 }
 
+/// "seviye → yıldız" kaydı; bozuk girdiler atlanır.
+Map<int, int> _starMap(dynamic v) {
+  final Map<int, int> out = <int, int>{};
+  if (v is! Map) return out;
+  v.forEach((dynamic k, dynamic s) {
+    final int? id = int.tryParse('$k');
+    if (id != null && id >= 1 && id <= kLbMaxBest && s is int && s >= 1 && s <= 3) out[id] = s;
+  });
+  return out;
+}
+
 class LbState {
   /// Oyuncu "Sıralamaya katıl"a bastı mı (karar 10). false iken hiçbir puan gönderilmez, oyuncu adı/kimliği okunmaz.
   bool joined;
@@ -163,6 +174,10 @@ class LbState {
   /// Eski kayıtta yok → false (Herkes).
   bool friendsTab;
 
+  /// 1.4.5: yedek içe aktarınca geri düşen seviyelerde daha önce kazanılmış yıldızlar (seviye → yıldız). Aynı yıldızlar yeniden
+  /// kazanılınca haftalık puan ikinci kez sayılmaz; toplam puan etkilenmez (zaten yıldızlardan hesaplanır).
+  Map<int, int> credited;
+
   LbState({
     this.joined = false,
     required this.salt,
@@ -180,7 +195,8 @@ class LbState {
     this.joinedAt,
     this.joinedVer,
     this.friendsTab = false,
-  });
+    Map<int, int>? credited,
+  }) : credited = credited ?? <int, int>{};
 
   Map<String, dynamic> toJson() => <String, dynamic>{
         'v': 1,
@@ -200,6 +216,7 @@ class LbState {
         if (joinedAt != null) 'joinedAt': joinedAt,
         if (joinedVer != null) 'joinedVer': joinedVer,
         'fr': friendsTab,
+        if (credited.isNotEmpty) 'cr': <String, int>{for (final MapEntry<int, int> e in credited.entries) '${e.key}': e.value},
       };
 
   /// Bozuk/eksik alanlar tek tek onarılır (oyun hiçbir zaman çökmez). [newSalt]: tuz yoksa/bozuksa kullanılacak yeni tuz.
@@ -231,6 +248,7 @@ class LbState {
       joinedAt: day(raw['joinedAt']),
       joinedVer: ver(raw['joinedVer']),
       friendsTab: raw['fr'] == true, // 1.4.1 karar 16a; eski kayıtta yok → Herkes
+      credited: _starMap(raw['cr']),
     );
     if (s.joined && s.acct == null) s.joined = false; // hesap özeti olmadan katılım geçersiz → yeniden sorulur
     return s;
@@ -253,11 +271,11 @@ class LbState {
     dirty = joined; // katılmamışsa gönderim kuyruğu oluşmaz (karar 17a); katılımda zaten işaretlenir
   }
 
-  /// Seviye sonunda kazanılan [pts] puanı işler.
-  void award(int pts, DateTime now) {
+  /// Seviye sonunda kazanılan [pts] puanı işler. [week]: haftalık puana eklenecek kısım (verilmezse [pts]).
+  void award(int pts, DateTime now, {int? week}) {
     rollWeek(now);
     if (pts <= 0) return;
-    weekPts = (weekPts + pts).clamp(0, kLbMaxWeekly);
+    weekPts = (weekPts + (week ?? pts)).clamp(0, kLbMaxWeekly);
     total = (total + pts).clamp(0, kLbMaxTotal);
     if (!joined) return; // yerel puan sürer, gönderim kuyruğu oluşmaz (karar 17a)
     dirty = true;
@@ -273,10 +291,17 @@ class LbState {
     init = true;
     dirty = false;
     dirtyWeek = null;
+    credited = <int, int>{};
   }
 
   /// Yedek kodu içe aktarıldı: toplam, aktarılan yıldızlardan yeniden hesaplanır (geçmiş puan kuralıyla aynı).
-  void onBackupImported(Map<int, int> stars) {
+  /// [before]: içe aktarmadan önceki yıldızlar; geri düşen seviyeler [credited]'a yazılır (1.4.5: haftalık puan iki kez sayılmasın).
+  void onBackupImported(Map<int, int> stars, {Map<int, int> before = const <int, int>{}}) {
+    before.forEach((int id, int s) {
+      final int v = s.clamp(0, 3);
+      if (id >= 1 && v > (credited[id] ?? 0)) credited[id] = v;
+    });
+    credited.removeWhere((int id, int s) => s <= (stars[id] ?? 0));
     total = lbHistoricalTotal(stars).clamp(0, kLbMaxTotal);
     init = true;
     dirty = joined;

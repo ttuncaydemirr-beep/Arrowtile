@@ -78,7 +78,7 @@ void main() {
     expect(find.text('Paused'), findsOneWidget);
     expect(_inSheet('Resume'), findsOneWidget);
     expect(_inSheet('Restart'), findsOneWidget);
-    expect(_inSheet('Back to map'), findsOneWidget);
+    expect(_inSheet('Back to Map'), findsOneWidget);
   });
 
   testWidgets('Resume pencereyi kapatır, bayraklar sıfırlanır, tahta çizilir, tekrar duraklatılabilir', (WidgetTester t) async {

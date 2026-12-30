@@ -31,7 +31,65 @@ enum LbFriendsAccess { unknown, granted, denied }
 class LbBoard {
   final List<LbRow> rows;
   final LbMine? mine;
-  const LbBoard(this.rows, this.mine);
+
+  /// [rows] içinde oyuncunun kendi satırı (yoksa null). Vurgu ve "⋯ + kendi satırın" bu indeksle seçilir (1.4.3: çift satır olmasın).
+  final int? meIndex;
+
+  /// Play'e "kendi puanım" sorusu hata / zaman aşımıyla döndü (1.4.3): bu durumda "profil gizli" açıklaması gösterilmez.
+  final bool mineFailed;
+  const LbBoard(this.rows, this.mine, [this.meIndex, this.mineFailed = false]);
+}
+
+/// "Senin sıran" kartında Play kendi puanını vermediğinde (mine == null) gösterilecek açıklama (1.4.3).
+enum LbMissing {
+  /// açıklama gerekmez (Play sırayı verdi ya da henüz puan yok)
+  none,
+
+  /// puan Play Games'e henüz ulaşmadı: gönderim bekliyor ya da son gönderim başarısız → "Tekrar dene"
+  notSent,
+
+  /// gönderim başarılı ama Play sıra vermiyor: bir nedeni profilin herkese açık olmaması olabilir → "Nasıl açılır?"
+  hidden,
+
+  /// 1.4.5: Play Games hesabı bu oturumda doğrulanamadı (kimlik okunamadı): puan gönderilmez, kendi satırın bulunamaz → "Yeniden dene"
+  unverified,
+
+  /// 1.4.5: Play Games'te farklı bir hesap açık, oyuncuya sorulması bekleniyor → düğme soruyu açar
+  changed,
+}
+
+/// 1.4.3: Play'in "kendi puanın" yanıtı ([mine], getPlayerScoreObject) önbellekten eski gelebilir; tablo satırları ise zorla
+/// yenilenir. Oyuncu listede varsa kart değeri listedeki satırdan alınır (ikisi farklıysa büyük olan) ve satır bir kez gösterilir.
+/// Eşleşme: satırda Play oyuncu kimliği varsa yalnızca kimlikle ([playerId]; aynı adlı başka oyuncu "Sen" sayılmaz); kimlik yoksa
+/// ad = Play Games adı ([playerName]). Birden çok aday varsa [mine] ile aynı sıradaki seçilir. Kimlik yalnızca bellekte kullanılır.
+LbBoard lbResolveBoard(List<LbRow> rows, LbMine? mine, String? playerName, {String? playerId, bool mineFailed = false}) {
+  int? idx;
+  bool isMe(LbRow r) {
+    final String? id = r.id;
+    if (id != null && id.isNotEmpty && playerId != null && playerId.isNotEmpty) return id == playerId;
+    return playerName != null && playerName.isNotEmpty && r.name == playerName;
+  }
+
+  {
+    final List<int> named = <int>[
+      for (int i = 0; i < rows.length; i++)
+        if (isMe(rows[i])) i,
+    ];
+    if (mine != null) {
+      for (final int i in named) {
+        if (rows[i].rank == mine.rank) {
+          idx = i;
+          break;
+        }
+      }
+    }
+    // adla tek eşleşme: önbellekteki eski sıra/değer listedekinden farklı olsa da oyuncunun kendisidir
+    if (idx == null && named.length == 1) idx = named.first;
+  }
+  if (idx == null) return LbBoard(rows, mine, null, mineFailed);
+  final LbRow r = rows[idx];
+  final int value = mine != null && mine.value > r.value ? mine.value : r.value;
+  return LbBoard(rows, LbMine(r.rank, value), idx, mineFailed);
 }
 
 class LeaderboardController extends ChangeNotifier {
@@ -61,12 +119,23 @@ class LeaderboardController extends ChangeNotifier {
   /// Farklı bir Play Games hesabı algılandı: o hesabın adı (oyuncuya sorulacak). Bu sırada puan gönderilmez.
   String? changedName;
   String? _changedHash;
+  String? _changedId;
+
+  /// Katılmış ve doğrulanmış oyuncunun Play kimliği (1.4.3: listede kendi satırını bulmak için; yalnızca bellekte, kaydedilmez/loglanmaz).
+  String? _playerId;
 
   /// Son gönderim / tablo yüklemesi başarısız oldu (internet yok vb.).
   bool offline = false;
+
+  /// Son puan gönderimi başarısız oldu (1.4.3: kartta gösterilir; tablo yüklemesi başarılı olsa da silinmez).
+  bool sendFailed = false;
   bool busy = false;
   final Map<LbKind, LbBoard> boards = <LbKind, LbBoard>{};
-  bool _flushing = false;
+  Future<void>? _flushRun; // süren gönderim: tablo yüklemesi bunun bitmesini bekler (1.4.3 yarış düzeltmesi)
+  /// Ekranın açık sekmesi: gönderim bitince bu tablo yeniden yüklenir (1.4.3).
+  LbKind? viewKind;
+  int _boardGen = 0;
+  final Map<LbKind, Future<void>> _loading = <LbKind, Future<void>>{}; // süren tablo yüklemeleri (aynı sekme iki kez yüklenmez)
   int _awardGen = 0; // her yeni puanda artar: gönderim sürerken gelen puan kaybolmasın
   bool _started = false;
 
@@ -139,7 +208,7 @@ class LeaderboardController extends ChangeNotifier {
       }
       final LbMine? mine = await api.friendsMine(board, span);
       if (!st.joined || changedName != null || gen != _friendsGen) return;
-      friendBoards[k] = LbBoard(r.rows, mine);
+      friendBoards[k] = lbResolveBoard(r.rows, mine, playerName, playerId: _playerId);
     } finally {
       friendsBusy = false;
       notifyListeners();
@@ -165,6 +234,34 @@ class LeaderboardController extends ChangeNotifier {
 
   static String _boardOf(LbKind k) => switch (k) { LbKind.week => kLbWeekly, LbKind.all => kLbTotal, LbKind.level => kLbBest };
   static LbSpan _spanOf(LbKind k) => k == LbKind.week ? LbSpan.week : LbSpan.allTime;
+
+
+  /// 1.4.5: katılım / hesap her değiştiğinde (katıl, ayrıl, hesap kabulü / reddi, hesap doğrulanamadı) artar. Süren gönderim eski
+  /// oturumdan kaldıysa durur ve yeni hesabın "gönderilmedi" işaretine dokunmaz.
+  int _session = 0;
+  int _flushSession = 0;
+
+  /// Hesap şu an doğrulanıyor (kart bu sırada "doğrulanamadı" demez, puan gönderilmez).
+  bool get verifying => _verifyRun != null;
+  Future<void>? _verifyRun; // süren doğrulama: üst üste gelen refresh() çağrıları aynı yanıtı bekler
+
+  void _newSession() {
+    _session++;
+    _verifyRun = null;
+    _boardGen++; // önceki hesap için süren tablo yüklemesinin sonucu atılır
+    _loading.clear();
+  }
+
+  Future<void> _verify() {
+    final Future<void>? running = _verifyRun;
+    if (running != null) return running;
+    late final Future<void> run;
+    run = _verifyAccount().whenComplete(() {
+      if (identical(_verifyRun, run)) _verifyRun = null;
+    });
+    _verifyRun = run;
+    return run;
+  }
 
   bool get joined => st.joined;
   DateTime now() => _clock();
@@ -193,9 +290,22 @@ class LeaderboardController extends ChangeNotifier {
   Future<void> refresh() async {
     ready = await api.isAuthenticated();
     // katılmış oyuncuda her dönüşte hesap yeniden doğrulanır: arka planda Play Games hesabı değiştiyse kuyruk yeni hesaba gitmesin (karar 13)
-    if (st.joined && ready && changedName == null) await _verifyAccount();
+    if (st.joined && ready && changedName == null) {
+      final bool known = _playerId != null;
+      final Future<void> run = _verify();
+      notifyListeners(); // "Yeniden Dene" basılınca kart hemen "Yükleniyor…" göstersin
+      await run;
+      // 1.4.5: hesap yeni doğrulandıysa, kimlik bilinmeden yüklenen tablolar atılır (kendi satırın işaretlenmemiş olabilir)
+      if (!known && _playerId != null) {
+        _boardGen++;
+        boards.clear();
+        _loading.clear();
+      }
+    }
     notifyListeners();
     await flush();
+    final LbKind? k = viewKind;
+    if (k != null && boards[k] == null) unawaited(loadBoard(k));
   }
 
   /// Katılım sorusu ekranda göründü (karar 17b): bir daha sorulmaz. Kapatmak / uygulamanın kapanması onay sayılmaz.
@@ -233,20 +343,28 @@ class LeaderboardController extends ChangeNotifier {
   }
 
   Future<void> _verifyAccount() async {
+    final int session = _session;
     final PgPlayer? p = await api.player();
+    if (session != _session) return; // 1.4.5: okuma sürerken ayrıldı / hesap değişti: bu yanıt eski
     if (p == null) {
       // hesap okunamadı (hata / zaman aşımı): doğrulanmamış sayılır, gönderim durur (karar 13: doğrulanmadan gönderme)
+      _session++;
       playerName = null;
+      _playerId = null;
       return;
     }
     final String h = lbAccountHash(st.salt, p.id);
     if (h == st.acct) {
       playerName = p.name;
+      _playerId = p.id;
     } else {
+      _session++;
       playerName = null;
+      _playerId = null;
       changedName = p.name;
       _changedHash = h;
       _resetFriends();
+      _changedId = p.id;
     }
   }
 
@@ -264,23 +382,27 @@ class LeaderboardController extends ChangeNotifier {
       if (p == null) return false;
       final String h = lbAccountHash(st.salt, p.id);
       if (st.acct != null && st.acct != h) {
-        // daha önce başka hesapla katılmış (ör. yedekten dönüş): sessizce geçilmez, oyuncuya sorulur (karar 13)
+        // daha önce başka hesapla katılmış (yedekten dönüş; 1.4.5: "Sıralamadan ayrıl" sonrası da): sessizce geçilmez, sorulur (karar 13)
         changedName = p.name;
         _changedHash = h;
+        _changedId = p.id;
         return false;
       }
+      _newSession();
       st
         ..acct = h
         ..dirty = true
         ..dirtyWeek = st.weekKey;
       _markJoined(); // elle katılım / sorudaki "Katıl" (karar 17b): yerel puanlar katılımda gönderilir
       playerName = p.name;
+      _playerId = p.id;
       changedName = null;
       _changedHash = null;
+      _changedId = null;
       boards.clear();
       _resetFriends();
       _persist();
-      unawaited(flush());
+      unawaited(flush()); // başarılı gönderim sonrası açık sekme yeniden yüklenir (_reloadAfterSend)
       return true;
     } finally {
       busy = false;
@@ -289,16 +411,20 @@ class LeaderboardController extends ChangeNotifier {
   }
 
   /// "Sıralamadan ayrıl" (karar 12): gönderim durur; daha önce gönderilenler Play Games'te kalır. Yerel puanlar korunur.
+  /// 1.4.5: hesap özeti (acct) kalır; sonra başka bir hesapla katılınırsa puanlar sessizce ona gitmesin, join() sorsun.
   void leave() {
+    _newSession();
     st
       ..joined = false
-      ..acct = null
       ..dirty = false // bekleyen gönderim kesilir (karar 17c)
       ..dirtyWeek = null;
     _markOut();
     playerName = null;
+    _playerId = null;
     changedName = null;
     _changedHash = null;
+    _changedId = null;
+    sendFailed = false;
     boards.clear();
     _resetFriends();
     _persist();
@@ -309,14 +435,17 @@ class LeaderboardController extends ChangeNotifier {
   void acceptChangedAccount() {
     final String? h = _changedHash;
     if (h == null) return;
+    _newSession();
     st
       ..acct = h
       ..dirty = true
       ..dirtyWeek = st.weekKey;
     _markJoined(); // "Evet, katıl" = elle katılım
     playerName = changedName;
+    _playerId = _changedId;
     changedName = null;
     _changedHash = null;
+    _changedId = null;
     boards.clear();
     _resetFriends();
     _persist();
@@ -324,16 +453,45 @@ class LeaderboardController extends ChangeNotifier {
     unawaited(flush());
   }
 
-  /// "Farklı bir Play Games hesabı" → "Şimdi değil": seçim sıfırlanır, kuyruk o hesaba gönderilmez (karar 13).
+  /// 1.4.3 yarış düzeltmesi: her başarılı gönderimden sonra (katıl, hesap kabulü, Yeniden dene, uygulamaya dönüş, seviye sonu)
+  /// önbellekteki tablolar atılır ve açık sekme yeniden yüklenir; eskiden liste gönderimden önce yüklenip önbellekte kalıyordu.
+  /// Gönderimin içinden beklenmez (yükleme gönderimi bekler: kilitlenmesin).
+  void _reloadAfterSend() {
+    if (!st.joined) return;
+    _boardGen++; // sürmekte olan eski yüklemenin sonucu atılır
+    boards.clear();
+    _loading.clear();
+    notifyListeners();
+    final LbKind? k = viewKind;
+    if (k != null) unawaited(loadBoard(k));
+  }
+
+  /// Kart açıklaması (1.4.3): son gönderim başarısızsa her zaman "henüz ulaşmadı" (Play eski bir puan gösterse de); Play kendi
+  /// puanını vermediyse ve yerelde puan varsa neden görünmediği. "Profil gizli" yalnızca Play'in yanıtı hatasızsa.
+  LbMissing missingReason(LbKind k) {
+    if (changedName != null) return LbMissing.changed;
+    final LbBoard? b = boards[k];
+    if (b == null || localValue(k) <= 0) return LbMissing.none;
+    if (_playerId == null) return verifying ? LbMissing.none : LbMissing.unverified;
+    if (sendFailed) return LbMissing.notSent;
+    if (b.mine?.ranked ?? false) return LbMissing.none;
+    if (lbPlan(st, best, _clock()).isNotEmpty) return LbMissing.notSent;
+    return b.mineFailed ? LbMissing.none : LbMissing.hidden;
+  }
+
+  /// "Farklı bir Play Games hesabı" → "Şimdi değil": katılım sıfırlanır, kuyruk o hesaba gönderilmez (karar 13).
+  /// 1.4.5: önceki hesabın özeti kalır; aynı farklı hesapla yeniden "Katıl"a basılırsa yine sorulur.
   void declineChangedAccount() {
+    _newSession();
     st
       ..joined = false
-      ..acct = null
       ..dirty = false
       ..dirtyWeek = null;
     _markOut(); // "Şimdi değil" de ayrılmak sayılır
     changedName = null;
     _changedHash = null;
+    _changedId = null;
+    sendFailed = false;
     boards.clear();
     _resetFriends();
     _persist();
@@ -343,7 +501,10 @@ class LeaderboardController extends ChangeNotifier {
   /// Seviye sonu (yalnızca normal seviyeler; günlük bulmaca çağırmaz — karar 7). Kazanılan puanı döndürür.
   int award(int id, int prevStars, int stars, bool relaxed) {
     final int pts = lbLevelDelta(id, prevStars, stars, relaxed);
-    st.award(pts, _clock());
+    // 1.4.5: eski yedek içe aktarılıp aynı yıldızlar yeniden kazanılırsa haftalık puana ikinci kez eklenmez
+    final int seen = st.credited[id] ?? 0;
+    final int week = seen > prevStars ? lbLevelDelta(id, seen, stars, relaxed) : pts;
+    st.award(pts, _clock(), week: week);
     if (pts > 0) _awardGen++;
     _persist();
     if (pts > 0) {
@@ -355,52 +516,105 @@ class LeaderboardController extends ChangeNotifier {
   }
 
   /// Bekleyen puanları gönderir (katılmış + oturum açık + hesap doğru ise). İnternet yoksa sonra yeniden denenir.
-  Future<void> flush() async {
+  /// Gönderim sürüyorsa aynı gönderimin bitmesi beklenir; süren gönderim önceki hesaptan kaldıysa (1.4.5) onun ardından yenisi yapılır.
+  Future<void> flush() {
+    final Future<void>? running = _flushRun;
+    if (running != null && _flushSession == _session) return running;
+    _flushSession = _session;
+    final Future<bool> run = running == null ? _flush() : running.then((_) => _flush(), onError: (Object _) => _flush());
+    late final Future<void> done;
+    done = run.then(
+      (bool sent) {
+        if (identical(_flushRun, done)) _flushRun = null;
+        if (sent) _reloadAfterSend();
+      },
+      onError: (Object e, StackTrace trace) {
+        if (identical(_flushRun, done)) _flushRun = null;
+        Error.throwWithStackTrace(e, trace);
+      },
+    );
+    _flushRun = done;
+    return done;
+  }
+
+  /// Bir şey gönderildiyse ve hepsi başarılıysa true.
+  Future<bool> _flush() async {
     // hesap bu oturumda doğrulanmadan (playerName) hiçbir şey gönderilmez: yedekten dönüşte başka hesaba gitmesin (karar 13)
-    if (_flushing || !st.joined || !ready || changedName != null || playerName == null) return;
+    if (!st.joined || !ready || changedName != null || playerName == null || verifying) return false;
     final List<LbSubmission> plan = lbPlan(st, best, _clock());
-    if (plan.isEmpty) return;
-    _flushing = true;
-    final int gen = _awardGen;
-    bool ok = true;
-    try {
-      for (final LbSubmission s in plan) {
-        // gönderim sürerken ayrıldı / hesap değişti: kalanlar gönderilmez (karar 17c)
-        if (!st.joined || changedName != null) break;
-        if (!await api.submit(s.board, s.value)) {
-          ok = false;
-          break;
-        }
+    if (plan.isEmpty) {
+      // gönderilecek bir şey kalmadı: eski başarısızlık artık geçerli değil
+      if (sendFailed) {
+        sendFailed = false;
+        notifyListeners();
       }
-      // gönderim sürerken yeni puan geldiyse bekleyen işaret kalır, aşağıda yeniden gönderilir
-      if (ok && st.joined && gen == _awardGen) {
-        st
-          ..dirty = false
-          ..dirtyWeek = null;
-      }
-      offline = !ok;
-      _persist();
-      notifyListeners();
-    } finally {
-      _flushing = false;
+      return false;
     }
-    if (ok && gen != _awardGen) await flush();
+    final int gen = _awardGen;
+    final int session = _session;
+    bool ok = true;
+    for (final LbSubmission s in plan) {
+      if (session != _session) return false; // 1.4.5: ayrıldı / hesap değişti → kalanlar gönderilmez
+      if (!await api.submit(s.board, s.value)) {
+        ok = false;
+        break;
+      }
+    }
+    if (session != _session) return false; // 1.4.5: "gönderildi" yalnız gönderimi başlatan hesap için geçerli
+    // gönderim sürerken yeni puan geldiyse bekleyen işaret kalır, aşağıda yeniden gönderilir
+    if (ok && st.joined && gen == _awardGen) {
+      st
+        ..dirty = false
+        ..dirtyWeek = null;
+    }
+    offline = !ok;
+    sendFailed = !ok;
+    _persist();
+    notifyListeners();
+    if (ok && gen != _awardGen) await _flush();
+    return ok;
   }
 
   /// Tablo verisini yükler (ilk 20 + kendi sıran). Katılmamış / oturum yoksa bir şey yapmaz.
   Future<void> loadBoard(LbKind k) async {
+    viewKind = k;
     if (!st.joined || !ready || changedName != null) return;
+    // gönderim sürüyorsa önce bitsin: yoksa liste oyuncunun yeni puanı olmadan yüklenip önbelleğe alınır (1.4.3)
+    final Future<void>? running = _flushRun;
+    if (running != null) await running;
+    if (!st.joined || !ready || changedName != null) return;
+    final Future<void>? same = _loading[k];
+    if (same != null) return same;
+    final Future<void> f = _loadBoard(k);
+    _loading[k] = f;
+    try {
+      await f;
+    } finally {
+      if (identical(_loading[k], f)) _loading.remove(k);
+    }
+  }
+
+  Future<void> _loadBoard(LbKind k) async {
+    final int gen = _boardGen;
     final String board = _boardOf(k);
     final LbSpan span = _spanOf(k);
     final List<LbRow>? rows = await api.top(board, span, 20);
+    if (gen != _boardGen) return;
     if (rows == null) {
       offline = true;
       notifyListeners();
       return;
     }
-    final LbMine? mine = await api.mine(board, span);
+    LbMine? mine;
+    bool mineFailed = false;
+    try {
+      mine = await api.mine(board, span);
+    } catch (_) {
+      mineFailed = true; // geçici hata: "profil gizli" sanılmasın
+    }
+    if (gen != _boardGen) return;
     offline = false;
-    boards[k] = LbBoard(rows, mine);
+    boards[k] = lbResolveBoard(rows, mine, playerName, playerId: _playerId, mineFailed: mineFailed);
     notifyListeners();
   }
 
@@ -412,9 +626,9 @@ class LeaderboardController extends ChangeNotifier {
     notifyListeners();
   }
 
-  /// Yedek kodu içe aktarıldıktan sonra (AppController.importBackup).
-  void onBackupImported() {
-    st.onBackupImported(stars());
+  /// Yedek kodu içe aktarıldıktan sonra (AppController.importBackup). [before]: içe aktarmadan önceki yıldızlar.
+  void onBackupImported({Map<int, int> before = const <int, int>{}}) {
+    st.onBackupImported(stars(), before: before);
     _awardGen++; // gönderim sürerken içe aktarılırsa yeni toplam da gönderilsin
     _persist();
     notifyListeners();

@@ -96,6 +96,22 @@ String themeName(AppLocalizations loc, String id) {
   }
 }
 
+/// Ok temasının mağaza açıklaması (1.4.4).
+String themeDesc(AppLocalizations loc, String id) {
+  switch (id) {
+    case 'lokum':
+      return loc.themeLokumDesc;
+    case 'cini':
+      return loc.themeCiniDesc;
+    case 'bakir':
+      return loc.themeBakirDesc;
+    case 'gece':
+      return loc.themeGeceDesc;
+    default:
+      return loc.themeEmayeDesc;
+  }
+}
+
 /// Dil seçicide her dil kendi adıyla (endonim) görünür.
 String langEndonym(AppLocalizations loc, String l) {
   switch (l) {

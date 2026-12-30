@@ -30,7 +30,7 @@ tamamlama/hata/ipucu/süre verisi toplamak, (2) çökmeleri görmek. Ayrıca giz
 
 | Olay | Parametreler | Ne zaman |
 |---|---|---|
-| `level_start` | `level`, `tier` (easy/medium/hard/extreme), `chapter` | Seviye açıldığında ve **her yeniden denemede** (günlük bulmaca hariç) |
+| `level_start` | `level_no` (metin, "lv0017"; 1.4.4'ten beri dört seviye olayında), `level`, `tier` (easy/medium/hard/extreme), `chapter` | Seviye açıldığında ve **her yeniden denemede** (günlük bulmaca hariç) |
 | `level_complete` | `level`, `tier`, `stars`, `mistakes` (çarpışma), `hints_used`, `duration_s` (0–3600 kırpılır) | Seviye çözüldüğünde (o denemenin ipucu/süresi) |
 | `level_fail` | `level`, `tier` | Canlar bitti |
 | `hint_used` | `level` | İpucu harcandı |
