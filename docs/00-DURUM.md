@@ -730,3 +730,4 @@ Açılış mesajı: "Arrowtile, docs/00-DURUM.md'yi oku ve devam et (en alttaki 
   - **Etiketler** v1.4.6, v1.4.3, v1.4.1 iş akışı başlatıldı, CEO onayı bekliyor.
 - **30 Aralık 2026 (13:12) — Sohbet: 1.5.0 (vc26, Yol Göstergesi) DAHİLİ TESTTE** (derleme 52711424746 başarılı; imza, 16 KB ve sembol denetimleri geçti; kapalı test ve üretim değişmedi). **Bekleyen:** CEO telefon denemesi → "1.5.0 tamam". Üretimden önce mağaza metninde "Önce Seç, Sonra Fırlat" → Yol Göstergesi (8 dil).
   - **Mağaza sayfası Google'dan ONAYLANDI** (13:00), 36 değişiklik yayınlanmayı bekliyor; CEO "yayınla" demedi.
+- **30 Aralık 2026 (13:15) — CEO: "1.5.0 tamam"** (telefon denemesi). Mağaza metninde özellik adı 8 dilde Yol Göstergesi yapıldı: dal `sohbet/magaza-yol-gostergesi` (ana dala alınmadı; 1.5.0 yayınlandıktan SONRA yüklenecek, önce değil). **Bekleyen CEO kararları:** mağaza sayfası "yayınla"; 1.5.0 üretim oranı (öneri %50); metin dalı "birleştir".
