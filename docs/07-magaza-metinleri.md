@@ -74,7 +74,7 @@ OYUNUNU KİŞİSELLEŞTİR
 • Açık, koyu veya otomatik görünüm.
 • Yüksek kontrast seçeneği.
 • Yakınlaştırma ve tahtayı ekrana sığdırma.
-• "Önce seç, sonra fırlat" seçeneği.
+• Yol Göstergesi: Okun yolunu fırlatmadan önce gör. 3 seviye bedava dene, sonra oyun içi jetonla bir kez al.
 • İhtiyaç duyduğunda kullanabileceğin ipuçları.
 • İlerlemeni bir kodla dışa ve içe aktarma.
 
@@ -138,7 +138,7 @@ MAKE IT YOUR OWN
 • Light, dark or automatic appearance.
 • High-contrast option.
 • Zoom and fit the board to your screen.
-• "Select, then launch" option.
+• Path Guide: see an arrow's path before you launch it. Try it free for 3 levels, then get it once with in-game coins.
 • Helpful hints when you need them.
 • Export and import your progress with a code.
 
@@ -202,7 +202,7 @@ GESTALTE DEIN SPIEL
 • Helle, dunkle oder automatische Darstellung.
 • Option für hohen Kontrast.
 • Zoomen und das Brett an den Bildschirm anpassen.
-• Option „Erst wählen, dann starten“.
+• Wegweiser: Sieh den Weg eines Pfeils, bevor du ihn startest. 3 Level kostenlos testen, danach einmalig mit Spielmünzen holen.
 • Tipps, wenn du sie brauchst.
 • Fortschritt mit einem Code exportieren und importieren.
 
@@ -266,7 +266,7 @@ Arrowtile لعبة ذكاء وألغاز أسهم تستخدم فيها منطق
 • مظهر فاتح أو داكن أو تلقائي.
 • خيار التباين العالي.
 • التكبير وملاءمة اللوحة للشاشة.
-• خيار «اختر أولًا ثم أطلق».
+• دليل المسار: شاهد مسار السهم قبل إطلاقه. جرّبه مجانًا في 3 مستويات، ثم احصل عليه مرة واحدة بعملات اللعبة.
 • تلميحات تستخدمها عندما تحتاج إليها.
 • تصدير تقدّمك واستيراده برمز.
 
@@ -330,7 +330,7 @@ PERSONALIZA TU JUEGO
 • Aspecto claro, oscuro o automático.
 • Opción de alto contraste.
 • Zoom y ajuste del tablero a la pantalla.
-• Opción «Primero elige, luego lanza».
+• Guía de ruta: mira el camino de la flecha antes de lanzarla. Pruébala gratis en 3 niveles y consíguela una sola vez con monedas del juego.
 • Pistas para cuando las necesites.
 • Exporta e importa tu progreso con un código.
 
@@ -394,7 +394,7 @@ PERSONALIZE SEU JOGO
 • Aparência clara, escura ou automática.
 • Opção de alto contraste.
 • Zoom e ajuste do tabuleiro à tela.
-• Opção “Primeiro escolha, depois lance”.
+• Guia de caminho: veja o caminho da seta antes de lançá-la. Teste grátis em 3 fases e depois compre uma única vez com moedas do jogo.
 • Dicas para quando você precisar.
 • Exporte e importe seu progresso com um código.
 
@@ -458,7 +458,7 @@ Arrowtile — логическая игра и головоломка со ст�
 • Светлое, тёмное или автоматическое оформление.
 • Режим высокой контрастности.
 • Масштабирование и подгонка поля под экран.
-• Опция «Сначала выбери, потом запусти».
+• Указатель пути: смотри путь стрелки до запуска. 3 уровня бесплатно, затем покупка один раз за игровые монеты.
 • Подсказки, когда они нужны.
 • Экспорт и импорт прогресса с помощью кода.
 
@@ -522,7 +522,7 @@ SESUAIKAN GAMEMU
 • Tampilan terang, gelap, atau otomatis.
 • Opsi kontras tinggi.
 • Zoom dan sesuaikan papan dengan layar.
-• Opsi “Pilih dulu, baru luncurkan”.
+• Pemandu Jalur: lihat jalur panah sebelum meluncurkannya. Coba gratis di 3 level, lalu dapatkan sekali saja dengan koin game.
 • Petunjuk saat kamu membutuhkannya.
 • Ekspor dan impor kemajuanmu dengan kode.
 
