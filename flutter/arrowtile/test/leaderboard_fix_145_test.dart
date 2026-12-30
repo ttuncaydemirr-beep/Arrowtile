@@ -119,8 +119,14 @@ void main() {
       api.submitGate!.complete();
       await _settle();
       expect(api.sent.length, 1, reason: 'yalnız başlamış olan gönderim tamamlanır');
-      expect(lb.st.dirty, isTrue, reason: 'ayrıldıktan sonra "gönderildi" sayılmaz');
+      expect(lb.st.dirty, isFalse, reason: 'karar 17c: ayrılınca bekleyen gönderim kesilir');
       expect(lb.sendFailed, isFalse);
+      // yeniden katılınca hiçbir puan kaybolmaz: üç tablo da baştan gönderilir
+      final int before = api.sent.length;
+      expect(await lb.join(), isTrue);
+      await _settle();
+      expect(api.sent.length - before, 3);
+      expect(lb.st.dirty, isFalse);
     });
 
     test('eski gönderim yeni hesabın işaretini silmez; yeni hesaba tam gönderim yapılır, tablo ondan sonra yüklenir', () async {
