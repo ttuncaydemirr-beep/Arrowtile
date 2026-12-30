@@ -51,11 +51,11 @@ void main() {
     app.navKey.currentState!.push(fadeRoute<void>(GameScreen(level: app.getLevel(5)!)));
     await t.pump(const Duration(milliseconds: 300));
     int ms = 0;
-    while (find.text('Level complete!').evaluate().isEmpty && ms < 120000) {
+    while (find.text('Level Complete!').evaluate().isEmpty && ms < 120000) {
       await t.pump(const Duration(milliseconds: 100));
       ms += 100;
     }
-    expect(find.text('Level complete!'), findsOneWidget, reason: 'seviye otomatik çözülmeli');
+    expect(find.text('Level Complete!'), findsOneWidget, reason: 'seviye otomatik çözülmeli');
     expect(buzzes.where((String b) => b == 'tap'), isEmpty, reason: 'ok hareketinde ayrı "tap" titreşimi olmamalı');
     final int moves = buzzes.where((String b) => b == 'slideOut' || b == 'bump').length;
     expect(buzzes.where((String b) => b == 'slideOut').length, arrows, reason: 'her ok çıkışında tek slideOut');

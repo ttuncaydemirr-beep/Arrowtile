@@ -1,6 +1,6 @@
-Sürüm 1.4.2
-- Sıralamaya katılmak artık senin seçimin: ilk seviyeni bitirince ana menüde bir kez "Katıl" ya da "Hayır, teşekkürler" diye sorulur. Sen seçmeden sıralamaya hiçbir bilgi gönderilmez.
-- Yeni: Sıralamada "Herkes" ve "Arkadaşlar" sekmeleri.
-- Ayarlar'da sıralamadaki adını nasıl değiştireceğin anlatılıyor.
-- Büyük yazı boyutunda menü düzeltildi; gizlilik metni güncellendi.
+Sürüm 1.4.6
+- Aynı ipucu için ikinci kez jeton alınmıyor.
+- Büyük tahtalarda oklar artık kalplerin ve jetonun üstüne binmiyor.
+- “Baştan Başla” artık önce soruyor.
+- Menü yazıları küçük ekranlarda bölünmüyor.
 - İlerlemen ve satın almaların aynen korunuyor.

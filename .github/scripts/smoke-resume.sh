@@ -129,7 +129,7 @@ cycle() { # $1 = tur adı, $2 = 1: HOME'dan önce duraklatma penceresi zaten aç
     fail "[$name] geri dönünce 'Paused' penceresi yok"
   }
   shot "$name-sheet"
-  for b in '^Resume$' '^Restart$' '^Back to map$'; do
+  for b in '^Resume$' '^Restart$' '^Back to Map$'; do
     $UI has "$OUT/cur.xml" "$b" || fail "[$name] pencere düğmesi yok: $b"
   done
   local pid

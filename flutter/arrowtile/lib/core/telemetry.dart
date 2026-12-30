@@ -42,6 +42,10 @@ abstract class Telemetry {
 
   static String _tier(String? diff) => (diff == null || diff.isEmpty) ? 'unknown' : diff;
 
+  /// 1.4.4: seviye numarası METİN olarak ("lv0017"). GA4 özel boyutu tamsayı parametreleri "(not set)" gösterdiği için eklendi;
+  /// `level` (sayı) da gönderilmeye devam eder.
+  static String levelNo(int level) => 'lv${level.toString().padLeft(4, '0')}';
+
   /// 1.2.0: tahta boyu parametresi ("28x45"; yalnızca rakam ve x — kişisel veri değil). Verilmezse alan yazılmaz.
   static Map<String, Object> _board(String? board, bool shaped) => <String, Object>{
         if (board != null && RegExp(r'^\d{1,2}x\d{1,2}$').hasMatch(board)) 'board': board,
@@ -50,7 +54,7 @@ abstract class Telemetry {
 
   /// Seviye (yeniden) başladı. [tier]: easy | medium | hard | extreme; [chapter]: bölüm numarası; [board]: tahta "GxY" (1.2.0).
   void levelStart({required int level, required String? tier, required int chapter, String? board, bool shaped = false}) =>
-      _log('level_start', <String, Object>{'level': level, 'tier': _tier(tier), 'chapter': chapter, ..._board(board, shaped)});
+      _log('level_start', <String, Object>{'level': level, 'level_no': levelNo(level), 'tier': _tier(tier), 'chapter': chapter, ..._board(board, shaped)});
 
   /// Seviye tamamlandı. [mistakes]: çarpışma sayısı; [hintsUsed]: bu denemede kullanılan ipucu; [durationS]: saniye (0..3600).
   void levelComplete({
@@ -66,6 +70,7 @@ abstract class Telemetry {
   }) =>
       _log('level_complete', <String, Object>{
         'level': level,
+        'level_no': levelNo(level),
         'tier': _tier(tier),
         'stars': stars,
         'mistakes': mistakes,
@@ -77,9 +82,9 @@ abstract class Telemetry {
 
   /// Canlar bitti (seviye başarısız).
   void levelFail({required int level, required String? tier, int? chapter, String? board, bool shaped = false}) =>
-      _log('level_fail', <String, Object>{'level': level, 'tier': _tier(tier), if (chapter != null) 'chapter': chapter, ..._board(board, shaped)});
+      _log('level_fail', <String, Object>{'level': level, 'level_no': levelNo(level), 'tier': _tier(tier), if (chapter != null) 'chapter': chapter, ..._board(board, shaped)});
 
-  void hintUsed({required int level}) => _log('hint_used', <String, Object>{'level': level});
+  void hintUsed({required int level}) => _log('hint_used', <String, Object>{'level': level, 'level_no': levelNo(level)});
 
   void dailyPuzzleComplete({required int stars, required int mistakes, required int durationS}) =>
       _log('daily_puzzle_complete', <String, Object>{'stars': stars, 'mistakes': mistakes, 'duration_s': durationS.clamp(0, 3600).toInt()});

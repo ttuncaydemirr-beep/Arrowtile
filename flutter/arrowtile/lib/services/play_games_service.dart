@@ -17,14 +17,19 @@ class LbRow {
   final int rank;
   final String name;
   final int value;
-  const LbRow(this.rank, this.name, this.value);
+
+  /// Play Games oyuncu kimliği (1.4.3: kendi satırını bulmak için; yalnızca bellekte, kaydedilmez). Gizlilik ayarı yüzünden boş olabilir.
+  final String? id;
+  const LbRow(this.rank, this.name, this.value, [this.id]);
 }
 
 /// Oyuncunun kendi sırası (null: tabloda yok).
+/// 1.4.5: [rank] 0 = Play puanı tutuyor ama herkese açık sıra vermiyor (gizli profil, gizlenen puan …).
 class LbMine {
   final int rank;
   final int value;
   const LbMine(this.rank, this.value);
+  bool get ranked => rank > 0;
 }
 
 /// 1.4.1 karar 16: arkadaş tablosu yüklemesinin sonucu. [denied]: oyuncu Google'ın arkadaş listesi onay penceresinde izin vermedi.
@@ -41,6 +46,11 @@ class LbFriendsResult {
 /// = CONSENT_REQUIRED). Başka her hata (ağ yok vb.) ret sayılmaz.
 bool lbIsFriendsConsentError(String code, String? message) =>
     code == 'failed_to_load_leaderboard_scores' && (message ?? '').contains('26703');
+
+/// 1.4.3: games_services 5.3.0, Play oyuncunun puanını vermediğinde (puan yok / gizli profil) null yerine bu hatayı döndürür
+/// (Leaderboards.kt getPlayerScoreObject: data == null → "failed_to_get_score" / "Failed to get the score"). Bu "puan yok" sayılır;
+/// zaman aşımı ve diğer hatalar gerçek hatadır.
+bool pgIsNoScore(Object e) => e is PlatformException && e.code == 'failed_to_get_score' && e.message == 'Failed to get the score';
 
 /// Oturum açmış oyuncu (yalnızca bellekte).
 class PgPlayer {
@@ -65,7 +75,7 @@ abstract class PlayGamesApi {
   /// İlk [max] satır (herkese açık görünüm). Hata → null.
   Future<List<LbRow>?> top(String board, LbSpan span, int max);
 
-  /// Oyuncunun kendi sırası. Tabloda yoksa veya hata → null.
+  /// Oyuncunun kendi sırası. Play'de puan/sıra yoksa null; 1.4.3: hata / zaman aşımında istisna fırlatır ("yok" ile karışmasın).
   Future<LbMine?> mine(String board, LbSpan span);
 
   /// 1.4.1 karar 16: Play Games arkadaşları tablosu (ilk [max] satır). Google arkadaş listesi iznini henüz almadıysa
@@ -133,7 +143,7 @@ class GamesServicesApi implements PlayGamesApi {
               androidLeaderboardID: board, scope: gs.PlayerScope.global, timeScope: _scope(span), maxResults: max, forceRefresh: true)
           .timeout(_timeout);
       if (r == null) return null;
-      return <LbRow>[for (final gs.LeaderboardScoreData d in r) LbRow(d.rank, d.scoreHolder.displayName, d.rawScore)];
+      return <LbRow>[for (final gs.LeaderboardScoreData d in r) LbRow(d.rank, d.scoreHolder.displayName, d.rawScore, d.scoreHolder.playerID)];
     } catch (_) {
       return null;
     }
@@ -141,15 +151,16 @@ class GamesServicesApi implements PlayGamesApi {
 
   @override
   Future<LbMine?> mine(String board, LbSpan span) async {
+    final gs.LeaderboardScoreData? d;
     try {
-      final gs.LeaderboardScoreData? d = await gs.Leaderboards.getPlayerScoreObject(
-              androidLeaderboardID: board, scope: gs.PlayerScope.global, timeScope: _scope(span))
+      d = await gs.Leaderboards.getPlayerScoreObject(androidLeaderboardID: board, scope: gs.PlayerScope.global, timeScope: _scope(span))
           .timeout(_timeout);
-      if (d == null || d.rank <= 0 || d.rawScore <= 0) return null;
-      return LbMine(d.rank, d.rawScore);
-    } catch (_) {
-      return null;
+    } catch (e) {
+      if (pgIsNoScore(e)) return null; // Play'de puan/sıra yok
+      rethrow;
     }
+    if (d == null || d.rawScore <= 0) return null;
+    return LbMine(d.rank > 0 ? d.rank : 0, d.rawScore); // 1.4.5: sıra yoksa da Play'in tuttuğu puan atılmaz
   }
 
   @override

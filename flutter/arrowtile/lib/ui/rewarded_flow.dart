@@ -138,26 +138,29 @@ Future<void> openLowCoinsSheet(BuildContext context, {VoidCallback? onCoins}) {
   final AppLocalizations loc = AppLocalizations.of(context);
   return showSheet<void>(context, builder: (BuildContext ctx) {
     final int left = eco.coinAdsLeft(app.save, app.today());
-    return Column(mainAxisSize: MainAxisSize.min, children: <Widget>[
+    bool adBusy = false; // 1.4.6: reklam açılırken pencere kapatılamaz (reklam seviye ortasında açılmasın)
+    return StatefulBuilder(builder: (BuildContext _, StateSetter setSheet) => PopScope(canPop: !adBusy, child: Column(mainAxisSize: MainAxisSize.min, children: <Widget>[
       sheetTitle(ctx, loc.gameLowCoinsTitle),
       sheetText(ctx, loc.gameLowCoinsText(eco.kHintPrice)),
       if (left <= 0) sheetText(ctx, loc.adsCoinsLimit, weight: FontWeight.w700),
       actionsColumn(<Widget>[
         if (left > 0 && app.mon.rewardedOffered())
           AppButton('${loc.adsWatchCoins(eco.kAdCoins)} · ${loc.adsCoinsLeft(left, eco.kMaxCoinAdsPerDay)}',
-              kind: BtnKind.primary, onTap: () {
+              kind: BtnKind.primary, onTap: adBusy ? null : () {
+            setSheet(() => adBusy = true);
             unawaited(watchForCoins(context, onDone: (bool rewarded) {
+              if (ctx.mounted) setSheet(() => adBusy = false);
               if (!rewarded) return;
               if (ctx.mounted) Navigator.of(ctx).pop();
               onCoins?.call();
             }));
           }),
-        AppButton(loc.menuShop, onTap: () {
+        AppButton(loc.menuShop, onTap: adBusy ? null : () {
           Navigator.of(ctx).pop();
           if (context.mounted) unawaited(Navigator.of(context).push(fadeRoute<void>(const ShopScreen())));
         }),
-        AppButton(loc.commonClose, onTap: () => Navigator.of(ctx).pop()),
+        AppButton(loc.commonClose, onTap: adBusy ? null : () => Navigator.of(ctx).pop()),
       ]),
-    ]);
+    ])));
   });
 }

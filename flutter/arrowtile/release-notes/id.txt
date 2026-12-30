@@ -1,6 +1,6 @@
-Versi 1.4.2
-- Ikut peringkat kini pilihanmu: setelah level pertama, menu utama menanyakannya sekali dengan "Ikut" atau "Tidak, terima kasih". Tidak ada data yang dikirim ke peringkat sebelum kamu memilih.
-- Baru: tab "Semua" dan "Teman" di peringkat.
-- Pengaturan kini menjelaskan cara mengganti namamu di peringkat.
-- Menu diperbaiki untuk ukuran teks besar; teks privasi diperbarui.
-- Progres dan pembelianmu tetap aman seperti semula.
+Versi 1.4.6
+- Petunjuk yang sama tidak lagi memotong koin dua kali.
+- Di papan besar, panah tidak lagi menutupi hati dan koin.
+- “Ulangi” kini bertanya dulu.
+- Teks menu tidak lagi terpotong di layar kecil.
+- Progres dan pembelianmu tetap sama.
