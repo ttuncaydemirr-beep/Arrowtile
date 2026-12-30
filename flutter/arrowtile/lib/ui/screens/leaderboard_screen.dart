@@ -252,6 +252,8 @@ class _LeaderboardScreenState extends State<LeaderboardScreen> {
     final AppController app = AppScope.read(context);
     app.sfx.button();
     app.lb.setGroup(g);
+    // gönderim sonrası yalnız açık Herkes tablosu kendiliğinden yenilenir (önbellekten dönülürse de)
+    app.lb.viewKind = g == LbGroup.everyone ? _kind : null;
     if (g == LbGroup.everyone && app.lb.boards[_kind] != null) return;
     _loadCurrent(app.lb);
   }

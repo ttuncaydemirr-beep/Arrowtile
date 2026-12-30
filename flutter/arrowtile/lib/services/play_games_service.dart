@@ -172,7 +172,9 @@ class GamesServicesApi implements PlayGamesApi {
           .timeout(const Duration(minutes: 3));
       if (r == null) return const LbFriendsResult(LbFriendsStatus.failed);
       return LbFriendsResult(
-          LbFriendsStatus.ok, <LbRow>[for (final gs.LeaderboardScoreData d in r) LbRow(d.rank, d.scoreHolder.displayName, d.rawScore)]);
+          LbFriendsStatus.ok,
+          // kimlik yalnız kendi satırını bulmak için, bellekte (kaydedilmez/loglanmaz)
+          <LbRow>[for (final gs.LeaderboardScoreData d in r) LbRow(d.rank, d.scoreHolder.displayName, d.rawScore, d.scoreHolder.playerID)]);
     } on PlatformException catch (e) {
       // iletide arkadaş adı yok; yine de hiçbir yere yazılmaz
       return LbFriendsResult(lbIsFriendsConsentError(e.code, e.message) ? LbFriendsStatus.denied : LbFriendsStatus.failed);
