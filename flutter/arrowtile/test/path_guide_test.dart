@@ -152,6 +152,33 @@ void main() {
     });
   });
 
+  test('sıfırlama: Yol Göstergesi kalır, deneme hakkı yenilenmez, ilerleme sıfırlanır', () {
+    final SaveData own = resetProgress(SaveData.defaults('tr')
+      ..coins = 900
+      ..unlocked = 30
+      ..aimPath = true
+      ..aim = true);
+    expect(<Object>[own.aimPath, own.aim, own.coins, own.unlocked], <Object>[true, true, 50, 1]);
+    final SaveData trial = resetProgress(SaveData.defaults('tr')..aimTrial = <String>['1', '2', '3']);
+    expect(trial.aimPath, isFalse);
+    expect(aimTrialLeft(trial), 0);
+  });
+
+  testWidgets('deneme bitince jeton yetmezse: eksik miktar söylenir, jeton gitmez', (WidgetTester t) async {
+    final AppController app = await _boot(t, (SaveData s) {
+      s
+        ..aim = true
+        ..coins = 250
+        ..aimTrial = <String>['22', '23', '24'];
+    });
+    await _play(t, app, makeLevel(25).toLevel());
+    await t.tap(find.text(_en.shopBuy));
+    await _settle(t, 300);
+    expect(app.toastText, _en.pathNeed(350));
+    expect(<Object>[app.save.coins, app.save.aimPath, app.save.aim], <Object>[250, false, false]);
+    await _end(t);
+  });
+
   testWidgets('deneme: ilk dokunuş hak düşürür ve oku oynatmaz, ikinci dokunuş fırlatır', (WidgetTester t) async {
     final AppController app = await _boot(t, (SaveData s) => s.aim = true);
     final Level lv = makeLevel(25).toLevel();

@@ -852,7 +852,7 @@ window.I18N = {
     "path.aim_desc": "Der erste Tipp zeigt den Weg, der zweite startet.",
     "path.trial": "Wegweiser-Test, Level übrig: {n}",
     "path.trial_last": "Das ist dein letztes Test-Level mit Wegweiser.",
-    "path.trial_end": "Wegweiser-Test beendet. Ab jetzt startet ein Tipp. Du bekommst ihn für {n} Münzen.",
+    "path.trial_end": "Wegweiser-Test beendet. Ab jetzt startet der Pfeil bei einmaligem Antippen. Du bekommst den Wegweiser für {n} Münzen.",
     "path.trial_left": "Tests übrig: {n}",
     "path.need": "Fehlende Münzen: {n}",
     "path.confirm": "Wegweiser: {n} Münzen. Einmal kaufen, für immer.",

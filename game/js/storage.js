@@ -188,8 +188,10 @@
   function resetProgress() {
     var lang = state ? state.lang : detectLang();
     var keepAds = state && state.ads ? { adFree: !!state.ads.adFree, test: !!state.ads.test, coinDate: state.ads.coinDate || null, coinCount: state.ads.coinCount | 0 } : null;
+    var keepPath = state ? { aim: !!state.aim, aimPath: !!state.aimPath, aimTrial: (state.aimTrial || []).slice() } : null; // Yol Göstergesi: "hep senin"
     try { localStorage.removeItem(KEY); } catch (e) {}
     state = defaults(lang);
+    if (keepPath) { state.aim = keepPath.aim; state.aimPath = keepPath.aimPath; state.aimTrial = keepPath.aimTrial; }
     // satın alma ve günlük reklam-jeton hakkı ilerlemeye bağlı değildir (sıfırlamayla hak yenilenmez)
     if (keepAds) { state.ads.adFree = keepAds.adFree; state.ads.test = keepAds.test; state.ads.coinDate = keepAds.coinDate; state.ads.coinCount = keepAds.coinCount; }
     save();

@@ -167,7 +167,7 @@
   "pathTrialOn": "Kostenloser Test: {n} Level.",
   "pathTrial": "Wegweiser-Test, Level übrig: {n}",
   "pathTrialLast": "Das ist dein letztes Test-Level mit Wegweiser.",
-  "pathTrialEnd": "Wegweiser-Test beendet. Ab jetzt startet ein Tipp. Du bekommst ihn für {n} Münzen.",
+  "pathTrialEnd": "Wegweiser-Test beendet. Ab jetzt startet der Pfeil bei einmaligem Antippen. Du bekommst den Wegweiser für {n} Münzen.",
   "pathTrialLeft": "Tests übrig: {n}",
   "pathNeed": "Fehlende Münzen: {n}",
   "pathConfirm": "Wegweiser: {n} Münzen. Einmal kaufen, für immer.",

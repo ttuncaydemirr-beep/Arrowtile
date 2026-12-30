@@ -190,6 +190,10 @@ SaveData resetProgress(SaveData old) {
   n.ads.coinCount = old.ads.coinCount;
   n.ads.refundMiss = old.ads.refundMiss; // 1.2.4: iade sayacı satın alma durumunun parçası
   n.ads.refundMissAt = old.ads.refundMissAt;
+  // 1.5.0: Yol Göstergesi "hep senin" diye satılır (eski oyuncuda bedava hak) → sıfırlama silmez; deneme hakkı da yenilenmez
+  n.aimPath = old.aimPath;
+  n.aim = old.aim;
+  n.aimTrial = List<String>.of(old.aimTrial);
   return n;
 }
 

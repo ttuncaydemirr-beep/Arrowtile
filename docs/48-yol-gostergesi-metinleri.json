@@ -31,7 +31,7 @@
     "path.trial_on": "Kostenloser Test: {n} Level.",
     "path.trial": "Wegweiser-Test, Level übrig: {n}",
     "path.trial_last": "Das ist dein letztes Test-Level mit Wegweiser.",
-    "path.trial_end": "Wegweiser-Test beendet. Ab jetzt startet ein Tipp. Du bekommst ihn für {n} Münzen.",
+    "path.trial_end": "Wegweiser-Test beendet. Ab jetzt startet der Pfeil bei einmaligem Antippen. Du bekommst den Wegweiser für {n} Münzen.",
     "path.trial_left": "Tests übrig: {n}",
     "path.need": "Fehlende Münzen: {n}",
     "path.confirm": "Wegweiser: {n} Münzen. Einmal kaufen, für immer."
@@ -79,7 +79,7 @@
     "path.trial_on": "Бесплатная проба, уровней: {n}",
     "path.trial": "Проба указателя пути, осталось уровней: {n}",
     "path.trial_last": "Это последний пробный уровень с указателем пути.",
-    "path.trial_end": "Проба указателя пути закончилась. Теперь стрелка запускается одним касанием. Его можно купить, монеты: {n}.",
+    "path.trial_end": "Проба указателя пути закончилась. Теперь стрелка запускается одним касанием. Цена указателя пути, монеты: {n}.",
     "path.trial_left": "Осталось проб: {n}",
     "path.need": "Не хватает монет: {n}",
     "path.confirm": "Указатель пути, монеты: {n}. Покупается один раз и остаётся навсегда."
