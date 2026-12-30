@@ -1,6 +1,4 @@
-Version 1.4.6
-- The same hint no longer costs coins twice.
-- On large boards, arrows no longer cover the hearts and coins.
-- “Restart” now asks first.
-- Menu labels no longer split on small screens.
-- Your progress and purchases stay exactly the same.
+Version 1.5.0
+- New: Path Guide! The first tap shows the arrow’s path, the second launches it.
+- Try it free for 3 levels, then get it once for 600 coins.
+- If “Select, then launch” was on, it stays free for you.

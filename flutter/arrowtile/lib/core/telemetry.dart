@@ -137,7 +137,7 @@ abstract class Telemetry {
     } catch (_) {}
   }
 
-  /// Tasarım için önemli ayar değişimi. [name]: relaxed_mode | aim_mode | appearance | arrow_theme; [value]: sabit sözcük.
+  /// Tasarım için önemli ayar değişimi. [name]: relaxed_mode | aim_mode | appearance | arrow_theme | path_guide (bought | trial_end); [value]: sabit sözcük.
   void settingChanged({required String name, required String value}) =>
       _log('setting_changed', <String, Object>{'name': name, 'value': value});
 

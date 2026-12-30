@@ -755,6 +755,76 @@
   "@privacyPContact": {
     "description": "privacy.p_contact"
   },
+  "pathName": "Yol Göstergesi",
+  "@pathName": {
+    "description": "path.name"
+  },
+  "pathDesc": "İlk dokunuş okun yolunu ve çarpacağı engeli gösterir, ikinci dokunuş fırlatır. Bir kez al, hep senin.",
+  "@pathDesc": {
+    "description": "path.desc"
+  },
+  "pathAimDesc": "İlk dokunuş yolu gösterir, ikinci dokunuş fırlatır.",
+  "@pathAimDesc": {
+    "description": "path.aim_desc"
+  },
+  "pathTrialOn": "Bedava deneme: {n} seviye.",
+  "@pathTrialOn": {
+    "description": "path.trial_on",
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "pathTrial": "Yol Göstergesi denemesi: {n} seviye daha hakkın var.",
+  "@pathTrial": {
+    "description": "path.trial",
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "pathTrialLast": "Bu, Yol Göstergesi’nin son deneme seviyesi.",
+  "@pathTrialLast": {
+    "description": "path.trial_last"
+  },
+  "pathTrialEnd": "Yol Göstergesi denemesi bitti. Artık tek dokunuş fırlatır. {n} jetona alabilirsin.",
+  "@pathTrialEnd": {
+    "description": "path.trial_end",
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "pathTrialLeft": "{n} deneme kaldı",
+  "@pathTrialLeft": {
+    "description": "path.trial_left",
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "pathNeed": "{n} jeton daha gerekiyor",
+  "@pathNeed": {
+    "description": "path.need",
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "pathConfirm": "Yol Göstergesi {n} jeton. Bir kez alırsın, hep senin.",
+  "@pathConfirm": {
+    "description": "path.confirm",
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
   "settingsAim": "Önce Seç, Sonra Fırlat",
   "@settingsAim": {
     "description": "settings.aim"

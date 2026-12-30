@@ -1,6 +1,4 @@
-Sürüm 1.4.6
-- Aynı ipucu için ikinci kez jeton alınmıyor.
-- Büyük tahtalarda oklar artık kalplerin ve jetonun üstüne binmiyor.
-- “Baştan Başla” artık önce soruyor.
-- Menü yazıları küçük ekranlarda bölünmüyor.
-- İlerlemen ve satın almaların aynen korunuyor.
+Sürüm 1.5.0
+- Yeni: Yol Göstergesi! İlk dokunuş okun yolunu gösterir, ikincisi fırlatır.
+- 3 seviye bedava dene, sonra 600 jetona bir kez al.
+- “Önce Seç, Sonra Fırlat” açıksa sende bedava kalır.

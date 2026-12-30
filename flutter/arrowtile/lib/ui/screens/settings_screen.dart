@@ -6,6 +6,7 @@ import 'package:flutter/services.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import '../../config/ads_config.dart';
+import '../../core/economy.dart' as eco;
 import '../../core/save_data.dart' show kLangs;
 import '../../l10n/app_localizations.dart';
 import '../../l10n/l10n_lookup.dart';
@@ -14,6 +15,7 @@ import '../../state/app_scope.dart';
 import '../../state/leaderboard_controller.dart';
 import '../flow.dart';
 import '../invite.dart';
+import '../path_guide.dart';
 import '../tokens.dart';
 import '../widgets.dart';
 import 'diag_screen.dart';
@@ -42,7 +44,31 @@ class SettingsScreen extends StatelessWidget {
               ]),
               _Group(label: loc.settingsGameplay, children: <Widget>[
                 _SwitchRow(label: loc.settingsRelaxed, desc: loc.settingsRelaxedDesc, value: app.save.relaxed, onChanged: app.setRelaxed),
-                _SwitchRow(label: loc.settingsAim, desc: loc.settingsAimDesc, value: app.save.aim, onChanged: app.setAim),
+                // 1.5.0: "Önce Seç, Sonra Fırlat" → Yol Göstergesi (3 seviye bedava, sonra 600 jeton; eskiden açık olanda bedava)
+                _SwitchRow(
+                    key: const ValueKey<String>('sw-aim'),
+                    label: loc.pathName,
+                    desc: loc.pathAimDesc,
+                    value: app.save.aim,
+                    onChanged: (bool v) {
+                      final int left = eco.aimTrialLeft(app.save);
+                      if (v && !app.save.aimPath && left == 0) {
+                        buyPathGuide(context);
+                        return;
+                      }
+                      app.setAim(v);
+                      if (v && !app.save.aimPath) app.toast(loc.pathTrialOn(left), ms: 2600);
+                    }),
+                if (!app.save.aimPath)
+                  Padding(
+                    padding: const EdgeInsets.only(top: 4, bottom: 12),
+                    child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: <Widget>[
+                      const PathGuideStatus(),
+                      const SizedBox(height: 8),
+                      AppButton(loc.shopBuy,
+                          key: const ValueKey<String>('set-path'), kind: BtnKind.primary, fontSize: 16, onTap: () => buyPathGuide(context)),
+                    ]),
+                  ),
               ]),
               _Group(label: loc.settingsAppearance, children: <Widget>[
                 Padding(

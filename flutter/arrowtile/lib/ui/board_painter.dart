@@ -519,25 +519,35 @@ class BoardPainter extends CustomPainter {
     if (m.minimap) _drawMinimap(canvas, th);
   }
 
-  // G1: seçili okun yolu (engel ya da tahta kenarına kadar) noktalarla gösterilir
+  // G1: seçili okun yolu noktalarla gösterilir. 1.5.0: yol açıksa yeşil; kapalıysa kırmızı + engelde çarpılı halka (renk tek başına anlam taşımaz)
   void _drawAimPath(Canvas canvas, int i, double c) {
     final Level lv = m.level;
     final Arrow a = lv.arrows[i];
     final List<List<int>> p = pathOf(a, lv.w, lv.h);
     final List<int> g = m.game.grid();
-    for (int k = 0; k < p.length; k++) {
-      final bool occ = g[p[k][1] * lv.w + p[k][0]] != -1;
-      final Offset ctr = Offset(m.ox + (p[k][0] + 0.5) * c, m.oy + (p[k][1] + 0.5) * c);
-      if (occ) {
-        canvas.drawCircle(
-            ctr, c * 0.36, Paint()
-              ..style = PaintingStyle.stroke
-              ..strokeWidth = c * 0.08
-              ..color = rgba(m.pal.danger));
-        break;
-      }
-      canvas.drawCircle(ctr, c * 0.09, Paint()..color = rgba(m.pal.highlightRing));
+    int n = 0; // engele kadar boş hücre sayısı
+    while (n < p.length && g[p[n][1] * lv.w + p[n][0]] == -1) {
+      n++;
     }
+    final bool blocked = n < p.length;
+    final Color col = rgba(blocked ? m.pal.danger : m.pal.success);
+    Offset at(int k) => Offset(m.ox + (p[k][0] + 0.5) * c, m.oy + (p[k][1] + 0.5) * c);
+    final Paint dot = Paint()..color = col;
+    for (int k = 0; k < n; k++) {
+      canvas.drawCircle(at(k), c * 0.11, dot);
+    }
+    if (!blocked) return;
+    final Offset b = at(n);
+    final double d = c * 0.15;
+    final Paint line = Paint()
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = c * 0.09
+      ..strokeCap = StrokeCap.round
+      ..color = col;
+    canvas.drawCircle(b, c * 0.36, Paint()..color = rgba(m.pal.board));
+    canvas.drawCircle(b, c * 0.36, line);
+    canvas.drawLine(b + Offset(-d, -d), b + Offset(d, d), line);
+    canvas.drawLine(b + Offset(d, -d), b + Offset(-d, d), line);
   }
 
   // küçük harita (ekran koordinatında, üst köşe; RTL'de karşı köşe) — yalnızca tahta kaydırılabilirken
