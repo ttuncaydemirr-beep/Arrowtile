@@ -1,6 +1,4 @@
-Version 1.4.6
-- Derselbe Tipp kostet keine Münzen mehr doppelt.
-- Auf großen Brettern verdecken Pfeile nicht mehr Herzen und Münzen.
-- „Neustart“ fragt jetzt erst nach.
-- Menütexte werden auf kleinen Displays nicht mehr getrennt.
-- Dein Fortschritt und deine Käufe bleiben unverändert.
+Version 1.5.0
+- Neu: Wegweiser! Der erste Tipp zeigt den Weg des Pfeils, der zweite startet ihn.
+- 3 Level kostenlos testen, danach einmalig 600 Münzen.
+- War „Erst wählen, dann starten“ an, bleibt er für dich kostenlos.

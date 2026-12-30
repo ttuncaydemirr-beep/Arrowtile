@@ -1,6 +1,4 @@
-Versi 1.4.6
-- Petunjuk yang sama tidak lagi memotong koin dua kali.
-- Di papan besar, panah tidak lagi menutupi hati dan koin.
-- “Ulangi” kini bertanya dulu.
-- Teks menu tidak lagi terpotong di layar kecil.
-- Progres dan pembelianmu tetap sama.
+Versi 1.5.0
+- Baru: Pemandu Jalur! Ketukan pertama menunjukkan jalur panah, ketukan kedua meluncurkannya.
+- Coba gratis di 3 level, lalu beli sekali seharga 600 koin.
+- Jika opsi pilih dulu lalu luncurkan sudah aktif, tetap gratis untukmu.

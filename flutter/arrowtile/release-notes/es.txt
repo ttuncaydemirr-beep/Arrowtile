@@ -1,6 +1,4 @@
-Versión 1.4.6
-- La misma pista ya no cuesta monedas dos veces.
-- En tableros grandes, las flechas ya no tapan los corazones ni las monedas.
-- «Reiniciar» ahora pregunta antes.
-- Los textos del menú ya no se cortan en pantallas pequeñas.
-- Tu progreso y tus compras se mantienen igual.
+Versión 1.5.0
+- Nuevo: ¡Guía de ruta! El primer toque muestra el camino de la flecha, el segundo la lanza.
+- Pruébala gratis en 3 niveles y cómprala una sola vez por 600 monedas.
+- Si ya usabas la opción de elegir antes de lanzar, sigue siendo gratis para ti.

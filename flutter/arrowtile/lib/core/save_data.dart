@@ -9,9 +9,11 @@ const List<String> kThemeIds = <String>['emaye', 'lokum', 'cini', 'bakir', 'gece
 const int kMaxLevel = 99999; // sonsuz devam: kayıtta kabul edilen en büyük seviye no
 const int kMaxChapters = 5000; // Math.ceil(99999 / 20) — bölüm = 20 seviye (1.2.0)
 const int kChapterBonusVersion = 20; // kayıttaki chapterBonus numaralarının bölüm uzunluğu (cbv); eksikse 1.2.0 öncesi 10'luk bölüm → göç
+const int kAimTrial = 3; // 1.5.0: Yol Göstergesi'nin bedava denendiği seviye sayısı
 const int kUndoRefund = 20; // eski ücretsiz geri alma hakkı başına jeton (kayıt göçü)
 
 final RegExp _ymdRe = RegExp(r'^\d{4}-\d{2}-\d{2}$');
+final RegExp _lvKeyRe = RegExp(r'^[0-9-]{1,10}$');
 final RegExp _tipRe = RegExp(r'^[a-z_]{1,24}$');
 
 class AdsState {
@@ -71,7 +73,9 @@ class SaveData {
   AdsState ads;
   String appearance; // auto | light | dark
   bool relaxed;
-  bool aim;
+  bool aim; // Yol Göstergesi açık mı (ilk dokunuş yolu gösterir, ikincisi fırlatır)
+  bool aimPath; // 1.5.0: Yol Göstergesi satın alındı (600 jeton, bir kez)
+  List<String> aimTrial; // 1.5.0: bedava denendiği seviyeler (en çok kAimTrial)
   bool? highContrast; // 1.2.2 (Madde 9): null = cihaz ayarı (MediaQuery.highContrast); true / false = oyuncunun seçimi
   String arrowColor; // 1.2.0: color (renkli) | mono (tek renk ince çizgi)
   List<String> tips;
@@ -95,6 +99,8 @@ class SaveData {
     this.appearance = 'auto',
     this.relaxed = false,
     this.aim = false,
+    this.aimPath = false,
+    List<String>? aimTrial,
     this.highContrast,
     this.arrowColor = 'color',
     List<String>? tips,
@@ -105,6 +111,7 @@ class SaveData {
         tutorialDone = tutorialDone ?? <int>[],
         chapterBonus = chapterBonus ?? <int>[],
         ads = ads ?? AdsState(),
+        aimTrial = aimTrial ?? <String>[],
         tips = tips ?? <String>[],
         dp = dp ?? DailyProgress();
 
@@ -132,6 +139,8 @@ class SaveData {
       'appearance': appearance,
       'relaxed': relaxed,
       'aim': aim,
+      'aimPath': aimPath, // her zaman yazılır: alanın yokluğu = 1.5.0 öncesi kayıt
+      'aimTrial': aimTrial,
       'highContrast': highContrast,
       'arrowColor': arrowColor,
       'tips': tips,
@@ -272,6 +281,14 @@ SaveData sanitize(dynamic raw, String defaultLang) {
   }
   if (r['relaxed'] is bool) s.relaxed = r['relaxed'] as bool;
   if (r['aim'] is bool) s.aim = r['aim'] as bool;
+  // 1.5.0 öncesi kayıtta (alan yok) ayarı açık olan oyuncuda Yol Göstergesi bedava kalır (CEO kararı 29 Aralık 2026).
+  s.aimPath = r['aimPath'] is bool ? r['aimPath'] as bool : r['aim'] == true;
+  if (r['aimTrial'] is List) {
+    s.aimTrial = <String>{
+      for (final dynamic x in (r['aimTrial'] as List<dynamic>))
+        if (x is String && _lvKeyRe.hasMatch(x)) x
+    }.take(kAimTrial).toList();
+  }
   if (r['highContrast'] is bool) s.highContrast = r['highContrast'] as bool;
   if (r['arrowColor'] == 'color' || r['arrowColor'] == 'mono') s.arrowColor = r['arrowColor'] as String;
   final dynamic dpr = r['dp'];

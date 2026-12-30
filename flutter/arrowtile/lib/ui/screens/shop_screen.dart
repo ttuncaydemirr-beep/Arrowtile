@@ -9,6 +9,7 @@ import '../../l10n/l10n_lookup.dart';
 import '../../state/app_controller.dart';
 import '../../state/app_scope.dart';
 import '../board_painter.dart';
+import '../path_guide.dart';
 import '../rewarded_flow.dart';
 import '../tokens.dart';
 import '../widgets.dart';
@@ -175,6 +176,17 @@ class _ShopScreenState extends State<ShopScreen> {
         action: app.mon.rewardedOffered()
             ? AppButton(loc.adsWatchHint, fontSize: 16, onTap: () => unawaited(watchForHint(context))) // ödüllü +1 ipucu
             : null,
+      ),
+      // 1.5.0: Yol Göstergesi (bir kez 600 jeton; önce 3 seviye bedava)
+      _ItemCard(
+        leading: Icon(Icons.route, size: 48, color: pal.successC),
+        title: loc.pathName,
+        desc: loc.pathDesc,
+        priceWidget: const PathGuideStatus(),
+        action: app.save.aimPath
+            ? null
+            : AppButton(loc.shopBuy,
+                key: const ValueKey<String>('shop-path'), kind: BtnKind.primary, fontSize: 16, onTap: () => buyPathGuide(context)),
       ),
       _coinAdItem(context, app, loc, pal),
     ];

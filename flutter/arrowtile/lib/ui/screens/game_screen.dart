@@ -37,6 +37,7 @@ import '../../state/app_scope.dart';
 import '../board_painter.dart';
 import '../celebration.dart';
 import '../flow.dart';
+import '../path_guide.dart';
 import '../rewarded_flow.dart';
 import '../tokens.dart';
 import '../widgets.dart';
@@ -658,6 +659,13 @@ class _GameScreenState extends State<GameScreen> with TickerProviderStateMixin, 
       app.sfx.tap();
       app.buzz('tap');
       _repaint.ping();
+      if (tut == null && eco.useAimTrial(app.save, levelKey)) {
+        // 1.5.0: bu seviye bedava deneme sayıldı (seviye başına bir kez; öğretici sayılmaz)
+        app.commit();
+        final int left = eco.aimTrialLeft(app.save);
+        app.toast(left > 0 ? loc.pathTrial(left) : loc.pathTrialLast, ms: 2600);
+        return;
+      }
       if (tipShown['aim'] != true) {
         tipShown['aim'] = true;
         app.toast(loc.gameTapAgain);
@@ -1222,6 +1230,16 @@ class _GameScreenState extends State<GameScreen> with TickerProviderStateMixin, 
       app.markTip('zoom_tip');
       app.toast(loc.gamePanTip, ms: 2600);
     }
+    _checkAimTrial(loc);
+  }
+
+  /// 1.5.0: Yol Göstergesi denemesi bittiyse ayar yeni seviye AÇILIRKEN kapanır ve söylenir; dokunma biçimi seviye ortasında değişmez.
+  void _checkAimTrial(AppLocalizations loc) {
+    if (tut != null || !eco.aimTrialOver(app.save, levelKey)) return;
+    app.save.aim = false;
+    app.commit();
+    app.telemetry.settingChanged(name: 'path_guide', value: 'trial_end');
+    unawaited(confirmBox(context, loc.pathTrialEnd(eco.kPathGuidePrice), () => payPathGuide(app, loc), yesLabel: loc.shopBuy));
   }
 
   // ---------------------------------------------------------------- arayüz

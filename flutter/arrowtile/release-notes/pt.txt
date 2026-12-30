@@ -1,6 +1,4 @@
-Versão 1.4.6
-- A mesma dica não custa mais moedas duas vezes.
-- Em tabuleiros grandes, as setas não cobrem mais os corações e as moedas.
-- “Reiniciar” agora pergunta antes.
-- Os textos do menu não se dividem mais em telas pequenas.
-- Seu progresso e suas compras continuam iguais.
+Versão 1.5.0
+- Novo: Guia de caminho! O primeiro toque mostra o caminho da seta, o segundo a lança.
+- Teste grátis em 3 níveis e compre uma única vez por 600 moedas.
+- Se você já usava a opção de escolher antes de lançar, ela continua grátis.
