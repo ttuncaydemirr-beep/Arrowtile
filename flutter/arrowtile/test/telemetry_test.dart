@@ -41,11 +41,11 @@ void main() {
       t.hintUsed(level: 17);
       await Future<void>.delayed(Duration.zero);
       expect(t.events.map((LoggedEvent e) => e.name), <String>['level_start', 'level_complete', 'level_fail', 'hint_used']);
-      expect(t.events[0].params, <String, Object>{'level': 17, 'tier': 'hard', 'chapter': 2});
+      expect(t.events[0].params, <String, Object>{'level': 17, 'level_no': 'lv0017', 'tier': 'hard', 'chapter': 2});
       expect(t.events[1].params,
-          <String, Object>{'level': 17, 'tier': 'hard', 'stars': 2, 'mistakes': 1, 'hints_used': 1, 'duration_s': 42});
-      expect(t.events[2].params, <String, Object>{'level': 18, 'tier': 'unknown'}); // kademe yoksa 'unknown'
-      expect(t.events[3].params, <String, Object>{'level': 17});
+          <String, Object>{'level': 17, 'level_no': 'lv0017', 'tier': 'hard', 'stars': 2, 'mistakes': 1, 'hints_used': 1, 'duration_s': 42});
+      expect(t.events[2].params, <String, Object>{'level': 18, 'level_no': 'lv0018', 'tier': 'unknown'}); // kademe yoksa 'unknown'
+      expect(t.events[3].params, <String, Object>{'level': 17, 'level_no': 'lv0017'});
     });
 
     test('süre 0..3600 saniyeye kırpılır (arka planda kalan oyun uç değer üretmesin)', () async {

@@ -1,0 +1,35 @@
+{
+  "_aciklama": "1.4.6 düzeltme metinleri (30 Aralık 2026, CEO onayı): \"Baştan Başla\" onay penceresi. ARB için TEK kaynak.",
+  "tr": {
+    "game.restart_title": "Baştan başlansın mı?",
+    "game.restart_text": "Çıkardığın oklar tahtaya geri döner."
+  },
+  "en": {
+    "game.restart_title": "Start over?",
+    "game.restart_text": "The arrows you cleared will return to the board."
+  },
+  "de": {
+    "game.restart_title": "Neu starten?",
+    "game.restart_text": "Die entfernten Pfeile kommen zurück aufs Brett."
+  },
+  "ar": {
+    "game.restart_title": "هل تبدأ من جديد؟",
+    "game.restart_text": "ستعود الأسهم التي أخرجتها إلى اللوحة."
+  },
+  "es": {
+    "game.restart_title": "¿Empezar de nuevo?",
+    "game.restart_text": "Las flechas que sacaste volverán al tablero."
+  },
+  "pt": {
+    "game.restart_title": "Recomeçar?",
+    "game.restart_text": "As setas que você tirou voltam ao tabuleiro."
+  },
+  "ru": {
+    "game.restart_title": "Начать заново?",
+    "game.restart_text": "Убранные стрелки вернутся на поле."
+  },
+  "id": {
+    "game.restart_title": "Mulai ulang?",
+    "game.restart_text": "Panah yang sudah keluar akan kembali ke papan."
+  }
+}

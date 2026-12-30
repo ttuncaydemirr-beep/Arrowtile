@@ -67,6 +67,7 @@ class FlutterAdsPlatform implements AdsPlatform {
   int _retryI = _retryMinMs;
   int _nextI = 0;
 
+  int _consentEpoch = 0; // gizlilik seçenekleri formu her kapandığında artar (1.4.4)
   RewardedAd? _rewarded;
   int _rewardedAt = 0;
   bool _loadingR = false;
@@ -178,8 +179,9 @@ class FlutterAdsPlatform implements AdsPlatform {
     }
   }
 
-  Future<void> _afterConsentUpdate() async {
-    if (_disposed) return;
+  /// Dönen değer: reklam istenebilir mi (UMP canRequestAds).
+  Future<bool> _afterConsentUpdate() async {
+    if (_disposed) return false;
     try {
       final bool req = (await ConsentInformation.instance.getPrivacyOptionsRequirementStatus()) ==
           PrivacyOptionsRequirementStatus.required;
@@ -192,8 +194,10 @@ class FlutterAdsPlatform implements AdsPlatform {
       final bool can = await ConsentInformation.instance.canRequestAds();
       diag('ad', 'consent', <String, Object?>{'canRequestAds': can, 'privacyRequired': req});
       if (can) await _initSdk();
+      return can;
     } catch (e) {
       _log('afterConsentUpdate: $e');
+      return false;
     }
   }
 
@@ -628,13 +632,41 @@ class FlutterAdsPlatform implements AdsPlatform {
 
   @override
   Future<void> showPrivacyOptions() async {
+    bool shown = false;
     final Completer<void> c = Completer<void>();
     ConsentForm.showPrivacyOptionsForm((FormError? e) {
+      shown = e == null;
       if (e != null && kDebugMode) debugPrint('privacy options: ${e.message}');
       if (!c.isCompleted) c.complete();
     });
     await c.future;
-    await _afterConsentUpdate();
+    final bool can = await _afterConsentUpdate();
+    if (!shown) return; // form açılamadı → seçim değişmedi, hazır reklam kalır
+    _dropPreloaded(); // eski izinle yüklenmiş reklam gösterilmez (1.4.4); yeni izin okunduktan SONRA ki arada başlayan yükleme de düşsün
+    if (can && _sdkReady) {
+      _loadInterstitial();
+      _loadRewarded(force: true);
+    }
+  }
+
+  /// 1.4.4: izin seçimi değişmiş olabilir → önceden yüklenmiş geçiş/ödüllü reklamı at; yolda olan yüklemenin sonucu da
+  /// [_consentEpoch] uyuşmadığı için kullanılmaz. Ekranda gösterilen reklam zaten bu alanlarda durmaz.
+  void _dropPreloaded() {
+    if (_disposed) return;
+    _consentEpoch++;
+    _retryTimerI?.cancel();
+    _retryTimerR?.cancel();
+    _interstitial?.dispose();
+    _rewarded?.dispose();
+    _interstitial = null;
+    _rewarded = null;
+    _genI++;
+    _genR++;
+    _loadingI = false;
+    _loadingR = false;
+    _nextI = 0;
+    _nextR = 0;
+    diag('ad', 'consent_drop');
   }
 
   // ------------------------------------------------------------------ yükleme
@@ -649,6 +681,7 @@ class FlutterAdsPlatform implements AdsPlatform {
     _loadingI = true;
     _loadStartI = _now();
     final int gen = ++_genI;
+    final int epoch = _consentEpoch;
     diag('ad', 'load', <String, Object?>{'format': 'interstitial'});
     try {
       InterstitialAd.load(
@@ -657,7 +690,7 @@ class FlutterAdsPlatform implements AdsPlatform {
         adLoadCallback: InterstitialAdLoadCallback(
           onAdLoaded: (InterstitialAd ad) {
             if (gen == _genI) _loadingI = false;
-            if (_disposed) {
+            if (_disposed || epoch != _consentEpoch) {
               ad.dispose();
               return;
             }
@@ -706,6 +739,7 @@ class FlutterAdsPlatform implements AdsPlatform {
     _loadingR = true;
     _loadStartR = _now();
     final int gen = ++_genR;
+    final int epoch = _consentEpoch;
     diag('ad', 'load', <String, Object?>{'format': 'rewarded', 'force': force});
     try {
       RewardedAd.load(
@@ -714,6 +748,10 @@ class FlutterAdsPlatform implements AdsPlatform {
         rewardedAdLoadCallback: RewardedAdLoadCallback(
           onAdLoaded: (RewardedAd ad) {
             if (gen == _genR) _loadingR = false;
+            if (!_disposed && epoch != _consentEpoch) {
+              ad.dispose(); // eski izinle istenmiş; bekleyenlere yeni yükleme yanıt verir
+              return;
+            }
             if (_disposed) {
               ad.dispose();
               _completeWaiters(false);

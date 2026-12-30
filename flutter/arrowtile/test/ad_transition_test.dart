@@ -65,7 +65,7 @@ Future<int> _until(WidgetTester t, bool Function() cond, {int maxMs = 120000}) a
   return -1;
 }
 
-bool _endSheetVisible() => find.text('Level complete!').evaluate().isNotEmpty;
+bool _endSheetVisible() => find.text('Level Complete!').evaluate().isNotEmpty;
 
 Future<void> _finish(WidgetTester t) async {
   await t.pumpWidget(const SizedBox.shrink());

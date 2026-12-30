@@ -334,8 +334,9 @@ class AppController extends ChangeNotifier {
   bool importBackup(String code) {
     final SaveData? s = eco.importCode(save, code);
     if (s == null) return false;
+    final Map<int, int> before = Map<int, int>.of(save.stars);
     save = s;
-    lb.onBackupImported(); // Faz B: toplam puan aktarılan yıldızlardan yeniden hesaplanır
+    lb.onBackupImported(before: before); // Faz B: toplam puan aktarılan yıldızlardan yeniden hesaplanır
     sfx.enabled = save.sound;
     haptics.enabled = save.vibration;
     commit();

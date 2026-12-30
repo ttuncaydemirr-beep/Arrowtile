@@ -1,0 +1,59 @@
+{
+  "_aciklama": "1.4.5 sıralama düzeltmesi metinleri (29 Aralık 2026, CEO onayı). Bu dosyadaki anahtarlar ARB için TEK kaynaktır; lb.hidden için docs/31-fazb-ek-metinler.json'daki eski metnin yerine geçer (check-arb.js önce buraya bakar).",
+  "tr": {
+    "lb.on_phone": "Bu telefonda: {v}",
+    "lb.on_play": "Play Games’te: {v}",
+    "lb.account": "Bağlı hesap: {name}",
+    "lb.unverified": "Play Games hesabın doğrulanamadı. Puanın şimdilik gönderilmiyor.",
+    "lb.hidden": "Puanın gönderildi, ama Play Games bu hesaba henüz sıra vermiyor. Bir nedeni, Play Games profilinin herkese açık olmaması olabilir."
+  },
+  "en": {
+    "lb.on_phone": "On this phone: {v}",
+    "lb.on_play": "On Play Games: {v}",
+    "lb.account": "Connected account: {name}",
+    "lb.unverified": "Your Play Games account couldn’t be verified. Your points aren’t being sent for now.",
+    "lb.hidden": "Your points were sent, but Play Games isn’t ranking this account yet. One reason may be that your Play Games profile isn’t public."
+  },
+  "de": {
+    "lb.on_phone": "Auf diesem Handy: {v}",
+    "lb.on_play": "Bei Play Games: {v}",
+    "lb.account": "Verbundenes Konto: {name}",
+    "lb.unverified": "Dein Play Games-Konto konnte nicht bestätigt werden. Deine Punkte werden vorerst nicht gesendet.",
+    "lb.hidden": "Deine Punkte wurden gesendet, aber Play Games zeigt für dieses Konto noch keinen Rang. Ein Grund kann sein, dass dein Play Games-Profil nicht öffentlich ist."
+  },
+  "ar": {
+    "lb.on_phone": "على هذا الهاتف: {v}",
+    "lb.on_play": "في Play Games: {v}",
+    "lb.account": "الحساب المتصل: {name}",
+    "lb.unverified": "تعذّر التحقق من حسابك في Play Games. لا يتم إرسال نقاطك حاليًا.",
+    "lb.hidden": "أُرسلت نقاطك، لكن Play Games لا يعرض ترتيبًا لهذا الحساب بعد. قد يكون أحد الأسباب أن ملفك في Play Games ليس عامًا."
+  },
+  "es": {
+    "lb.on_phone": "En este teléfono: {v}",
+    "lb.on_play": "En Play Games: {v}",
+    "lb.account": "Cuenta conectada: {name}",
+    "lb.unverified": "No se pudo verificar tu cuenta de Play Games. Por ahora tus puntos no se envían.",
+    "lb.hidden": "Tus puntos se enviaron, pero Play Games aún no da una posición a esta cuenta. Un motivo puede ser que tu perfil de Play Games no sea público."
+  },
+  "pt": {
+    "lb.on_phone": "Neste celular: {v}",
+    "lb.on_play": "No Play Games: {v}",
+    "lb.account": "Conta conectada: {name}",
+    "lb.unverified": "Não foi possível verificar sua conta do Play Games. Por enquanto, seus pontos não são enviados.",
+    "lb.hidden": "Seus pontos foram enviados, mas o Play Games ainda não mostra uma posição para esta conta. Um motivo pode ser que seu perfil do Play Games não seja público."
+  },
+  "ru": {
+    "lb.on_phone": "На этом телефоне: {v}",
+    "lb.on_play": "В Play Играх: {v}",
+    "lb.account": "Подключённый аккаунт: {name}",
+    "lb.unverified": "Не удалось проверить твой аккаунт Play Игр. Пока очки не отправляются.",
+    "lb.hidden": "Очки отправлены, но Play Игры пока не показывают место для этого аккаунта. Возможно, одна из причин в том, что твой профиль Play Игр не открыт для всех."
+  },
+  "id": {
+    "lb.on_phone": "Di ponsel ini: {v}",
+    "lb.on_play": "Di Play Games: {v}",
+    "lb.account": "Akun terhubung: {name}",
+    "lb.unverified": "Akun Play Games-mu tidak dapat diverifikasi. Untuk saat ini poinmu tidak dikirim.",
+    "lb.hidden": "Poinmu sudah dikirim, tapi Play Games belum memberi peringkat untuk akun ini. Salah satu alasannya bisa jadi profil Play Games-mu tidak publik."
+  }
+}

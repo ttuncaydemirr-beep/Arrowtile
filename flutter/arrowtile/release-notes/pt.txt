@@ -1,6 +1,6 @@
-Versão 1.4.2
-- Entrar no ranking agora é escolha sua: depois do seu primeiro nível, o menu principal pergunta uma única vez com "Entrar" ou "Não, obrigado". Nada é enviado ao ranking até você escolher.
-- Novo: abas "Todos" e "Amigos" no ranking.
-- As Configurações agora explicam como mudar seu nome no ranking.
-- Menu corrigido com texto grande; aviso de privacidade atualizado.
+Versão 1.4.6
+- A mesma dica não custa mais moedas duas vezes.
+- Em tabuleiros grandes, as setas não cobrem mais os corações e as moedas.
+- “Reiniciar” agora pergunta antes.
+- Os textos do menu não se dividem mais em telas pequenas.
 - Seu progresso e suas compras continuam iguais.
