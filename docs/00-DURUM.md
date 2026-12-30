@@ -738,3 +738,6 @@ Açılış mesajı: "Arrowtile, docs/00-DURUM.md'yi oku ve devam et (en alttaki 
   - **Geri dönüş notu:** 1.5.0'dan 1.4.6 koduna dönülürse daha yüksek versionCode ile çıkılır ve `aimPath` kaydı taşınır.
 - **30 Aralık 2026 (13:52) — 1.5.0 (vc26) üretim %100 olarak YENİDEN incelemeye gönderildi; yukarıdaki %50 geçersiz.** CEO kararı (13:49): yükleyen sayısı 1000'in altında olduğu sürece yayınlar doğrudan %100 başlar (Play'de etkin cihaz 219). %50'lik inceleme geri çekildi, oran değiştirildi, içerik aynı. Google onayı → CEO "yayınla".
   - Kural CLAUDE.md madde 15 ve docs/10'a `sohbet/kademeli-yayin-50` dalında yazıldı ve ana dala alındı (CEO "birleştir", 13:55).
+- **30 Aralık 2026 (16:21) — 1.5.0 (vc26, Yol Göstergesi) ÜRETİMDE YAYINLANDI, %100** (yayını CEO başlattı; Play'de "Google Play'de Mevcut" doğrulandı, 16:35). Bekleyen inceleme yok.
+  - **Mağaza metni:** `play-listing.yml` (main, hold=false) başlatıldı; CEO "Approve and deploy" → Google incelemesi → CEO "yayınla".
+  - **Sıradaki:** `sohbet/yol-gostergesi-1-5-0` ana dala alma ("birleştir" bekliyor; v1.5.0 etiketi bundan sonra); ilk günler Crashlytics + yorum takibi.
