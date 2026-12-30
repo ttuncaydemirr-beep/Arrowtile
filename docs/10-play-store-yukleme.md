@@ -153,7 +153,7 @@ Adım adım:
 4. 14 gün dolunca **Kontrol paneli > Üretim erişimi başvurusu** formunu doldurun. Form, test nasıl yapıldı, ne öğrenildi ve
    uygulama yayına hazır mı sorularını sorar. İnceleme genelde birkaç gün sürer.
 5. Erişim açılınca **Üretim > Yeni sürüm** bölümünde aynı (ya da versionCode'u artırılmış) AAB'yi yükleyin.
-   **Kademeli dağıtım** önerilir: önce %20, sorun yoksa %100. Ülkeler: tümü (en azından TR, DE, AT, CH ve Arap ülkeleri).
+   Etkin yükleme sayısı 1000'in altındaysa doğrudan **%100** (CEO kararı 30 Aralık 2026). 1000 ve üzerindeyse **kademeli dağıtım**: önce en fazla %50, sorun yoksa %100; yüzdeyi elle yaz — varsayılan %100 gelir. Ülkeler: tümü (en azından TR, DE, AT, CH ve Arap ülkeleri).
 6. **Lisans test kullanıcıları:** Play Console > **Ayarlar > Lisans testi** bölümüne kendi Gmail adresinizi ve test kullanıcılarını ekleyin.
    Bu hesaplar `remove_ads` ürününü gerçek ödeme yapmadan test kartıyla satın alabilir. "Yavaş test kartı" seçeneğiyle
    bekleyen (pending) ödemeyi de deneyebilirsiniz.
