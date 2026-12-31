@@ -746,3 +746,4 @@ Açılış mesajı: "Arrowtile, docs/00-DURUM.md'yi oku ve devam et (en alttaki 
   - Ana dalda yayınlanmamış Arkadaşlar sekmesi + katılım sorusu var. Bunların yayını ayrı CEO kararı; versionCode en az 27 olmalı ve sürüm notları yenilenmeli.
 - **31 Aralık 2026 (11:59) — Mağaza metni (Yol Göstergesi, 9 Play dili) Google incelemesine GÖNDERİLDİ** (CEO "Approve and deploy"; çalışma 52761098959 başarılı). Görseller aynı dosyalarla yeniden yüklendi. **Bekleyen:** Google onayı → CEO "yayınla". İnceleme sürerken yeni sürüm/mağaza yüklemesi başlatılmaz.
   - 1.5.0 ilk gün: Crashlytics'te çökme yok (veri az); etkin yükleme 209 (30 Aralık'ta 219), neden bilinmiyor, izleniyor. Yeni yorum yok; 16 Aralık yorumu CEO onayıyla yanıtlandı.
+- **31 Aralık 2026 (12:24) — Etiketler atıldı ve doğrulandı:** v1.4.1 (17a51ca), v1.4.3 (437e40a), v1.4.6 (2c97a7f), v1.5.0 (06699ff). CEO "sürüm etiketlerini onaylıyorum"; GitHub onayını Sohbet bulut tarayıcıdan tamamladı. Bekleyen etiket yok.
