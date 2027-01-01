@@ -1,4 +1,5 @@
-Version 1.5.0
-- Neu: Wegweiser! Der erste Tipp zeigt den Weg des Pfeils, der zweite startet ihn.
-- 3 Level kostenlos testen, danach einmalig 600 Münzen.
-- War „Erst wählen, dann starten“ an, bleibt er für dich kostenlos.
+Version 1.5.1
+- Ob du an der Rangliste teilnimmst, entscheidest jetzt du: Nach deinem ersten Level fragt dich das Hauptmenü einmal mit „Beitreten“ oder „Nein, danke“. Bis du wählst, wird nichts an die Rangliste gesendet.
+- Neu: Die Tabs „Alle“ und „Freunde“ in der Rangliste.
+- In den Einstellungen steht jetzt, wie du deinen Namen in der Rangliste änderst.
+- Dein Fortschritt und deine Käufe bleiben unverändert.

@@ -1,4 +1,5 @@
-Versão 1.5.0
-- Novo: Guia de caminho! O primeiro toque mostra o caminho da seta, o segundo a lança.
-- Teste grátis em 3 níveis e compre uma única vez por 600 moedas.
-- Se você já usava a opção de escolher antes de lançar, ela continua grátis.
+Versão 1.5.1
+- Entrar no ranking agora é escolha sua: depois da sua primeira fase, o menu principal pergunta uma única vez com "Entrar" ou "Não, obrigado". Nada é enviado ao ranking até você escolher.
+- Novo: abas "Todos" e "Amigos" no ranking.
+- As Configurações agora explicam como mudar seu nome no ranking.
+- Seu progresso e suas compras continuam iguais.
