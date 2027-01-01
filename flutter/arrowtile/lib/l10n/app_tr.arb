@@ -1513,7 +1513,7 @@
   "@lbFriendsAskText": {
     "description": "lb.friends_ask_text"
   },
-  "lbFriendsAskBtn": "Arkadaşlarımı göster",
+  "lbFriendsAskBtn": "Arkadaşlarımı Göster",
   "@lbFriendsAskBtn": {
     "description": "lb.friends_ask_btn"
   },

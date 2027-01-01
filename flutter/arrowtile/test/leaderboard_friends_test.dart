@@ -1,6 +1,6 @@
 // 1.4.1 (docs/42 karar 16): Sıralamada Herkes / Arkadaşlar + sıralama adı.
 //  - Grup seçimi hatırlanır (kayıtta yalnız 'fr' görünüm ayarı); eski kayıt → Herkes
-//  - Google onay penceresi YALNIZCA "Arkadaşlarımı göster" / yeniden dene ile: sekme, ekrana giriş, açılış, otomatik katılım açmaz
+//  - Google onay penceresi YALNIZCA "Arkadaşlarımı Göster" / yeniden dene ile: sekme, ekrana giriş, açılış, otomatik katılım açmaz
 //  - İzin ver / reddet / yeniden dene; boş arkadaş listesi (davet); çevrimdışı (önbellek yok); katılmamış ve ayrılmış oyuncu;
 //    AB/AEA (gizlilik durumu required → katılma kartı)
 //  - Aynı anda iki arkadaş yüklemesi (iki onay isteği) olmaz

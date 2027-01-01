@@ -35,14 +35,14 @@
   },
   "lbFriendsAskBtn": {
     "_yer": "Aynı kartın düğmesi; basınca Google'ın kendi onay penceresi açılır",
-    "tr": "Arkadaşlarımı göster",
-    "en": "Show my friends",
+    "tr": "Arkadaşlarımı Göster",
+    "en": "Show My Friends",
     "de": "Meine Freunde zeigen",
     "ar": "عرض أصدقائي",
     "es": "Mostrar mis amigos",
     "pt": "Mostrar meus amigos",
     "ru": "Показать друзей",
-    "id": "Tampilkan temanku"
+    "id": "Tampilkan Temanku"
   },
   "lbFriendsDenied": {
     "_yer": "Oyuncu Google onay penceresinde izin vermediyse; altında lbRetry düğmesi",
