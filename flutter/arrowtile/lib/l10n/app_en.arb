@@ -322,7 +322,7 @@
   "lbScopeAll": "Everyone",
   "lbScopeFriends": "Friends",
   "lbFriendsAskText": "To see your Play Games friends’ scores, Google will ask for access to your friends list. The list is only shown on this screen and is not stored.",
-  "lbFriendsAskBtn": "Show my friends",
+  "lbFriendsAskBtn": "Show My Friends",
   "lbFriendsDenied": "Access to your friends list wasn’t granted. You can try again anytime.",
   "lbFriendsEmpty": "None of your Play Games friends are here yet. Invite your friends!",
   "lbFriendsNote": "Only your Google Play Games friends are shown.",
