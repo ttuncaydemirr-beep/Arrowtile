@@ -15,6 +15,7 @@ import 'package:arrowtile/ui/screens/map_screen.dart';
 import 'package:arrowtile/ui/screens/settings_screen.dart';
 import 'package:arrowtile/ui/screens/shop_screen.dart';
 import 'package:arrowtile/ui/widgets.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:integration_test/integration_test.dart';
