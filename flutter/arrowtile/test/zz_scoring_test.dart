@@ -164,8 +164,10 @@ void main() {
             s.lb.leave();
           } else {
             await s.lb.join();
+    await pumpEventQueue();
           }
         } else if (op < 97 && withReset) {
+          await s.lb.refresh();
           await pumpEventQueue();
           if (s.lb.joined && srv.online) expPlay = max(expPlay, total);
           s.reset();
@@ -182,6 +184,7 @@ void main() {
       srv.online = true;
       await pumpEventQueue();
       if (!s.lb.joined) await s.lb.join();
+      await pumpEventQueue();
       await s.lb.refresh();
       await pumpEventQueue();
       final int pTot = srv.value(kLbTotal), pWeek = srv.value(kLbWeekly, span: LbSpan.week), pBest = srv.value(kLbBest);
@@ -207,6 +210,7 @@ void main() {
     final Sim s = await fresh(srv);
     await s.lb.start();
     await s.lb.join();
+    await pumpEventQueue();
     s.finish(1, 3, false);
     await pumpEventQueue();
     expect(s.lb.weekPts, 300);
@@ -228,6 +232,7 @@ void main() {
     Sim s = await fresh(srv);
     await s.lb.start();
     await s.lb.join();
+    await pumpEventQueue();
     for (int id = 1; id <= 20; id++) {
       s.finish(id, 2, true);
     }
@@ -242,6 +247,7 @@ void main() {
     s = await fresh(srv);
     await s.lb.start();
     await s.lb.join();
+    await pumpEventQueue();
     s.finish(16, 3, false);
     await pumpEventQueue();
     final int w0 = s.lb.weekPts;
@@ -259,12 +265,14 @@ void main() {
     s = await fresh(srv);
     await s.lb.start();
     await s.lb.join();
+    await pumpEventQueue();
     s.finish(1, 3, false);
     s.finish(2, 3, false);
     await pumpEventQueue();
     s = await fresh(srv); // ikinci telefon
     await s.lb.start();
     await s.lb.join();
+    await pumpEventQueue();
     s.finish(1, 3, false);
     await pumpEventQueue();
     out('c ikinci telefon: telefonda ${s.lb.total}, Play ${srv.value(kLbTotal)}');
@@ -274,6 +282,7 @@ void main() {
     s = await fresh(srv);
     await s.lb.start();
     await s.lb.join();
+    await pumpEventQueue();
     for (int id = 1; id <= 10; id++) {
       s.finish(id, 3, false);
     }
@@ -297,6 +306,7 @@ void main() {
     final String empty = eco.exportCode(s.save);
     await s.lb.start();
     await s.lb.join();
+    await pumpEventQueue();
     for (int round = 0; round < 3; round++) {
       for (int id = 1; id <= 5; id++) {
         s.finish(id, 3, false);
@@ -311,6 +321,7 @@ void main() {
     s = await fresh(srv);
     await s.lb.start();
     await s.lb.join();
+    await pumpEventQueue();
     for (int round = 0; round < 3; round++) {
       for (int id = 1; id <= 5; id++) {
         s.finish(id, 3, false);

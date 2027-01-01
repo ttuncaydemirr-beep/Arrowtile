@@ -436,7 +436,7 @@ jobs:
           cp ../../.github/scripts/zz/device_main.dart integration_test/
           flutter gen-l10n
           flutter analyze --no-fatal-infos --no-fatal-warnings integration_test test/zz_play_server.dart test/zz_scoring_test.dart
-          flutter build apk --debug --target=integration_test/device_main.dart
+          for k in 1 2 3; do flutter build apk --debug --target=integration_test/device_main.dart && break; sleep 30; done
           cp build/app/outputs/flutter-apk/app-debug.apk ../../zz.apk
       - name: KVM izni
         run: |
