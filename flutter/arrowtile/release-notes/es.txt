@@ -1,4 +1,5 @@
-Versión 1.5.0
-- Nuevo: ¡Guía de ruta! El primer toque muestra el camino de la flecha, el segundo la lanza.
-- Pruébala gratis en 3 niveles y cómprala una sola vez por 600 monedas.
-- Si ya usabas la opción de elegir antes de lanzar, sigue siendo gratis para ti.
+Versión 1.5.1
+- Unirte a la clasificación ahora es tu decisión: tras tu primer nivel, el menú principal te lo pregunta una sola vez con «Unirme» o «No, gracias». No se envía nada a la clasificación hasta que elijas.
+- Nuevo: pestañas «Todos» y «Amigos» en la clasificación.
+- Ajustes ahora explica cómo cambiar tu nombre en la clasificación.
+- Tu progreso y tus compras se mantienen igual.
