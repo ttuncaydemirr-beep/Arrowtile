@@ -30,7 +30,7 @@ class Sim {
     lb.store.save(save);
     final SharedPreferences p = await SharedPreferences.getInstance();
     final Map<String, Object> disk = <String, Object>{for (final String k in p.getKeys()) k: p.get(k)!};
-    lb.dispose();
+    // eski süreç öldü: dispose çağrılmaz
     SharedPreferences.setMockInitialValues(disk);
     await boot();
   }
@@ -202,7 +202,7 @@ void main() {
       } else if (s.lb.st.dirty) {
         zeroDirty++;
       }
-      s.lb.dispose();
+
     }
     // ignore: avoid_print
     print('ZZ3 adım $steps, seviye $finishes, kapat-aç $restarts, internet değişimi $offl, hafta geçişi $weeks, sıfırlama $resets; puanı 0 iken bekleyen işaret $zeroDirty');
