@@ -1,5 +1,6 @@
-Versão 1.5.1
+Versão 1.5.2
 - Entrar no ranking agora é escolha sua: depois da sua primeira fase, o menu principal pergunta uma única vez com "Entrar" ou "Não, obrigado". Nada é enviado ao ranking até você escolher.
 - Novo: abas "Todos" e "Amigos" no ranking.
 - As Configurações agora explicam como mudar seu nome no ranking.
+- Correções: seus pontos da semana resistem a mudanças no relógio e o total fica certo ao restaurar um backup.
 - Seu progresso e suas compras continuam iguais.

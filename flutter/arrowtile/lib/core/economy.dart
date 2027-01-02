@@ -226,27 +226,43 @@ const String kCodePrefix = 'ARROWTILE1';
 
 String fnvHex(String str) => fnv32(str).toRadixString(16).padLeft(8, '0');
 
-String exportCode(SaveData s) {
+/// [points]: 1.5.2 sıralama toplam puanı ('lbp'); eski sürümler bu alanı yok sayar.
+String exportCode(SaveData s, {int? points}) {
   final Map<String, dynamic> o = s.toJson()
     ..remove('lang')
     ..remove('ads');
+  if (points != null) o['lbp'] = points;
   final String body = base64Encode(utf8.encode(jsonEncode(o)));
   return '$kCodePrefix-$body-${fnvHex(body)}';
 }
 
 final RegExp _codeRe = RegExp(r'^ARROWTILE1-([A-Za-z0-9+/=]+)-([0-9a-f]{8})$');
 
-/// Kodu çözer ve doğrular; geçersizse null. Geçerliyse onarılmış durum (henüz uygulanmamış).
-SaveData? parseCode(String? code, String lang) {
+Map<dynamic, dynamic>? _decodeCode(String? code) {
   try {
     final RegExpMatch? m = _codeRe.firstMatch((code ?? '').replaceAll(RegExp(r'\s+'), ''));
     if (m == null || fnvHex(m.group(1)!) != m.group(2)) return null;
     final dynamic o = jsonDecode(utf8.decode(base64.decode(base64.normalize(m.group(1)!))));
-    if (o is! Map) return null;
-    return sanitize(o, lang);
+    return o is Map ? o : null;
   } catch (_) {
     return null;
   }
+}
+
+/// Kodu çözer ve doğrular; geçersizse null. Geçerliyse onarılmış durum (henüz uygulanmamış).
+SaveData? parseCode(String? code, String lang) {
+  try {
+    final Map<dynamic, dynamic>? o = _decodeCode(code);
+    return o == null ? null : sanitize(o, lang);
+  } catch (_) {
+    return null;
+  }
+}
+
+/// 1.5.2: koddaki sıralama toplam puanı; yoksa / bozuksa null.
+int? codePoints(String? code) {
+  final dynamic v = _decodeCode(code)?['lbp'];
+  return v is int && v >= 0 ? v : null;
 }
 
 /// Yedek kodunu uygular: dil ve reklam/satın alma durumu mevcut kayıttan korunur. Geçersizse null.
