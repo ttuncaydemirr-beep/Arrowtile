@@ -4,6 +4,8 @@ import android.content.ActivityNotFoundException
 import android.content.Context
 import android.content.Intent
 import android.os.Bundle
+import android.os.SystemClock
+import android.provider.Settings
 import androidx.activity.ComponentActivity
 import androidx.activity.enableEdgeToEdge
 import androidx.core.view.WindowCompat
@@ -101,6 +103,15 @@ class MainActivity : FlutterActivity() {
                             }
                     } catch (e: Exception) {
                         result.success(false)
+                    }
+                } else if (call.method == "boot") {
+                    // 1.5.2: telefonun saati elle değiştirildi mi? [açılış sayısı, duvar saati − açılıştan beri geçen süre]. İzin yok,
+                    // kimlik değil; yalnız haftalık puanı korumak için cihazda tutulur, hiçbir yere gönderilmez.
+                    try {
+                        val boot = Settings.Global.getInt(contentResolver, Settings.Global.BOOT_COUNT)
+                        result.success(listOf(boot.toLong(), System.currentTimeMillis() - SystemClock.elapsedRealtime()))
+                    } catch (e: Exception) {
+                        result.success(null)
                     }
                 } else {
                     result.notImplemented()

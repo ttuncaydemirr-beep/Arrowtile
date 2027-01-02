@@ -133,6 +133,27 @@ Map<int, int> _starMap(dynamic v) {
   return out;
 }
 
+/// 1.5.2: cihaz saatinin açılışa göre konumu. [off] = duvar saati − açılıştan beri geçen süre (ms): zaman geçince DEĞİŞMEZ, yalnız
+/// saat elle değiştirilince ya da telefon yeniden açılınca değişir. [boot] = açılış sayısı. Yalnız cihazda durur, gönderilmez.
+class LbBoot {
+  final int boot;
+  final int off;
+  const LbBoot(this.boot, this.off);
+
+  /// Aynı açılış ve saat (ağ saatinin küçük düzeltmeleri için 10 dk pay).
+  bool same(LbBoot o) => boot == o.boot && (off - o.off).abs() <= 10 * 60 * 1000;
+  List<int> toJson() => <int>[boot, off];
+  static LbBoot? from(dynamic v) => v is List && v.length == 2 && v[0] is int && v[1] is int ? LbBoot(v[0] as int, v[1] as int) : null;
+}
+
+/// 1.5.2: terk edilen haftanın puanı ([LbState.rollWeek]); saat eski hâline dönerse geri verilir.
+class LbWeekStash {
+  final String week;
+  final int pts;
+  final LbBoot boot;
+  const LbWeekStash(this.week, this.pts, this.boot);
+}
+
 class LbState {
   /// Oyuncu "Sıralamaya katıl"a bastı mı (karar 10). false iken hiçbir puan gönderilmez, oyuncu adı/kimliği okunmaz.
   bool joined;
@@ -178,6 +199,10 @@ class LbState {
   /// kazanılınca haftalık puan ikinci kez sayılmaz; toplam puan etkilenmez (zaten yıldızlardan hesaplanır).
   Map<int, int> credited;
 
+  /// 1.5.2: bu haftada ilk ölçülen saat konumu (aynı açılışta) ve saat değişince kenara alınan hafta.
+  LbBoot? weekBoot;
+  LbWeekStash? stash;
+
   LbState({
     this.joined = false,
     required this.salt,
@@ -196,6 +221,8 @@ class LbState {
     this.joinedVer,
     this.friendsTab = false,
     Map<int, int>? credited,
+    this.weekBoot,
+    this.stash,
   }) : credited = credited ?? <int, int>{};
 
   Map<String, dynamic> toJson() => <String, dynamic>{
@@ -217,6 +244,8 @@ class LbState {
         if (joinedVer != null) 'joinedVer': joinedVer,
         'fr': friendsTab,
         if (credited.isNotEmpty) 'cr': <String, int>{for (final MapEntry<int, int> e in credited.entries) '${e.key}': e.value},
+        if (weekBoot != null) 'wb': weekBoot!.toJson(),
+        if (stash != null) 'ws': <dynamic>[stash!.week, stash!.pts, ...stash!.boot.toJson()],
       };
 
   /// Bozuk/eksik alanlar tek tek onarılır (oyun hiçbir zaman çökmez). [newSalt]: tuz yoksa/bozuksa kullanılacak yeni tuz.
@@ -250,6 +279,12 @@ class LbState {
       friendsTab: raw['fr'] == true, // 1.4.1 karar 16a; eski kayıtta yok → Herkes
       credited: _starMap(raw['cr']),
     );
+    s.weekBoot = LbBoot.from(raw['wb']);
+    final dynamic ws = raw['ws'];
+    if (ws is List && ws.length == 4 && ws[0] is String && _keyRe.hasMatch(ws[0] as String)) {
+      final LbBoot? b = LbBoot.from(ws.sublist(2));
+      if (b != null) s.stash = LbWeekStash(ws[0] as String, _int(ws[1], kLbMaxWeekly), b);
+    }
     if (s.joined && s.acct == null) s.joined = false; // hesap özeti olmadan katılım geçersiz → yeniden sorulur
     return s;
   }
@@ -257,10 +292,41 @@ class LbState {
   /// Hafta değiştiyse yerel haftalık puanı sıfırla. Toplam puan ve yıldızlar etkilenmez.
   void rollWeek(DateTime now) {
     final String k = lbWeekKey(now);
-    if (weekKey != k) {
-      weekKey = k;
-      weekPts = 0;
+    if (weekKey == k) return;
+    final LbBoot? b = weekBoot;
+    final LbWeekStash? st = stash;
+    if (b != null) {
+      // saat oynanmışken başka haftada kazanılan puan asıl haftanındır; olağan hafta geçişinde ise yalnız son hafta tutulur
+      final bool detour = st != null && st.boot.boot == b.boot && !st.boot.same(b);
+      stash = detour ? LbWeekStash(st.week, (st.pts + weekPts).clamp(0, kLbMaxWeekly), st.boot) : LbWeekStash(weekKey, weekPts, b);
     }
+    weekKey = k;
+    weekPts = 0;
+    weekBoot = null;
+  }
+
+  /// 1.5.2: saat konumu ölçüldü (açılış, uygulamaya dönüş). Saat ileri/geri alınıp eski hâline getirildiyse o haftanın puanı geri
+  /// verilir. Olağan hafta geçişinden sonra saati geri almak geçen haftanın puanını GETİRMEZ (konum farklıdır). Telefon arada yeniden
+  /// açıldıysa ayırt edilemez, geri verilmez. Puan değiştiyse true.
+  bool onBoot(LbBoot now, DateTime t) {
+    rollWeek(t);
+    final LbWeekStash? st = stash;
+    bool back = false;
+    if (st != null && st.week == weekKey && st.boot.same(now)) {
+      stash = null;
+      weekBoot = st.boot;
+      if (st.pts > 0) {
+        weekPts = (weekPts + st.pts).clamp(0, kLbMaxWeekly);
+        back = true;
+        if (joined) {
+          dirty = true;
+          dirtyWeek = weekKey;
+        }
+      }
+    }
+    // haftanın İLK konumu tutulur: saat aynı hafta içinde gün gün ileri alınıp geri getirilirse de tanınsın
+    if (weekBoot == null || weekBoot!.boot != now.boot) weekBoot = now;
+    return back;
   }
 
   /// 1.4.0'a ilk geçiş (veya durum kaydı yoksa): toplam = mevcut yıldızların tam puanı. Bir kez uygulanır.
@@ -292,17 +358,23 @@ class LbState {
     dirty = false;
     dirtyWeek = null;
     credited = <int, int>{};
+    stash = null;
   }
 
   /// Yedek kodu içe aktarıldı: toplam, aktarılan yıldızlardan yeniden hesaplanır (geçmiş puan kuralıyla aynı).
   /// [before]: içe aktarmadan önceki yıldızlar; geri düşen seviyeler [credited]'a yazılır (1.4.5: haftalık puan iki kez sayılmasın).
-  void onBackupImported(Map<int, int> stars, {Map<int, int> before = const <int, int>{}}) {
+  /// 1.5.2: [points] yedek kodundaki toplam puan (rahat modda yarım kazanılanlar tam sayılmasın). Kodda yoksa (eski kod) ve yıldızlar
+  /// hiç değişmiyorsa toplam aynen kalır; yıldızlar değişiyorsa eskisi gibi tam puandan hesaplanır.
+  void onBackupImported(Map<int, int> stars, {Map<int, int> before = const <int, int>{}, int? points}) {
     before.forEach((int id, int s) {
       final int v = s.clamp(0, 3);
       if (id >= 1 && v > (credited[id] ?? 0)) credited[id] = v;
     });
     credited.removeWhere((int id, int s) => s <= (stars[id] ?? 0));
-    total = lbHistoricalTotal(stars).clamp(0, kLbMaxTotal);
+    final int full = lbHistoricalTotal(stars).clamp(0, kLbMaxTotal);
+    final bool same = init && stars.length == before.length && stars.entries.every((MapEntry<int, int> e) => before[e.key] == e.value);
+    final int? p = points ?? (same ? total : null);
+    total = p == null ? full : p.clamp((full + 1) ~/ 2, full); // en az yarısı: bütün seviyeler rahat modda
     init = true;
     dirty = joined;
   }

@@ -1,5 +1,6 @@
-Versión 1.5.1
+Versión 1.5.2
 - Unirte a la clasificación ahora es tu decisión: tras tu primer nivel, el menú principal te lo pregunta una sola vez con «Unirme» o «No, gracias». No se envía nada a la clasificación hasta que elijas.
 - Nuevo: pestañas «Todos» y «Amigos» en la clasificación.
 - Ajustes ahora explica cómo cambiar tu nombre en la clasificación.
+- Corregido: tus puntos semanales resisten un cambio de hora y el total es correcto al restaurar una copia.
 - Tu progreso y tus compras se mantienen igual.

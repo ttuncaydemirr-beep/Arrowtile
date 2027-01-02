@@ -93,7 +93,7 @@ LbBoard lbResolveBoard(List<LbRow> rows, LbMine? mine, String? playerName, {Stri
 }
 
 class LeaderboardController extends ChangeNotifier {
-  LeaderboardController({required this.store, required this.api, required this.stars, DateTime Function()? clock})
+  LeaderboardController({required this.store, required this.api, required this.stars, DateTime Function()? clock, this.bootInfo})
       : _clock = clock ?? DateTime.now {
     st = store.loadLb();
     st.ensureInit(stars());
@@ -107,6 +107,21 @@ class LeaderboardController extends ChangeNotifier {
   /// Güncel yıldızlar (AppController.save.stars).
   final Map<int, int> Function() stars;
   final DateTime Function() _clock;
+
+  /// 1.5.2: saat konumu ([LbBoot]); okunamazsa null → haftalık puan eskisi gibi yalnız etikete göre.
+  final Future<LbBoot?> Function()? bootInfo;
+
+  /// Telefonun saati değiştirilip düzeltildiyse o haftanın puanını geri verir ve Play'e yeniden gönderir.
+  Future<void> _syncBoot() async {
+    final LbBoot? b = await bootInfo?.call();
+    if (b == null) return;
+    final bool back = st.onBoot(b, _clock());
+    if (back) _awardGen++; // süren gönderim eski puanla bitmiş sayılmasın
+    _persist();
+    if (!back) return;
+    notifyListeners();
+    await flush();
+  }
 
   late LbState st;
 
@@ -288,6 +303,7 @@ class LeaderboardController extends ChangeNotifier {
 
   /// Play Games durumunu yeniden sorar; katılmışsa hesabı doğrular ve bekleyenleri gönderir. (Açılış, uygulamaya dönüş, ekrana giriş.)
   Future<void> refresh() async {
+    unawaited(_syncBoot());
     ready = await api.isAuthenticated();
     // katılmış oyuncuda her dönüşte hesap yeniden doğrulanır: arka planda Play Games hesabı değiştiyse kuyruk yeni hesaba gitmesin (karar 13)
     if (st.joined && ready && changedName == null) {
@@ -505,6 +521,7 @@ class LeaderboardController extends ChangeNotifier {
     final int seen = st.credited[id] ?? 0;
     final int week = seen > prevStars ? lbLevelDelta(id, seen, stars, relaxed) : pts;
     st.award(pts, _clock(), week: week);
+    if (st.weekBoot == null) unawaited(_syncBoot()); // hafta uygulama açıkken döndü: yeni haftanın saat konumu hemen ölçülsün
     if (pts > 0) _awardGen++;
     _persist();
     if (pts > 0) {
@@ -627,8 +644,9 @@ class LeaderboardController extends ChangeNotifier {
   }
 
   /// Yedek kodu içe aktarıldıktan sonra (AppController.importBackup). [before]: içe aktarmadan önceki yıldızlar.
-  void onBackupImported({Map<int, int> before = const <int, int>{}}) {
-    st.onBackupImported(stars(), before: before);
+  /// [points]: koddaki toplam puan (1.5.2; eski kodda null).
+  void onBackupImported({Map<int, int> before = const <int, int>{}, int? points}) {
+    st.onBackupImported(stars(), before: before, points: points);
     _awardGen++; // gönderim sürerken içe aktarılırsa yeni toplam da gönderilsin
     _persist();
     notifyListeners();
