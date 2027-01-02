@@ -772,3 +772,4 @@ Açılış mesajı: "Arrowtile, docs/00-DURUM.md'yi oku ve devam et (en alttaki 
   - **Bekleyen:** CEO telefon denemesi (Play Games girişi, puanın Sıralama'ya gitmesi) → "1.5.2 tamam". Sonra üretim için ayrı CEO kararı; önce tam yayın öncesi kontrol, bağımsız denetim ve docs/43 §17f'deki açık hukuki maddeler (yurt dışına aktarım, yaş).
   - Açık dal: `sohbet/test-puanlama` (yalnız test, ana dala alınmaz).
   - Yeni sohbet açılışı: "Arrowtile, docs/00-DURUM.md'yi oku ve devam et."
+- **2 Ocak 2027 (10:15) — Sohbet: 1.5.0 üçüncü gün takibi (yalnız bakıldı).** Crashlytics 1.5.0: çökme 0, %100 çökmesiz (veri az). Play çökme/ANR: son 28 gün kayıt yok. Etkin yükleme 214 (219 → 209 → 214). 1.5.0'a geçen: 55 yükleme, %28,4. Puan 5,00 (6 puan), yeni yorum yok. İnceleme veya yayın bekleyen değişiklik yok; mağaza metni yayında. Not: son 28 günde 510 cihaz edinme, 168 ilk açılış; 5 Ocak reklam bakışında incelenecek.
