@@ -21,7 +21,7 @@ dependencies:
   in_app_purchase: ^3.2.0
   in_app_purchase_android: ^0.5.5 # GooglePlayPurchaseDetails.billingClientPurchase (bekleyen satın alma ayrımı)
   audioplayers: ^6.5.0
-  vibration: ^3.1.0
+  vibration: ^3.3.0
   url_launcher: ^6.3.0
   # 1.4.0 Faz B (docs/31, docs/32): Google Play Games girişi + lider tabloları. SABİT sürüm (5.4.x yeni ve gereksiz; güncelleme ayrı iş).
   # Yalnızca lib/services/play_games_service.dart kullanır. Yeni Android izni eklemez (birleşik manifest CI'da denetlenir).
