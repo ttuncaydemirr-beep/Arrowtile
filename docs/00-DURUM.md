@@ -782,3 +782,5 @@ Açılış mesajı: "Arrowtile, docs/00-DURUM.md'yi oku ve devam et (en alttaki 
   - Bağımsız denetim: "yayına uygun", engel yok. Play veri güvenliği formu 1.5.2 ile uyumlu, değişmedi. Yayın özetinde yalnız 1.5.2 var; yönetilen yayınlama açık.
   - **Bekleyen:** Google onayı → CEO "yayınla" → son "Yayınla" → etiket `v1.5.2` → ilk günler takibi. Kontrol 2 Ocak 18:44'e planlandı.
   - Açık: avukat yanıtı (KVKK md. 9 yurt dışı aktarım, 13–17 yaş). Sonraki sürümde oyun içi gizlilik metni siteyle eşitlenecek (yedekteki hesap özeti, "Giriş Yap" düğmesi, tarih).
+- **2 Ocak 2027 (15:12) — Sohbet (yeni sohbet): 1.5.2 (vc28) GOOGLE ONAYINDAN GEÇTİ, "Yayınlanmaya hazır"** (Play Console Yayın özeti; listede yalnız bu değişiklik var). Yayınlanmadı; oyunculardaki sürüm hâlâ 1.5.0.
+  - **Bekleyen:** CEO "yayınla" → son "Yayınla" → mağazada doğrulama → etiket `v1.5.2` (d00c35e) → ilk günler takibi. Eski sohbetteki 18:44 kontrolü artık gereksiz.
