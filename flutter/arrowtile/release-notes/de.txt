@@ -1,5 +1,5 @@
-Version 1.5.1
+Version 1.5.2
 - Ob du an der Rangliste teilnimmst, entscheidest jetzt du: Nach deinem ersten Level fragt dich das Hauptmenü einmal mit „Beitreten“ oder „Nein, danke“. Bis du wählst, wird nichts an die Rangliste gesendet.
 - Neu: Die Tabs „Alle“ und „Freunde“ in der Rangliste.
-- In den Einstellungen steht jetzt, wie du deinen Namen in der Rangliste änderst.
+- Rangliste korrigiert: Wochenpunkte bleiben nach einer Uhrumstellung, die Gesamtpunkte nach einem Backup richtig.
 - Dein Fortschritt und deine Käufe bleiben unverändert.

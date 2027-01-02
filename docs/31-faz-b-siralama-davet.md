@@ -77,3 +77,8 @@ Yeni anahtarlar 8 dilde: `docs/31-fazb-karar-metinleri.json` (15 anahtar). Code 
 
 - Geri sayımda kısaltmalar bilinçli (Rusça/Arapça çoğul eki sorununu önler). Rakamlar her dilde Batı rakamı, oyundaki diğer sayılarla aynı.
 - Web önizlemesi (`game/`) bu değişikliklerle güncellenmedi; Flutter için kaynak bu bölüm + JSON dosyasıdır.
+
+## 1.5.2 puan düzeltmeleri (CEO "başla", 2 Ocak 2027)
+
+- **Saat değişimi:** telefonun saati başka haftaya alınıp düzeltilirse haftalık puan geri gelir; arada kazanılan eklenir. Ayırt etme: açılış sayısı + (duvar saati − açılıştan beri geçen süre), MainActivity `pg` kanalı `boot`; izin yok, cihazdan çıkmaz. Olağan hafta geçişinden sonra saati geri almak geçen haftanın puanını getirmez. Sınır: saat oynanmışken telefon yeniden başlatılırsa geri gelmez.
+- **Yedek kodu:** kod toplam puanı da taşır (`lbp`, eski sürümler yok sayar). Koddaki değer yıldızların tam puanını aşamaz, yarısının altına inemez. Eski kodda yıldızlar aynıysa toplam değişmez, farklıysa eskisi gibi tam puan.

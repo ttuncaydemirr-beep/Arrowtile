@@ -53,7 +53,7 @@ class AppController extends ChangeNotifier {
     PlayGamesApi? playGames,
   }) {
     // 1.4.0 Faz B (docs/31): sıralama. Testlerde sahte PlayGamesApi; normalde games_services + MainActivity "pg" kanalı.
-    lb = LeaderboardController(store: store, api: playGames ?? GamesServicesApi(), stars: () => save.stars);
+    lb = LeaderboardController(store: store, api: playGames ?? GamesServicesApi(), stars: () => save.stars, bootInfo: readBoot);
     sfx.enabled = save.sound;
     haptics.enabled = save.vibration;
     platform = FlutterAdsPlatform(
@@ -326,7 +326,7 @@ class AppController extends ChangeNotifier {
   }
 
   /// "Dışa aktar" kodu (ARROWTILE1-…); dil ve satın alma durumu koda girmez.
-  String exportBackupCode() => eco.exportCode(save);
+  String exportBackupCode() => eco.exportCode(save, points: lb.total);
 
   bool isValidBackupCode(String code) => eco.parseCode(code, save.lang) != null;
 
@@ -336,7 +336,7 @@ class AppController extends ChangeNotifier {
     if (s == null) return false;
     final Map<int, int> before = Map<int, int>.of(save.stars);
     save = s;
-    lb.onBackupImported(before: before); // Faz B: toplam puan aktarılan yıldızlardan yeniden hesaplanır
+    lb.onBackupImported(before: before, points: eco.codePoints(code)); // 1.5.2: toplam puan koddan (eski kodda yıldızlardan)
     sfx.enabled = save.sound;
     haptics.enabled = save.vibration;
     commit();

@@ -9,6 +9,17 @@ import 'dart:async';
 import 'package:flutter/services.dart';
 import 'package:games_services/games_services.dart' as gs;
 
+import '../core/leaderboard.dart' show LbBoot;
+
+/// 1.5.2: telefonun saat konumu (MainActivity "pg" kanalı; izin yok, cihazdan çıkmaz). Okunamazsa null.
+Future<LbBoot?> readBoot() async {
+  try {
+    return LbBoot.from(await const MethodChannel('com.arrowtile.puzzle/pg').invokeMethod<List<dynamic>>('boot'));
+  } catch (_) {
+    return null;
+  }
+}
+
 /// Tablo görünüm aralığı.
 enum LbSpan { week, allTime }
 
