@@ -764,3 +764,7 @@ Açılış mesajı: "Arrowtile, docs/00-DURUM.md'yi oku ve devam et (en alttaki 
   - Tasarım gereği: aynı hesapla iki telefonda puanlar toplanmaz, yüksek olan kalır; rahatta alınan yıldızın kalan yarısı normalde geri kazanılmaz; sıfırlayınca Play'deki eski yüksek puan kalır.
   - **Yapılamadı:** gerçek telefon, gerçek Play Games girişi/puan gönderimi, gerçek satın alma. Düzeltmeler CEO onayı bekliyor.
   - Mağaza sayfası 31 Aralık'ta yayınlandı, bekleyen değişiklik yok.
+- **2 Ocak 2027 (04:05) — Sohbet: 1.5.2 (vc28) HAZIR, dal `sohbet/puan-duzeltme-152`, CEO'nun "birleştir" onayını bekliyor.** İçerik: 1.5.1 + iki puan düzeltmesi (saat değişince haftalık puan korunur; yedek kodu rahat moddaki yarım puanı tama çevirmez) + 8 dilde sürüm notu. Ayrıntı docs/31 sonu. Yeni izin yok, Play'e giden veri değişmedi; yedek koduna toplam puan alanı eklendi (eski kodlar çalışır).
+  - Koşu 14/14 yeşil, 1055 test: https://github.com/ttuncaydemirr-beep/Arrowtile/actions/runs/53224478143 . Sanal telefonda (gerçek saat ileri/geri alınarak) 195/195: https://github.com/ttuncaydemirr-beep/Arrowtile/actions/runs/53224480360
+  - Bağımsız denetim: "birleştirilebilir". Kalan sınırlar: saat oynanmışken telefon yeniden başlatılırsa ya da saat hafta içinde kalıcı düzeltildikten sonra yeniden oynatılırsa haftalık puan geri gelmez; 1.5.2 öncesi yedek kodu farklı yıldızlarla yüklenirse tam puan sayılır.
+  - Sırada: "birleştir" → dahili teste 1.5.2 (1.5.1'in yerine; "production" onayı gerekir) → telefonda deneme → üretim ayrı karar.
