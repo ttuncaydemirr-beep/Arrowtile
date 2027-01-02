@@ -6,6 +6,7 @@ def sh(*a): return subprocess.run(["adb", *a], capture_output=True)
 def launch(): sh("shell", "monkey", "-p", PKG, "-c", "android.intent.category.LAUNCHER", "1")
 print(sh("install", "-r", "zz.apk").stdout.decode()[-200:])
 sh("shell", "settings", "put", "global", "hide_error_dialogs", "1"); sh("shell", "am", "broadcast", "-a", "android.intent.action.CLOSE_SYSTEM_DIALOGS"); time.sleep(20)
+print(sh("root")); time.sleep(5); sh("wait-for-device"); sh("shell", "settings", "put", "global", "auto_time", "0")
 sh("logcat", "-c")
 q = queue.Queue()
 full = open("zz-out/logcat.txt", "w")
@@ -14,10 +15,10 @@ def rd():
     for l in p.stdout: full.write(l); full.flush(); q.put(l.rstrip())
 threading.Thread(target=rd, daemon=True).start()
 launch()
-end = time.time() + 30 * 60
+end = time.monotonic() + 30 * 60
 done = 0; bad = False
 res = open("zz-out/sonuc.txt", "w")
-while time.time() < end and done < 1:
+while time.monotonic() < end and done < 1:
     try: l = q.get(timeout=5)
     except queue.Empty: continue
     if "FATAL EXCEPTION" in l: bad = True; print("ÇÖKME", l)
@@ -31,6 +32,10 @@ while time.time() < end and done < 1:
         open(f"zz-out/{v}.png", "wb").write(sh("exec-out", "screencap", "-p").stdout)
     if k == "KILL":
         sh("shell", "am", "force-stop", PKG); time.sleep(3); launch()
+    if k == "CLOCK":
+        sh("shell", "input", "keyevent", "HOME"); time.sleep(2)
+        now = int(sh("shell", "date", "+%s").stdout); print(sh("shell", f"date @{now + int(v) * 86400}"))
+        launch()
     if k == "BITTI": done += 1
 if not done: print("SÜRE DOLDU"); open("zz-out/son.png", "wb").write(sh("exec-out", "screencap", "-p").stdout)
 p.kill()

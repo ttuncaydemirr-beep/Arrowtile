@@ -43,15 +43,15 @@ final Map<int, int> my = <int, int>{};
 int total = 0, week = 0;
 
 Future<void> wait(WidgetTester t, int ms) async {
-  final DateTime end = DateTime.now().add(Duration(milliseconds: ms));
-  while (DateTime.now().isBefore(end)) {
+  final Stopwatch sw = Stopwatch()..start();
+  while (sw.elapsedMilliseconds < ms) {
     await t.pump(const Duration(milliseconds: 40));
   }
 }
 
 Future<bool> until(WidgetTester t, bool Function() f, [int ms = 20000]) async {
-  final DateTime end = DateTime.now().add(Duration(milliseconds: ms));
-  while (DateTime.now().isBefore(end)) {
+  final Stopwatch sw = Stopwatch()..start();
+  while (sw.elapsedMilliseconds < ms) {
     if (f()) return true;
     await t.pump(const Duration(milliseconds: 40));
   }
@@ -321,6 +321,43 @@ Future<void> phase2(WidgetTester t, Map<String, dynamic> e) async {
   await solve(t, app.getLevel(23)!, 1);
   await verifyEnd(t, 23, 2, name: '21_seviye23');
   await toMenu(t);
+  // 1.5.2: telefonun gerçek saati değiştirilir
+  Future<void> clock(int days) async {
+    say('CLOCK|$days');
+    await Future<void>.delayed(const Duration(seconds: 15));
+    await wait(t, 2500);
+  }
+
+  final String real = lbWeekKey(DateTime.now());
+  await clock(8);
+  check('Saat 8 gün ileri: hafta değişti', lbWeekKey(DateTime.now()) != real, true);
+  check('Saat ileri: haftalık', app.lb.weekPts, 0);
+  await open(t, 24);
+  await solve(t, app.getLevel(24)!, 0);
+  await until(t, () => find.byKey(const ValueKey<String>('cel-msg')).evaluate().isNotEmpty);
+  await toMenu(t);
+  total += 300;
+  week += 300;
+  check('Saat ileri: haftalık yeni puan', app.lb.weekPts, 300);
+  await clock(-8);
+  check('Saat düzeldi: hafta', lbWeekKey(DateTime.now()), real);
+  check('Saat düzeldi: haftalık geri geldi', app.lb.weekPts, week);
+  check('Saat düzeldi: toplam', app.lb.total, total);
+  check('Saat düzeldi: Play haftalık', srv.value(kLbWeekly, span: LbSpan.week), week);
+  // yedek kodu: toplam değişmemeli (içinde rahat modda kazanılmış puan var)
+  app.setRelaxed(true);
+  await open(t, 25);
+  await solve(t, app.getLevel(25)!, 0, relaxed: true);
+  await until(t, () => find.byKey(const ValueKey<String>('cel-msg')).evaluate().isNotEmpty);
+  await toMenu(t);
+  total += 100;
+  check('Rahat seviye 25 toplam', app.lb.total, total);
+  final String code = app.exportBackupCode();
+  app.importBackup(code);
+  check('Yedek geri yüklenince toplam', app.lb.total, total);
+  app.resetAll();
+  app.importBackup(code);
+  check('Sıfırla + yedek toplam', app.lb.total, total);
 }
 
 void main() {
