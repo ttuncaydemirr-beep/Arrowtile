@@ -784,3 +784,7 @@ Açılış mesajı: "Arrowtile, docs/00-DURUM.md'yi oku ve devam et (en alttaki 
   - Açık: avukat yanıtı (KVKK md. 9 yurt dışı aktarım, 13–17 yaş). Sonraki sürümde oyun içi gizlilik metni siteyle eşitlenecek (yedekteki hesap özeti, "Giriş Yap" düğmesi, tarih).
 - **2 Ocak 2027 (15:12) — Sohbet (yeni sohbet): 1.5.2 (vc28) GOOGLE ONAYINDAN GEÇTİ, "Yayınlanmaya hazır"** (Play Console Yayın özeti; listede yalnız bu değişiklik var). Yayınlanmadı; oyunculardaki sürüm hâlâ 1.5.0.
   - **Bekleyen:** CEO "yayınla" → son "Yayınla" → mağazada doğrulama → etiket `v1.5.2` (d00c35e) → ilk günler takibi. Eski sohbetteki 18:44 kontrolü artık gereksiz.
+- **2 Ocak 2027 (15:28) — Sohbet: 1.5.2 (vc28) ÜRETİMDE YAYINLANDI, %100** (CEO "yayınla"). Play Console: üretim "Etkin, son sürüm 1.5.2", 178 ülke. Mağaza sayfasında 2 Ocak tarihi ve 1.5.2 yenilikleri görünüyor. Bekleyen inceleme veya değişiklik yok.
+  - **Etiket `v1.5.2`** (d00c35e) atıldı ve doğrulandı: https://github.com/ttuncaydemirr-beep/Arrowtile/actions/runs/53297470223
+  - **Sırada:** ilk gün takibi 3 Ocak 12:10'a planlandı (bu sohbet; yalnız bakılır) → 5 Ocak reklam bakışı → 27 Ocak 60 gün değerlendirmesi.
+  - **Açık:** avukat yanıtı (KVKK md. 9 yurt dışı aktarım, 13–17 yaş); sonraki sürümde oyun içi gizlilik metni siteyle eşitlenecek (oyundaki tarih 25 Aralık). Geri dönüş gerekirse daha yüksek versionCode ile.
