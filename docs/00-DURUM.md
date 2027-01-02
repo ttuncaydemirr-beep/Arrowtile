@@ -768,3 +768,7 @@ Açılış mesajı: "Arrowtile, docs/00-DURUM.md'yi oku ve devam et (en alttaki 
   - Koşu 14/14 yeşil, 1055 test: https://github.com/ttuncaydemirr-beep/Arrowtile/actions/runs/53224478143 . Sanal telefonda (gerçek saat ileri/geri alınarak) 195/195: https://github.com/ttuncaydemirr-beep/Arrowtile/actions/runs/53224480360
   - Bağımsız denetim: "birleştirilebilir". Kalan sınırlar: saat oynanmışken telefon yeniden başlatılırsa ya da saat hafta içinde kalıcı düzeltildikten sonra yeniden oynatılırsa haftalık puan geri gelmez; 1.5.2 öncesi yedek kodu farklı yıldızlarla yüklenirse tam puan sayılır.
   - Sırada: "birleştir" → dahili teste 1.5.2 (1.5.1'in yerine; "production" onayı gerekir) → telefonda deneme → üretim ayrı karar.
+- **2 Ocak 2027 (05:12) — Sohbet: 1.5.2 (vc28) ANA DALDA (d00c35e) ve DAHİLİ TESTTE** (CEO "birleştir ve yükle"). İmzalı derleme: https://github.com/ttuncaydemirr-beep/Arrowtile/actions/runs/53232702101 ; ana dal kontrolü 14/14 yeşil: https://github.com/ttuncaydemirr-beep/Arrowtile/actions/runs/53232703704 . Play'de dahili kanal "Etkin, son sürüm 1.5.2". Kapalı test ve üretim değişmedi (üretim 1.5.0).
+  - **Bekleyen:** CEO telefon denemesi (Play Games girişi, puanın Sıralama'ya gitmesi) → "1.5.2 tamam". Sonra üretim için ayrı CEO kararı; önce tam yayın öncesi kontrol, bağımsız denetim ve docs/43 §17f'deki açık hukuki maddeler (yurt dışına aktarım, yaş).
+  - Açık dal: `sohbet/test-puanlama` (yalnız test, ana dala alınmaz).
+  - Yeni sohbet açılışı: "Arrowtile, docs/00-DURUM.md'yi oku ve devam et."
