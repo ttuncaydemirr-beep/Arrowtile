@@ -777,3 +777,8 @@ Açılış mesajı: "Arrowtile, docs/00-DURUM.md'yi oku ve devam et (en alttaki 
   - Teknik: imzalı paket, 16 KB, targetSdk 36, in_app_purchase_android 0.5.5, 1055 test ve emülatör işleri tamam. Bağımsız denetim ve Play formlarının son okuması, yayınlanacak sürüm seçilince yapılır.
   - Açık: (1) KVKK md. 9 yurt dışı aktarım dayanağı; avukat yanıtı yok (GM-376, RAPORLAR/KVKK-AVUKAT-DOSYASI.md). Yayındaki 1.5.0 sıralaması için de geçerli. (2) 13–17 yaş için sıralama/arkadaş koşulu; avukat yanıtı yok. (3) Canlı gizlilik sayfası (7 Aralık 2026) katılım sorusunu ve Arkadaşlar'ı anlatmıyor; 1.5.2 üretime çıkarsa aynı gün 8 dilde güncellenmeli (site dalı `sohbet/arrowtile-gizlilik-1-4-1`, yeniden okunacak).
   - Öneri: yalnız iki puan düzeltmesi yayındaki 1.5.0'ın üstüne 1.5.3 (vc29) olarak çıksın; Arkadaşlar + katılım sorusu avukat yanıtını beklesin. CEO kararı bekleniyor.
+- **2 Ocak 2027 (14:50) — Sohbet: 1.5.2 (vc28) ÜRETİM İÇİN GOOGLE'A GÖNDERİLDİ, %100** (CEO 14:35: "B ile devam et ama gizlilik sayfasını güncelle"; hukuki risk CEO kararıyla alındı). Oyunculardaki sürüm hâlâ 1.5.0.
+  - Gizlilik sayfası canlı, 8 dil, 2 Ocak 2027 tarihli (site main 2f89070; eski site dalı `sohbet/arrowtile-gizlilik-1-4-1` KULLANILMAZ).
+  - Bağımsız denetim: "yayına uygun", engel yok. Play veri güvenliği formu 1.5.2 ile uyumlu, değişmedi. Yayın özetinde yalnız 1.5.2 var; yönetilen yayınlama açık.
+  - **Bekleyen:** Google onayı → CEO "yayınla" → son "Yayınla" → etiket `v1.5.2` → ilk günler takibi. Kontrol 2 Ocak 18:44'e planlandı.
+  - Açık: avukat yanıtı (KVKK md. 9 yurt dışı aktarım, 13–17 yaş). Sonraki sürümde oyun içi gizlilik metni siteyle eşitlenecek (yedekteki hesap özeti, "Giriş Yap" düğmesi, tarih).
