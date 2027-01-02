@@ -1,0 +1,35 @@
+# Ayda bir, kaynak kodu GitLab'daki gizli yedege kopyalar ve geri acarak dogrular.
+name: GitLab yedek
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '37 3 2 * *'
+permissions:
+  contents: read
+concurrency:
+  group: gitlab-yedek
+jobs:
+  yedek:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Kopyala ve geri acarak dogrula
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GITLAB_YEDEK_TOKEN: ${{ secrets.GITLAB_YEDEK_TOKEN }}
+          REPO: ${{ github.repository }}
+          SHA: ${{ github.sha }}
+        run: |
+          [ -n "$GITLAB_YEDEK_TOKEN" ] || { echo "HATA: GITLAB_YEDEK_TOKEN girilmemis"; exit 1; }
+          HAM=${#GITLAB_YEDEK_TOKEN}
+          GITLAB_YEDEK_TOKEN="$(printf %s "$GITLAB_YEDEK_TOKEN" | tr -d '[:space:]')"; export GITLAB_YEDEK_TOKEN
+          echo "::add-mask::$GITLAB_YEDEK_TOKEN"
+          echo "Anahtar uzunlugu: $HAM, bosluksuz: ${#GITLAB_YEDEK_TOKEN}"
+          [[ "$GITLAB_YEDEK_TOKEN" =~ ^glpat-[A-Za-z0-9_.-]+$ ]] && echo "Anahtar bicimi dogru" || echo "UYARI: anahtar bicimi beklenen gibi degil"
+          git config --global credential.https://github.com.helper '!f() { echo username=x-access-token; echo "password=$GH_TOKEN"; }; f'
+          git config --global credential.https://gitlab.com.helper '!f() { echo username=oauth2; echo "password=$GITLAB_YEDEK_TOKEN"; }; f'
+          echo "git-filter-repo==2.47.0 --hash=sha256:2cd04929b9024e83e65db571cbe36aec65ead0cb5f9ec5abe42158654af5ad83" > "$RUNNER_TEMP/gerek.txt"
+          python3 -m venv "$RUNNER_TEMP/v" && "$RUNNER_TEMP/v/bin/pip" install -q --require-hashes --only-binary :all: -r "$RUNNER_TEMP/gerek.txt"
+          export PATH="$RUNNER_TEMP/v/bin:$PATH"
+          gh api "repos/$REPO/contents/scripts/gitlab_yedek.sh?ref=$SHA" -H 'Accept: application/vnd.github.raw' > "$RUNNER_TEMP/yedek.sh"
+          bash "$RUNNER_TEMP/yedek.sh" "https://github.com/$REPO" "https://gitlab.com/demir-games-studio-yedek/arrowtile.git"
