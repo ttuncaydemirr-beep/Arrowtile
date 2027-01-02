@@ -88,7 +88,9 @@ void main() {
     });
 
     test('kayıt: gidiş-dönüş; eski kayıt ve bozuk değer sorun çıkarmaz', () {
-      final LbState s = _fresh()..award(900, _real);
+      final LbState s = _fresh()
+        ..acct = lbAccountHash('a' * 32, 'x')
+        ..award(900, _real);
       s.onBoot(_shift(const Duration(days: 8)), _real.add(const Duration(days: 8)));
       final LbState r = LbState.fromJson(jsonDecode(jsonEncode(s.toJson())), () => 'b' * 32);
       expect(jsonEncode(r.toJson()), jsonEncode(s.toJson()));
@@ -130,6 +132,30 @@ void main() {
       await pumpEventQueue();
       expect(api.submitted.where(((String, int) e) => e.$1 == kLbWeekly).last.$2, 1200);
       expect(lb.st.dirty, isFalse);
+    });
+
+    test('denetleyici: hafta uygulama açıkken döner, sonra saat değişip düzelir → yeni haftanın puanı kaybolmaz', () async {
+      SharedPreferences.setMockInitialValues(<String, Object>{});
+      DateTime t = _real;
+      LbBoot b = _b;
+      final LeaderboardController lb = LeaderboardController(
+          store: await SaveStore.open(), api: FakePlayGames(), stars: () => <int, int>{}, clock: () => t, bootInfo: () async => b);
+      await lb.start();
+      await pumpEventQueue();
+      final DateTime next = _real.add(const Duration(days: 7));
+      t = next;
+      lb.award(16, 0, 3, false);
+      await pumpEventQueue();
+      t = next.add(const Duration(days: 8));
+      b = _shift(const Duration(days: 8));
+      await lb.refresh();
+      await pumpEventQueue();
+      expect(lb.weekPts, 0);
+      t = next;
+      b = _b;
+      await lb.refresh();
+      await pumpEventQueue();
+      expect(lb.weekPts, 900);
     });
   });
 

@@ -521,6 +521,7 @@ class LeaderboardController extends ChangeNotifier {
     final int seen = st.credited[id] ?? 0;
     final int week = seen > prevStars ? lbLevelDelta(id, seen, stars, relaxed) : pts;
     st.award(pts, _clock(), week: week);
+    if (st.weekBoot == null) unawaited(_syncBoot()); // hafta uygulama açıkken döndü: yeni haftanın saat konumu hemen ölçülsün
     if (pts > 0) _awardGen++;
     _persist();
     if (pts > 0) {
